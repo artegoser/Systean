@@ -5,6 +5,8 @@ Architecture sources: [`FINAL_ARCHITECTURE.md`](FINAL_ARCHITECTURE.md) and the a
 
 This roadmap deliberately separates architecture from implementation. The architecture may be documented before code exists; however, a phase is not considered implemented until its executable invariants and regression/property tests pass.
 
+**Pre-1.0 correction rule:** the Phase 20 audit found both enforcement gaps in the Phase 18–20 compiler/package architecture and design problems in the language ontology itself. Phase 21 hardens the implementation guarantees; Phase 22 deliberately reopens pre-1.0 semantic/surface decisions where necessary. Earlier “frozen” forms remain historical implementation baselines, not 1.0 compatibility promises, until Phase 22 is complete.
+
 ---
 
 ## Current baseline
@@ -1008,17 +1010,134 @@ Required validation:
 - [x] Rendering is deterministic and cannot alter Systean parse/meaning
 - [x] English wording changes affect only documentation/rendering compatibility, not semantic identity
 
-Status: **implementation complete; Rust toolchain validation pending.**
+Status: **implementation complete; the previously failing Phase 18 unit-bridge regression is fixed; post-fix full workspace validation must be recorded before marking the phase toolchain-validated.**
 
 Completion result: English is a complete learning/reference bridge for Systean 1.0 without becoming part of Systean semantics.
 
 ---
 
-## Phase 21 — User-facing learning site and interactive analyzer
+## Phase 21 — Semantic compiler and package hardening
 
-Goal: turn the Phase 17 developer-oriented workbench UI into a site for actual Systean users and learners.
+Goal: make the Phase 18–20 guarantees true at every production/API/test boundary before changing the language model further.
 
-Detailed plan: [`PHASE_21_LEARNING_SITE.md`](PHASE_21_LEARNING_SITE.md)
+Detailed plan: [`PHASE_21_SEMANTIC_HARDENING.md`](PHASE_21_SEMANTIC_HARDENING.md)
+
+Typed semantic compiler:
+
+- [ ] Fully type-check definition bodies, nested calls, higher-order parameters and declared result types
+- [ ] Add typed diagnostics for definition mismatches rather than relying on arity/name checks
+- [ ] Make formal definitions executable/canonical instead of fingerprint-only metadata
+- [ ] Prove definition-body changes alter actual canonical runtime semantics
+- [ ] Remove root-specific evaluation branches that only compensate for missing generic definition execution
+
+Typed Phase 19 DSLs:
+
+- [ ] Type-check all discourse/effect opcodes and their arguments
+- [ ] Type-check surface captures, binders, outer constructions, reversible forms and generation frames
+- [ ] Reject structurally valid but semantically ill-typed effect/surface packages during package compilation
+
+Whole-package integrity:
+
+- [ ] Provide one complete current-revision package constructor used by native, CLI and WASM
+- [ ] Make revision-required documentation/effects/surface/semantics impossible to omit from a validated package
+- [ ] Separate synthetic/partial/test package state from fully validated production packages
+- [ ] Unify recursive normative-source discovery for compilation, fingerprinting, compatibility and provenance
+- [ ] Add nested-source regression fixtures so a source cannot be fingerprinted but silently ignored by the compiler
+
+Documentation/rendering hardening:
+
+- [ ] Remove Systean-root-specific hidden documentation fixtures from generic Rust code
+- [ ] Make legitimate example context explicit/declarative
+- [ ] Remove hardcoded hidden `prop` / `prun` / `habit` aliases from generic Rust; if current examples still need them before Phase 22, declare their fixture/context explicitly in documentation source and migrate the examples to ordinary surface expressions in Phase 22
+- [ ] Require examples to actually exercise their documented root/construction
+- [ ] Replace browser-unsafe Rust UTF-8 byte alignment offsets with structured/browser-safe alignment
+
+Other validation holes:
+
+- [ ] Reject cross-collisions in the unified unit ID/spoken lookup namespace
+- [ ] Audit every fragment compiler/test fixture for a narrower compilation context than production
+- [ ] Update Phase 18–20 status/provenance only after post-fix full validation is actually rerun
+
+Required validation:
+
+- [ ] Full workspace/native/package/site gates pass
+- [ ] Negative typed-definition/effect/surface corpora fail at compile time
+- [ ] Package completeness cannot be bypassed by alternate constructors
+- [ ] Recursive source-discovery parity is proven
+- [ ] Unicode native/WASM alignment parity is proven
+- [ ] Mutation tests prove executable definition semantics
+
+Completion result: a `LanguagePackage` that claims current-revision validity has actually passed the complete semantic, surface, effects, documentation, provenance and compatibility pipeline.
+
+---
+
+## Phase 22 — Pre-1.0 language-model redesign
+
+Goal: correct the language ontology and high-level semantic design before the public learning UX and 1.0 compatibility freeze make those choices expensive to change.
+
+Detailed plan: [`PHASE_22_LANGUAGE_MODEL_REDESIGN.md`](PHASE_22_LANGUAGE_MODEL_REDESIGN.md)
+
+Occurrence/time model:
+
+- [ ] Separate Event/Process/State/Activity values from asserted `Proposition`
+- [ ] Make ordinary eventive lexical semantics produce explicit occurrence structure before assertion
+- [ ] Eliminate host-injected `process_of` / `event_of` / `state_of` / `activity_of` from ordinary language examples
+- [ ] Define explicit temporal anchoring and the semantics of an unmodified clause
+- [ ] Make aspect, duration, repetition, habituality and temporal relations compose over one occurrence ontology
+
+Semantic type design:
+
+- [ ] Replace overloaded formal-role `Entity` parameters with genuine semantic sorts such as Dimension, Criterion, Measure, Standard, Intensity, Probability and Frequency where required
+- [ ] Remove the `SubjectiveExperience <: Proposition` shortcut
+- [ ] Keep world-knowledge categories as predicates unless they are genuine semantic sorts
+- [ ] Add bounded/typed scalar semantics and explicit unspecified intensity
+
+Questions/information/generics:
+
+- [ ] Separate interrogative/query variables from `unk`
+- [ ] Keep unknown / unspecified / withheld / queried values formally distinct
+- [ ] Redesign typical/statistical/probability/frequency structures so their domain/property/measure/value are explicit and typed
+- [ ] Generalize quantification beyond `Entity`
+
+Collections/logical relations:
+
+- [ ] Introduce real typed Set/Sequence/Group values
+- [ ] Make set canonical identity permutation-invariant while sequence identity remains order-sensitive
+- [ ] Give collective/distributive interpretation an explicit target/binder
+- [ ] Split counterfactuality from causality and keep both separate from material implication
+
+Human usability without guessing:
+
+- [ ] Add deterministic descriptive/qualified references while preserving 0/1/many failure instead of salience ranking
+- [ ] Generalize typed contextual values/defaults and expose context use in canonical semantics
+- [ ] Add productive semantic derivation without reintroducing noun/verb/adjective morphology
+- [ ] Support structured multi-part proper names
+- [ ] Strengthen perceptual-distance requirements for structural/high-frequency spoken forms
+- [ ] Add human-usable exact repair/history targets in addition to numeric IDs
+
+Everyday-language completeness:
+
+- [ ] Audit the current vocabulary distribution rather than treating root count as conversational coverage
+- [ ] Build an everyday task/dialogue corpus and fill genuine expressive gaps compositionally first, lexically second
+- [ ] Migrate every current public root/documentation example through the redesigned ontology
+- [ ] Bump the pre-1.0 compatibility epoch for intentional semantic/surface breaks
+
+Required validation:
+
+- [ ] Contrast corpus covers occurrence/proposition, time, information/question, collections, generalization, causation/counterfactual, reference/context and subjective-state distinctions
+- [ ] Native/WASM/English/documentation goldens agree on redesigned canonical semantics
+- [ ] No ordinary language example depends on hidden host semantic injection
+- [ ] Representative everyday conversations/tasks are expressible deterministically
+
+Completion result: Systean's semantic model itself is coherent and usable enough to become the basis of the public learning UX and final 1.0 compatibility contract.
+
+---
+
+## Phase 23 — User-facing learning site and interactive analyzer
+
+Goal: turn the Phase 17 developer-oriented workbench UI into a site for actual Systean users and learners, after the hardened compiler and redesigned language model are stable enough to expose publicly.
+
+Detailed plan: [`PHASE_23_LEARNING_SITE.md`](PHASE_23_LEARNING_SITE.md)
 
 Dictionary:
 
@@ -1051,7 +1170,7 @@ Click-through learning:
 
 English alignment:
 
-- [ ] Use Phase 20 rendering provenance to connect Systean tokens/constructions with English spans where possible
+- [ ] Use Phase 20 rendering provenance through the corrected Phase 21 alignment contract
 - [ ] Support many-to-one/one-to-many/discontinuous alignment rather than pretending every Systean word maps to one English word
 
 Diagnostics and raw technical views:
@@ -1071,7 +1190,7 @@ Required validation:
 
 - [ ] Representative corpus exposes context-sensitive hover/focus data for every token
 - [ ] Visual dependency/scope/reference links match canonical engine structures
-- [ ] English rendering exactly matches Phase 20 deterministic renderer output
+- [ ] English rendering exactly matches the deterministic renderer output for the redesigned language revision
 - [ ] Every public root has a complete word page
 - [ ] Dictionary search/filter behavior is backed by compiled indexes
 - [ ] No raw JSON is necessary to understand a valid or invalid expression
@@ -1081,21 +1200,23 @@ Completion result: a learner can search words, understand complete expressions, 
 
 ---
 
-## Phase 22 — Systean 1.0 language freeze
+## Phase 24 — Systean 1.0 language freeze
 
-Goal: publish a stable first usable standard after the semantic/DSL, documentation, and learning-surface architecture is no longer provisional.
+Goal: publish a stable first usable standard only after compiler hardening, semantic redesign, documentation, and the learning surface are no longer provisional.
 
 Language content:
 
-- [ ] Core conversational vocabulary is manually authored, including the frozen subjective-state inventory in [`SUBJECTIVE_STATES.md`](SUBJECTIVE_STATES.md)
-- [ ] Every root has one stable formal declaration
-- [ ] Every public root has complete Phase 20 English documentation
-- [ ] Core names/reference/numeric/time/pragmatic surface forms are fixed
+- [ ] Core conversational vocabulary is manually authored, including the reviewed subjective-state inventory in [`SUBJECTIVE_STATES.md`](SUBJECTIVE_STATES.md)
+- [ ] Every root has one stable formal declaration under the Phase 22 semantic model
+- [ ] Every public root has complete English documentation regenerated/validated after Phase 22 migration
+- [ ] Core occurrence/time/question/reference/numeric/pragmatic surface forms are fixed
 - [ ] Core unit inventory is fixed or explicitly versioned
 - [ ] Standard examples cover ordinary conversation and technical expressions
+- [ ] Everyday-language corpus acceptance threshold is met
 
 Architecture/specification:
 
+- [ ] Phase 21 hardening gates are part of the release compiler, not optional tests
 - [ ] No ordinary lexical/operator addition requires duplicate semantic declarations
 - [ ] Canonical IR and runtime behavior contain no human semantic identity strings
 - [ ] No active rule depends on obsolete `dictionary.toml`/semantic-form TOML ownership or `language/legacy/`
@@ -1106,7 +1227,7 @@ Architecture/specification:
 
 Documentation/site:
 
-- [ ] English reference coverage is complete
+- [ ] English reference coverage is complete for the redesigned language
 - [ ] Controlled English rendering corpus is frozen
 - [ ] User-facing dictionary/analyzer is complete and does not require raw engine JSON
 - [ ] Learning guide examples are executable/frozen
@@ -1118,10 +1239,11 @@ Validation:
 - [ ] Whole-language compiler passes
 - [ ] Core discourse corpus round-trips
 - [ ] Controlled English renderer golden corpus passes
-- [ ] Spoken/written collision audit passes
+- [ ] Spoken/written collision and perceptual-distance audit passes
 - [ ] Adversarial ambiguity suite passes
 - [ ] Documentation coverage/build checks pass
 - [ ] Learning-site accessibility/integration checks pass
+- [ ] No alternate public constructor can create an incompletely validated 1.0 package
 
 Release result: **Systean 1.0**.
 
@@ -1143,19 +1265,27 @@ Reached after Phases 6–15 with enough manually authored vocabulary to exercise
 
 ### Clean semantic architecture
 
-Reached after Phases 18–19. At this point ordinary lexical and construction growth no longer depends on duplicate declarations, semantic strings, or Systean-specific Rust branches.
+Originally targeted by Phases 18–19. The Phase 20 audit found missing type/evaluation/package guarantees, so this milestone is considered actually reached only after Phase 21 hardening passes.
 
 ### Documented Systean
 
-Reached after Phase 20. Every public word has complete English reference material and canonical semantics can be rendered deterministically into controlled English.
+Phase 20 established complete English reference coverage and deterministic rendering. Phase 22 may intentionally invalidate some pre-redesign examples/word meanings, so documentation is considered 1.0-ready only after migration through the redesigned model.
+
+### Hardened semantic architecture
+
+Reached after Phase 21. Compiler/package validation guarantees match the architecture at every production boundary.
+
+### Redesigned pre-1.0 language
+
+Reached after Phase 22. The occurrence/time/type/question/collection/reference model is coherent and the everyday corpus no longer depends on hidden host semantics.
 
 ### Learnable Systean
 
-Reached after Phase 21. The public site explains words and complete expressions contextually without exposing engine JSON as the learning interface.
+Reached after Phase 23. The public site explains words and complete expressions contextually without exposing engine JSON as the learning interface.
 
 ### Systean 1.0
 
-Reached after Phase 22.
+Reached after Phase 24.
 
 ---
 

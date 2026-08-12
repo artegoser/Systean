@@ -92,6 +92,6 @@ Phase 17 is an engine/workbench instrumentation baseline, not the final public l
 
 - Phases 18–19 replace stringly/duplicated semantic and surface ownership;
 - Phase 20 adds complete English documentation and deterministic controlled-English rendering;
-- Phase 21 replaces raw workbench-oriented website presentation with the user-facing dictionary/analyzer learning experience.
+- Phase 23 replaces raw workbench-oriented website presentation with the user-facing dictionary/analyzer learning experience after Phase 21 hardening and Phase 22 language redesign.
 
 Phase 17 reports and raw JSON remain useful developer interfaces, but they are not the intended default presentation for language learners.

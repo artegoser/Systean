@@ -181,14 +181,16 @@ Current engine-backed pages:
 
 ## Design status
 
-Phases 2–20 are implemented. Phase 17 workbench productization remains the public inspection layer. Phase 19 moved reversible lexical forms, higher-order binders, capture/outer placement, precedence and Systean-specific discourse effect programs into typed `.semsys`; `dictionary.toml` is metadata-only and `syntax.toml` contains only real structural engine policy. Phase 20 adds complete compiled English documentation for all public roots, an independent documentation fingerprint, and deterministic controlled-English rendering exposed through native, CLI, WASM and workbench APIs. Rust author-toolchain validation for the latest phases is still pending.
+Phases 2–20 are implemented. Phase 17 workbench productization remains the public inspection layer. Phase 19 moved reversible lexical forms, higher-order binders, capture/outer placement, precedence and Systean-specific discourse effect programs into typed `.semsys`; `dictionary.toml` is metadata-only and `syntax.toml` contains only real structural engine policy. Phase 20 adds complete compiled English documentation for all public roots, an independent documentation fingerprint, and deterministic controlled-English rendering exposed through native, CLI, WASM and workbench APIs. A post-Phase-20 audit found compiler/package enforcement gaps and pre-1.0 language-model issues; these are now explicit blocking phases before the learning site and 1.0 freeze.
 
 Before the 1.0 freeze, the accepted roadmap now includes a deliberate architecture cleanup:
 
 - Phase 18 — typed semantic identity and DSL core migration;
 - Phase 19 — declarative surface grammar and discourse effects;
 - Phase 20 — complete English reference documentation and deterministic controlled-English rendering;
-- Phase 21 — user-facing learning site and interactive contextual analyzer;
-- Phase 22 — Systean 1.0 language freeze.
+- Phase 21 — semantic compiler and package hardening;
+- Phase 22 — pre-1.0 language-model redesign;
+- Phase 23 — user-facing learning site and interactive contextual analyzer;
+- Phase 24 — Systean 1.0 language freeze.
 
 The target model is specified in `docs/SEMANTIC_DSL_ARCHITECTURE.md`. `dictionary.toml` is documentation metadata only; semantic identity, signatures, lexical surface rules and discourse effects are owned by the typed DSL. Vocabulary remains manually authored.
