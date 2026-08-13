@@ -1018,6 +1018,8 @@ Completion result: English is a complete learning/reference bridge for Systean 1
 
 ## Phase 21 — Semantic compiler and package hardening
 
+Status: **in progress**. The first hardening slice adds recursive typed validation for semantic definition bodies plus adversarial Phase 21 regression coverage; Rust author-toolchain validation of this slice is still pending.
+
 Goal: make the Phase 18–20 guarantees true at every production/API/test boundary before changing the language model further.
 
 Detailed plan: [`PHASE_21_SEMANTIC_HARDENING.md`](PHASE_21_SEMANTIC_HARDENING.md)
@@ -1025,7 +1027,7 @@ Detailed plan: [`PHASE_21_SEMANTIC_HARDENING.md`](PHASE_21_SEMANTIC_HARDENING.md
 Typed semantic compiler:
 
 - [ ] Fully type-check definition bodies, nested calls, higher-order parameters and declared result types
-- [ ] Add typed diagnostics for definition mismatches rather than relying on arity/name checks
+- [x] Add typed diagnostics for definition mismatches rather than relying on arity/name checks
 - [ ] Make formal definitions executable/canonical instead of fingerprint-only metadata
 - [ ] Prove definition-body changes alter actual canonical runtime semantics
 - [ ] Remove root-specific evaluation branches that only compensate for missing generic definition execution

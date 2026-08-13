@@ -2,6 +2,7 @@ type Entity;
 type Proposition;
 type InfoValue<T>;
 type Int;
+literal integer: Int;
 type TimeDimension;
 
 data Date {

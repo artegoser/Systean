@@ -257,6 +257,28 @@ pub enum TypedCompileError {
     InvalidUnitScale { name: String },
     UnitDimensionMismatch { unit: String, base: String },
     InvalidCallArity { name: String, expected: usize, actual: usize },
+    DefinitionTypeMismatch {
+        symbol: String,
+        source: String,
+        declaration: usize,
+        path: String,
+        expected: String,
+        actual: String,
+    },
+    InvalidHigherOrderApplication {
+        symbol: String,
+        source: String,
+        declaration: usize,
+        path: String,
+        actual: String,
+    },
+    UntypedDefinitionLiteral {
+        symbol: String,
+        source: String,
+        declaration: usize,
+        path: String,
+        kind: LiteralKind,
+    },
     UnboundLocal(String),
     CyclicDefinition(Vec<SymbolId>),
     CyclicUnitDefinition(Vec<UnitId>),
@@ -690,6 +712,9 @@ pub fn compile_typed_specifications(
     }
     if errors.is_empty() {
         validate_compiled_arities(&package, &mut errors);
+    }
+    if errors.is_empty() {
+        validate_definition_types(&package, &mut errors);
     }
     if errors.is_empty() {
         if let Err(error) = validate_definition_cycles(&package) {
@@ -1448,6 +1473,532 @@ fn validate_term_arities(
     }
 }
 
+
+#[derive(Clone, Debug)]
+struct DefinitionTypeContext<'a> {
+    package: &'a TypedSemanticPackage,
+    symbol_name: String,
+    provenance: &'a DeclarationProvenance,
+}
+
+impl DefinitionTypeContext<'_> {
+    fn mismatch(
+        &self,
+        path: &str,
+        expected: &CompiledType,
+        actual: &CompiledType,
+    ) -> TypedCompileError {
+        TypedCompileError::DefinitionTypeMismatch {
+            symbol: self.symbol_name.clone(),
+            source: self.provenance.source.clone(),
+            declaration: self.provenance.declaration,
+            path: path.to_owned(),
+            expected: format_compiled_type(self.package, expected),
+            actual: format_compiled_type(self.package, actual),
+        }
+    }
+
+    fn invalid_invoke(&self, path: &str, actual: &CompiledType) -> TypedCompileError {
+        TypedCompileError::InvalidHigherOrderApplication {
+            symbol: self.symbol_name.clone(),
+            source: self.provenance.source.clone(),
+            declaration: self.provenance.declaration,
+            path: path.to_owned(),
+            actual: format_compiled_type(self.package, actual),
+        }
+    }
+
+    fn untyped_literal(&self, path: &str, kind: LiteralKind) -> TypedCompileError {
+        TypedCompileError::UntypedDefinitionLiteral {
+            symbol: self.symbol_name.clone(),
+            source: self.provenance.source.clone(),
+            declaration: self.provenance.declaration,
+            path: path.to_owned(),
+            kind,
+        }
+    }
+}
+
+fn validate_definition_types(
+    package: &TypedSemanticPackage,
+    errors: &mut Vec<TypedCompileError>,
+) {
+    for symbol in package.symbols.values() {
+        let Some(definition) = &symbol.definition else { continue; };
+        let symbol_name = package
+            .source_name_for_symbol(symbol.id)
+            .unwrap_or("<unknown>")
+            .to_owned();
+        let context = DefinitionTypeContext {
+            package,
+            symbol_name,
+            provenance: &symbol.provenance,
+        };
+        let expected = definition_expected_type(&symbol.signature);
+        if let Err(error) = check_compiled_term(
+            definition,
+            &expected,
+            &mut Vec::new(),
+            &context,
+            "definition",
+        ) {
+            errors.push(error);
+        }
+    }
+}
+
+fn definition_expected_type(signature: &CompiledSignature) -> CompiledType {
+    signature.parameters.iter().cloned().rev().fold(
+        signature.returns.clone(),
+        |returns, parameter| CompiledType::Function {
+            parameters: vec![parameter],
+            returns: Box::new(returns),
+        },
+    )
+}
+
+fn symbol_value_type(signature: &CompiledSignature) -> CompiledType {
+    if signature.parameters.is_empty() {
+        signature.returns.clone()
+    } else {
+        CompiledType::Function {
+            parameters: signature.parameters.clone(),
+            returns: Box::new(signature.returns.clone()),
+        }
+    }
+}
+
+fn check_compiled_term(
+    term: &CompiledTerm,
+    expected: &CompiledType,
+    locals: &mut Vec<CompiledType>,
+    context: &DefinitionTypeContext<'_>,
+    path: &str,
+) -> Result<(), TypedCompileError> {
+    let actual = infer_compiled_term(term, Some(expected), locals, context, path)?;
+    if compiled_type_assignable(context.package, &actual, expected) {
+        Ok(())
+    } else {
+        Err(context.mismatch(path, expected, &actual))
+    }
+}
+
+fn infer_compiled_term(
+    term: &CompiledTerm,
+    expected: Option<&CompiledType>,
+    locals: &mut Vec<CompiledType>,
+    context: &DefinitionTypeContext<'_>,
+    path: &str,
+) -> Result<CompiledType, TypedCompileError> {
+    match term {
+        CompiledTerm::Symbol(id) => {
+            let Some(symbol) = context.package.symbol(*id) else {
+                return Err(TypedCompileError::UnknownSymbol(id.to_string()));
+            };
+            let ty = symbol_value_type(&symbol.signature);
+            require_expected_type(ty, expected, context, path)
+        }
+        CompiledTerm::Apply { function, arguments } => {
+            let Some(symbol) = context.package.symbol(*function) else {
+                return Err(TypedCompileError::UnknownSymbol(function.to_string()));
+            };
+            let function_name = context.package.source_name_for_symbol(*function).unwrap_or("<unknown>");
+            if symbol.signature.parameters.len() != arguments.len() {
+                return Err(TypedCompileError::InvalidCallArity {
+                    name: function_name.to_owned(),
+                    expected: symbol.signature.parameters.len(),
+                    actual: arguments.len(),
+                });
+            }
+            let mut bindings = BTreeMap::new();
+            if let Some(expected) = expected {
+                collect_type_bindings(
+                    &symbol.signature.returns,
+                    expected,
+                    &mut bindings,
+                    context,
+                    path,
+                )?;
+                let resolved_return = substitute_type_variables(&symbol.signature.returns, &bindings);
+                if !compiled_type_assignable(context.package, &resolved_return, expected) {
+                    return Err(context.mismatch(path, expected, &resolved_return));
+                }
+            }
+            for (index, (argument, parameter)) in arguments
+                .iter()
+                .zip(&symbol.signature.parameters)
+                .enumerate()
+            {
+                let argument_path = format!("{path}.call[{function_name}].arg[{index}]");
+                let parameter = substitute_type_variables(parameter, &bindings);
+                if contains_unbound_variables(&parameter, &bindings) {
+                    let actual = infer_compiled_term(argument, None, locals, context, &argument_path)?;
+                    collect_type_bindings(&parameter, &actual, &mut bindings, context, &argument_path)?;
+                    let resolved = substitute_type_variables(&parameter, &bindings);
+                    if !compiled_type_assignable(context.package, &actual, &resolved) {
+                        return Err(context.mismatch(&argument_path, &resolved, &actual));
+                    }
+                } else {
+                    check_compiled_term(argument, &parameter, locals, context, &argument_path)?;
+                }
+            }
+            let returns = substitute_type_variables(&symbol.signature.returns, &bindings);
+            require_expected_type(returns, expected, context, path)
+        }
+        CompiledTerm::Invoke { function, arguments } => {
+            let function_path = format!("{path}.invoke.function");
+            let function_type = infer_compiled_term(function, None, locals, context, &function_path)?;
+            let CompiledType::Function { parameters, returns } = function_type else {
+                return Err(context.invalid_invoke(&function_path, &function_type));
+            };
+            if parameters.len() != arguments.len() {
+                return Err(TypedCompileError::InvalidCallArity {
+                    name: "higher-order value".into(),
+                    expected: parameters.len(),
+                    actual: arguments.len(),
+                });
+            }
+            for (index, (argument, parameter)) in arguments.iter().zip(&parameters).enumerate() {
+                let argument_path = format!("{path}.invoke.arg[{index}]");
+                check_compiled_term(argument, parameter, locals, context, &argument_path)?;
+            }
+            require_expected_type(*returns, expected, context, path)
+        }
+        CompiledTerm::Constructor { constructor, fields } => {
+            let Some(declaration) = context.package.constructor(*constructor) else {
+                return Err(TypedCompileError::UnknownSymbol(constructor.to_string()));
+            };
+            let constructor_name = context
+                .package
+                .constructor_names
+                .iter()
+                .find_map(|(name, id)| (*id == *constructor).then_some(name.as_str()))
+                .unwrap_or("<constructor>");
+            if declaration.fields.len() != fields.len() {
+                return Err(TypedCompileError::InvalidCallArity {
+                    name: constructor_name.to_owned(),
+                    expected: declaration.fields.len(),
+                    actual: fields.len(),
+                });
+            }
+            let owner_arity = context.package.types.get(&declaration.owner).copied().unwrap_or(0);
+            let owner_type = if owner_arity == 0 {
+                CompiledType::Named(declaration.owner)
+            } else {
+                CompiledType::Generic {
+                    constructor: declaration.owner,
+                    arguments: (0..owner_arity).map(CompiledType::Variable).collect(),
+                }
+            };
+            let mut bindings = BTreeMap::new();
+            if let Some(expected) = expected {
+                collect_type_bindings(&owner_type, expected, &mut bindings, context, path)?;
+                let resolved_owner = substitute_type_variables(&owner_type, &bindings);
+                if !compiled_type_assignable(context.package, &resolved_owner, expected) {
+                    return Err(context.mismatch(path, expected, &resolved_owner));
+                }
+            }
+            for (index, (field, field_type)) in fields.iter().zip(&declaration.fields).enumerate() {
+                let field_path = format!("{path}.constructor[{constructor_name}].field[{index}]");
+                let field_type = substitute_type_variables(field_type, &bindings);
+                if contains_unbound_variables(&field_type, &bindings) {
+                    let actual = infer_compiled_term(field, None, locals, context, &field_path)?;
+                    collect_type_bindings(&field_type, &actual, &mut bindings, context, &field_path)?;
+                    let resolved = substitute_type_variables(&field_type, &bindings);
+                    if !compiled_type_assignable(context.package, &actual, &resolved) {
+                        return Err(context.mismatch(&field_path, &resolved, &actual));
+                    }
+                } else {
+                    check_compiled_term(field, &field_type, locals, context, &field_path)?;
+                }
+            }
+            require_expected_type(
+                substitute_type_variables(&owner_type, &bindings),
+                expected,
+                context,
+                path,
+            )
+        }
+        CompiledTerm::Context(id) => {
+            let Some(slot) = context.package.context_slot(*id) else {
+                return Err(TypedCompileError::UnknownSymbol(id.to_string()));
+            };
+            require_expected_type(slot.ty.clone(), expected, context, path)
+        }
+        CompiledTerm::Unit(id) => {
+            let Some(unit) = context.package.unit(*id) else {
+                return Err(TypedCompileError::UnknownUnit(id.to_string()));
+            };
+            let Some(dimension_type) = context.package.dimension_type(unit.dimension).cloned() else {
+                return Err(TypedCompileError::UnknownDimension(unit.dimension.to_string()));
+            };
+            let actual = match context.package.type_id("Unit") {
+                Some(constructor) if context.package.types.get(&constructor).copied() == Some(1) => {
+                    CompiledType::Generic { constructor, arguments: vec![dimension_type] }
+                }
+                _ => dimension_type,
+            };
+            require_expected_type(actual, expected, context, path)
+        }
+        CompiledTerm::Bound(index) => {
+            let index = *index as usize;
+            let Some(actual) = locals.get(locals.len().checked_sub(index + 1).unwrap_or(usize::MAX)).cloned() else {
+                return Err(TypedCompileError::UnboundLocal(format!("#{index}")));
+            };
+            require_expected_type(actual, expected, context, path)
+        }
+        CompiledTerm::Lambda { parameter_type, body } => {
+            if let Some(expected_ty @ CompiledType::Function { parameters, returns }) = expected {
+                if parameters.len() != 1 {
+                    let actual = CompiledType::Function {
+                        parameters: vec![parameter_type.clone()],
+                        returns: Box::new(parameter_type.clone()),
+                    };
+                    return Err(context.mismatch(path, expected_ty, &actual));
+                }
+                if !compiled_type_assignable(context.package, &parameters[0], parameter_type) {
+                    return Err(context.mismatch(
+                        &format!("{path}.lambda.parameter"),
+                        &parameters[0],
+                        parameter_type,
+                    ));
+                }
+                locals.push(parameter_type.clone());
+                check_compiled_term(body, returns, locals, context, &format!("{path}.lambda.body"))?;
+                locals.pop();
+                return Ok(CompiledType::Function {
+                    parameters: vec![parameter_type.clone()],
+                    returns: returns.clone(),
+                });
+            }
+            locals.push(parameter_type.clone());
+            let body_type = infer_compiled_term(body, None, locals, context, &format!("{path}.lambda.body"))?;
+            locals.pop();
+            require_expected_type(
+                CompiledType::Function {
+                    parameters: vec![parameter_type.clone()],
+                    returns: Box::new(body_type),
+                },
+                expected,
+                context,
+                path,
+            )
+        }
+        CompiledTerm::Scalar(CompiledScalar::Integer(_)) => {
+            infer_literal_type(LiteralKind::Integer, expected, context, path)
+        }
+        CompiledTerm::Scalar(CompiledScalar::Boolean(_)) => {
+            infer_literal_type(LiteralKind::Boolean, expected, context, path)
+        }
+        CompiledTerm::Scalar(CompiledScalar::String(_)) => {
+            infer_literal_type(LiteralKind::String, expected, context, path)
+        }
+    }
+}
+
+fn infer_literal_type(
+    kind: LiteralKind,
+    expected: Option<&CompiledType>,
+    context: &DefinitionTypeContext<'_>,
+    path: &str,
+) -> Result<CompiledType, TypedCompileError> {
+    let Some(actual) = context.package.literal_types.get(&kind).cloned() else {
+        return Err(context.untyped_literal(path, kind));
+    };
+    require_expected_type(actual, expected, context, path)
+}
+
+fn require_expected_type(
+    actual: CompiledType,
+    expected: Option<&CompiledType>,
+    context: &DefinitionTypeContext<'_>,
+    path: &str,
+) -> Result<CompiledType, TypedCompileError> {
+    if let Some(expected) = expected {
+        if !compiled_type_assignable(context.package, &actual, expected) {
+            return Err(context.mismatch(path, expected, &actual));
+        }
+    }
+    Ok(actual)
+}
+
+fn contains_unbound_variables(
+    ty: &CompiledType,
+    bindings: &BTreeMap<u32, CompiledType>,
+) -> bool {
+    match ty {
+        CompiledType::Variable(index) => !bindings.contains_key(index),
+        CompiledType::Generic { arguments, .. } => arguments.iter().any(|ty| contains_unbound_variables(ty, bindings)),
+        CompiledType::Function { parameters, returns } => {
+            parameters.iter().any(|ty| contains_unbound_variables(ty, bindings))
+                || contains_unbound_variables(returns, bindings)
+        }
+        CompiledType::Record(fields) => fields.iter().any(|(_, ty)| contains_unbound_variables(ty, bindings)),
+        CompiledType::Named(_) => false,
+    }
+}
+
+fn substitute_type_variables(
+    ty: &CompiledType,
+    bindings: &BTreeMap<u32, CompiledType>,
+) -> CompiledType {
+    match ty {
+        CompiledType::Variable(index) => bindings.get(index).cloned().unwrap_or_else(|| ty.clone()),
+        CompiledType::Generic { constructor, arguments } => CompiledType::Generic {
+            constructor: *constructor,
+            arguments: arguments.iter().map(|ty| substitute_type_variables(ty, bindings)).collect(),
+        },
+        CompiledType::Function { parameters, returns } => CompiledType::Function {
+            parameters: parameters.iter().map(|ty| substitute_type_variables(ty, bindings)).collect(),
+            returns: Box::new(substitute_type_variables(returns, bindings)),
+        },
+        CompiledType::Record(fields) => CompiledType::Record(
+            fields.iter().map(|(field, ty)| (*field, substitute_type_variables(ty, bindings))).collect(),
+        ),
+        CompiledType::Named(_) => ty.clone(),
+    }
+}
+
+fn collect_type_bindings(
+    template: &CompiledType,
+    sample: &CompiledType,
+    bindings: &mut BTreeMap<u32, CompiledType>,
+    context: &DefinitionTypeContext<'_>,
+    path: &str,
+) -> Result<(), TypedCompileError> {
+    match template {
+        CompiledType::Variable(index) => {
+            if let Some(bound) = bindings.get(index) {
+                if bound != sample {
+                    return Err(context.mismatch(path, bound, sample));
+                }
+            } else {
+                bindings.insert(*index, sample.clone());
+            }
+        }
+        CompiledType::Generic { constructor, arguments } => {
+            if let CompiledType::Generic {
+                constructor: sample_constructor,
+                arguments: sample_arguments,
+            } = sample
+            {
+                if constructor == sample_constructor && arguments.len() == sample_arguments.len() {
+                    for (template, sample) in arguments.iter().zip(sample_arguments) {
+                        collect_type_bindings(template, sample, bindings, context, path)?;
+                    }
+                }
+            }
+        }
+        CompiledType::Function { parameters, returns } => {
+            if let CompiledType::Function {
+                parameters: sample_parameters,
+                returns: sample_returns,
+            } = sample
+            {
+                if parameters.len() == sample_parameters.len() {
+                    for (template, sample) in parameters.iter().zip(sample_parameters) {
+                        collect_type_bindings(template, sample, bindings, context, path)?;
+                    }
+                    collect_type_bindings(returns, sample_returns, bindings, context, path)?;
+                }
+            }
+        }
+        CompiledType::Record(fields) => {
+            if let CompiledType::Record(sample_fields) = sample {
+                for (field, template_field_type) in fields {
+                    if let Some((_, sample_field_type)) = sample_fields
+                        .iter()
+                        .find(|(sample_field, _)| sample_field == field)
+                    {
+                        collect_type_bindings(
+                            template_field_type,
+                            sample_field_type,
+                            bindings,
+                            context,
+                            path,
+                        )?;
+                    }
+                }
+            }
+        }
+        CompiledType::Named(_) => {}
+    }
+    Ok(())
+}
+
+fn compiled_type_assignable(
+    package: &TypedSemanticPackage,
+    actual: &CompiledType,
+    expected: &CompiledType,
+) -> bool {
+    if actual == expected {
+        return true;
+    }
+    match (actual, expected) {
+        (CompiledType::Named(actual), CompiledType::Named(expected)) => {
+            is_named_subtype(package, *actual, *expected)
+        }
+        (
+            CompiledType::Function { parameters: actual_parameters, returns: actual_returns },
+            CompiledType::Function { parameters: expected_parameters, returns: expected_returns },
+        ) => {
+            actual_parameters.len() == expected_parameters.len()
+                && actual_parameters.iter().zip(expected_parameters).all(|(actual, expected)| {
+                    compiled_type_assignable(package, expected, actual)
+                })
+                && compiled_type_assignable(package, actual_returns, expected_returns)
+        }
+        (CompiledType::Record(actual), CompiledType::Record(expected)) => expected.iter().all(|(field, expected)| {
+            actual.iter().find(|(candidate, _)| candidate == field).is_some_and(|(_, actual)| {
+                compiled_type_assignable(package, actual, expected)
+            })
+        }),
+        (CompiledType::Generic { .. }, CompiledType::Generic { .. }) => false,
+        _ => false,
+    }
+}
+
+fn is_named_subtype(package: &TypedSemanticPackage, actual: TypeId, expected: TypeId) -> bool {
+    if actual == expected {
+        return true;
+    }
+    let mut queue = vec![actual];
+    let mut visited = BTreeSet::new();
+    while let Some(current) = queue.pop() {
+        if !visited.insert(current) {
+            continue;
+        }
+        for (_, parent) in package.subtypes.iter().filter(|(child, _)| *child == current) {
+            if *parent == expected {
+                return true;
+            }
+            queue.push(*parent);
+        }
+    }
+    false
+}
+
+fn format_compiled_type(package: &TypedSemanticPackage, ty: &CompiledType) -> String {
+    match ty {
+        CompiledType::Named(id) => package.source_name_for_type(*id).unwrap_or("<type>").to_owned(),
+        CompiledType::Generic { constructor, arguments } => format!(
+            "{}<{}>",
+            package.source_name_for_type(*constructor).unwrap_or("<type>"),
+            arguments.iter().map(|ty| format_compiled_type(package, ty)).collect::<Vec<_>>().join(", ")
+        ),
+        CompiledType::Variable(index) => format!("$T{index}"),
+        CompiledType::Function { parameters, returns } => format!(
+            "fn({}) -> {}",
+            parameters.iter().map(|ty| format_compiled_type(package, ty)).collect::<Vec<_>>().join(", "),
+            format_compiled_type(package, returns)
+        ),
+        CompiledType::Record(fields) => format!(
+            "{{{}}}",
+            fields.iter().map(|(field, ty)| format!("{}: {}", field, format_compiled_type(package, ty))).collect::<Vec<_>>().join(", ")
+        ),
+    }
+}
+
 fn validate_definition_cycles(package: &TypedSemanticPackage) -> Result<(), TypedCompileError> {
     let defined = package
         .symbols
@@ -1977,6 +2528,18 @@ impl fmt::Display for TypedCompileError {
             Self::InvalidCallArity { name, expected, actual } => write!(
                 f,
                 "`{name}` expects {expected} argument(s) but received {actual}",
+            ),
+            Self::DefinitionTypeMismatch { symbol, source, declaration, path, expected, actual } => write!(
+                f,
+                "{source}: declaration {declaration} `{symbol}` has a definition type mismatch at {path}: expected {expected}, got {actual}",
+            ),
+            Self::InvalidHigherOrderApplication { symbol, source, declaration, path, actual } => write!(
+                f,
+                "{source}: declaration {declaration} `{symbol}` invokes a non-function value at {path}: got {actual}",
+            ),
+            Self::UntypedDefinitionLiteral { symbol, source, declaration, path, kind } => write!(
+                f,
+                "{source}: declaration {declaration} `{symbol}` uses {kind:?} at {path}, but that literal kind has no declared semantic type",
             ),
             Self::UnboundLocal(name) => write!(f, "unbound local `${name}`"),
             Self::CyclicDefinition(cycle) => write!(f, "cyclic semantic definition: {cycle:?}"),

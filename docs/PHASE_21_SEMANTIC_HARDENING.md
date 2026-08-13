@@ -1,6 +1,6 @@
 # Phase 21 — Semantic compiler and package hardening
 
-Status: **planned**
+Status: **in progress** — typed definition checking implemented; author-toolchain Rust validation pending
 Depends on: Phase 20
 Blocks: Phase 22 language-model redesign and all later pre-1.0 work
 
@@ -24,14 +24,14 @@ Phase 18 definitions currently resolve names, arity, and dependency cycles, but 
 
 Implement a real typed elaboration pass for every definition body.
 
-- [ ] Infer/check the type of every parameter reference.
-- [ ] Check every constructor/function application argument against the callee's declared parameter type.
-- [ ] Check higher-order argument signatures, including lambda/binder parameter and return types.
-- [ ] Check generic/subtype compatibility through the compiled subtype graph rather than source-name shortcuts.
-- [ ] Check intrinsic-backed calls against their declared semantic signature.
-- [ ] Check that the final definition-body type is compatible with the symbol's declared result type.
+- [x] Infer/check the type of every parameter reference.
+- [x] Check every constructor/function application argument against the callee's declared parameter type.
+- [x] Check higher-order argument signatures, including lambda/binder parameter and return types.
+- [x] Check generic/subtype compatibility through the compiled subtype graph rather than source-name shortcuts.
+- [x] Check intrinsic-backed calls against their declared semantic signature.
+- [x] Check that the final definition-body type is compatible with the symbol's declared result type.
 - [ ] Add explicit compiler diagnostics for type mismatch, invalid higher-order application, invalid subtype substitution, and invalid result type.
-- [ ] Ensure diagnostics contain symbol/source provenance and the failing expression path.
+- [x] Ensure diagnostics contain symbol/source provenance and the failing expression path.
 - [ ] Reject invalid definitions during whole-package compilation, before surface/discourse projection.
 
 Required adversarial examples include definitions equivalent to:
@@ -41,6 +41,8 @@ word broken($e: Entity) -> Proposition = logic.not($e)
 ```
 
 and definitions whose nested call is incorrectly typed even though outer arity is valid.
+
+Implementation note (Phase 21 partial): the compiled-term checker now rejects direct/nested argument mismatches, wrong declared results, invalid higher-order invocation, conflicting generic instantiations, constructor field mismatches, and untyped literals; it also accepts declared subtype widening. The remaining unchecked items in this section are intentionally still open: diagnostics are not yet split into dedicated invalid-subtype/result variants, and definition validation still runs after surface-rule construction rather than before all surface/effect projection.
 
 ---
 

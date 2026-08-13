@@ -478,6 +478,9 @@ fn archived_phase17_aliases_resolve_to_phase18_ids_without_becoming_semantic_inp
 fn compiled_scalars_are_values_not_canonical_string_envelopes() {
     let source = r#"
         type Number;
+        literal integer: Number;
+        literal boolean: Number;
+        literal string: Number;
         def one : Number = 1;
         def yes : Number = true;
         def text : Number = "opaque";
