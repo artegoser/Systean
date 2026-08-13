@@ -170,3 +170,39 @@ fn generic_and_higher_order_definitions_still_compile_when_well_typed() {
     "#)
     .expect("valid generic and higher-order definitions must remain accepted");
 }
+
+#[test]
+fn generic_binding_accepts_a_later_subtype_of_the_bound_supertype() {
+    compile(r#"
+        type Entity;
+        type Person;
+        type Proposition;
+        subtype Person: Entity;
+        primitive same<T>($left: $T, $right: $T) -> Proposition;
+        def valid($entity: Entity, $person: Person) -> Proposition = same($entity, $person);
+    "#)
+    .expect("a later subtype argument must satisfy an already-bound generic supertype");
+}
+
+#[test]
+fn returned_function_body_mismatches_are_not_reported_as_top_level_result_mismatches() {
+    let errors = compile(r#"
+        type Entity;
+        type Proposition;
+        primitive per($entity: Entity) -> Proposition;
+        def broken($entity: Entity) -> fn(value: Entity) -> Entity =
+            fn ($value: Entity) => per($value);
+    "#)
+    .expect_err("the returned function body must still be type checked");
+
+    assert!(errors.iter().any(|error| matches!(error,
+        TypedCompileError::DefinitionTypeMismatch { symbol, path, expected, actual, .. }
+            if symbol == "broken"
+                && path.ends_with("lambda.body.lambda.body")
+                && expected == "Entity"
+                && actual == "Proposition"
+    )), "unexpected errors: {errors:#?}");
+    assert!(!errors.iter().any(|error| matches!(error,
+        TypedCompileError::InvalidDefinitionResultType { symbol, .. } if symbol == "broken"
+    )), "nested returned-function mismatch was misclassified: {errors:#?}");
+}

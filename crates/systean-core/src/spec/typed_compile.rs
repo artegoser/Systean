@@ -1907,6 +1907,7 @@ struct DefinitionTypeContext<'a> {
     package: &'a TypedSemanticPackage,
     symbol_name: String,
     provenance: &'a DeclarationProvenance,
+    result_path: String,
 }
 
 impl DefinitionTypeContext<'_> {
@@ -1916,7 +1917,7 @@ impl DefinitionTypeContext<'_> {
         expected: &CompiledType,
         actual: &CompiledType,
     ) -> TypedCompileError {
-        if path == "definition" {
+        if path == self.result_path {
             return TypedCompileError::InvalidDefinitionResultType {
                 symbol: self.symbol_name.clone(),
                 source: self.provenance.source.clone(),
@@ -1986,6 +1987,10 @@ fn validate_definition_types(
             package,
             symbol_name,
             provenance: &symbol.provenance,
+            result_path: format!(
+                "definition{}",
+                ".lambda.body".repeat(symbol.signature.parameters.len())
+            ),
         };
         let expected = definition_expected_type(&symbol.signature);
         if let Err(error) = check_compiled_term(
@@ -2077,13 +2082,13 @@ fn infer_compiled_term(
                     return Err(context.mismatch(path, expected, &resolved_return));
                 }
             }
-            for (index, (argument, parameter)) in arguments
+            for (index, (argument, parameter_template)) in arguments
                 .iter()
                 .zip(&symbol.signature.parameters)
                 .enumerate()
             {
                 let argument_path = format!("{path}.call[{function_name}].arg[{index}]");
-                let parameter = substitute_type_variables(parameter, &bindings);
+                let parameter = substitute_type_variables(parameter_template, &bindings);
                 if contains_unbound_variables(&parameter, &bindings) {
                     let actual = infer_compiled_term(argument, None, locals, context, &argument_path)?;
                     collect_type_bindings(&parameter, &actual, &mut bindings, context, &argument_path)?;
@@ -2092,7 +2097,27 @@ fn infer_compiled_term(
                         return Err(context.mismatch(&argument_path, &resolved, &actual));
                     }
                 } else {
-                    check_compiled_term(argument, &parameter, locals, context, &argument_path)?;
+                    match check_compiled_term(argument, &parameter, locals, context, &argument_path) {
+                        Err(TypedCompileError::DefinitionTypeMismatch {
+                            symbol,
+                            source,
+                            declaration,
+                            path,
+                            expected,
+                            actual,
+                        }) if contains_type_variables(parameter_template) && path == argument_path => {
+                            return Err(TypedCompileError::InvalidSubtypeSubstitution {
+                                symbol,
+                                source,
+                                declaration,
+                                path,
+                                expected,
+                                actual,
+                            });
+                        }
+                        Err(error) => return Err(error),
+                        Ok(()) => {}
+                    }
                 }
             }
             let returns = substitute_type_variables(&symbol.signature.returns, &bindings);
@@ -2273,6 +2298,18 @@ fn require_expected_type(
         }
     }
     Ok(actual)
+}
+
+fn contains_type_variables(ty: &CompiledType) -> bool {
+    match ty {
+        CompiledType::Variable(_) => true,
+        CompiledType::Generic { arguments, .. } => arguments.iter().any(contains_type_variables),
+        CompiledType::Function { parameters, returns } => {
+            parameters.iter().any(contains_type_variables) || contains_type_variables(returns)
+        }
+        CompiledType::Record(fields) => fields.iter().any(|(_, ty)| contains_type_variables(ty)),
+        CompiledType::Named(_) => false,
+    }
 }
 
 fn contains_unbound_variables(
