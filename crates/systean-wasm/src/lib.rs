@@ -15,11 +15,8 @@ const LITERALS: &str = include_str!("../../../language/literals.toml");
 const UNITS: &str = include_str!("../../../language/units.toml");
 const COMPATIBILITY_CORPUS: &str = include_str!("../../../language/corpus/compatibility.tsv");
 const ADVERSARIAL_CORPUS: &str = include_str!("../../../language/corpus/adversarial.tsv");
-const TYPED_CORE: &str = include_str!("../../../language/typed/core.semsys");
-const TYPED_LEXICON: &str = include_str!("../../../language/typed/lexicon.semsys");
-const TYPED_EFFECTS: &str = include_str!("../../../language/typed/effects.semsys");
-const TYPED_UNITS: &str = include_str!("../../../language/typed/units.semsys");
-const ENGLISH_DOCS: &str = include_str!("../../../language/docs/en.sydoc");
+
+include!(concat!(env!("OUT_DIR"), "/embedded_language_sources.rs"));
 
 static LANGUAGE: OnceLock<Result<LanguagePackage, String>> = OnceLock::new();
 
@@ -34,18 +31,11 @@ fn language() -> Result<&'static LanguagePackage, JsValue> {
             DICTIONARY,
             LITERALS,
             UNITS,
-            &[
-                ("typed/core.semsys", TYPED_CORE),
-                ("typed/lexicon.semsys", TYPED_LEXICON),
-                ("typed/effects.semsys", TYPED_EFFECTS),
-                ("typed/units.semsys", TYPED_UNITS),
-            ],
+            EMBEDDED_TYPED_SOURCES,
+            EMBEDDED_DOCUMENTATION_SOURCES,
             COMPATIBILITY_CORPUS,
             ADVERSARIAL_CORPUS,
         )
-        .and_then(|language| {
-            language.with_documentation_sources(&[("docs/en.sydoc", ENGLISH_DOCS)])
-        })
         .map_err(|error| error.to_string())
     }) {
         Ok(language) => Ok(language),

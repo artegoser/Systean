@@ -29,8 +29,10 @@ language/                     canonical Systean language package
 ├── dictionary.toml
 ├── literals.toml
 ├── units.toml
-├── semantics/
-│   └── *.semsys
+├── typed/                     normative typed semantics/surface/effects
+│   └── **/*.semsys
+├── docs/                      compiled English reference sources
+│   └── **/*.sydoc
 ├── corpus/                   frozen compatibility and adversarial inputs
 └── legacy/                   superseded prototype configs
 
@@ -181,7 +183,7 @@ Current engine-backed pages:
 
 ## Design status
 
-Phases 2–20 are implemented. Phase 17 workbench productization remains the public inspection layer. Phase 19 moved reversible lexical forms, higher-order binders, capture/outer placement, precedence and Systean-specific discourse effect programs into typed `.semsys`; `dictionary.toml` is metadata-only and `syntax.toml` contains only real structural engine policy. Phase 20 adds complete compiled English documentation for all public roots, an independent documentation fingerprint, and deterministic controlled-English rendering exposed through native, CLI, WASM and workbench APIs. A post-Phase-20 audit found compiler/package enforcement gaps and pre-1.0 language-model issues; these are now explicit blocking phases before the learning site and 1.0 freeze.
+Phases 2–20 are implemented. Phase 21 hardening is in progress: typed definition/effect/surface validation, recursive source ownership, documentation fixture enforcement, unit namespaces, and browser-safe alignment coordinates are implemented; executable definitional reduction, validation typestate, structured alignment, and full author-toolchain validation remain. Phase 17 workbench productization remains the public inspection layer. Phase 19 moved reversible lexical forms, higher-order binders, capture/outer placement, precedence and Systean-specific discourse effect programs into typed `.semsys`; `dictionary.toml` is metadata-only and `syntax.toml` contains only real structural engine policy. Phase 20 adds complete compiled English documentation for all public roots, an independent documentation fingerprint, and deterministic controlled-English rendering exposed through native, CLI, WASM and workbench APIs. A post-Phase-20 audit found compiler/package enforcement gaps and pre-1.0 language-model issues; these are now explicit blocking phases before the learning site and 1.0 freeze.
 
 Before the 1.0 freeze, the accepted roadmap now includes a deliberate architecture cleanup:
 

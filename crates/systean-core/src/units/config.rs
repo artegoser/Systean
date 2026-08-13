@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 
@@ -44,8 +44,11 @@ impl UnitsConfig {
         let mut ids = BTreeSet::new();
         let mut symbols = BTreeSet::new();
         let mut spoken = BTreeSet::new();
-        for unit in &self.units {
-            if !ids.insert(unit.id.clone()) {
+        let mut lookup_names = BTreeMap::<String, usize>::new();
+        for (unit_index, unit) in self.units.iter().enumerate() {
+            let normalized_id = unit.id.to_lowercase();
+            let normalized_spoken = unit.spoken.to_lowercase();
+            if !ids.insert(normalized_id.clone()) {
                 return Err(UnitsConfigError::Invalid(format!("duplicate unit id `{}`", unit.id)));
             }
             if !symbols.insert(unit.symbol.to_lowercase()) {
@@ -54,17 +57,28 @@ impl UnitsConfig {
                     unit.symbol
                 )));
             }
-            if !spoken.insert(unit.spoken.to_lowercase()) {
+            if !spoken.insert(normalized_spoken.clone()) {
                 return Err(UnitsConfigError::Invalid(format!(
                     "duplicate spoken unit form `{}`",
                     unit.spoken
                 )));
             }
+            for normalized in [normalized_id, normalized_spoken] {
+                if let Some(previous_index) = lookup_names.get(&normalized).copied() {
+                    if previous_index != unit_index {
+                        let previous = &self.units[previous_index];
+                        return Err(UnitsConfigError::Invalid(format!(
+                            "unit lookup name `{normalized}` collides between unit `{}` and unit `{}`",
+                            previous.id, unit.id,
+                        )));
+                    }
+                } else {
+                    lookup_names.insert(normalized, unit_index);
+                }
+            }
         }
         Ok(())
     }
-
-
 }
 
 impl std::fmt::Display for UnitsConfigError {

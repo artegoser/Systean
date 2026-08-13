@@ -1018,7 +1018,7 @@ Completion result: English is a complete learning/reference bridge for Systean 1
 
 ## Phase 21 — Semantic compiler and package hardening
 
-Status: **in progress**. The first hardening slice adds recursive typed validation for semantic definition bodies plus adversarial Phase 21 regression coverage; Rust author-toolchain validation of this slice is still pending.
+Status: **in progress**. Typed definitions, Phase 19 effects and surface contracts, recursive source ownership, current-revision documentation completeness, documentation fixtures, unit lookup namespaces, and browser-safe UTF-16 alignment are hardened in code; executable definitional reduction, validation typestate, structured alignment, and author-toolchain validation remain.
 
 Goal: make the Phase 18–20 guarantees true at every production/API/test boundary before changing the language model further.
 
@@ -1026,7 +1026,7 @@ Detailed plan: [`PHASE_21_SEMANTIC_HARDENING.md`](PHASE_21_SEMANTIC_HARDENING.md
 
 Typed semantic compiler:
 
-- [ ] Fully type-check definition bodies, nested calls, higher-order parameters and declared result types
+- [x] Fully type-check definition bodies, nested calls, higher-order parameters and declared result types
 - [x] Add typed diagnostics for definition mismatches rather than relying on arity/name checks
 - [ ] Make formal definitions executable/canonical instead of fingerprint-only metadata
 - [ ] Prove definition-body changes alter actual canonical runtime semantics
@@ -1034,30 +1034,31 @@ Typed semantic compiler:
 
 Typed Phase 19 DSLs:
 
-- [ ] Type-check all discourse/effect opcodes and their arguments
-- [ ] Type-check surface captures, binders, outer constructions, reversible forms and generation frames
-- [ ] Reject structurally valid but semantically ill-typed effect/surface packages during package compilation
+- [x] Type-check all discourse/effect opcodes and their arguments
+- [x] Type-check surface captures, binders, outer constructions, reversible forms and generation frames
+- [x] Reject structurally valid but semantically ill-typed effect/surface packages during package compilation
 
 Whole-package integrity:
 
 - [ ] Provide one complete current-revision package constructor used by native, CLI and WASM
-- [ ] Make revision-required documentation/effects/surface/semantics impossible to omit from a validated package
+- [x] Make revision-required documentation/effects/surface/semantics impossible to omit from a validated package
 - [ ] Separate synthetic/partial/test package state from fully validated production packages
-- [ ] Unify recursive normative-source discovery for compilation, fingerprinting, compatibility and provenance
-- [ ] Add nested-source regression fixtures so a source cannot be fingerprinted but silently ignored by the compiler
+- [x] Unify recursive normative-source discovery for compilation, fingerprinting, compatibility and provenance
+- [x] Add nested-source regression fixtures so a source cannot be fingerprinted but silently ignored by the compiler
 
 Documentation/rendering hardening:
 
-- [ ] Remove Systean-root-specific hidden documentation fixtures from generic Rust code
-- [ ] Make legitimate example context explicit/declarative
-- [ ] Remove hardcoded hidden `prop` / `prun` / `habit` aliases from generic Rust; if current examples still need them before Phase 22, declare their fixture/context explicitly in documentation source and migrate the examples to ordinary surface expressions in Phase 22
-- [ ] Require examples to actually exercise their documented root/construction
-- [ ] Replace browser-unsafe Rust UTF-8 byte alignment offsets with structured/browser-safe alignment
+- [x] Remove Systean-root-specific hidden documentation fixtures from generic Rust code
+- [x] Make legitimate example context explicit/declarative
+- [x] Remove hardcoded hidden `prop` / `prun` / `habit` aliases from generic Rust; if current examples still need them before Phase 22, declare their fixture/context explicitly in documentation source and migrate the examples to ordinary surface expressions in Phase 22
+- [x] Require examples to actually exercise their documented root/construction
+- [x] Replace browser-unsafe Rust UTF-8 byte alignment offsets with explicitly browser-safe UTF-16 alignment coordinates
+- [ ] Add structured/discontinuous alignment segments beyond scalar start/end coordinates
 
 Other validation holes:
 
-- [ ] Reject cross-collisions in the unified unit ID/spoken lookup namespace
-- [ ] Audit every fragment compiler/test fixture for a narrower compilation context than production
+- [x] Reject cross-collisions in the unified unit ID/spoken lookup namespace
+- [x] Audit every fragment compiler/test fixture for a narrower compilation context than production
 - [ ] Update Phase 18–20 status/provenance only after post-fix full validation is actually rerun
 
 Required validation:

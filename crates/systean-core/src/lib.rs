@@ -9,6 +9,7 @@ pub mod phonology;
 pub mod pragmatics;
 pub mod rational;
 pub mod semantics;
+mod source_discovery;
 pub mod spec;
 pub mod syntax;
 pub mod units;

@@ -1,5 +1,17 @@
 # Phase 20 English reference. Human-facing only; semantic identity remains in typed/*.semsys.
 
+# Explicit deterministic context for executable documentation examples.
+# These values are documentation data, not hidden assumptions in the Rust compiler.
+fixture {
+  semantic_context "speaker" "sol";
+  semantic_context "addressee" "sol";
+  surface_context "now" "2026-08-12T00:00:00Z";
+  alias "prun" "process_of(content = mov(mover = sol))";
+  alias "habit" "activity_of(content = mov(mover = sol))";
+  alias "prop" "viv(entity = sol)";
+  referent "sol";
+}
+
 word sol {
   gloss "Sun";
   explain """

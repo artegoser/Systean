@@ -31,6 +31,7 @@ use crate::spec::{
     compile_typed_sources, legacy_typed_type, lower_term, parse_term, parse_type,
     project_typed_environment,
 };
+use crate::source_discovery::typed_semantic_files;
 use crate::syntax::{
     CompiledSurfaceBinding, SurfaceAnalysis, SurfaceError, SurfaceExpr, CompiledSurfaceLexicon,
     SyntaxConfig, SyntaxConfigError, SyntaxEngine, TypedSurfaceAst, elaborate_surface,
@@ -476,6 +477,7 @@ impl LanguagePackage {
         package.documentation = documentation;
         let finalized = package.documentation.clone().finalize_examples(&package)?;
         package.documentation = finalized;
+        package.validation.documentation_entries = package.documentation.len();
         Ok(package)
     }
 
@@ -534,11 +536,17 @@ impl LanguagePackage {
         literals: &str,
         units: &str,
         semantic_sources: &[(&str, &str)],
+        documentation_sources: &[(&str, &str)],
         compatibility_source: &str,
         adversarial_source: &str,
     ) -> Result<Self, LanguageError> {
         let manifest = PackageManifest::from_toml(manifest_source)
             .map_err(LanguageError::PackageManifest)?;
+        if manifest.package.revision >= 20 && documentation_sources.is_empty() {
+            return Err(LanguageError::Documentation(
+                "package revision 20+ requires compiled documentation sources".into(),
+            ));
+        }
         let typed_semantics = compile_typed_sources(
             semantic_sources
                 .iter()
@@ -591,6 +599,19 @@ impl LanguagePackage {
         )
         .map_err(LanguageError::Package)?;
         package.validation = report;
+        if !documentation_sources.is_empty() {
+            let documentation = crate::documentation::compile_sources(
+                documentation_sources
+                    .iter()
+                    .map(|(name, source)| ((*name).to_owned(), (*source).to_owned())),
+                &package.typed_semantics,
+                &package,
+            )?;
+            package.documentation = documentation;
+            let finalized = package.documentation.clone().finalize_examples(&package)?;
+            package.documentation = finalized;
+            package.validation.documentation_entries = package.documentation.len();
+        }
         Ok(package)
     }
 
@@ -807,6 +828,7 @@ impl LanguagePackage {
         self.documentation = documentation;
         let finalized = self.documentation.clone().finalize_examples(&self)?;
         self.documentation = finalized;
+        self.validation.documentation_entries = self.documentation.len();
         Ok(self)
     }
 
@@ -1486,26 +1508,18 @@ fn validate_surface_token(
 
 fn compile_typed_directory(path: PathBuf) -> Result<TypedSemanticPackage, LanguageError> {
     let mut sources = Vec::new();
-    let entries = fs::read_dir(&path).map_err(|error| LanguageError::Io {
+    let files = typed_semantic_files(&path).map_err(|error| LanguageError::Io {
         path: path.clone(),
         message: error.to_string(),
     })?;
-    for entry in entries {
-        let entry = entry.map_err(|error| LanguageError::Io {
-            path: path.clone(),
-            message: error.to_string(),
-        })?;
-        let entry_path = entry.path();
-        if entry_path.extension().and_then(|value| value.to_str()) != Some("semsys") {
-            continue;
-        }
-        let relative = format!(
-            "typed/{}",
-            entry_path.file_name().and_then(|value| value.to_str()).unwrap_or("<unknown>")
-        );
-        sources.push((relative, read(entry_path)?));
+    for entry_path in files {
+        let relative = entry_path
+            .strip_prefix(&path)
+            .unwrap_or(&entry_path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        sources.push((format!("typed/{relative}"), read(entry_path)?));
     }
-    sources.sort_by(|left, right| left.0.cmp(&right.0));
     compile_typed_sources(sources).map_err(LanguageError::TypedSemantics)
 }
 

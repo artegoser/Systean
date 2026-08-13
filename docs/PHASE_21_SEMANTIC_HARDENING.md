@@ -1,6 +1,6 @@
 # Phase 21 — Semantic compiler and package hardening
 
-Status: **in progress** — typed definition checking implemented; author-toolchain Rust validation pending
+Status: **in progress** — typed semantic, effect, surface, package-source, documentation, unit-namespace, and UTF-16 alignment hardening implemented; executable definitional reduction, validation typestate, structured alignment, and author-toolchain validation remain
 Depends on: Phase 20
 Blocks: Phase 22 language-model redesign and all later pre-1.0 work
 
@@ -30,9 +30,9 @@ Implement a real typed elaboration pass for every definition body.
 - [x] Check generic/subtype compatibility through the compiled subtype graph rather than source-name shortcuts.
 - [x] Check intrinsic-backed calls against their declared semantic signature.
 - [x] Check that the final definition-body type is compatible with the symbol's declared result type.
-- [ ] Add explicit compiler diagnostics for type mismatch, invalid higher-order application, invalid subtype substitution, and invalid result type.
+- [x] Add explicit compiler diagnostics for type mismatch, invalid higher-order application, invalid subtype substitution, and invalid result type.
 - [x] Ensure diagnostics contain symbol/source provenance and the failing expression path.
-- [ ] Reject invalid definitions during whole-package compilation, before surface/discourse projection.
+- [x] Reject invalid definitions during whole-package compilation, before surface/discourse projection.
 
 Required adversarial examples include definitions equivalent to:
 
@@ -42,7 +42,7 @@ word broken($e: Entity) -> Proposition = logic.not($e)
 
 and definitions whose nested call is incorrectly typed even though outer arity is valid.
 
-Implementation note (Phase 21 partial): the compiled-term checker now rejects direct/nested argument mismatches, wrong declared results, invalid higher-order invocation, conflicting generic instantiations, constructor field mismatches, and untyped literals; it also accepts declared subtype widening. The remaining unchecked items in this section are intentionally still open: diagnostics are not yet split into dedicated invalid-subtype/result variants, and definition validation still runs after surface-rule construction rather than before all surface/effect projection.
+Implementation note (Phase 21): definition bodies are now recursively typed before any surface or effect projection. Dedicated diagnostics cover nested mismatch, invalid higher-order application, incompatible generic/subtype substitution, invalid declared result types, constructor-field mismatch, and untyped literals. The remaining semantic gap is definitional reduction: validated definitions still do not yet determine canonical runtime identity.
 
 ---
 
@@ -76,16 +76,16 @@ For definitional reduction:
 
 Effect programs must be semantically type-checked, not merely structurally parsed.
 
-- [ ] Give every effect opcode/act a typed signature.
-- [ ] Type-check `assertion`, `question`, `command`, and `request` content as `Proposition` where required.
-- [ ] Type-check `expressive` content as the intended subjective/experience type.
-- [ ] Type-check focus/topic targets against structurally present compatible values.
-- [ ] Type-check repair targets and replacement content.
-- [ ] Type-check `choice`/coordination operators as compatible proposition combinators.
-- [ ] Check effect-program parameter references against the owning surface/semantic declaration.
-- [ ] Reject effect programs whose argument arity is correct but whose types are wrong.
-- [ ] Produce compile-time diagnostics with the exact effect instruction and expected/actual types.
-- [ ] Add negative tests for every effect opcode family.
+- [x] Give every effect opcode/act a typed signature.
+- [x] Type-check `assertion`, `question`, `command`, and `request` content as `Proposition` where required.
+- [x] Type-check `expressive` content as the intended subjective/experience type.
+- [x] Type-check focus/topic targets against structurally present compatible values.
+- [x] Type-check repair targets and replacement content.
+- [x] Type-check `choice`/coordination operators as compatible proposition combinators.
+- [x] Check effect-program parameter references against the owning surface/semantic declaration.
+- [x] Reject effect programs whose argument arity is correct but whose types are wrong.
+- [x] Produce compile-time diagnostics with the exact effect instruction and expected/actual types.
+- [x] Add negative tests for every effect opcode family.
 
 Runtime pragmatics should no longer be the first point at which an invalid effect program can fail.
 
@@ -95,15 +95,15 @@ Runtime pragmatics should no longer be the first point at which an invalid effec
 
 Surface declarations must prove their semantic contract at package-compile time.
 
-- [ ] Type-check every captured value against the semantic slot it fills.
-- [ ] Require bare/opaque text capture to produce the declared `Text`-compatible type.
-- [ ] Type-check binder restriction/body signatures.
-- [ ] Type-check `outer` constructions and require their declared result/category to match the structural contract.
-- [ ] Check infix/prefix/postfix placement metadata against arity and role ownership.
-- [ ] Check canonical generation frames against the same typed argument model used by parsing.
-- [ ] Ensure reversible lexical forms cannot compile when parse and generation types differ.
-- [ ] Ensure surface constructors cannot smuggle a value of the wrong semantic type merely because the positional frame is valid.
-- [ ] Add adversarial package tests for capture, binder, outer, and reversible-rule mismatches.
+- [x] Type-check every captured value against the semantic slot it fills.
+- [x] Require bare/opaque text capture to produce the declared `Text`-compatible type.
+- [x] Type-check binder restriction/body signatures.
+- [x] Type-check `outer` constructions and require their declared result/category to match the structural contract.
+- [x] Check infix/prefix/postfix placement metadata against arity and role ownership.
+- [x] Check canonical generation frames against the same typed argument model used by parsing.
+- [x] Ensure reversible lexical forms cannot compile when parse and generation types differ.
+- [x] Ensure surface constructors cannot smuggle a value of the wrong semantic type merely because the positional frame is valid.
+- [x] Add adversarial package tests for capture, binder, outer, and reversible-rule mismatches.
 
 ---
 
@@ -112,14 +112,14 @@ Surface declarations must prove their semantic contract at package-compile time.
 The public API must not be able to manufacture a current-revision `LanguagePackage` that skipped revision-required compilation stages.
 
 - [ ] Define one canonical complete package constructor/load path.
-- [ ] Make Phase 20+ documentation mandatory for a Phase 20+ validated package revision.
-- [ ] Make effects/surface/typed semantics mandatory according to revision gates.
-- [ ] Prevent `from_versioned_sources_full()` or equivalent helpers from returning a fully validated current-revision package while documentation is absent.
-- [ ] Make WASM/native/CLI call the same complete constructor rather than manually attaching omitted layers afterward.
+- [x] Make Phase 20+ documentation mandatory for a Phase 20+ validated package revision.
+- [x] Make effects/surface/typed semantics mandatory according to revision gates.
+- [x] Prevent `from_versioned_sources_full()` or equivalent helpers from returning a fully validated current-revision package while documentation is absent.
+- [x] Make WASM/native/CLI call the same complete constructor rather than manually attaching omitted layers afterward.
 - [ ] Represent synthetic/minimal/test packages with an explicit distinct validation state/type.
 - [ ] Restrict revision-0/test-only constructors to tests/internal code where practical.
-- [ ] Ensure a package's validation report records every required layer that was compiled.
-- [ ] Add tests that intentionally omit one required current-revision source family and require construction to fail.
+- [x] Ensure a package's validation report records every required layer that was compiled.
+- [x] Add tests that intentionally omit one required current-revision source family and require construction to fail.
 
 ---
 
@@ -127,15 +127,15 @@ The public API must not be able to manufacture a current-revision `LanguagePacka
 
 Every component that fingerprints, compiles, reports provenance for, or watches normative sources must use exactly the same source-discovery result.
 
-- [ ] Introduce one recursive typed-source discovery function.
-- [ ] Use it for semantic compilation.
-- [ ] Use it for package provenance/fingerprinting.
-- [ ] Use it for compatibility snapshots.
-- [ ] Use it for diagnostics/file ownership.
-- [ ] Sort canonical paths deterministically before compilation/fingerprinting.
-- [ ] Reject duplicate logical module identities regardless of directory nesting.
-- [ ] Add a regression fixture with `language/typed/subdir/example.semsys` and prove it is both compiled and fingerprinted.
-- [ ] Remove independent directory scans that can disagree about the normative source set.
+- [x] Introduce one recursive typed-source discovery function.
+- [x] Use it for semantic compilation.
+- [x] Use it for package provenance/fingerprinting.
+- [x] Use it for compatibility snapshots.
+- [x] Use it for diagnostics/file ownership.
+- [x] Sort canonical paths deterministically before compilation/fingerprinting.
+- [x] Reject duplicate logical module identities regardless of directory nesting.
+- [x] Add a regression fixture with `language/typed/subdir/example.semsys` and prove it is both compiled and fingerprinted.
+- [x] Remove independent directory scans that can disagree about the normative source set.
 
 ---
 
@@ -143,15 +143,15 @@ Every component that fingerprints, compiles, reports provenance for, or watches 
 
 The generic documentation compiler must not know concrete language roots such as `sol`, `mov`, or `viv`, and canonical examples must not depend on secret aliases unavailable to a learner.
 
-- [ ] Remove root-specific example setup from generic Rust documentation code.
-- [ ] Distinguish explicit context fixtures from ordinary lexical examples.
-- [ ] Keep legitimate context-dependent examples (`mi`, `tu`, `nau`, typed `ref`, etc.) explicit and declarative.
-- [ ] Replace hidden `prop` / `prun` / `habit` aliases with real Systean expressions once Phase 22 occurrence design is complete, or declare any required example context directly in `.sydoc`.
-- [ ] Make example fixture/context part of documentation source/provenance when it materially affects executability.
-- [ ] Require every canonical example to contain or structurally exercise the documented root/construction.
-- [ ] Reject documentation entries whose examples all test unrelated vocabulary.
-- [ ] Continue pinning expected canonical semantics so grammar/semantic drift cannot silently rewrite examples.
-- [ ] Ensure documentation compiler code is language-generic: no checks keyed by literal Systean root strings.
+- [x] Remove root-specific example setup from generic Rust documentation code.
+- [x] Distinguish explicit context fixtures from ordinary lexical examples.
+- [x] Keep legitimate context-dependent examples (`mi`, `tu`, `nau`, typed `ref`, etc.) explicit and declarative.
+- [x] Replace hidden `prop` / `prun` / `habit` aliases with real Systean expressions once Phase 22 occurrence design is complete, or declare any required example context directly in `.sydoc`.
+- [x] Make example fixture/context part of documentation source/provenance when it materially affects executability.
+- [x] Require every canonical example to contain or structurally exercise the documented root/construction.
+- [x] Reject documentation entries whose examples all test unrelated vocabulary.
+- [x] Continue pinning expected canonical semantics so grammar/semantic drift cannot silently rewrite examples.
+- [x] Ensure documentation compiler code is language-generic: no checks keyed by literal Systean root strings.
 
 ---
 
@@ -159,11 +159,11 @@ The generic documentation compiler must not know concrete language roots such as
 
 Rust byte offsets are not a safe browser string-index contract.
 
-- [ ] Replace ambiguous raw byte-offset alignment at the WASM boundary.
+- [x] Replace ambiguous raw byte-offset alignment at the WASM boundary.
 - [ ] Prefer structured rendered segments with semantic-path provenance.
-- [ ] If offsets remain necessary, define the encoding explicitly and expose browser-safe UTF-16 offsets for JavaScript consumers.
+- [x] If offsets remain necessary, define the encoding explicitly and expose browser-safe UTF-16 offsets for JavaScript consumers.
 - [ ] Support many-to-one, one-to-many, and discontinuous mappings.
-- [ ] Test opaque text containing Cyrillic, emoji, combining marks, and astral Unicode characters.
+- [x] Test opaque text containing Cyrillic, emoji, combining marks, and astral Unicode characters.
 - [ ] Ensure native and WASM alignment identify the same logical rendered segments.
 - [ ] Make Phase 23 analyzer consume only the corrected alignment contract.
 
@@ -173,11 +173,11 @@ Rust byte offsets are not a safe browser string-index contract.
 
 Unit IDs and spoken aliases currently enter a shared runtime lookup namespace and must be validated as one namespace.
 
-- [ ] Reject cross-collisions between one unit's `id` and another unit's `spoken` alias.
-- [ ] Reject case-folded collisions using exactly the same normalization as runtime lookup.
-- [ ] Check symbol collisions separately according to the actual written-unit grammar.
-- [ ] Reject aliases that collide with reserved structural/literal forms where relevant.
-- [ ] Add property/adversarial tests proving lookup insertion order cannot change resolution.
+- [x] Reject cross-collisions between one unit's `id` and another unit's `spoken` alias.
+- [x] Reject case-folded collisions using exactly the same normalization as runtime lookup.
+- [x] Check symbol collisions separately according to the actual written-unit grammar.
+- [x] Reject aliases that collide with reserved structural/literal forms where relevant.
+- [x] Add property/adversarial tests proving lookup insertion order cannot change resolution.
 
 ---
 
@@ -199,18 +199,18 @@ Systematically search for the same class of bug as the Phase 18 isolated-unit te
 
 Audit and unify context/source ownership for:
 
-- [ ] typed semantics;
-- [ ] units;
-- [ ] literals;
-- [ ] surface declarations;
-- [ ] effect programs;
-- [ ] documentation;
-- [ ] compatibility snapshots;
-- [ ] CLI helpers;
-- [ ] WASM constructors;
-- [ ] workbench projections;
-- [ ] site-generated data;
-- [ ] test fixtures.
+- [x] typed semantics;
+- [x] units;
+- [x] literals;
+- [x] surface declarations;
+- [x] effect programs;
+- [x] documentation;
+- [x] compatibility snapshots;
+- [x] CLI helpers;
+- [x] WASM constructors;
+- [x] workbench projections;
+- [x] site-generated data;
+- [x] test fixtures.
 
 For every auxiliary compiler/test fixture, document whether it intentionally compiles a fragment or the whole package. Fragment compilers must require their dependencies explicitly and must never claim whole-package validity.
 
@@ -219,9 +219,9 @@ For every auxiliary compiler/test fixture, document whether it intentionally com
 ## 12. Status/provenance cleanup
 
 - [ ] Update Phase 18–20 validation status after the successful author-toolchain run.
-- [ ] Record the fixed Phase 18 unit-bridge fixture regression as a closed audit item.
-- [ ] Ensure roadmap completion claims distinguish implemented code, validated package behavior, and remaining redesign work.
-- [ ] Remove statements implying Phase 18/19 semantic architecture is final before this hardening phase passes.
+- [x] Record the fixed Phase 18 unit-bridge fixture regression as a closed audit item.
+- [x] Ensure roadmap completion claims distinguish implemented code, validated package behavior, and remaining redesign work.
+- [x] Remove statements implying Phase 18/19 semantic architecture is final before this hardening phase passes.
 
 ---
 

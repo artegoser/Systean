@@ -12,13 +12,22 @@ use crate::units::UnitRegistry;
 pub struct EnglishAlignment {
     pub semantic_path: String,
     pub root: Option<String>,
+    /// Inclusive UTF-16 code-unit offset used by JavaScript string indexing.
     pub start: usize,
+    /// Exclusive UTF-16 code-unit offset used by JavaScript string indexing.
     pub end: usize,
+}
+
+#[derive(Clone, Copy, Debug, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum EnglishOffsetEncoding {
+    Utf16CodeUnits,
 }
 
 #[derive(Clone, Debug, Serialize, PartialEq, Eq)]
 pub struct EnglishRendering {
     pub text: String,
+    pub offset_encoding: EnglishOffsetEncoding,
     pub alignments: Vec<EnglishAlignment>,
 }
 
@@ -54,6 +63,7 @@ impl<'a> EnglishRenderer<'a> {
         self.render_term(&canonical, "$", &mut state)?;
         Ok(EnglishRendering {
             text: state.text,
+            offset_encoding: EnglishOffsetEncoding::Utf16CodeUnits,
             alignments: state.alignments,
         })
     }
@@ -64,7 +74,7 @@ impl<'a> EnglishRenderer<'a> {
         path: &str,
         state: &mut RenderState,
     ) -> Result<(), EnglishRenderError> {
-        let start = state.text.len();
+        let start = state.utf16_len;
         let root = match term {
             Term::Call { function, .. } => Some(function.clone()),
             Term::Const(name) if self.documentation.entry(name).is_some() => Some(name.clone()),
@@ -106,7 +116,7 @@ impl<'a> EnglishRenderer<'a> {
                 state.push(")");
             }
         }
-        let end = state.text.len();
+        let end = state.utf16_len;
         state.alignments.push(EnglishAlignment {
             semantic_path: path.to_owned(),
             root,
@@ -436,12 +446,14 @@ impl<'a> EnglishRenderer<'a> {
 #[derive(Default)]
 struct RenderState {
     text: String,
+    utf16_len: usize,
     alignments: Vec<EnglishAlignment>,
 }
 
 impl RenderState {
     fn push(&mut self, text: &str) {
         self.text.push_str(text);
+        self.utf16_len += text.encode_utf16().count();
     }
 }
 

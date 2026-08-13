@@ -70,6 +70,7 @@ export interface EnglishAlignment {
 
 export interface EnglishRendering {
 	text: string;
+	offset_encoding: 'utf16_code_units';
 	alignments: EnglishAlignment[];
 }
 
@@ -182,6 +183,10 @@ export interface PackageProvenance {
 }
 
 export interface PackageValidationReport {
+	typed_symbols: number;
+	surface_rules: number;
+	effect_programs: number;
+	typed_units: number;
 	owned_forms: number;
 	generated_asts: number;
 	generated_surfaces: number;
@@ -190,6 +195,7 @@ export interface PackageValidationReport {
 	exhaustive_valid_surfaces: number;
 	compatibility_entries: number;
 	adversarial_entries: number;
+	documentation_entries: number;
 }
 
 export interface PackageWorkbenchInfo {

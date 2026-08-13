@@ -1,15 +1,17 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use serde::Serialize;
 
 use crate::discourse::{DiscourseResolutionError, DiscourseState, IntroductionOrigin};
 use crate::language::{LanguageError, LanguagePackage};
 use crate::semantics::Term;
+use crate::source_discovery::documentation_files;
 use crate::spec::{
     CompiledSymbolKind, CompiledTerm, TypedSemanticPackage, legacy_typed_type, lower_term, parse_term,
 };
+use crate::syntax::{Argument, InformationKnower, SurfaceExpr};
 
 #[derive(Clone, Copy, Debug, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -69,6 +71,8 @@ pub struct DocumentationSearchEntry {
 pub struct DocumentationPackage {
     fingerprint: String,
     entries: BTreeMap<String, DocumentationEntry>,
+    #[serde(skip)]
+    fixture: DocumentationFixture,
 }
 
 impl DocumentationPackage {
@@ -76,6 +80,7 @@ impl DocumentationPackage {
         Self {
             fingerprint: stable_digest(&[]),
             entries: BTreeMap::new(),
+            fixture: DocumentationFixture::default(),
         }
     }
 
@@ -126,7 +131,7 @@ impl DocumentationPackage {
         // discourse fixture is necessary for context words, ordinary `ref`, and
         // examples whose typed target is intentionally introduced as an alias.
         // Nothing in this fixture is inferred from the host machine or current time.
-        let discourse = documentation_example_discourse(language)?;
+        let discourse = documentation_example_discourse(language, &self.fixture)?;
         let roots = self.entries.keys().cloned().collect::<Vec<_>>();
         for root in roots {
             let expected_examples = self
@@ -146,6 +151,11 @@ impl DocumentationPackage {
                             "documentation example for `{root}` does not parse and resolve: `{source}`: {error}"
                         ))
                     })?;
+                if !surface_exercises_root(&analysis.syntax, &root) {
+                    return Err(LanguageError::Documentation(format!(
+                        "documentation example for `{root}` does not exercise the documented root: `{source}`"
+                    )));
+                }
                 if source.trim() != analysis.canonical_surface {
                     return Err(LanguageError::Documentation(format!(
                         "documentation example for `{root}` is not canonical: `{source}` -> `{}`",
@@ -194,58 +204,128 @@ impl DocumentationPackage {
     }
 }
 
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+struct DocumentationFixture {
+    semantic_contexts: BTreeMap<String, String>,
+    surface_contexts: BTreeMap<String, String>,
+    aliases: BTreeMap<String, String>,
+    referents: Vec<String>,
+}
 
-fn documentation_example_discourse(language: &LanguagePackage) -> Result<DiscourseState, LanguageError> {
+fn documentation_example_discourse(
+    language: &LanguagePackage,
+    fixture: &DocumentationFixture,
+) -> Result<DiscourseState, LanguageError> {
     let mut discourse = DiscourseState::new();
-    let sun = Term::Const("sol".into());
 
-    discourse
-        .set_context_value("speaker", sun.clone(), language.semantics())
-        .map_err(discourse_language_error)?;
-    discourse
-        .set_context_value("addressee", sun.clone(), language.semantics())
-        .map_err(discourse_language_error)?;
-
-    let instant = language.analyze_surface("2026-08-12T00:00:00Z")?;
-    let instant = language
-        .syntax()
-        .lower(&instant.syntax, language.semantics())
-        .map_err(LanguageError::Syntax)?
-        .term;
-    discourse
-        .set_context_value("now", instant, language.semantics())
-        .map_err(discourse_language_error)?;
-
-    for (alias, source) in [
-        ("prun", "process_of(content = mov(mover = sol))"),
-        ("habit", "activity_of(content = mov(mover = sol))"),
-        ("prop", "viv(entity = sol)"),
-    ] {
-        let term = parse_term(source)
-            .map(lower_term)
-            .map_err(|errors| {
-                LanguageError::Documentation(format!(
-                    "internal Phase 20 documentation fixture `{source}` is invalid: {}",
-                    errors
-                        .into_iter()
-                        .map(|error| error.to_string())
-                        .collect::<Vec<_>>()
-                        .join("; ")
-                ))
-            })?;
-        language.define_alias(&mut discourse, alias, term)?;
+    for (slot, source) in &fixture.semantic_contexts {
+        discourse
+            .set_context_value(
+                slot,
+                documentation_fixture_term(source)?,
+                language.semantics(),
+            )
+            .map_err(discourse_language_error)?;
     }
-
-    discourse
-        .introduce(
-            sun,
-            IntroductionOrigin::External {
-                label: "Phase 20 documentation referent".into(),
-            },
-            language.semantics(),
-        )
-        .map_err(discourse_language_error)?;
+    for (slot, source) in &fixture.surface_contexts {
+        let analysis = language.analyze_surface(source)?;
+        let value = language
+            .syntax()
+            .lower(&analysis.syntax, language.semantics())
+            .map_err(LanguageError::Syntax)?
+            .term;
+        discourse
+            .set_context_value(slot, value, language.semantics())
+            .map_err(discourse_language_error)?;
+    }
+    for (alias, source) in &fixture.aliases {
+        language.define_alias(&mut discourse, alias, documentation_fixture_term(source)?)?;
+    }
+    for source in &fixture.referents {
+        discourse
+            .introduce(
+                documentation_fixture_term(source)?,
+                IntroductionOrigin::External {
+                    label: "documentation fixture referent".into(),
+                },
+                language.semantics(),
+            )
+            .map_err(discourse_language_error)?;
+    }
     Ok(discourse)
+}
+
+fn documentation_fixture_term(source: &str) -> Result<Term, LanguageError> {
+    parse_term(source).map(lower_term).map_err(|errors| {
+        LanguageError::Documentation(format!(
+            "documentation fixture semantic term `{source}` is invalid: {}",
+            errors
+                .into_iter()
+                .map(|error| error.to_string())
+                .collect::<Vec<_>>()
+                .join("; ")
+        ))
+    })
+}
+
+fn surface_exercises_root(expression: &SurfaceExpr, root: &str) -> bool {
+    match expression {
+        SurfaceExpr::Atom(surface) | SurfaceExpr::Context(surface) => surface == root,
+        SurfaceExpr::Alias(_) | SurfaceExpr::Quote(_) | SurfaceExpr::Literal(_) => false,
+        SurfaceExpr::Captured { marker, .. } => marker == root,
+        SurfaceExpr::Clause(clause) => {
+            clause.predicate == root
+                || clause.inner_prefixes.iter().any(|prefix| prefix == root)
+                || clause
+                    .primary
+                    .as_ref()
+                    .is_some_and(|argument| argument_exercises_root(argument, root))
+                || clause
+                    .rest
+                    .iter()
+                    .any(|argument| argument_exercises_root(argument, root))
+        }
+        SurfaceExpr::Prefix { operator, operand } => {
+            operator == root || surface_exercises_root(operand, root)
+        }
+        SurfaceExpr::Infix { operator, operands } => {
+            operator == root
+                || operands
+                    .iter()
+                    .any(|operand| surface_exercises_root(operand, root))
+        }
+        SurfaceExpr::Outer { operator, content } => {
+            operator == root || surface_exercises_root(content, root)
+        }
+    }
+}
+
+fn argument_exercises_root(argument: &Argument, root: &str) -> bool {
+    match argument {
+        Argument::Atom(surface) | Argument::Context(surface) | Argument::Reference(surface) => {
+            surface == root
+        }
+        Argument::Alias(_) | Argument::Quote(_) | Argument::Literal(_) | Argument::Omitted => false,
+        Argument::Captured { marker, .. } => marker == root,
+        Argument::Information { marker, knower } => {
+            marker == root
+                || knower.as_ref().is_some_and(|knower| match knower {
+                    InformationKnower::Context(surface) => surface == root,
+                    InformationKnower::Captured { marker, .. } => marker == root,
+                })
+        }
+        Argument::Scoped {
+            binder,
+            direct,
+            restriction,
+        } => {
+            binder == root
+                || restriction == root
+                || direct
+                    .iter()
+                    .any(|argument| argument_exercises_root(argument, root))
+        }
+    }
 }
 
 fn discourse_language_error(error: crate::discourse::DiscourseError) -> LanguageError {
@@ -269,6 +349,12 @@ struct RawDocumentationExample {
     expected_semantics: String,
 }
 
+#[derive(Clone, Debug, Default)]
+struct RawDocumentationSource {
+    entries: Vec<RawDocumentationEntry>,
+    fixture: DocumentationFixture,
+}
+
 pub(crate) fn compile_directory(
     root: &Path,
     semantics: &TypedSemanticPackage,
@@ -280,8 +366,10 @@ pub(crate) fn compile_directory(
             root.display()
         )));
     }
-    let mut paths = Vec::new();
-    collect_sources(root, &mut paths)?;
+    let paths = documentation_files(root).map_err(|error| LanguageError::Io {
+        path: root.to_path_buf(),
+        message: error.to_string(),
+    })?;
     if paths.is_empty() {
         return Err(LanguageError::Documentation(format!(
             "English documentation directory `{}` contains no .sydoc files",
@@ -314,8 +402,11 @@ pub(crate) fn compile_sources(
     let fingerprint = documentation_fingerprint(&source_values);
 
     let mut raw_entries = BTreeMap::new();
+    let mut fixture = DocumentationFixture::default();
     for (source, text) in &source_values {
-        for entry in Parser::new(source, text).parse()? {
+        let parsed = Parser::new(source, text).parse()?;
+        merge_fixture(&mut fixture, parsed.fixture, source)?;
+        for entry in parsed.entries {
             let root = entry.root.clone();
             if raw_entries.insert(root.clone(), entry).is_some() {
                 return Err(LanguageError::Documentation(format!(
@@ -407,7 +498,45 @@ pub(crate) fn compile_sources(
         );
     }
 
-    Ok(DocumentationPackage { fingerprint, entries })
+    Ok(DocumentationPackage {
+        fingerprint,
+        entries,
+        fixture,
+    })
+}
+
+fn merge_fixture(
+    target: &mut DocumentationFixture,
+    source: DocumentationFixture,
+    source_name: &str,
+) -> Result<(), LanguageError> {
+    for (slot, value) in source.semantic_contexts {
+        if target.surface_contexts.contains_key(&slot)
+            || target.semantic_contexts.insert(slot.clone(), value).is_some()
+        {
+            return Err(LanguageError::Documentation(format!(
+                "{source_name}: duplicate documentation fixture context slot `{slot}`"
+            )));
+        }
+    }
+    for (slot, value) in source.surface_contexts {
+        if target.semantic_contexts.contains_key(&slot)
+            || target.surface_contexts.insert(slot.clone(), value).is_some()
+        {
+            return Err(LanguageError::Documentation(format!(
+                "{source_name}: duplicate documentation fixture context slot `{slot}`"
+            )));
+        }
+    }
+    for (alias, value) in source.aliases {
+        if target.aliases.insert(alias.clone(), value).is_some() {
+            return Err(LanguageError::Documentation(format!(
+                "{source_name}: duplicate documentation fixture alias `{alias}`"
+            )));
+        }
+    }
+    target.referents.extend(source.referents);
+    Ok(())
 }
 
 fn render_signature(
@@ -458,31 +587,6 @@ fn contains_intrinsic(term: &CompiledTerm, semantics: &TypedSemanticPackage) -> 
     }
 }
 
-fn collect_sources(current: &Path, output: &mut Vec<PathBuf>) -> Result<(), LanguageError> {
-    let entries = fs::read_dir(current).map_err(|error| LanguageError::Io {
-        path: current.to_path_buf(),
-        message: error.to_string(),
-    })?;
-    for entry in entries {
-        let entry = entry.map_err(|error| LanguageError::Io {
-            path: current.to_path_buf(),
-            message: error.to_string(),
-        })?;
-        let path = entry.path();
-        let file_type = entry.file_type().map_err(|error| LanguageError::Io {
-            path: path.clone(),
-            message: error.to_string(),
-        })?;
-        if file_type.is_dir() {
-            collect_sources(&path, output)?;
-        } else if file_type.is_file() && path.extension().and_then(|value| value.to_str()) == Some("sydoc") {
-            output.push(path);
-        }
-    }
-    output.sort();
-    Ok(())
-}
-
 fn documentation_fingerprint(sources: &[(String, String)]) -> String {
     let mut aggregate = Vec::new();
     for (path, source) in sources {
@@ -514,12 +618,22 @@ impl<'a> Parser<'a> {
         Self { source_name, source, offset: 0 }
     }
 
-    fn parse(mut self) -> Result<Vec<RawDocumentationEntry>, LanguageError> {
-        let mut entries = Vec::new();
+    fn parse(mut self) -> Result<RawDocumentationSource, LanguageError> {
+        let mut parsed = RawDocumentationSource::default();
         self.skip_trivia();
         while !self.eof() {
             let line = self.line();
-            self.expect_keyword("word")?;
+            let declaration = self.ident()?;
+            if declaration == "fixture" {
+                self.parse_fixture(&mut parsed.fixture)?;
+                self.skip_trivia();
+                continue;
+            }
+            if declaration != "word" {
+                return Err(self.error(format!(
+                    "expected `word` or `fixture`, found `{declaration}`"
+                )));
+            }
             self.skip_trivia();
             let root = self.ident()?;
             self.skip_trivia();
@@ -585,7 +699,7 @@ impl<'a> Parser<'a> {
                 .collect();
             tags.sort();
             tags.dedup();
-            entries.push(RawDocumentationEntry {
+            parsed.entries.push(RawDocumentationEntry {
                 root,
                 gloss,
                 explain,
@@ -596,7 +710,62 @@ impl<'a> Parser<'a> {
             });
             self.skip_trivia();
         }
-        Ok(entries)
+        Ok(parsed)
+    }
+
+    fn parse_fixture(&mut self, fixture: &mut DocumentationFixture) -> Result<(), LanguageError> {
+        self.skip_trivia();
+        self.expect_char('{')?;
+        loop {
+            self.skip_trivia();
+            if self.consume_char('}') {
+                break;
+            }
+            let field = self.ident()?;
+            self.skip_trivia();
+            match field.as_str() {
+                "semantic_context" => {
+                    let slot = self.string()?;
+                    let value = self.string()?;
+                    if fixture.surface_contexts.contains_key(&slot)
+                        || fixture.semantic_contexts.insert(slot.clone(), value).is_some()
+                    {
+                        return Err(self.error(format!(
+                            "duplicate documentation fixture context slot `{slot}`"
+                        )));
+                    }
+                }
+                "surface_context" => {
+                    let slot = self.string()?;
+                    let value = self.string()?;
+                    if fixture.semantic_contexts.contains_key(&slot)
+                        || fixture.surface_contexts.insert(slot.clone(), value).is_some()
+                    {
+                        return Err(self.error(format!(
+                            "duplicate documentation fixture context slot `{slot}`"
+                        )));
+                    }
+                }
+                "alias" => {
+                    let alias = self.string()?;
+                    let value = self.string()?;
+                    if fixture.aliases.insert(alias.clone(), value).is_some() {
+                        return Err(self.error(format!(
+                            "duplicate documentation fixture alias `{alias}`"
+                        )));
+                    }
+                }
+                "referent" => fixture.referents.push(self.string()?),
+                unknown => {
+                    return Err(self.error(format!(
+                        "unsupported documentation fixture field `{unknown}`"
+                    )))
+                }
+            }
+            self.skip_trivia();
+            self.expect_char(';')?;
+        }
+        Ok(())
     }
 
     fn string(&mut self) -> Result<String, LanguageError> {
@@ -652,15 +821,6 @@ impl<'a> Parser<'a> {
             return Err(self.error("expected identifier"));
         }
         Ok(self.source[start..self.offset].to_owned())
-    }
-
-    fn expect_keyword(&mut self, keyword: &str) -> Result<(), LanguageError> {
-        let actual = self.ident()?;
-        if actual == keyword {
-            Ok(())
-        } else {
-            Err(self.error(format!("expected `{keyword}`, found `{actual}`")))
-        }
     }
 
     fn expect_char(&mut self, expected: char) -> Result<(), LanguageError> {
@@ -779,7 +939,7 @@ mod tests {
 
     #[test]
     fn parser_accepts_split_friendly_word_blocks() {
-        let entries = Parser::new(
+        let parsed = Parser::new(
             "docs/en/core.sydoc",
             r#"
             word vid {
@@ -798,6 +958,7 @@ mod tests {
         )
         .parse()
         .unwrap();
+        let entries = parsed.entries;
         assert_eq!(entries.len(), 1);
         assert_eq!(entries[0].root, "vid");
         assert_eq!(entries[0].gloss, "see");
@@ -808,5 +969,40 @@ mod tests {
             entries[0].examples[0].expected_semantics,
             "vid(observed = na(payload = \"mari\"), observer = na(payload = \"artemi\"))"
         );
+    }
+
+    #[test]
+    fn parser_keeps_example_context_declarative_and_source_owned() {
+        let parsed = Parser::new(
+            "docs/en/context.sydoc",
+            r#"
+            fixture {
+                semantic_context "speaker" "fixture_entity";
+                surface_context "now" "2026-08-12T00:00:00Z";
+                alias "proposition" "fixture_proposition";
+                referent "fixture_entity";
+            }
+            word mi {
+                gloss "speaker";
+                explain "Explicit context speaker.";
+                example "mi";
+                expect_semantics "fixture_entity";
+            }
+            "#,
+        )
+        .parse()
+        .unwrap();
+
+        assert_eq!(parsed.fixture.semantic_contexts.get("speaker").unwrap(), "fixture_entity");
+        assert_eq!(
+            parsed.fixture.surface_contexts.get("now").unwrap(),
+            "2026-08-12T00:00:00Z"
+        );
+        assert_eq!(
+            parsed.fixture.aliases.get("proposition").unwrap(),
+            "fixture_proposition"
+        );
+        assert_eq!(parsed.fixture.referents, vec!["fixture_entity"]);
+        assert_eq!(parsed.entries.len(), 1);
     }
 }

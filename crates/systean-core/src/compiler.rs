@@ -1,12 +1,14 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::fs;
+use std::io;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
 use crate::language::{LanguageError, LanguagePackage};
 use crate::semantics::canonicalize;
+use crate::source_discovery::{documentation_files, normative_files, typed_semantic_files};
 use crate::syntax::{
     Argument, ArgumentOmission, Clause, FrameOrder, InformationKnower, CompiledSurfaceBinding, SurfaceExpr,
 };
@@ -179,6 +181,18 @@ impl std::error::Error for PackageManifestError {}
 #[derive(Clone, Copy, Debug, Default)]
 pub struct WholeLanguageCompiler;
 
+/// Discover the exact recursive typed source paths owned by a language package.
+/// This is exposed for author tooling and parity tests; production compilation
+/// delegates to the same internal discovery implementation.
+pub fn discover_typed_source_paths(root: impl AsRef<Path>) -> io::Result<Vec<PathBuf>> {
+    typed_semantic_files(&root.as_ref().join("typed"))
+}
+
+/// Discover the exact recursive documentation source paths owned by a language package.
+pub fn discover_documentation_source_paths(root: impl AsRef<Path>) -> io::Result<Vec<PathBuf>> {
+    documentation_files(&root.as_ref().join("docs"))
+}
+
 impl WholeLanguageCompiler {
     pub fn compile_path(path: impl AsRef<Path>) -> Result<LanguagePackage, LanguageError> {
         LanguagePackage::compile_directory(path.as_ref())
@@ -205,8 +219,10 @@ impl PackageProvenance {
         root: &Path,
         manifest: &PackageManifest,
     ) -> Result<Self, PackageManifestError> {
-        let mut files = Vec::new();
-        collect_normative_files(root, &mut files)?;
+        let files = normative_files(root).map_err(|error| PackageManifestError::Io {
+            path: root.to_path_buf(),
+            message: error.to_string(),
+        })?;
         let mut sources = Vec::new();
         let mut aggregate = Vec::new();
         for path in files {
@@ -268,45 +284,6 @@ impl PackageProvenance {
     }
 }
 
-fn collect_normative_files(
-    current: &Path,
-    output: &mut Vec<PathBuf>,
-) -> Result<(), PackageManifestError> {
-    let entries = fs::read_dir(current).map_err(|error| PackageManifestError::Io {
-        path: current.to_path_buf(),
-        message: error.to_string(),
-    })?;
-    for entry in entries {
-        let entry = entry.map_err(|error| PackageManifestError::Io {
-            path: current.to_path_buf(),
-            message: error.to_string(),
-        })?;
-        let path = entry.path();
-        let file_type = entry.file_type().map_err(|error| PackageManifestError::Io {
-            path: path.clone(),
-            message: error.to_string(),
-        })?;
-        if file_type.is_dir() {
-            // `legacy/` is archival migration input only. `typed/` is normative as of Phase 18.
-            let directory = path.file_name().and_then(|name| name.to_str());
-            if directory == Some("legacy") {
-                continue;
-            }
-            collect_normative_files(&path, output)?;
-            continue;
-        }
-        if !file_type.is_file() {
-            continue;
-        }
-        let extension = path.extension().and_then(|value| value.to_str());
-        if matches!(extension, Some("toml" | "semsys" | "tsv")) {
-            output.push(path);
-        }
-    }
-    output.sort();
-    Ok(())
-}
-
 fn stable_digest(bytes: &[u8]) -> String {
     let mut hash = 0xcbf29ce484222325u64;
     for byte in bytes {
@@ -318,6 +295,10 @@ fn stable_digest(bytes: &[u8]) -> String {
 
 #[derive(Clone, Debug, Serialize, PartialEq, Eq)]
 pub struct PackageValidationReport {
+    pub typed_symbols: usize,
+    pub surface_rules: usize,
+    pub effect_programs: usize,
+    pub typed_units: usize,
     pub owned_forms: usize,
     pub generated_asts: usize,
     pub generated_surfaces: usize,
@@ -326,11 +307,16 @@ pub struct PackageValidationReport {
     pub exhaustive_valid_surfaces: usize,
     pub compatibility_entries: usize,
     pub adversarial_entries: usize,
+    pub documentation_entries: usize,
 }
 
 impl PackageValidationReport {
     pub fn empty() -> Self {
         Self {
+            typed_symbols: 0,
+            surface_rules: 0,
+            effect_programs: 0,
+            typed_units: 0,
             owned_forms: 0,
             generated_asts: 0,
             generated_surfaces: 0,
@@ -339,6 +325,7 @@ impl PackageValidationReport {
             exhaustive_valid_surfaces: 0,
             compatibility_entries: 0,
             adversarial_entries: 0,
+            documentation_entries: 0,
         }
     }
 }
@@ -576,6 +563,10 @@ pub(crate) fn validate_compiled_package(
 
     if errors.is_empty() {
         Ok(PackageValidationReport {
+            typed_symbols: language.typed_semantics().symbols().count(),
+            surface_rules: language.typed_semantics().surface_rules().count(),
+            effect_programs: language.typed_semantics().effect_programs().count(),
+            typed_units: language.typed_semantics().units().count(),
             owned_forms: owned.len(),
             generated_asts: asts.len(),
             generated_surfaces: surfaces.len(),
@@ -584,6 +575,7 @@ pub(crate) fn validate_compiled_package(
             exhaustive_valid_surfaces,
             compatibility_entries: 0,
             adversarial_entries: 0,
+            documentation_entries: 0,
         })
     } else {
         Err(errors)

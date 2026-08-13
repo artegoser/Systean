@@ -53,7 +53,7 @@ fn definitions_reject_wrong_result_types() {
     .expect_err("definition result must match its declared result type");
 
     assert!(errors.iter().any(|error| matches!(error,
-        TypedCompileError::DefinitionTypeMismatch { symbol, expected, actual, .. }
+        TypedCompileError::InvalidDefinitionResultType { symbol, expected, actual, .. }
             if symbol == "broken" && expected == "Entity" && actual == "Proposition"
     )), "unexpected errors: {errors:#?}");
 }
@@ -116,7 +116,7 @@ fn generic_calls_reject_conflicting_type_instantiations() {
     .expect_err("one generic type parameter cannot instantiate to two unrelated types");
 
     assert!(errors.iter().any(|error| matches!(error,
-        TypedCompileError::DefinitionTypeMismatch { symbol, expected, actual, .. }
+        TypedCompileError::InvalidSubtypeSubstitution { symbol, expected, actual, .. }
             if symbol == "broken" && expected == "Entity" && actual == "Proposition"
     )), "unexpected errors: {errors:#?}");
 }

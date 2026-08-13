@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 
+use systean_core::compiler::discover_typed_source_paths;
 use systean_core::language::LanguagePackage;
 use systean_core::pragmatics::{CommunicativeAct, DiscourseEffect};
 use systean_core::spec::{CompiledActKind, CompiledEffectInstruction, TypedCompileError, compile_typed_sources};
@@ -64,10 +65,9 @@ fn adding_a_question_root_uses_only_package_declarations() {
     let units = std::fs::read_to_string(root.join("units.toml")).unwrap();
 
     let mut sources = Vec::<(String, String)>::new();
-    for entry in std::fs::read_dir(root.join("typed")).unwrap() {
-        let path = entry.unwrap().path();
-        if path.extension().and_then(|value| value.to_str()) == Some("semsys") {
-            let name = format!("typed/{}", path.file_name().unwrap().to_string_lossy());
+    for path in discover_typed_source_paths(&root).unwrap() {
+        let name = path.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
+        {
             let mut source = std::fs::read_to_string(&path).unwrap();
             if path.file_name().unwrap().to_string_lossy() == "lexicon.semsys" {
                 source.push_str("\nword keb($content: Proposition) -> Utterance { form _ $content; outer; }\n");
@@ -102,11 +102,10 @@ fn adding_a_repair_root_uses_only_package_declarations() {
     let units = std::fs::read_to_string(root.join("units.toml")).unwrap();
 
     let mut sources = Vec::<(String, String)>::new();
-    for entry in std::fs::read_dir(root.join("typed")).unwrap() {
-        let path = entry.unwrap().path();
-        if path.extension().and_then(|value| value.to_str()) == Some("semsys") {
-            let file_name = path.file_name().unwrap().to_string_lossy();
-            let name = format!("typed/{file_name}");
+    for path in discover_typed_source_paths(&root).unwrap() {
+        let file_name = path.file_name().unwrap().to_string_lossy();
+        let name = path.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
+        {
             let mut source = std::fs::read_to_string(&path).unwrap();
             if file_name == "lexicon.semsys" {
                 source.push_str("\nword ker($target: Number, $replacement: Proposition) -> Utterance { form $target _ $replacement; precedence 1; outer; }\n");

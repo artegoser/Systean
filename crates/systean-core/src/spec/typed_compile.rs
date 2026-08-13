@@ -265,6 +265,21 @@ pub enum TypedCompileError {
         expected: String,
         actual: String,
     },
+    InvalidDefinitionResultType {
+        symbol: String,
+        source: String,
+        declaration: usize,
+        expected: String,
+        actual: String,
+    },
+    InvalidSubtypeSubstitution {
+        symbol: String,
+        source: String,
+        declaration: usize,
+        path: String,
+        expected: String,
+        actual: String,
+    },
     InvalidHigherOrderApplication {
         symbol: String,
         source: String,
@@ -290,9 +305,20 @@ pub enum TypedCompileError {
     InvalidAssociativeSurface { word: String },
     InvalidSurfaceBinder { word: String, message: String },
     InvalidSurfaceCapture { word: String, message: String },
+    InvalidSurfaceType { word: String, message: String },
     DuplicateEffect { target: String },
     DuplicateDefaultEffect,
+    DuplicateSource(String),
     InvalidEffectParameter { target: String, parameter: String },
+    InvalidEffectType {
+        target: String,
+        source: String,
+        declaration: usize,
+        instruction: String,
+        parameter: String,
+        expected: String,
+        actual: String,
+    },
     InvalidEffect { target: String, message: String },
 }
 
@@ -301,7 +327,13 @@ pub fn compile_typed_sources(
 ) -> Result<TypedSemanticPackage, Vec<TypedCompileError>> {
     let mut parsed = Vec::new();
     let mut errors = Vec::new();
+    let mut source_identities = BTreeSet::new();
     for (source, text) in sources {
+        let identity = logical_source_identity(&source);
+        if !source_identities.insert(identity.clone()) {
+            errors.push(TypedCompileError::DuplicateSource(identity));
+            continue;
+        }
         match parse_typed_specification(&text) {
             Ok(specification) => {
                 let spans = locate_declaration_spans(&text, &specification);
@@ -316,6 +348,25 @@ pub fn compile_typed_sources(
         return Err(errors);
     }
     compile_typed_specifications(&parsed)
+}
+
+fn logical_source_identity(source: &str) -> String {
+    let normalized = source.replace('\\', "/");
+    let mut components = Vec::new();
+    for component in normalized.split('/') {
+        match component {
+            "" | "." => {}
+            ".." => {
+                if components.last().is_some_and(|previous| *previous != "..") {
+                    components.pop();
+                } else {
+                    components.push(component);
+                }
+            }
+            value => components.push(value),
+        }
+    }
+    components.join("/")
 }
 
 pub fn compile_typed_specifications(
@@ -590,7 +641,7 @@ pub fn compile_typed_specifications(
                     parameters,
                     returns,
                     definition,
-                    surface,
+                    surface: _,
                 } => compile_symbol(
                     &mut package,
                     name,
@@ -599,7 +650,6 @@ pub fn compile_typed_specifications(
                     parameters,
                     returns,
                     definition.as_ref(),
-                    surface.as_ref(),
                     provenance,
                     &type_arities,
                     &mut errors,
@@ -616,7 +666,6 @@ pub fn compile_typed_specifications(
                     type_parameters,
                     parameters,
                     returns,
-                    None,
                     None,
                     provenance,
                     &type_arities,
@@ -636,7 +685,6 @@ pub fn compile_typed_specifications(
                     parameters,
                     returns,
                     Some(definition),
-                    None,
                     provenance,
                     &type_arities,
                     &mut errors,
@@ -655,7 +703,6 @@ pub fn compile_typed_specifications(
                         parameters,
                         returns,
                         None,
-                        None,
                         provenance,
                         &type_arities,
                         &mut errors,
@@ -669,36 +716,6 @@ pub fn compile_typed_specifications(
                             },
                         );
                     }
-                }
-            }
-        }
-    }
-
-    if errors.is_empty() {
-        validate_surface_binders(&package, &mut errors);
-    }
-    if errors.is_empty() {
-        for source in sources {
-            for (index, declaration) in source.specification.declarations.iter().enumerate() {
-                let provenance = DeclarationProvenance {
-                    source: source.source.clone(),
-                    declaration: index + 1,
-                    span: source.declaration_spans.get(index).copied().flatten(),
-                };
-                match declaration {
-                    TypedDeclaration::Effect { target, directives } => {
-                        compile_effect_program(&mut package, target, directives, provenance, &mut errors);
-                    }
-                    TypedDeclaration::DefaultEffect { target } => {
-                        let Some(symbol) = package.symbol_names.get(target).copied() else {
-                            errors.push(TypedCompileError::UnknownSymbol(target.clone()));
-                            continue;
-                        };
-                        if package.default_effect.replace(symbol).is_some() {
-                            errors.push(TypedCompileError::DuplicateDefaultEffect);
-                        }
-                    }
-                    _ => {}
                 }
             }
         }
@@ -725,6 +742,24 @@ pub fn compile_typed_specifications(
         return Err(errors);
     }
 
+    // Semantic definitions are fully validated before any surface or discourse
+    // projection is compiled. An ill-typed definition must therefore be unable
+    // to leak into a surface rule/effect program merely because those layers
+    // happen to compile first.
+    compile_surface_declarations(&mut package, sources, &mut errors);
+    if errors.is_empty() {
+        validate_surface_binders(&package, &mut errors);
+    }
+    if errors.is_empty() {
+        compile_effect_declarations(&mut package, sources, &mut errors);
+    }
+    if errors.is_empty() {
+        validate_default_effect_program(&package, &mut errors);
+    }
+    if !errors.is_empty() {
+        return Err(errors);
+    }
+
     package.semantic_fingerprint = semantic_fingerprint(&package);
     package.surface_fingerprint = surface_fingerprint(&package);
     Ok(package)
@@ -738,7 +773,6 @@ fn compile_symbol(
     parameters: &[SourceParameter],
     returns: &Type,
     definition: Option<&SourceExpr>,
-    surface: Option<&SourceSurfaceRule>,
     provenance: DeclarationProvenance,
     type_arities: &BTreeMap<String, u32>,
     errors: &mut Vec<TypedCompileError>,
@@ -817,11 +851,119 @@ fn compile_symbol(
             provenance: provenance.clone(),
         },
     );
-    if kind == CompiledSymbolKind::Word {
-        match compile_surface_rule(package, id, name, parameters, &signature, surface, provenance) {
-            Ok(rule) => { package.surface_rules.insert(id, rule); }
-            Err(error) => errors.push(error),
+}
+
+fn compile_surface_declarations(
+    package: &mut TypedSemanticPackage,
+    sources: &[TypedSourceSpecification],
+    errors: &mut Vec<TypedCompileError>,
+) {
+    for source in sources {
+        for (index, declaration) in source.specification.declarations.iter().enumerate() {
+            let TypedDeclaration::Word { name, parameters, surface, .. } = declaration else {
+                continue;
+            };
+            let provenance = DeclarationProvenance {
+                source: source.source.clone(),
+                declaration: index + 1,
+                span: source.declaration_spans.get(index).copied().flatten(),
+            };
+            let Some(symbol_id) = package.symbol_names.get(name).copied() else {
+                errors.push(TypedCompileError::UnknownSymbol(name.clone()));
+                continue;
+            };
+            let Some(symbol) = package.symbols.get(&symbol_id) else {
+                errors.push(TypedCompileError::UnknownSymbol(name.clone()));
+                continue;
+            };
+            match compile_surface_rule(
+                package,
+                symbol_id,
+                name,
+                parameters,
+                &symbol.signature,
+                surface.as_ref(),
+                provenance,
+            ) {
+                Ok(rule) => {
+                    package.surface_rules.insert(symbol_id, rule);
+                }
+                Err(error) => errors.push(error),
+            }
         }
+    }
+}
+
+fn compile_effect_declarations(
+    package: &mut TypedSemanticPackage,
+    sources: &[TypedSourceSpecification],
+    errors: &mut Vec<TypedCompileError>,
+) {
+    for source in sources {
+        for (index, declaration) in source.specification.declarations.iter().enumerate() {
+            let provenance = DeclarationProvenance {
+                source: source.source.clone(),
+                declaration: index + 1,
+                span: source.declaration_spans.get(index).copied().flatten(),
+            };
+            match declaration {
+                TypedDeclaration::Effect { target, directives } => {
+                    compile_effect_program(package, target, directives, provenance, errors);
+                }
+                TypedDeclaration::DefaultEffect { target } => {
+                    let Some(symbol) = package.symbol_names.get(target).copied() else {
+                        errors.push(TypedCompileError::UnknownSymbol(target.clone()));
+                        continue;
+                    };
+                    if package.default_effect.replace(symbol).is_some() {
+                        errors.push(TypedCompileError::DuplicateDefaultEffect);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
+fn validate_default_effect_program(
+    package: &TypedSemanticPackage,
+    errors: &mut Vec<TypedCompileError>,
+) {
+    let Some(default) = package.default_effect else {
+        return;
+    };
+    let name = package.source_name_for_symbol(default).unwrap_or("<unknown>");
+    let Some(symbol) = package.symbol(default) else {
+        errors.push(TypedCompileError::UnknownSymbol(name.to_owned()));
+        return;
+    };
+    let Some(proposition) = package.type_id("Proposition") else {
+        errors.push(TypedCompileError::UnknownType("Proposition".into()));
+        return;
+    };
+    let Some(utterance) = package.type_id("Utterance") else {
+        errors.push(TypedCompileError::UnknownType("Utterance".into()));
+        return;
+    };
+    let proposition = CompiledType::Named(proposition);
+    let utterance = CompiledType::Named(utterance);
+    let signature_ok = symbol.signature.type_parameter_count == 0
+        && symbol.signature.parameters.len() == 1
+        && compiled_type_assignable(package, &symbol.signature.parameters[0], &proposition)
+        && compiled_type_assignable(package, &proposition, &symbol.signature.parameters[0])
+        && compiled_type_assignable(package, &symbol.signature.returns, &utterance);
+    if !signature_ok {
+        errors.push(TypedCompileError::InvalidEffect {
+            target: name.to_owned(),
+            message: "default effect target must have exact input contract (Proposition) -> Utterance".into(),
+        });
+        return;
+    }
+    if package.effect_program(default).is_none() {
+        errors.push(TypedCompileError::InvalidEffect {
+            target: name.to_owned(),
+            message: "default effect target must have a compiled effect program".into(),
+        });
     }
 }
 
@@ -876,10 +1018,23 @@ fn compile_surface_rule(
                 message: format!("binder parameter `${}` must take exactly one bound value", binder.parameter),
             });
         }
+        let Some(proposition) = package.type_id("Proposition") else {
+            return Err(TypedCompileError::UnknownType("Proposition".into()));
+        };
+        let proposition = CompiledType::Named(proposition);
+        if !compiled_type_assignable(package, returns, &proposition) {
+            return Err(TypedCompileError::InvalidSurfaceBinder {
+                word: word.to_owned(),
+                message: format!(
+                    "binder parameter `${}` must be a unary predicate returning Proposition, got {}",
+                    binder.parameter,
+                    format_compiled_type(package, returns),
+                ),
+            });
+        }
         let Some(combiner) = package.symbol_names.get(&binder.combiner).copied() else {
             return Err(TypedCompileError::UnknownSymbol(binder.combiner.clone()));
         };
-        let _ = returns;
         Ok(CompiledBinderRule {
             parameter,
             variable_type: function_parameters[0].clone(),
@@ -901,6 +1056,21 @@ fn compile_surface_rule(
                 return Err(TypedCompileError::InvalidSurfaceCapture {
                     word: word.to_owned(),
                     message: format!("surface parameter `${}` is captured more than once", capture.parameter),
+                });
+            }
+            let Some(text) = package.type_id("Text") else {
+                return Err(TypedCompileError::UnknownType("Text".into()));
+            };
+            let text = CompiledType::Named(text);
+            let expected = &signature.parameters[parameter as usize];
+            if !compiled_type_assignable(package, &text, expected) {
+                return Err(TypedCompileError::InvalidSurfaceCapture {
+                    word: word.to_owned(),
+                    message: format!(
+                        "bare capture `${}` produces Text, which is not assignable to declared parameter type {}",
+                        capture.parameter,
+                        format_compiled_type(package, expected),
+                    ),
                 });
             }
             captures.push(CompiledCaptureRule {
@@ -1004,6 +1174,23 @@ fn compile_surface_rule(
         }
     }
 
+    let outer_only = source.is_some_and(|rule| rule.outer_only);
+    if outer_only {
+        let Some(utterance) = package.type_id("Utterance") else {
+            return Err(TypedCompileError::UnknownType("Utterance".into()));
+        };
+        let utterance = CompiledType::Named(utterance);
+        if !compiled_type_assignable(package, &signature.returns, &utterance) {
+            return Err(TypedCompileError::InvalidSurfaceType {
+                word: word.to_owned(),
+                message: format!(
+                    "`outer` surface constructions must return Utterance, got {}",
+                    format_compiled_type(package, &signature.returns),
+                ),
+            });
+        }
+    }
+
     Ok(CompiledSurfaceRule {
         symbol,
         items,
@@ -1011,7 +1198,7 @@ fn compile_surface_rule(
         associative,
         binder,
         captures,
-        outer_only: source.is_some_and(|rule| rule.outer_only),
+        outer_only,
         provenance,
     })
 }
@@ -1035,6 +1222,22 @@ fn compile_effect_program(
         errors.push(TypedCompileError::UnknownSymbol(target.to_owned()));
         return;
     };
+    let Some(owner) = package.symbols.get(&symbol) else {
+        errors.push(TypedCompileError::UnknownSymbol(target.to_owned()));
+        return;
+    };
+    if let Err(error) = require_named_effect_type(
+        package,
+        target,
+        &provenance,
+        "effect target result",
+        "$result",
+        &owner.signature.returns,
+        "Utterance",
+    ) {
+        errors.push(error);
+        return;
+    }
     let parameter = |name: &str| -> Result<u32, TypedCompileError> {
         debug.parameter_names
             .iter()
@@ -1044,6 +1247,27 @@ fn compile_effect_program(
                 target: target.to_owned(),
                 parameter: name.to_owned(),
             })
+    };
+    let checked_parameter = |name: &str,
+                             expected: &str,
+                             instruction: &str|
+     -> Result<u32, TypedCompileError> {
+        let index = parameter(name)?;
+        let actual = owner
+            .signature
+            .parameters
+            .get(index as usize)
+            .expect("debug parameter table matches compiled signature");
+        require_named_effect_type(
+            package,
+            target,
+            &provenance,
+            instruction,
+            name,
+            actual,
+            expected,
+        )?;
+        Ok(index)
     };
     let mut instructions = Vec::new();
     for directive in directives {
@@ -1075,6 +1299,86 @@ fn compile_effect_program(
                     Ok(arguments) => arguments,
                     Err(error) => { errors.push(error); return; }
                 };
+                let type_error = match (kind, arguments.as_slice()) {
+                    (
+                        SourceActKind::Assertion
+                        | SourceActKind::Question
+                        | SourceActKind::Command
+                        | SourceActKind::Request,
+                        [content],
+                    ) => require_effect_index_type(
+                        package,
+                        target,
+                        &provenance,
+                        owner,
+                        *content,
+                        "Proposition",
+                        &format!("act {kind:?}"),
+                        &debug.parameter_names[*content as usize],
+                    ),
+                    (SourceActKind::Expressive, [state]) => require_effect_index_type(
+                        package,
+                        target,
+                        &provenance,
+                        owner,
+                        *state,
+                        "SubjectiveExperience",
+                        "act expressive",
+                        &debug.parameter_names[*state as usize],
+                    ),
+                    (SourceActKind::Focus | SourceActKind::Topic, [_target, content]) => {
+                        require_effect_index_type(
+                            package,
+                            target,
+                            &provenance,
+                            owner,
+                            *content,
+                            "Proposition",
+                            &format!("act {kind:?}"),
+                            &debug.parameter_names[*content as usize],
+                        )
+                    }
+                    (SourceActKind::Retraction, [repair_target]) => require_effect_index_type(
+                        package,
+                        target,
+                        &provenance,
+                        owner,
+                        *repair_target,
+                        "Number",
+                        "act retraction",
+                        &debug.parameter_names[*repair_target as usize],
+                    ),
+                    (
+                        SourceActKind::Correction | SourceActKind::Clarification,
+                        [repair_target, content],
+                    ) => require_effect_index_type(
+                        package,
+                        target,
+                        &provenance,
+                        owner,
+                        *repair_target,
+                        "Number",
+                        &format!("act {kind:?}"),
+                        &debug.parameter_names[*repair_target as usize],
+                    )
+                    .and_then(|_| {
+                        require_effect_index_type(
+                            package,
+                            target,
+                            &provenance,
+                            owner,
+                            *content,
+                            "Proposition",
+                            &format!("act {kind:?}"),
+                            &debug.parameter_names[*content as usize],
+                        )
+                    }),
+                    _ => Ok(()),
+                };
+                if let Err(error) = type_error {
+                    errors.push(error);
+                    return;
+                }
                 CompiledEffectInstruction::Act {
                     kind: match kind {
                         SourceActKind::Assertion => CompiledActKind::Assertion,
@@ -1091,12 +1395,12 @@ fn compile_effect_program(
                     arguments,
                 }
             }
-            SourceEffectDirective::Commit { argument } => match parameter(argument) {
+            SourceEffectDirective::Commit { argument } => match checked_parameter(argument, "Proposition", "commit") {
                 Ok(argument) => CompiledEffectInstruction::Commit { argument },
                 Err(error) => { errors.push(error); return; }
             },
             SourceEffectDirective::RequireContains { content, target: required_target } => {
-                let content = match parameter(content) { Ok(value) => value, Err(error) => { errors.push(error); return; } };
+                let content = match checked_parameter(content, "Proposition", "require_contains") { Ok(value) => value, Err(error) => { errors.push(error); return; } };
                 let required_target = match parameter(required_target) { Ok(value) => value, Err(error) => { errors.push(error); return; } };
                 CompiledEffectInstruction::RequireContains { content, target: required_target }
             }
@@ -1105,12 +1409,16 @@ fn compile_effect_program(
                     errors.push(TypedCompileError::UnknownSymbol(operator.clone()));
                     return;
                 };
+                if let Err(error) = validate_choice_operator(package, target, &provenance, operator) {
+                    errors.push(error);
+                    return;
+                }
                 CompiledEffectInstruction::Choice { operator }
             }
             SourceEffectDirective::Repair { kind, target: repair_target, value } => {
-                let repair_target = match parameter(repair_target) { Ok(value) => value, Err(error) => { errors.push(error); return; } };
+                let repair_target = match checked_parameter(repair_target, "Number", "repair target") { Ok(value) => value, Err(error) => { errors.push(error); return; } };
                 let value = match value {
-                    Some(value) => match parameter(value) { Ok(value) => Some(value), Err(error) => { errors.push(error); return; } },
+                    Some(value) => match checked_parameter(value, "Proposition", "repair value") { Ok(value) => Some(value), Err(error) => { errors.push(error); return; } },
                     None => None,
                 };
                 let kind = match kind {
@@ -1138,7 +1446,127 @@ fn compile_effect_program(
         });
         return;
     }
+    let act = instructions.iter().find_map(|instruction| match instruction {
+        CompiledEffectInstruction::Act { kind, arguments } => Some((*kind, arguments.as_slice())),
+        _ => None,
+    });
+    if let Some((kind, arguments)) = act {
+        if matches!(kind, CompiledActKind::Focus | CompiledActKind::Topic) && arguments.len() == 2 {
+            let target_index = arguments[0];
+            let content_index = arguments[1];
+            let guarded = instructions.iter().any(|instruction| matches!(
+                instruction,
+                CompiledEffectInstruction::RequireContains { content, target }
+                    if *content == content_index && *target == target_index
+            ));
+            if !guarded {
+                errors.push(TypedCompileError::InvalidEffect {
+                    target: target.to_owned(),
+                    message: format!("{kind:?} effects must require that the focus/topic target occurs inside their proposition content"),
+                });
+                return;
+            }
+        }
+    }
+    if instructions.iter().any(|instruction| matches!(instruction, CompiledEffectInstruction::Choice { .. }))
+        && !matches!(act, Some((CompiledActKind::Question, _)))
+    {
+        errors.push(TypedCompileError::InvalidEffect {
+            target: target.to_owned(),
+            message: "`choice` is valid only in a question effect program".into(),
+        });
+        return;
+    }
     package.effect_programs.insert(symbol, CompiledEffectProgram { symbol, instructions, provenance });
+}
+
+fn require_effect_index_type(
+    package: &TypedSemanticPackage,
+    target: &str,
+    provenance: &DeclarationProvenance,
+    owner: &CompiledSymbol,
+    index: u32,
+    expected: &str,
+    instruction: &str,
+    parameter: &str,
+) -> Result<(), TypedCompileError> {
+    let actual = owner
+        .signature
+        .parameters
+        .get(index as usize)
+        .expect("compiled effect parameter index is in range");
+    require_named_effect_type(
+        package,
+        target,
+        provenance,
+        instruction,
+        parameter,
+        actual,
+        expected,
+    )
+}
+
+fn require_named_effect_type(
+    package: &TypedSemanticPackage,
+    target: &str,
+    provenance: &DeclarationProvenance,
+    instruction: &str,
+    parameter: &str,
+    actual: &CompiledType,
+    expected_name: &str,
+) -> Result<(), TypedCompileError> {
+    let Some(expected_id) = package.type_id(expected_name) else {
+        return Err(TypedCompileError::UnknownType(expected_name.to_owned()));
+    };
+    let expected = CompiledType::Named(expected_id);
+    if compiled_type_assignable(package, actual, &expected) {
+        Ok(())
+    } else {
+        Err(TypedCompileError::InvalidEffectType {
+            target: target.to_owned(),
+            source: provenance.source.clone(),
+            declaration: provenance.declaration,
+            instruction: instruction.to_owned(),
+            parameter: parameter.to_owned(),
+            expected: format_compiled_type(package, &expected),
+            actual: format_compiled_type(package, actual),
+        })
+    }
+}
+
+fn validate_choice_operator(
+    package: &TypedSemanticPackage,
+    target: &str,
+    provenance: &DeclarationProvenance,
+    operator: SymbolId,
+) -> Result<(), TypedCompileError> {
+    let Some(proposition) = package.type_id("Proposition") else {
+        return Err(TypedCompileError::UnknownType("Proposition".into()));
+    };
+    let expected = CompiledType::Named(proposition);
+    let Some(symbol) = package.symbol(operator) else {
+        return Err(TypedCompileError::UnknownSymbol(operator.to_string()));
+    };
+    let valid = symbol.signature.type_parameter_count == 0
+        && symbol.signature.parameters.len() == 2
+        && symbol.signature.parameters.iter().all(|parameter| {
+            compiled_type_assignable(package, parameter, &expected)
+                && compiled_type_assignable(package, &expected, parameter)
+        })
+        && compiled_type_assignable(package, &symbol.signature.returns, &expected)
+        && compiled_type_assignable(package, &expected, &symbol.signature.returns);
+    if valid {
+        Ok(())
+    } else {
+        let name = package.source_name_for_symbol(operator).unwrap_or("<unknown>");
+        Err(TypedCompileError::InvalidEffect {
+            target: target.to_owned(),
+            message: format!(
+                "{}: declaration {} choice operator `{name}` must have exact signature (Proposition, Proposition) -> Proposition",
+                provenance.source, provenance.declaration,
+            ),
+        })
+    }
 }
 
 fn validate_surface_binders(package: &TypedSemanticPackage, errors: &mut Vec<TypedCompileError>) {
@@ -1488,7 +1916,32 @@ impl DefinitionTypeContext<'_> {
         expected: &CompiledType,
         actual: &CompiledType,
     ) -> TypedCompileError {
+        if path == "definition" {
+            return TypedCompileError::InvalidDefinitionResultType {
+                symbol: self.symbol_name.clone(),
+                source: self.provenance.source.clone(),
+                declaration: self.provenance.declaration,
+                expected: format_compiled_type(self.package, expected),
+                actual: format_compiled_type(self.package, actual),
+            };
+        }
         TypedCompileError::DefinitionTypeMismatch {
+            symbol: self.symbol_name.clone(),
+            source: self.provenance.source.clone(),
+            declaration: self.provenance.declaration,
+            path: path.to_owned(),
+            expected: format_compiled_type(self.package, expected),
+            actual: format_compiled_type(self.package, actual),
+        }
+    }
+
+    fn invalid_substitution(
+        &self,
+        path: &str,
+        expected: &CompiledType,
+        actual: &CompiledType,
+    ) -> TypedCompileError {
+        TypedCompileError::InvalidSubtypeSubstitution {
             symbol: self.symbol_name.clone(),
             source: self.provenance.source.clone(),
             declaration: self.provenance.declaration,
@@ -1870,7 +2323,7 @@ fn collect_type_bindings(
         CompiledType::Variable(index) => {
             if let Some(bound) = bindings.get(index) {
                 if bound != sample {
-                    return Err(context.mismatch(path, bound, sample));
+                    return Err(context.invalid_substitution(path, bound, sample));
                 }
             } else {
                 bindings.insert(*index, sample.clone());
@@ -2533,6 +2986,14 @@ impl fmt::Display for TypedCompileError {
                 f,
                 "{source}: declaration {declaration} `{symbol}` has a definition type mismatch at {path}: expected {expected}, got {actual}",
             ),
+            Self::InvalidDefinitionResultType { symbol, source, declaration, expected, actual } => write!(
+                f,
+                "{source}: declaration {declaration} `{symbol}` has an invalid definition result type: expected {expected}, got {actual}",
+            ),
+            Self::InvalidSubtypeSubstitution { symbol, source, declaration, path, expected, actual } => write!(
+                f,
+                "{source}: declaration {declaration} `{symbol}` has an invalid generic/subtype substitution at {path}: expected a consistent {expected}, got {actual}",
+            ),
             Self::InvalidHigherOrderApplication { symbol, source, declaration, path, actual } => write!(
                 f,
                 "{source}: declaration {declaration} `{symbol}` invokes a non-function value at {path}: got {actual}",
@@ -2570,11 +3031,17 @@ impl fmt::Display for TypedCompileError {
             ),
             Self::InvalidSurfaceBinder { word, message } => write!(f, "surface binder for `{word}`: {message}"),
             Self::InvalidSurfaceCapture { word, message } => write!(f, "surface capture for `{word}`: {message}"),
+            Self::InvalidSurfaceType { word, message } => write!(f, "surface type contract for `{word}`: {message}"),
             Self::DuplicateEffect { target } => write!(f, "duplicate discourse effect declaration for `{target}`"),
             Self::DuplicateDefaultEffect => f.write_str("more than one default discourse effect is declared"),
+            Self::DuplicateSource(source) => write!(f, "duplicate typed semantic source identity `{source}`"),
             Self::InvalidEffectParameter { target, parameter } => write!(
                 f,
                 "discourse effect for `{target}` references unknown parameter `${parameter}`",
+            ),
+            Self::InvalidEffectType { target, source, declaration, instruction, parameter, expected, actual } => write!(
+                f,
+                "{source}: declaration {declaration} discourse effect for `{target}` has an invalid type in `{instruction}` for `${parameter}`: expected {expected}, got {actual}",
             ),
             Self::InvalidEffect { target, message } => write!(f, "discourse effect for `{target}`: {message}"),
         }

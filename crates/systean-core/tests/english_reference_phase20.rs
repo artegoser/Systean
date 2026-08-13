@@ -238,12 +238,15 @@ fn renderer_preserves_semantic_terms_and_emits_valid_semantic_path_alignment() {
 
     assert_eq!(before, after);
     assert!(!rendering.alignments.is_empty());
+    assert_eq!(
+        rendering.offset_encoding,
+        systean_core::english::EnglishOffsetEncoding::Utf16CodeUnits
+    );
+    let utf16_len = rendering.text.encode_utf16().count();
     assert!(rendering.alignments.iter().any(|alignment| alignment.semantic_path == "$"));
     for alignment in &rendering.alignments {
         assert!(alignment.start <= alignment.end);
-        assert!(alignment.end <= rendering.text.len());
-        assert!(rendering.text.is_char_boundary(alignment.start));
-        assert!(rendering.text.is_char_boundary(alignment.end));
+        assert!(alignment.end <= utf16_len);
     }
 }
 

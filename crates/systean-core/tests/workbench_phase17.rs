@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 
+use systean_core::compiler::{discover_documentation_source_paths, discover_typed_source_paths};
 use systean_core::discourse::{DiscourseState, IntroductionOrigin, TextRealization};
 use systean_core::language::LanguagePackage;
 use systean_core::workbench::{self, DiagnosticLayer};
@@ -171,10 +172,26 @@ fn embedded_versioned_package_has_the_same_fingerprint_as_native_package() {
     let dictionary = read("dictionary.toml");
     let literals = read("literals.toml");
     let units = read("units.toml");
-    let core = read("typed/core.semsys");
-    let lexicon = read("typed/lexicon.semsys");
-    let effects = read("typed/effects.semsys");
-    let typed_units = read("typed/units.semsys");
+    let typed_sources = discover_typed_source_paths(&root)
+        .unwrap()
+        .into_iter()
+        .map(|path| {
+            let relative = path.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
+            let source = std::fs::read_to_string(path).unwrap();
+            (relative, source)
+        })
+        .collect::<Vec<_>>();
+    let documentation_sources = discover_documentation_source_paths(&root)
+        .unwrap()
+        .into_iter()
+        .map(|path| {
+            let relative = path.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/");
+            let source = std::fs::read_to_string(path).unwrap();
+            (relative, source)
+        })
+        .collect::<Vec<_>>();
+    let typed_borrowed = typed_sources.iter().map(|(name, source)| (name.as_str(), source.as_str())).collect::<Vec<_>>();
+    let documentation_borrowed = documentation_sources.iter().map(|(name, source)| (name.as_str(), source.as_str())).collect::<Vec<_>>();
     let compatibility = read("corpus/compatibility.tsv");
     let adversarial = read("corpus/adversarial.tsv");
 
@@ -187,12 +204,8 @@ fn embedded_versioned_package_has_the_same_fingerprint_as_native_package() {
         &dictionary,
         &literals,
         &units,
-        &[
-            ("typed/core.semsys", &core),
-            ("typed/lexicon.semsys", &lexicon),
-            ("typed/effects.semsys", &effects),
-            ("typed/units.semsys", &typed_units),
-        ],
+        &typed_borrowed,
+        &documentation_borrowed,
         &compatibility,
         &adversarial,
     )
@@ -202,6 +215,9 @@ fn embedded_versioned_package_has_the_same_fingerprint_as_native_package() {
     assert_eq!(embedded.provenance(), native.provenance());
     assert_eq!(embedded.validation_report(), native.validation_report());
     assert_eq!(embedded.package_fingerprint(), native.package_fingerprint());
+    assert_eq!(embedded.documentation_fingerprint(), native.documentation_fingerprint());
+    assert_eq!(embedded.validation_report().documentation_entries, embedded.documentation().len());
+    assert_eq!(embedded.validation_report().documentation_entries, 175);
 }
 
 #[test]
