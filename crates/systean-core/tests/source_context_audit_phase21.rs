@@ -35,7 +35,8 @@ fn audit_document_explicitly_separates_whole_package_and_fragment_compilers() {
     let audit = fs::read_to_string(repository().join("docs/PHASE_21_CONTEXT_AUDIT.md")).unwrap();
     assert!(audit.contains("## Whole-package paths"));
     assert!(audit.contains("## Explicit fragment paths"));
-    assert!(audit.contains("synthetic revision-0 packages"));
+    assert!(audit.contains("synthetic revision-0"));
+    assert!(audit.contains("do not establish released-package compatibility"));
     assert!(audit.contains("A fragment failure caused by an omitted dependency is a fixture error"));
 }
 
