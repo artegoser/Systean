@@ -1,6 +1,6 @@
 use systean_core::english::EnglishOffsetEncoding;
 use systean_core::semantics::{Literal, Term};
-use systean_core::LanguagePackage;
+use systean_core::language::LanguagePackage;
 
 fn language() -> LanguagePackage {
     LanguagePackage::load(concat!(env!("CARGO_MANIFEST_DIR"), "/../../language")).unwrap()
