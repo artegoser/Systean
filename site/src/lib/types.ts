@@ -20,6 +20,7 @@ export interface DictionaryEntry {
 export interface Analysis {
 	written: string;
 	pronunciation: string;
+	reading: string | null;
 	english: string;
 	meaning: unknown;
 }

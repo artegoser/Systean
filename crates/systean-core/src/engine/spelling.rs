@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::ops::Range;
 
 use chumsky::error::LabelError;
@@ -6,7 +6,7 @@ use chumsky::prelude::*;
 
 use serde::{Deserialize, Serialize};
 
-use super::phrase::{Phrase, phrase};
+use super::phrase::{Owner, Phrase, phrase};
 use super::{Error, Form, Language, Marker, Meaning, Syntax};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -387,15 +387,19 @@ fn decode_quoted_speech(syntax: &Syntax, text: &str) -> Result<String, Error> {
     Ok(decoded)
 }
 
-fn encode_quoted_speech(language: &Language, text: &str) -> String {
+fn can_pronounce_quote(language: &Language, text: &str) -> bool {
     let syntax = &language.syntax;
-    let direct = text.split(' ').all(|word| {
+    text.split(' ').all(|word| {
         word != syntax.character_spelling
             && !syntax.quotation.iter().any(|marker| marker == word)
             && word.bytes().all(|symbol| symbol.is_ascii_lowercase())
             && language.alphabet.valid_word(word)
-    });
-    let payload = if direct {
+    })
+}
+
+fn encode_quoted_speech(language: &Language, text: &str) -> String {
+    let syntax = &language.syntax;
+    let payload = if can_pronounce_quote(language, text) {
         text.into()
     } else {
         let mut words = vec![syntax.character_spelling.as_str()];
@@ -416,14 +420,50 @@ pub(super) fn quote(text: &str) -> String {
     format!("“{}”", text.replace('\\', "\\\\").replace('”', "\\”"))
 }
 
-pub(super) fn write(language: &Language, meaning: &Meaning, spoken: bool) -> String {
-    if spoken {
+pub(super) fn speech(language: &Language, meaning: &Meaning) -> (String, Option<String>) {
+    let spoken = render(language, meaning, true);
+    let transcribe = |text: &str| {
         language
             .alphabet
-            .transcribe_phrase(&render(language, meaning, true).text, false)
+            .transcribe_phrase(text, false)
             .expect("surface uses the validated speech alphabet")
-    } else {
-        written(language, meaning).text
+    };
+    let pronunciation = transcribe(&spoken.text);
+    let mut quotes = HashMap::new();
+    collect_spelled_quotes(language, meaning, &mut quotes);
+    if quotes.is_empty() {
+        return (pronunciation, None);
+    }
+    let [open, close] = &language.syntax.quotation;
+    let mut reading = Vec::new();
+    let mut start = 0;
+    for (range, owner) in &spoken.marks {
+        if let Some(text) = quotes.get(owner) {
+            let end = range.start + open.len();
+            reading.push(format!("/{}/", transcribe(&spoken.text[start..end])));
+            reading.push(quote(text));
+            start = range.end - close.len();
+        }
+    }
+    reading.push(format!("/{}/", transcribe(&spoken.text[start..])));
+    (pronunciation, Some(reading.join(" ")))
+}
+
+fn collect_spelled_quotes<'a>(
+    language: &Language,
+    node: &'a Meaning,
+    quotes: &mut HashMap<Owner, &'a str>,
+) {
+    match node {
+        Meaning::Text { text } if !can_pronounce_quote(language, text) => {
+            quotes.insert(node.into(), text);
+        }
+        Meaning::Word { arguments, .. } => {
+            for argument in arguments {
+                collect_spelled_quotes(language, argument, quotes);
+            }
+        }
+        _ => {}
     }
 }
 

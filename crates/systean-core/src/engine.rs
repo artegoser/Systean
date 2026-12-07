@@ -281,6 +281,8 @@ impl Meaning {
 pub struct Analysis {
     pub written: String,
     pub pronunciation: String,
+    /// A reading guide when exact phoneme spelling encodes a quotation character by character.
+    pub reading: Option<String>,
     pub english: String,
     pub meaning: Meaning,
 }
@@ -527,7 +529,7 @@ impl Language {
     fn project(&self, source: &str, spoken: bool, inspect: bool) -> Result<Inspection, Error> {
         let mut meaning = parser::parse(self, &spelling::tokenize(self, source, spoken)?, spoken)?;
         let written = spelling::written(self, &meaning);
-        let pronunciation = spelling::write(self, &meaning, true);
+        let (pronunciation, reading) = spelling::speech(self, &meaning);
         for (surface, spoken) in [(&written.text, false), (&pronunciation, true)] {
             let recovered =
                 parser::parse(self, &spelling::tokenize(self, surface, spoken)?, spoken)?;
@@ -549,6 +551,7 @@ impl Language {
             analysis: Analysis {
                 written: written.text,
                 pronunciation,
+                reading,
                 english: english.text,
                 meaning,
             },

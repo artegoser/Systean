@@ -101,7 +101,13 @@
 		</div>
 		<div class="analysis-line pronunciation-line">
 			<h2 class="field-label">Pronunciation</h2>
-			<p class="phonemes">/{result.analysis.pronunciation}/</p>
+			<p class="phonemes">{result.analysis.reading ?? `/${result.analysis.pronunciation}/`}</p>
+			{#if result.analysis.reading}
+				<details>
+					<summary>Exact phoneme spelling</summary>
+					<p class="phonemes">/{result.analysis.pronunciation}/</p>
+				</details>
+			{/if}
 		</div>
 		<details>
 			<summary>Formal meaning</summary>

@@ -322,6 +322,22 @@ fn inspection_tracks_reordering_repetition_and_split_translations() {
 }
 
 #[test]
+fn the_pronunciation_guide_keeps_quoted_text_readable() {
+    let language = Language::standard().unwrap();
+    let first = "Mi manda “Я у входа 3.” tu va tu manda “OK!” mi.";
+    let analysis = language.analyze(first).unwrap();
+    assert_eq!(
+        analysis.reading.as_deref(),
+        Some("/mi ˈmanda sit/ “Я у входа 3.” /tis tu va tu ˈmanda sit/ “OK!” /tis mi/")
+    );
+    assert_eq!(
+        language.analyze_spoken(&analysis.pronunciation).unwrap(),
+        analysis
+    );
+    assert!(language.analyze("Mi gov “sal”.").unwrap().reading.is_none());
+}
+
+#[test]
 fn inspection_preserves_ranges_and_letter_details_across_corpus() {
     let language = Language::standard().unwrap();
     for row in rows(ROOTS).chain(rows(DIALOGUES)) {
