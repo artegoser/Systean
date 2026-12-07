@@ -1598,3 +1598,168 @@ definition = "Greet the addressee."
 result = "Utterance"
 form = "value"
 english = "hello"
+
+[words.avto]
+gloss = "car"
+definition = "A road vehicle built to carry a small number of passengers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a car"
+plural = "cars"
+
+[words.stasion]
+gloss = "station"
+definition = "A place where passengers can board or leave a train."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a station"
+plural = "stations"
+
+[words.tren]
+gloss = "train"
+definition = "A rail vehicle or connected line of rail vehicles operated as one."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a train"
+plural = "trains"
+
+[words.bilet]
+gloss = "ticket"
+definition = "A document or digital record that grants admission or travel."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ticket"
+plural = "tickets"
+
+[words.butika]
+gloss = "shop"
+definition = "A place that sells goods directly to customers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shop"
+plural = "shops"
+
+[words.apteka]
+gloss = "pharmacy"
+definition = "A place where medicines are prepared or dispensed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pharmacy"
+plural = "pharmacies"
+
+[words.voda]
+gloss = "water"
+definition = "The familiar liquid made of H₂O, considered as a substance."
+result = "Entity"
+form = "value"
+english = "water"
+
+[words.hleb]
+gloss = "bread"
+definition = "Food made by baking a dough based on flour."
+result = "Entity"
+form = "value"
+english = "bread"
+
+[words.kupi]
+gloss = "buy"
+definition = "Acquire the stated item or goods in exchange for payment."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "buy"
+english = "{0} {verb} {1}"
+
+[words.pagi]
+gloss = "pay for"
+definition = "Give the payment due for the stated item or service."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pay"
+english = "{0} {verb} for {1}"
+
+[words.reserva]
+gloss = "reserve seats"
+definition = "Make a reservation for the stated number of people on the specified service."
+result = "Proposition"
+takes = ["Entity", "Count", "Entity"]
+verb = "reserve"
+english = "{0} {verb} seats for {1} on {2}"
+
+[words.nuz]
+gloss = "need"
+definition = "Require the stated resource for one’s current purpose."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "need"
+english = "{0} {verb} {1}"
+
+[words.bibe]
+gloss = "drink"
+definition = "Take some of the stated liquid into the body by swallowing."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "drink"
+english = "{0} {verb} {1}"
+
+[words.edi]
+gloss = "eat"
+definition = "Take some of the stated food into the body by swallowing."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "eat"
+english = "{0} {verb} {1}"
+
+[words.manda]
+gloss = "send a message"
+definition = "Send the stated text as a message to the named recipient."
+result = "Proposition"
+takes = ["Entity", "Text", "Entity"]
+verb = "send"
+english = "{0} {verb} {1} to {2}"
+
+[words.rabot]
+gloss = "work"
+definition = "Carry out one’s job or professional duties."
+result = "Proposition"
+takes = ["Entity"]
+verb = "work"
+english = "{0} {verb}"
+
+[words.jdi]
+gloss = "wait for"
+definition = "Delay proceeding until the stated person or thing arrives."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "wait"
+english = "{0} {verb} for {1}"
+
+[words.parti]
+gloss = "leave"
+definition = "Depart from the stated location."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "leave"
+english = "{0} {verb} {1}"
+
+[words.ajuta]
+gloss = "help"
+definition = "Give someone practical assistance with something they are doing."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "help"
+english = "{0} {verb} {1}"
+
+[words.litro]
+gloss = "liter"
+definition = "A unit of volume equal to one cubic decimeter."
+result = "Measure"
+takes = ["Number"]
+symbol = "l"
+plural = "liters"
+english = "{0} {unit}"

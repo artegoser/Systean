@@ -319,3 +319,87 @@ fn a_statement_index_starts_at_one_but_a_count_can_be_zero() {
     assert_forms(&language, "ret 1");
     assert_forms(&language, "rov 0 per viv");
 }
+
+#[test]
+fn travel_plans_have_one_tree_across_names_counts_dates_and_grouping() {
+    let language = Language::standard().unwrap();
+    let people = [
+        "Vera-Petrova",
+        "Lev-Sokolov",
+        "Niko-Rossi",
+        "Alina-Morozova",
+    ];
+    let services = ["Aero-Ekspres", "Tren-Sed", "Nord-Metro"];
+    let dates = [
+        "2028-02-29",
+        "2027-05-06T08:30:00Z",
+        "2027-12-01T00:00:00Z/2027-12-07T00:00:00Z",
+    ];
+    let quantities = [
+        (1, "uno"),
+        (2, "dva"),
+        (12, "dek uno dva"),
+        (204, "hek dva kvar"),
+    ];
+    for (index, person) in people.iter().enumerate() {
+        let recipient = people[(index + 1) % people.len()];
+        for service in services {
+            for date in dates {
+                for (count, count_words) in quantities {
+                    let booking = format!("na {person} reserva {count} na {service}");
+                    let notification =
+                        format!("na {person} manda “Platform 3: выход” na {recipient}");
+                    let appointment = format!("ki {booking} ku aro {date}");
+                    let combined = format!("ki {appointment} ku va ki {notification} ku");
+                    let meaning = assert_forms(&language, &combined);
+                    let reservation = call(
+                        "reserva",
+                        [
+                            Meaning::Name {
+                                name: person.to_ascii_lowercase(),
+                            },
+                            Meaning::Number {
+                                exact: count.to_string(),
+                            },
+                            Meaning::Name {
+                                name: service.to_ascii_lowercase(),
+                            },
+                        ],
+                    );
+                    let time = Meaning::Temporal {
+                        value: date.into(),
+                        interval: date.contains('/'),
+                    };
+                    let anchor = call("aro", [reservation, time]);
+                    let message = call(
+                        "manda",
+                        [
+                            Meaning::Name {
+                                name: person.to_ascii_lowercase(),
+                            },
+                            Meaning::Text {
+                                text: "Platform 3: выход".into(),
+                            },
+                            Meaning::Name {
+                                name: recipient.to_ascii_lowercase(),
+                            },
+                        ],
+                    );
+                    assert_eq!(meaning, call("va", [anchor, message]), "{combined}");
+                    let with_words = combined.replacen(
+                        &format!("reserva {count}"),
+                        &format!("reserva {count_words}"),
+                        1,
+                    );
+                    assert_eq!(
+                        assert_forms(&language, &with_words),
+                        meaning,
+                        "{with_words}"
+                    );
+                    let different = format!("ki {booking} va {notification} ku aro {date}");
+                    assert_ne!(assert_forms(&language, &different), meaning, "{different}");
+                }
+            }
+        }
+    }
+}

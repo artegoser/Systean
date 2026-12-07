@@ -26,3 +26,13 @@ fractional count	mini 2.5 per viv
 intensity above one	mi amori tu 2
 untyped topic	vak top mi viv
 negative statement index	-1 kor mi viv
+negative reservation count	na Vera-Petrova reserva -2 na Aero-Ekspres
+fractional reservation count	na Niko-Rossi reserva 2.5 na Aero-Ekspres
+length in a seat count	mi reserva ki 2 metr ku na Aero-Ekspres
+name in a quantity slot	na Vera-Petrova reserva na Lev-Sokolov na Aero-Ekspres
+entity in a message text slot	mi manda na Nord na Vera-Petrova
+text in a recipient slot	mi manda “Ready” “Vera”
+quoted name in a destination slot	tu parti “Severnaya-Stasion”
+missing destination	mi reserva dek uno dva
+two queried roles	ke kesi manda “Ready” kesi aro 2028-02-29
+invalid leap-day appointment	na Vera-Petrova mit na Lev-Sokolov aro 2027-02-29

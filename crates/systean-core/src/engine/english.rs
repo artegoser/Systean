@@ -213,17 +213,7 @@ impl Translator<'_> {
         let Some(kind) = meaning.question_values().next() else {
             return self.render(meaning, Mode::Question);
         };
-        let direct = if let Meaning::Word { root, arguments } = meaning {
-            let word = self.language.word(root);
-            let slot = arguments
-                .iter()
-                .position(|argument| matches!(argument, Meaning::QuestionValue { .. }));
-            word.verb.is_some() && slot.is_some()
-                || word.marker == Some(Marker::TimeAnchor) && slot == Some(1)
-        } else {
-            false
-        };
-        if direct {
+        if self.has_direct_question_slot(meaning) {
             return self.render(meaning, Mode::Question);
         }
         let label = match kind {
@@ -247,9 +237,27 @@ impl Translator<'_> {
         )
     }
 
+    fn has_direct_question_slot(&self, meaning: &Meaning) -> bool {
+        let Meaning::Word { root, arguments } = meaning else {
+            return false;
+        };
+        let word = self.language.word(root);
+        if word.marker == Some(Marker::TimeAnchor) {
+            matches!(&arguments[1], Meaning::QuestionValue { .. })
+                || self.has_direct_question_slot(&arguments[0])
+        } else {
+            word.verb.is_some()
+                && arguments
+                    .iter()
+                    .any(|arg| matches!(arg, Meaning::QuestionValue { .. }))
+        }
+    }
+
     fn object(&self, argument: &Meaning) -> Phrase {
         if self.language.has_marker(argument, Marker::Speaker) {
             Phrase::from("me").tag(argument)
+        } else if matches!(argument, Meaning::BoundEntity) && self.bound == "they" {
+            Phrase::from("them").tag(argument)
         } else {
             self.render(argument, Mode::Statement)
         }
@@ -406,15 +414,8 @@ impl Translator<'_> {
             ),
             Mode::Statement => phrase!(subject, " ", preverb, verb, transformed, degree_tail),
             Mode::Question if stem == "be" => {
-                phrase!(
-                    verb,
-                    " ",
-                    subject,
-                    " ",
-                    preverb,
-                    transformed.trim(),
-                    degree_tail
-                )
+                let predicate = phrase!(" ", preverb, transformed.trim()).trim_end();
+                phrase!(verb, " ", subject, predicate, degree_tail)
             }
             Mode::Question => phrase!(
                 self.operator_text(auxiliary),
@@ -503,11 +504,14 @@ impl Translator<'_> {
             {
                 phrase!(quantifier, " ", noun, predicate.suffix(bound.len()))
             } else {
+                let agrees = if plural { "satisfy" } else { "satisfies" };
                 phrase!(
                     quantifier,
                     " ",
                     noun,
-                    " satisfies this condition: ",
+                    " ",
+                    agrees,
+                    " this condition: ",
                     predicate
                 )
             }
@@ -552,8 +556,18 @@ fn question_word(kind: Kind) -> &'static str {
 }
 
 fn has_addressee_subject(language: &Language, expression: &Meaning) -> bool {
-    matches!(expression, Meaning::Word { root, arguments } if language.word(root).verb.is_some()
-        && arguments.first().is_some_and(|argument| language.has_marker(argument, Marker::Addressee)))
+    let Meaning::Word { root, arguments } = expression else {
+        return false;
+    };
+    let word = language.word(root);
+    if word.marker == Some(Marker::TimeAnchor) {
+        has_addressee_subject(language, &arguments[0])
+    } else {
+        word.verb.is_some()
+            && arguments
+                .first()
+                .is_some_and(|arg| language.has_marker(arg, Marker::Addressee))
+    }
 }
 
 fn expand(template: &str, mut argument: impl FnMut(usize) -> Phrase, strength: Phrase) -> Phrase {
