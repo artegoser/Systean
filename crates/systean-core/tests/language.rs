@@ -324,11 +324,11 @@ fn inspection_tracks_reordering_repetition_and_split_translations() {
 #[test]
 fn the_pronunciation_guide_keeps_quoted_text_readable() {
     let language = Language::standard().unwrap();
-    let first = "Mi manda “Я у входа 3.” tu va tu manda “OK!” mi.";
+    let first = "Mi vestel “Я у входа 3.” tu va tu vestel “OK!” mi.";
     let analysis = language.analyze(first).unwrap();
     assert_eq!(
         analysis.reading.as_deref(),
-        Some("/mi ˈmanda sit/ “Я у входа 3.” /tis tu va tu ˈmanda sit/ “OK!” /tis mi/")
+        Some("/mi ˈvestel sit/ “Я у входа 3.” /tis tu va tu ˈvestel sit/ “OK!” /tis mi/")
     );
     assert_eq!(
         language.analyze_spoken(&analysis.pronunciation).unwrap(),

@@ -348,7 +348,7 @@ fn travel_plans_have_one_tree_across_names_counts_dates_and_grouping() {
                 for (count, count_words) in quantities {
                     let booking = format!("na {person} reserva {count} na {service}");
                     let notification =
-                        format!("na {person} manda “Platform 3: выход” na {recipient}");
+                        format!("na {person} vestel “Platform 3: выход” na {recipient}");
                     let appointment = format!("ki {booking} ku aro {date}");
                     let combined = format!("ki {appointment} ku va ki {notification} ku");
                     let meaning = assert_forms(&language, &combined);
@@ -372,7 +372,7 @@ fn travel_plans_have_one_tree_across_names_counts_dates_and_grouping() {
                     };
                     let anchor = call("aro", [reservation, time]);
                     let message = call(
-                        "manda",
+                        "vestel",
                         [
                             Meaning::Name {
                                 name: person.to_ascii_lowercase(),

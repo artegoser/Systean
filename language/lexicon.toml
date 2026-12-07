@@ -1715,7 +1715,7 @@ takes = ["Entity", "Entity"]
 verb = "eat"
 english = "{0} {verb} {1}"
 
-[words.manda]
+[words.vestel]
 gloss = "send a message"
 definition = "Transmit the stated text to its recipient."
 result = "Proposition"

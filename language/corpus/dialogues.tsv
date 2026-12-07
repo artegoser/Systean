@@ -52,8 +52,8 @@ inventory	Rov 12 ki ref bilet va ref in na Kasa ku.	Exactly 12 tickets are insid
 inventory	Mini 2 ki ref bilet va na Vera-Petrova hab ref ku.	At least 2 tickets satisfy this condition: Vera Petrova has them.
 quantities	Na Vera-Petrova reserva dek uno dva na Aero-Ekspres.	Vera Petrova reserves seats for 12 on Aero Ekspres.
 measurements	2.75 l	2.75 liters
-messages	Na Vera-Petrova manda “Я у входа 3.” na Lev-Sokolov aro 2028-02-29T08:30:00Z.	Vera Petrova sends “Я у входа 3.” to Lev Sokolov at 08:30 UTC on February 29, 2028.
-messages	Ke tu manda kesi na Lev-Sokolov?	What do you send to Lev Sokolov?
+messages	Na Vera-Petrova vestel “Я у входа 3.” na Lev-Sokolov aro 2028-02-29T08:30:00Z.	Vera Petrova sends “Я у входа 3.” to Lev Sokolov at 08:30 UTC on February 29, 2028.
+messages	Ke tu vestel kesi na Lev-Sokolov?	What do you send to Lev Sokolov?
 work	Ke tu rabot aro kesi?	When do you work?
 work	Mi rabot aro 2028-02-29 va tu ajuta mi.	(I work on February 29, 2028) and you help me.
 work	Me tu ajuta na Vera-Petrova.	Please help Vera Petrova.
