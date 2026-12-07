@@ -1,7 +1,7 @@
 # Condition<TAB>Input
-missing intensity	mi amori tu
-missing intensity	mi romat tu
-missing intensity	tu felis
+missing target	mi amori
+wrong degree type	mi romat tu sol
+second degree	tu felis leto forte
 missing participant	mi vid
 unbound reference	mi vid ref
 wrong role	mi gov tu

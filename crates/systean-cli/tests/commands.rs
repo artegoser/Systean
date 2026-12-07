@@ -49,7 +49,7 @@ fn ariadne_marks_the_input_and_explains_the_error() {
             "input:1:17",
             "Unexpected word",
         ),
-        ("analyze", "Mi amori tu", "input:1:12", "Missing Intensity"),
+        ("analyze", "Mi amori", "input:1:9", "Missing Entity"),
         (
             "analyze",
             "mi amori tu 1.5",

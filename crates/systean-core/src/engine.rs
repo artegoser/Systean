@@ -191,6 +191,7 @@ impl Syntax {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Lexicon {
+    default_intensity: Option<String>,
     syntax: Syntax,
     words: BTreeMap<String, Word>,
 }
@@ -287,6 +288,7 @@ pub struct Analysis {
 pub struct Language {
     alphabet: Alphabet,
     words: BTreeMap<String, Word>,
+    default_intensity: Option<Meaning>,
     aliases: BTreeMap<String, String>,
     syntax: Syntax,
     markers: BTreeMap<Marker, String>,
@@ -309,7 +311,11 @@ impl Language {
 
     pub fn from_sources(alphabet: &str, lexicon: &str) -> Result<Self, Error> {
         let alphabet = Alphabet::read(alphabet)?;
-        let Lexicon { syntax, words } = toml::from_str(lexicon)
+        let Lexicon {
+            default_intensity,
+            syntax,
+            words,
+        } = toml::from_str(lexicon)
             .map_err(|error| Error::new(format!("Invalid lexicon: {error}")))?;
         let mut reserved = BTreeSet::new();
         for token in syntax.reserved() {
@@ -476,9 +482,22 @@ impl Language {
                 return Err(Error::new(format!("Missing or invalid {marker:?} marker.")));
             }
         }
+        let default_intensity = default_intensity
+            .map(|root| {
+                if words
+                    .get(&root)
+                    .is_some_and(|word| word.result == Intensity)
+                {
+                    Ok(Meaning::word(root, vec![]))
+                } else {
+                    Err(Error::new(format!("Invalid default intensity `{root}`.")))
+                }
+            })
+            .transpose()?;
         Ok(Self {
             alphabet,
             words,
+            default_intensity,
             aliases,
             syntax,
             markers,
@@ -506,7 +525,7 @@ impl Language {
     }
 
     fn project(&self, source: &str, spoken: bool, inspect: bool) -> Result<Inspection, Error> {
-        let meaning = parser::parse(self, &spelling::tokenize(self, source, spoken)?, spoken)?;
+        let mut meaning = parser::parse(self, &spelling::tokenize(self, source, spoken)?, spoken)?;
         let written = spelling::written(self, &meaning);
         let pronunciation = spelling::write(self, &meaning, true);
         for (surface, spoken) in [(&written.text, false), (&pronunciation, true)] {
@@ -524,6 +543,8 @@ impl Language {
         } else {
             Vec::new()
         };
+        // Fill implicit slots after rendering so only spoken or written words are inspected.
+        self.fill_default_intensities(&mut meaning);
         Ok(Inspection {
             analysis: Analysis {
                 written: written.text,
@@ -533,6 +554,26 @@ impl Language {
             },
             words,
         })
+    }
+
+    fn omitted_intensity(&self, word: &Word, supplied: usize) -> Option<&Meaning> {
+        self.default_intensity.as_ref().filter(|_| {
+            word.form == Form::Frame
+                && supplied > 0
+                && word.takes.len() == supplied + 1
+                && word.takes.last() == Some(&Kind::Intensity)
+        })
+    }
+
+    fn fill_default_intensities(&self, meaning: &mut Meaning) {
+        if let Meaning::Word { root, arguments } = meaning {
+            for argument in arguments.iter_mut() {
+                self.fill_default_intensities(argument);
+            }
+            if let Some(value) = self.omitted_intensity(self.word(root), arguments.len()) {
+                arguments.push(value.clone());
+            }
+        }
     }
 
     fn lookup<'a>(&'a self, spelling: &str) -> Option<(&'a str, &'a Word)> {

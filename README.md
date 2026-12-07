@@ -23,6 +23,7 @@ cargo run --bin systean -- --help
 | `Mi ne vedi tu.` | I do not see you. |
 | `Ke tu vedi kesi?` | Who or what do you see? |
 | `Mi gov “hello”.` | I say “hello”. |
+| `Mi ne amori tu.` | I do not feel a moderate lasting attachment to you. |
 | `Mi amori tu forte.` | I feel a strong lasting attachment to you. |
 | `Mi romat tu forte.` | I feel a strong romantic attraction to you. |
 
@@ -33,7 +34,7 @@ cargo run --bin systean -- --help
 - `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
 - `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. `ref` denotes the entity bound by the innermost quantifier. A proper name or another explicit expression is required outside that scope. A name is a designation in the conversation. Distinct people who share a name need distinct designations, such as `na Mari-Ivanov` and `na Mari-Petrov`.
 - `aro` anchors a clause to a stated date, UTC instant, or interval. An unanchored clause conveys the predicate and its arguments without asserting a specific calendar date or clock time.
-- Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. Each requires a degree. `leto`, `forte`, and `vasto` give ordered qualitative degrees. An exact number from zero to one gives a numeric degree on the language's bounded scale. The grammar makes no conversion between these two ways of specifying degree.
+- Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
 
 ## Writing and speech
 
@@ -45,7 +46,7 @@ Pronunciation is defined over sequences of phonemes with audible word boundaries
 
 [`language/lexicon.toml`](language/lexicon.toml) is the source for grammar marker spellings, word definitions, argument types, alternative forms, and English. The letter-to-sound mapping lives in [`language/alphabet.toml`](language/alphabet.toml).
 
-A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate and a degree after it. These are type names. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
+A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
 ```toml
 [words.mit]

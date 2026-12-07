@@ -236,6 +236,14 @@ impl Parser<'_> {
     fn frame(&mut self, root: &str, rule: &Word, first: Meaning) -> Result<Meaning, Error> {
         let mut arguments = vec![first];
         for &kind in &rule.takes[1..] {
+            if self
+                .language
+                .omitted_intensity(rule, arguments.len())
+                .is_some()
+                && self.at_frame_boundary(rule.result)
+            {
+                break;
+            }
             arguments.push(
                 self.expression(
                     kind,
@@ -246,6 +254,20 @@ impl Parser<'_> {
             );
         }
         Ok(Meaning::word(root, arguments))
+    }
+
+    fn at_frame_boundary(&self, result: Kind) -> bool {
+        match self.tokens.get(self.pos).map(|entry| &entry.token) {
+            None | Some(Token::End(_)) => true,
+            Some(Token::Word(word)) => {
+                word == &self.language.syntax.group[1]
+                    || self.language.lookup(word).is_some_and(|(_, next)| {
+                        matches!(next.form, Form::Infix | Form::UtteranceInfix)
+                            && next.takes[0].accepts(result)
+                    })
+            }
+            _ => false,
+        }
     }
 
     fn atom(&mut self, expected: Kind, outer: bool) -> Result<(Meaning, Kind), Error> {

@@ -116,6 +116,62 @@ fn changing_scope_strength_or_kind_changes_the_formal_meaning() {
 }
 
 #[test]
+fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
+    let language = Language::standard().unwrap();
+    let mut covered = BTreeSet::new();
+    for row in rows(ROOTS) {
+        let (root, source) = row.split_once('\t').unwrap();
+        if language.words()[root].takes.last() == Some(&systean_core::Kind::Intensity) {
+            let bare = source.strip_suffix(" forte").unwrap();
+            let explicit = round_trip(&language, &format!("{bare} moder"));
+            assert_eq!(round_trip(&language, bare), explicit, "{root}");
+            assert_ne!(round_trip(&language, source), explicit, "{root}");
+            covered.insert(root);
+        }
+    }
+    for (root, word) in language.words() {
+        if word.takes.last() == Some(&systean_core::Kind::Intensity) {
+            assert!(
+                covered.contains(root.as_str()),
+                "missing degree fixture for {root}"
+            );
+        }
+    }
+    for (bare, explicit) in [
+        ("Mi ne amori tu.", "Mi ne amori tu moder."),
+        ("Ke tu felis?", "Ke tu felis moder?"),
+        ("mi amori tu va tu viv", "mi amori tu moder va tu viv"),
+        ("mi amori tu aro nau", "mi amori tu moder aro nau"),
+        (
+            "ne ki mi amori tu zo tu felis ku",
+            "ne ki mi amori tu moder zo tu felis moder ku",
+        ),
+        (
+            "mi satis ki tu felis ku forte",
+            "mi satis ki tu felis moder ku forte",
+        ),
+        (
+            "mi satis tu felis forte",
+            "mi satis ki tu felis forte ku moder",
+        ),
+    ] {
+        assert_eq!(
+            round_trip(&language, bare),
+            round_trip(&language, explicit),
+            "{bare}"
+        );
+        assert_eq!(
+            language.analyze(bare).unwrap().english,
+            language.analyze(explicit).unwrap().english
+        );
+    }
+    assert_ne!(
+        round_trip(&language, "mi amori tu"),
+        round_trip(&language, "mi amori tu 0.5")
+    );
+}
+
+#[test]
 fn combinations_keep_their_grouping_across_forms() {
     let language = Language::standard().unwrap();
     let clauses = ["mi viv", "tu mov", "mi vid tu", "na meri aud tu"];
@@ -157,6 +213,10 @@ fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
         LEXICON.replace("question_value = \"kesi\"", "question_value = \"ku\""),
         LEXICON.replace("pronounced_as = \"audi\"", "pronounced_as = \"vedi\""),
         LEXICON.replace("[words.afek]", "[words.afek]\nmarker = \"name\""),
+        LEXICON.replace(
+            "default_intensity = \"moder\"",
+            "default_intensity = \"sol\"",
+        ),
     ];
     for source in edits {
         assert!(Language::from_sources(ALPHABET, &source).is_err());
@@ -212,6 +272,15 @@ fn inspection_tracks_reordering_repetition_and_split_translations() {
                 ("amori", vec!["feel", "lasting attachment to"]),
                 ("tu", vec!["you"]),
                 ("forte", vec!["a strong"]),
+            ],
+        ),
+        (
+            "Mi ne amori tu.",
+            vec![
+                ("Mi", vec!["I"]),
+                ("ne", vec!["do", "not"]),
+                ("amori", vec!["feel a moderate lasting attachment to"]),
+                ("tu", vec!["you"]),
             ],
         ),
         (

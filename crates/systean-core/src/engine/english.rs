@@ -172,7 +172,13 @@ impl Translator<'_> {
                     }
                     _ => {
                         let operand = |index: usize| {
-                            let arg = &arguments[index];
+                            let Some(arg) = arguments.get(index) else {
+                                let degree = self
+                                    .language
+                                    .omitted_intensity(word, arguments.len())
+                                    .expect("only a final intensity may be omitted");
+                                return self.object(degree).text.into();
+                            };
                             if word.form == Form::Infix {
                                 self.grouped_clause(arg, Mode::Statement)
                             } else {
@@ -303,8 +309,10 @@ impl Translator<'_> {
         let mut degree_tail = Phrase::default();
         let mut strength = Phrase::from("a");
         let has_strength_phrase = body.contains("{strength}");
+        let omitted_intensity = self.language.omitted_intensity(word, args.len());
         if word.takes.last() == Some(&Kind::Intensity) {
-            match args.last().expect("required intensity") {
+            let stated_intensity = args.get(word.takes.len() - 1);
+            match stated_intensity.or(omitted_intensity).expect("intensity") {
                 value @ Meaning::Number { .. } => {
                     degree_tail = phrase!(" (intensity ", self.render(value, Mode::Statement), ")")
                 }
@@ -313,16 +321,23 @@ impl Translator<'_> {
                     if self.language.word(root).result == Kind::Intensity =>
                 {
                     let level = self.language.word(root);
-                    if has_strength_phrase {
-                        strength = Phrase::from(
+                    let mut degree = if has_strength_phrase {
+                        Phrase::from(
                             level
                                 .strength
                                 .as_deref()
                                 .expect("validated degree has a strength phrase"),
                         )
-                        .tag(value);
                     } else {
-                        preverb = phrase!(self.render(value, Mode::Statement), " ");
+                        Phrase::from(&level.english)
+                    };
+                    if stated_intensity.is_some() {
+                        degree = degree.tag(value);
+                    }
+                    if has_strength_phrase {
+                        strength = degree;
+                    } else {
+                        preverb = phrase!(degree, " ");
                     }
                 }
                 value => {
@@ -337,7 +352,14 @@ impl Translator<'_> {
                 if Some(index) == question_slot {
                     Phrase::default()
                 } else {
-                    self.object(&args[index])
+                    args.get(index).map_or_else(
+                        || {
+                            self.object(omitted_intensity.expect("intensity"))
+                                .text
+                                .into()
+                        },
+                        |argument| self.object(argument),
+                    )
                 }
             },
             strength,
@@ -383,7 +405,17 @@ impl Translator<'_> {
                 degree_tail
             ),
             Mode::Statement => phrase!(subject, " ", preverb, verb, transformed, degree_tail),
-            Mode::Question if stem == "be" => phrase!(verb, " ", subject, transformed, degree_tail),
+            Mode::Question if stem == "be" => {
+                phrase!(
+                    verb,
+                    " ",
+                    subject,
+                    " ",
+                    preverb,
+                    transformed.trim(),
+                    degree_tail
+                )
+            }
             Mode::Question => phrase!(
                 self.operator_text(auxiliary),
                 " ",
