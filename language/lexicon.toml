@@ -666,14 +666,14 @@ english = "if it were the case that {0}, then {1} would follow"
 
 [words.tip]
 gloss = "typical"
-definition = "Typical or normal-case claim for an explicit domain, explicit measure, and explicit numeric standard."
+definition = "States that the usual value of a measure in a given domain meets a numeric standard."
 result = "Proposition"
 takes = ["Entity", "Entity", "Number"]
 english = "for {0}, the typical value of {1} meets the standard {2}"
 
 [words.stat]
 gloss = "statistical"
-definition = "Statistical claim for an explicit domain and measure with an explicit numeric proportion/value."
+definition = "Assigns a numeric value to a measure for a given group or domain."
 result = "Proposition"
 takes = ["Entity", "Entity", "Number"]
 english = "for {0}, the statistic {1} has the value {2}"
@@ -861,7 +861,7 @@ english = "{0} {verb} {strength} affection for {1}"
 
 [words.amori]
 gloss = "Love"
-definition = "Feel a lasting bond of closeness and care toward someone."
+definition = "Feel lasting closeness and care for someone."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
@@ -1717,7 +1717,7 @@ english = "{0} {verb} {1}"
 
 [words.manda]
 gloss = "send a message"
-definition = "Send the stated text as a message to the named recipient."
+definition = "Transmit the stated text to its recipient."
 result = "Proposition"
 takes = ["Entity", "Text", "Entity"]
 verb = "send"
