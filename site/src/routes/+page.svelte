@@ -3,6 +3,8 @@
 	import { loadEngine } from '$lib/engine';
 	import { analyzerLink, quotedMessage } from '$lib/examples';
 
+	const introduction =
+		'Systean is a constructed language designed to be unambiguous at every level.';
 	let english = $state('');
 
 	onMount(async () => {
@@ -17,10 +19,7 @@
 
 <svelte:head>
 	<title>About · Systean</title>
-	<meta
-		name="description"
-		content="Systean is a constructed language with a fixed grammar and vocabulary shaped by English, Russian, and Latin."
-	/>
+	<meta name="description" content={introduction} />
 </svelte:head>
 
 <section class="about" aria-labelledby="about-title">
@@ -30,9 +29,8 @@
 			<h1 id="about-title">Systean</h1>
 		</div>
 		<p>
-			Systean is a constructed language shaped by English, Russian, and Latin. Its grammar assigns
-			each well-formed sentence one structure. Word order tells you who did what, and grammar words
-			mark questions, negation, and scope.
+			{introduction} Letters have fixed sounds, and words have defined meanings. The grammar determines
+			how words fit together, what an operator applies to, and what each reference points to.
 		</p>
 		<a class="primary" href="/learn">Start learning</a>
 	</div>
