@@ -1,3 +1,5 @@
+mod stress;
+
 use std::collections::BTreeSet;
 
 use systean_core::{Language, Meaning};

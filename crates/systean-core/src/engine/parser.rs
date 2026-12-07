@@ -5,7 +5,11 @@ use super::{Error, FRAME_POWER, Form, Kind, Language, Marker, Meaning, Word};
 
 const MAX_NESTING: usize = 96;
 
-pub(super) fn parse(language: &Language, tokens: &[LocatedToken]) -> Result<Meaning, Error> {
+pub(super) fn parse(
+    language: &Language,
+    tokens: &[LocatedToken],
+    spoken: bool,
+) -> Result<Meaning, Error> {
     let mut parser = Parser {
         language,
         tokens,
@@ -13,6 +17,7 @@ pub(super) fn parse(language: &Language, tokens: &[LocatedToken]) -> Result<Mean
         depth: 0,
         binder: false,
         question: false,
+        spoken,
         numbers: Vec::new(),
     };
     if tokens.is_empty() {
@@ -23,7 +28,7 @@ pub(super) fn parse(language: &Language, tokens: &[LocatedToken]) -> Result<Mean
             "A sentence may contain at most 1024 words.".into(),
         ));
     }
-    let (meaning, kind) = parser.expression(Kind::Any, 0, true)?;
+    let (mut meaning, kind) = parser.expression(Kind::Any, 0, true)?;
     if kind == Kind::Any {
         return Err(parser.error("A standalone expression needs a definite type."));
     }
@@ -53,7 +58,7 @@ pub(super) fn parse(language: &Language, tokens: &[LocatedToken]) -> Result<Mean
     }
     check_arguments(
         language,
-        &meaning,
+        &mut meaning,
         Kind::Any,
         &mut parser.numbers.into_iter(),
     )?;
@@ -62,7 +67,7 @@ pub(super) fn parse(language: &Language, tokens: &[LocatedToken]) -> Result<Mean
 
 fn check_arguments(
     language: &Language,
-    meaning: &Meaning,
+    meaning: &mut Meaning,
     expected: Kind,
     numbers: &mut impl Iterator<Item = Range<usize>>,
 ) -> Result<(), Error> {
@@ -74,14 +79,18 @@ fn check_arguments(
                     "`{root}` needs a position that determines its type."
                 )));
             }
-            for (argument, &kind) in arguments.iter().zip(&word.takes) {
+            for (argument, &kind) in arguments.iter_mut().zip(&word.takes) {
                 check_arguments(language, argument, kind, numbers)?;
             }
         }
         Meaning::Number { exact } => {
             let span = numbers.next().expect("a number has a source span");
             let valid = match expected {
-                Kind::Count => !exact.starts_with('-') && !exact.contains('.'),
+                Kind::Count | Kind::StatementIndex => {
+                    !exact.starts_with('-')
+                        && !exact.contains('.')
+                        && (expected == Kind::Count || exact != "0")
+                }
                 Kind::Intensity | Kind::Probability => {
                     exact == "1" || exact == "0" || exact.starts_with("0.")
                 }
@@ -93,6 +102,14 @@ fn check_arguments(
                 ))
                 .at(span));
             }
+        }
+        Meaning::QuestionValue { kind } => {
+            if matches!(expected, Kind::Any | Kind::Proposition) {
+                return Err(Error::new(
+                    "A queried value needs an explicitly typed position.".into(),
+                ));
+            }
+            *kind = expected;
         }
         _ => {}
     }
@@ -106,6 +123,7 @@ struct Parser<'a> {
     depth: usize,
     binder: bool,
     question: bool,
+    spoken: bool,
     numbers: Vec<Range<usize>>,
 }
 
@@ -167,6 +185,12 @@ impl Parser<'_> {
                 && min <= FRAME_POWER
                 && rule.takes[0].accepts(kind)
             {
+                if self.spoken && rule.symbol.as_deref() == self.word() {
+                    return Err(self.error(format!(
+                        "Pronounce the full word for `{}`.",
+                        self.word().expect("measurement symbol")
+                    )));
+                }
                 self.pos += 1;
                 value = self.frame(root, rule, value)?;
                 kind = rule.result;
@@ -229,6 +253,10 @@ impl Parser<'_> {
         let Some(token) = self.tokens.get(self.pos).map(|entry| &entry.token) else {
             return Err(self.error(format!("Missing {expected:?}.")));
         };
+        if let Token::Name(name) = token {
+            self.pos += 1;
+            return Ok((Meaning::Name { name: name.clone() }, Kind::Entity));
+        }
         let Token::Word(text) = token else {
             if let Token::Quote(text) = token {
                 self.pos += 1;
@@ -252,56 +280,11 @@ impl Parser<'_> {
                 .lookup(word)
                 .is_some_and(|(_, word)| word.marker == Some(Marker::Name)) =>
             {
-                let mut name = self
-                    .word()
-                    .ok_or_else(|| self.error("Write a name after `na`."))?
-                    .to_owned();
-                if !name
-                    .split('-')
-                    .all(|part| self.language.alphabet.valid_word(part))
-                {
-                    return Err(
-                        self.error("Use Systean letters in names and hyphens between name parts.")
-                    );
-                }
-                self.pos += 1;
-                while self.word() == Some(&syntax.name_part) {
-                    self.pos += 1;
-                    let part = self
-                        .word()
-                        .filter(|part| self.language.alphabet.valid_word(part))
-                        .ok_or_else(|| {
-                            self.error("The name separator needs a name part after it.")
-                        })?;
-                    name.push('-');
-                    name.push_str(part);
-                    self.pos += 1;
-                }
-                return Ok((Meaning::Name { name }, Kind::Entity));
+                return Err(self
+                    .error("Use a Systean name made of words with vowels after the name marker."));
             }
             word if word == syntax.question_value && self.question => {
-                let predicate = if self
-                    .word()
-                    .and_then(|word| self.language.lookup(word))
-                    .is_some_and(|(_, word)| word.marker == Some(Marker::Negation))
-                {
-                    self.tokens.get(self.pos + 1).and_then(LocatedToken::word)
-                } else {
-                    self.word()
-                };
-                let next_frame = predicate.and_then(|word| self.language.lookup(word));
-                let kind = match next_frame {
-                    Some((_, rule))
-                        if rule.form == Form::Frame && expected.accepts(rule.result) =>
-                    {
-                        rule.takes[0]
-                    }
-                    _ => expected,
-                };
-                if kind != Kind::Any && kind != Kind::Proposition {
-                    return Ok((Meaning::QuestionValue { kind }, kind));
-                }
-                return Err(self.error("A queried value needs an explicitly typed position."));
+                return Ok((Meaning::QuestionValue { kind: Kind::Any }, Kind::Any));
             }
             word if word == syntax.question_value => {
                 return Err(
@@ -389,14 +372,12 @@ impl Parser<'_> {
         if rule.takes.len() == 2 {
             arguments.push(self.expression(Kind::Count, FRAME_POWER + 1, false)?.0);
         }
+        let previous_binder = std::mem::replace(&mut self.binder, true);
         if self.word() == Some(&self.language.syntax.group[0]) {
-            let previous_binder = self.binder;
-            self.binder = true;
             arguments.push(
                 self.expression(Kind::Proposition, FRAME_POWER + 1, false)?
                     .0,
             );
-            self.binder = previous_binder;
         } else {
             let Some((restriction_root, restriction)) =
                 self.word().and_then(|word| self.language.lookup(word))
@@ -426,6 +407,7 @@ impl Parser<'_> {
                 ],
             ));
         }
+        self.binder = previous_binder;
         Ok(arguments)
     }
 
@@ -629,14 +611,21 @@ fn normalize_number(text: &str) -> Option<String> {
 
 fn temporal(text: &str) -> Option<String> {
     if let Some((start, end)) = text.split_once('/') {
-        let start = temporal(start)?;
-        let end = temporal(end)?;
+        let start = temporal_endpoint(start)?;
+        let end = temporal_endpoint(end)?;
         return (start.contains('T') && end.contains('T') && start < end)
             .then(|| format!("{start}/{end}"));
     }
+    temporal_endpoint(text)
+}
+
+fn temporal_endpoint(text: &str) -> Option<String> {
     let (date, time) = text
         .split_once('t')
         .map_or((text, None), |(date, time)| (date, Some(time)));
+    if date.len() != 10 {
+        return None;
+    }
     let [year, month, day] = date.split('-').collect::<Vec<_>>().try_into().ok()?;
     if year.len() != 4
         || month.len() != 2
@@ -669,6 +658,9 @@ fn temporal(text: &str) -> Option<String> {
     }
     if let Some(time) = time {
         let time = time.strip_suffix('z')?;
+        if time.len() != 8 {
+            return None;
+        }
         let [hour, min, sec] = time.split(':').collect::<Vec<_>>().try_into().ok()?;
         if [hour, min, sec]
             .into_iter()

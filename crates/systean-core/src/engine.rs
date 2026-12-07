@@ -59,6 +59,7 @@ pub enum Kind {
     Text,
     Number,
     Count,
+    StatementIndex,
     Probability,
     Measure,
     Intensity,
@@ -91,7 +92,7 @@ impl Kind {
                         Self::Affect | Self::SubjectiveState | Self::SubjectiveEvent
                     )
                     | (
-                        Self::Intensity | Self::Count | Self::Probability,
+                        Self::Intensity | Self::Count | Self::StatementIndex | Self::Probability,
                         Self::Number
                     )
             )
@@ -490,20 +491,20 @@ impl Language {
     }
 
     pub fn analyze(&self, source: &str) -> Result<Analysis, Error> {
-        self.analyze_tokens(spelling::tokenize(self, source, false)?)
+        self.analyze_form(source, false)
     }
 
     pub fn analyze_spoken(&self, source: &str) -> Result<Analysis, Error> {
-        let tokens = spelling::tokenize(self, source, true)?;
-        self.analyze_tokens(tokens)
+        self.analyze_form(source, true)
     }
 
-    fn analyze_tokens(&self, tokens: Vec<spelling::LocatedToken>) -> Result<Analysis, Error> {
-        let meaning = parser::parse(self, &tokens)?;
+    fn analyze_form(&self, source: &str, spoken: bool) -> Result<Analysis, Error> {
+        let meaning = parser::parse(self, &spelling::tokenize(self, source, spoken)?, spoken)?;
         let written = spelling::write(self, &meaning, false);
         let pronunciation = spelling::write(self, &meaning, true);
         for (surface, spoken) in [(&written, false), (&pronunciation, true)] {
-            let recovered = parser::parse(self, &spelling::tokenize(self, surface, spoken)?)?;
+            let recovered =
+                parser::parse(self, &spelling::tokenize(self, surface, spoken)?, spoken)?;
             if recovered != meaning {
                 return Err(Error::new(
                     "This expression changes meaning between written and spoken forms.".into(),

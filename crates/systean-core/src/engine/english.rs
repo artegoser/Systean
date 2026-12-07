@@ -92,7 +92,9 @@ impl Translator<'_> {
                 .map(capitalize)
                 .collect::<Vec<_>>()
                 .join(" "),
-            Meaning::Text { text } => format!("“{text}”"),
+            Meaning::Text { text } if !text.contains(['“', '”']) => format!("“{text}”"),
+            Meaning::Text { text } if !text.contains(['‘', '’']) => format!("‘{text}’"),
+            Meaning::Text { text } => super::spelling::quote(text),
             Meaning::Number { exact } => exact.clone(),
             Meaning::Temporal { value, interval } => {
                 if *interval {
@@ -150,10 +152,17 @@ impl Translator<'_> {
                         };
                         expand(&word.english, |index| self.object(&arguments[index]), unit)
                     }
-                    _ => qualify(
-                        expand(&word.english, |index| self.object(&arguments[index]), "a"),
-                        mode,
-                    ),
+                    _ => {
+                        let operand = |index: usize| {
+                            let arg = &arguments[index];
+                            if word.form == Form::Infix {
+                                self.grouped_clause(arg, Mode::Statement)
+                            } else {
+                                self.object(arg)
+                            }
+                        };
+                        qualify(expand(&word.english, operand, "a"), mode)
+                    }
                 }
             }
         }
@@ -212,7 +221,7 @@ impl Translator<'_> {
         if matches!(time, Meaning::QuestionValue { .. }) && matches!(mode, Mode::Question) {
             return format!("when {}", self.render(statement, Mode::Question));
         }
-        let statement = self.render(statement, mode);
+        let statement = self.grouped_clause(statement, mode);
         if self.language.has_marker(time, Marker::Now) {
             return format!("{statement} now");
         }
@@ -292,7 +301,12 @@ impl Translator<'_> {
             strength,
         );
         let transformed = complement.trim_end();
-        let phrase = match mode {
+        let inflection_mode = if question_slot == Some(0) {
+            Mode::Statement
+        } else {
+            mode
+        };
+        let phrase = match inflection_mode {
             Mode::Command => format!("{preverb}{stem}{transformed}{degree_tail}"),
             Mode::Negative if stem == "be" => format!(
                 "{subject} {verb} not {preverb}{}{degree_tail}",
@@ -306,9 +320,6 @@ impl Translator<'_> {
                 transformed.trim_start()
             ),
             Mode::Statement => format!("{subject} {preverb}{verb}{transformed}{degree_tail}"),
-            Mode::Question if question_slot == Some(0) => {
-                format!("{subject} {verb}{transformed}{degree_tail}")
-            }
             Mode::Question if stem == "be" => format!("{verb} {subject}{transformed}{degree_tail}"),
             Mode::Question => {
                 format!("{auxiliary} {subject} {preverb}{stem}{transformed}{degree_tail}")
@@ -325,18 +336,8 @@ impl Translator<'_> {
     }
 
     fn coordination(&self, word: &Word, args: &[Meaning], mode: Mode) -> String {
-        let left = self.render(&args[0], Mode::Statement);
-        let right = self.render(&args[1], Mode::Statement);
-        let left = if self.is_infix(&args[0]) {
-            format!("({left})")
-        } else {
-            left
-        };
-        let right = if self.is_infix(&args[1]) {
-            format!("({right})")
-        } else {
-            right
-        };
+        let left = self.grouped_clause(&args[0], Mode::Statement);
+        let right = self.grouped_clause(&args[1], Mode::Statement);
         let coordinator = &word.gloss;
         let coordinated = format!("{left} {coordinator} {right}");
         if matches!(mode, Mode::Statement) {
@@ -346,8 +347,15 @@ impl Translator<'_> {
         }
     }
 
-    fn is_infix(&self, meaning: &Meaning) -> bool {
-        matches!(meaning, Meaning::Word { root, .. } if self.language.word(root).form == Form::Infix)
+    fn grouped_clause(&self, meaning: &Meaning, mode: Mode) -> String {
+        let text = self.render(meaning, mode);
+        if matches!(mode, Mode::Statement)
+            && matches!(meaning, Meaning::Word { root, .. } if self.language.word(root).form == Form::Infix)
+        {
+            format!("({text})")
+        } else {
+            text
+        }
     }
 
     fn quantifier(&self, word: &Word, args: &[Meaning], mode: Mode) -> String {
@@ -361,7 +369,8 @@ impl Translator<'_> {
         } else {
             "at least one".into()
         };
-        let bound = if counted { "they" } else { "that entity" };
+        let plural = counted && !matches!(&args[0], Meaning::Number { exact } if exact == "1");
+        let bound = if plural { "they" } else { "that entity" };
         let context = Translator { bound, ..*self };
         let combiner = self.language.marker(if universal {
             Marker::Implication
@@ -377,17 +386,14 @@ impl Translator<'_> {
             && subjects == &[Meaning::BoundEntity]
             && let Some(plural_noun) = self.language.word(restriction).plural.as_ref()
         {
-            let plural = counted;
             let noun = if plural {
                 plural_noun
             } else {
                 &self.language.word(restriction).gloss
             };
-            let marker = "that entity";
             let predicate = context.render(&arguments[1], Mode::Statement);
-            let head = if plural { "they" } else { marker };
             if let Some(predicate) = predicate
-                .strip_prefix(head)
+                .strip_prefix(bound)
                 .filter(|suffix| suffix.starts_with(' '))
             {
                 format!("{quantifier} {noun}{predicate}")
@@ -400,8 +406,13 @@ impl Translator<'_> {
                 context.render(body, Mode::Statement)
             )
         } else {
+            let (verb, noun) = if plural {
+                ("are", "entities")
+            } else {
+                ("is", "entity")
+            };
             format!(
-                "there are {quantifier} entities for which {}",
+                "there {verb} {quantifier} {noun} for which {}",
                 context.render(body, Mode::Statement)
             )
         };
@@ -421,7 +432,7 @@ fn qualify(expression: String, mode: Mode) -> String {
 fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
-        Kind::Temporal | Kind::Interval => "when",
+        Kind::Temporal | Kind::Instant | Kind::Interval => "what time",
         Kind::Number | Kind::Count => "what number",
         Kind::Probability => "what probability",
         Kind::Intensity => "how strongly",
@@ -443,7 +454,11 @@ fn expand(template: &str, mut argument: impl FnMut(usize) -> String, strength: &
         if matches!(slot, "strength" | "unit") {
             result.push_str(strength);
         } else {
-            result.push_str(&argument(slot.parse().expect("validated slot")));
+            let value = argument(slot.parse().expect("validated slot"));
+            if value.is_empty() && result.ends_with(' ') && rest.starts_with(' ') {
+                result.pop();
+            }
+            result.push_str(&value);
         }
         remaining = rest;
     }

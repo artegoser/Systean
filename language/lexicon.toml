@@ -65,7 +65,7 @@ definition = "Marks an utterance as a truth question about its propositional con
 result = "Utterance"
 form = "utterance"
 takes = ["Proposition"]
-english = "Is it true that {0}"
+english = "is it true that {0}"
 
 [words.ne]
 marker = "negation"
@@ -74,7 +74,7 @@ definition = "Logical negation of a proposition."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "It is false that {0}"
+english = "it is false that {0}"
 
 [words.va]
 marker = "conjunction"
@@ -103,7 +103,7 @@ definition = "Universal quantification over every entity satisfying the stated r
 result = "Proposition"
 form = "quantifier"
 takes = ["Proposition"]
-english = "Everyone who {0}"
+english = "everyone who {0}"
 
 [words.mu]
 gloss = "some"
@@ -111,7 +111,7 @@ definition = "Existential quantification: at least one entity satisfies the stat
 result = "Proposition"
 form = "quantifier"
 takes = ["Proposition"]
-english = "Someone who {0}"
+english = "someone who {0}"
 
 [words.da]
 marker = "command"
@@ -120,7 +120,7 @@ definition = "Marks propositional content as a command speech act."
 result = "Utterance"
 form = "utterance"
 takes = ["Proposition"]
-english = "Make sure that {0}"
+english = "make sure that {0}"
 
 [words.me]
 marker = "request"
@@ -129,7 +129,7 @@ definition = "Marks propositional content as a request speech act."
 result = "Utterance"
 form = "utterance"
 takes = ["Proposition"]
-english = "Please make sure that {0}"
+english = "please make sure that {0}"
 
 [words.per]
 plural = "people"
@@ -295,7 +295,7 @@ definition = "Explicitly presents propositional content as true without adding w
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "It is true that {0}"
+english = "it is true that {0}"
 
 [words.fal]
 gloss = "false"
@@ -303,7 +303,7 @@ definition = "Explicitly presents propositional content as false; it is a distin
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "It is false that {0}"
+english = "it is false that {0}"
 
 [words.sim]
 gloss = "similar"
@@ -503,7 +503,7 @@ definition = "Starts one explicit occurrence target; the parser does not infer w
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "The following begins: {0}"
+english = "the following begins: {0}"
 
 [words.stop]
 gloss = "stop"
@@ -511,7 +511,7 @@ definition = "Ceases one explicit occurrence or activity target without implying
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "The following stops: {0}"
+english = "the following stops: {0}"
 
 [words.dur]
 gloss = "continue"
@@ -519,7 +519,7 @@ definition = "Continues one explicit occurrence or activity target."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "The following continues: {0}"
+english = "the following continues: {0}"
 
 [words.fin]
 gloss = "finish"
@@ -527,7 +527,7 @@ definition = "Finishes one explicit occurrence target; completion is distinct fr
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "The following finishes: {0}"
+english = "the following finishes: {0}"
 
 [words.rup]
 gloss = "interrupt"
@@ -535,7 +535,7 @@ definition = "Interrupts one explicit occurrence target without asserting comple
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "The following is interrupted: {0}"
+english = "the following is interrupted: {0}"
 
 [words.reg]
 gloss = "habitual"
@@ -543,7 +543,7 @@ definition = "Constructs a habitual or recurrent activity from one explicit occu
 result = "Activity"
 form = "prefix"
 takes = ["Proposition"]
-english = "The recurring activity of {0}"
+english = "the recurring activity of {0}"
 
 [words.rep]
 gloss = "repeat"
@@ -580,7 +580,7 @@ definition = "Exactly the stated number of members of the explicit class satisfy
 result = "Proposition"
 form = "quantifier"
 takes = ["Count", "Proposition"]
-english = "Exactly {0} entities for which {1}"
+english = "exactly {0} entities for which {1}"
 
 [words.mini]
 gloss = "at least"
@@ -588,7 +588,7 @@ definition = "At least the stated number of members of the explicit class satisf
 result = "Proposition"
 form = "quantifier"
 takes = ["Count", "Proposition"]
-english = "At least {0} entities for which {1}"
+english = "at least {0} entities for which {1}"
 
 [words.maks]
 gloss = "at most"
@@ -596,7 +596,7 @@ definition = "At most the stated number of members of the explicit class satisfy
 result = "Proposition"
 form = "quantifier"
 takes = ["Count", "Proposition"]
-english = "At most {0} entities for which {1}"
+english = "at most {0} entities for which {1}"
 
 [words.set]
 gloss = "set"
@@ -625,7 +625,7 @@ definition = "Marks propositional content for collective interpretation without 
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "As a group, {0}"
+english = "as a group, {0}"
 
 [words.dis]
 gloss = "distributively"
@@ -633,7 +633,7 @@ definition = "Marks propositional content for distributive interpretation withou
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
-english = "Individually, {0}"
+english = "individually, {0}"
 
 [words.aso]
 gloss = "associated with"
@@ -651,7 +651,7 @@ result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
 precedence = 5
-english = "If {0}, then {1}"
+english = "if {0}, then {1}"
 
 [words.hip]
 gloss = "counterfactually if"
@@ -660,21 +660,21 @@ result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
 precedence = 5
-english = "If it were the case that {0}, then {1} would follow"
+english = "if it were the case that {0}, then {1} would follow"
 
 [words.tip]
 gloss = "typical"
 definition = "Typical or normal-case claim for an explicit domain, explicit measure, and explicit numeric standard."
 result = "Proposition"
 takes = ["Entity", "Entity", "Number"]
-english = "For {0}, the typical value of {1} meets the standard {2}"
+english = "for {0}, the typical value of {1} meets the standard {2}"
 
 [words.stat]
 gloss = "statistical"
 definition = "Statistical claim for an explicit domain and measure with an explicit numeric proportion/value."
 result = "Proposition"
 takes = ["Entity", "Entity", "Number"]
-english = "For {0}, the statistic {1} has the value {2}"
+english = "for {0}, the statistic {1} has the value {2}"
 
 [words.prob]
 gloss = "probability"
@@ -683,14 +683,14 @@ result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Probability"]
 precedence = 24
-english = "The probability that {0} is {1}"
+english = "the probability that {0} is {1}"
 
 [words.frek]
 gloss = "frequency"
 definition = "Explicit frequency claim about an activity under an explicit measure and numeric value."
 result = "Proposition"
 takes = ["Activity", "Entity", "Number"]
-english = "The frequency of {0}, measured by {1}, is {2}"
+english = "the frequency of {0}, measured by {1}, is {2}"
 
 [words.emo]
 marker = "expression"
@@ -708,7 +708,7 @@ result = "Utterance"
 form = "utterance_infix"
 takes = ["Any", "Proposition"]
 precedence = 2
-english = "With emphasis on {0}: {1}"
+english = "with emphasis on {0}: {1}"
 
 [words.top]
 gloss = "topic"
@@ -717,14 +717,14 @@ result = "Utterance"
 form = "utterance_infix"
 takes = ["Any", "Proposition"]
 precedence = 2
-english = "As for {0}, {1}"
+english = "as for {0}, {1}"
 
 [words.ret]
 gloss = "retract"
 definition = "Explicitly retracts the uniquely identified prior discourse commitment numbered by its repair target."
 result = "Utterance"
 form = "utterance"
-takes = ["Count"]
+takes = ["StatementIndex"]
 english = "I retract statement {0}"
 
 [words.kor]
@@ -732,25 +732,25 @@ gloss = "correct"
 definition = "Explicitly corrects the uniquely identified prior discourse commitment by replacing it with new propositional content."
 result = "Utterance"
 form = "utterance_infix"
-takes = ["Count", "Proposition"]
+takes = ["StatementIndex", "Proposition"]
 precedence = 1
-english = "For statement {0}, the correction is that {1}"
+english = "for statement {0}, the correction is that {1}"
 
 [words.klar]
 gloss = "clarify"
 definition = "Explicitly clarifies the uniquely identified prior discourse entry with additional propositional content."
 result = "Utterance"
 form = "utterance_infix"
-takes = ["Count", "Proposition"]
+takes = ["StatementIndex", "Proposition"]
 precedence = 1
-english = "To clarify statement {0}, {1}"
+english = "to clarify statement {0}, {1}"
 
 [words.felis]
 gloss = "Joy"
 definition = "Joy; a general positive affective state; represented as an experienced affective state with explicit experiencer and intensity."
 result = "Affect"
 takes = ["Entity", "Intensity"]
-verb = "feel"
+verb = "be"
 english = "{0} {verb} joyful"
 
 [words.satis]

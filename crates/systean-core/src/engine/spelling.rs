@@ -136,6 +136,7 @@ impl Alphabet {
 pub(super) enum Token {
     Word(String),
     Quote(String),
+    Name(String),
     End(char),
     Comma,
 }
@@ -228,19 +229,60 @@ pub(super) fn tokenize(
             Token::End(mark)
         }
     });
-    let word = any()
+    let raw_word = any()
         .filter(|ch: &char| {
             !ch.is_whitespace() && !matches!(ch, '.' | ',' | '?' | '!' | '“' | '”' | '"')
         })
         .repeated()
         .at_least(1)
         .then(just('.').ignore_then(text::digits(10)).or_not())
-        .to_slice()
-        .map(|word: &str| Token::Word(word.to_owned()));
+        .to_slice();
+    let decode_word = |word: &str| {
+        if spoken {
+            language.alphabet.transcribe_phrase(word, true)
+        } else {
+            Ok(word.to_ascii_lowercase())
+        }
+    };
+    let name = raw_word
+        .filter(|word: &&str| {
+            decode_word(word)
+                .ok()
+                .and_then(|word| language.lookup(&word))
+                .is_some_and(|(_, entry)| entry.marker == Some(Marker::Name))
+        })
+        .ignore_then(raw_word.padded())
+        .then(
+            raw_word
+                .filter(|word: &&str| decode_word(word).is_ok_and(|word| word == syntax.name_part))
+                .padded()
+                .ignore_then(raw_word)
+                .repeated()
+                .collect::<Vec<_>>(),
+        )
+        .try_map(|(first, parts), span| {
+            let mut name = Vec::new();
+            for raw in std::iter::once(first).chain(parts) {
+                let word =
+                    decode_word(raw).map_err(|error| Rich::custom(span, error.to_string()))?;
+                if !word
+                    .split('-')
+                    .all(|part| language.alphabet.valid_word(part))
+                {
+                    return Err(Rich::custom(
+                        span,
+                        "Use Systean letters and vowels in each name part.",
+                    ));
+                }
+                name.push(word);
+            }
+            Ok(Token::Name(name.join("-")))
+        });
+    let word = raw_word.map(|word: &str| Token::Word(word.to_owned()));
     let written_quote = direct('"', '"')
         .or(direct('“', '”'))
         .filter(move |_| !spoken);
-    let tokens = choice((marked, written_quote, punctuation, word))
+    let tokens = choice((marked, written_quote, name, punctuation, word))
         .map_with(|token, context| {
             let span: SimpleSpan = context.span();
             LocatedToken {
@@ -266,27 +308,12 @@ pub(super) fn tokenize(
         .map(|entry| {
             let LocatedToken { token, span } = entry;
             let token = if let Token::Word(raw) = token {
-                let word = if spoken {
-                    language
-                        .alphabet
-                        .transcribe_phrase(&raw, true)
-                        .map_err(|error| error.at(span.clone()))?
-                } else {
-                    raw.to_ascii_lowercase()
-                };
+                let word = decode_word(&raw).map_err(|error| error.at(span.clone()))?;
                 if word == syntax.utterance_end {
                     Token::End('.')
                 } else if syntax.quotation.contains(&word) {
                     return Err(
                         Error::new("Quotation markers must surround a payload.".into()).at(span),
-                    );
-                } else if spoken
-                    && language
-                        .lookup(&word)
-                        .is_some_and(|(_, entry)| entry.symbol.as_deref() == Some(&word))
-                {
-                    return Err(
-                        Error::new(format!("Pronounce the full word for `{word}`.")).at(span)
                     );
                 } else {
                     Token::Word(word)
@@ -384,7 +411,7 @@ fn encode_quoted_speech(language: &Language, text: &str) -> String {
     format!("{} {payload} {}", syntax.quotation[0], syntax.quotation[1])
 }
 
-fn quote(text: &str) -> String {
+pub(super) fn quote(text: &str) -> String {
     format!("“{}”", text.replace('\\', "\\\\").replace('”', "\\”"))
 }
 

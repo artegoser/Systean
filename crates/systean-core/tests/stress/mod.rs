@@ -1,0 +1,321 @@
+use super::round_trip as assert_forms;
+use systean_core::{Language, Meaning};
+
+fn call(root: &str, arguments: impl Into<Vec<Meaning>>) -> Meaning {
+    Meaning::Word {
+        root: root.into(),
+        arguments: arguments.into(),
+    }
+}
+
+#[test]
+fn operator_matrix_checks_each_tree_against_precedence() {
+    let language = Language::standard().unwrap();
+    let clauses = [
+        "mi viv",
+        "tu mov",
+        "mi vedi tu",
+        "ra per viv",
+        "mi amori tu forte",
+        "na lani audi mi",
+    ];
+    let meanings = clauses.map(|source| assert_forms(&language, source));
+    // These are the specified relative priorities. The expected trees are built separately
+    // from the parser and don't read back its binding strengths.
+    let operators = [("imp", 0), ("hip", 0), ("zo", 1), ("va", 2)];
+    for (a, first) in clauses.iter().enumerate() {
+        for (b, middle) in clauses.iter().enumerate() {
+            for (c, last) in clauses.iter().enumerate() {
+                for (left, p) in operators {
+                    for (right, q) in operators {
+                        let [a, b, c] = [a, b, c].map(|index| meanings[index].clone());
+                        let left_tree =
+                            call(right, [call(left, [a.clone(), b.clone()]), c.clone()]);
+                        let right_tree = call(left, [a, call(right, [b, c])]);
+                        let plain = format!("{first} {left} {middle} {right} {last}");
+                        let grouped_left = format!("ki {first} {left} {middle} ku {right} {last}");
+                        let grouped_right = format!("{first} {left} ki {middle} {right} {last} ku");
+                        assert_eq!(
+                            assert_forms(&language, &plain),
+                            if p >= q { &left_tree } else { &right_tree }.clone(),
+                            "{plain}"
+                        );
+                        assert_eq!(
+                            language.analyze(&grouped_left).unwrap().meaning,
+                            left_tree,
+                            "{grouped_left}"
+                        );
+                        assert_eq!(
+                            language.analyze(&grouped_right).unwrap().meaning,
+                            right_tree,
+                            "{grouped_right}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn exact_numbers_and_unicode_quotes_round_trip() {
+    let language = Language::standard().unwrap();
+    for n in -512_i32..=512 {
+        let source = if n < 0 {
+            format!("-{m}.02500", m = n.unsigned_abs())
+        } else {
+            format!("{n}.02500")
+        };
+        let exact = format!("{n}.025");
+        assert_eq!(assert_forms(&language, &source), Meaning::Number { exact });
+    }
+    let fragments = [
+        "",
+        "hello",
+        " a  b ",
+        "sit tis",
+        "ń",
+        "e\u{301}",
+        "你好",
+        "🌊",
+        "\t",
+        "\n",
+        "\\",
+        "“”",
+        "\0",
+        "\u{10ffff}",
+    ];
+    for first in fragments {
+        for last in fragments {
+            let text = format!("{first}{last}");
+            let written = format!(
+                "mi gov “{}”",
+                text.replace('\\', "\\\\").replace('”', "\\”")
+            );
+            assert_eq!(
+                assert_forms(&language, &written),
+                call("gov", [call("mi", []), Meaning::Text { text }])
+            );
+        }
+    }
+}
+
+#[test]
+fn seeded_malformed_inputs_return_results_in_both_channels() {
+    let language = Language::standard().unwrap();
+    let tokens = [
+        "mi",
+        "tu",
+        "ra",
+        "ref",
+        "ne",
+        "kesi",
+        "va",
+        "zo",
+        "na",
+        "noma",
+        "ki",
+        "ku",
+        "vedi",
+        "aro",
+        "prob",
+        "num",
+        "dva",
+        "finum",
+        "dat",
+        "sit",
+        "tis",
+        "du",
+        "peri",
+        "0.5",
+        "2024-02-29",
+        "?",
+        "!",
+        ".",
+        "“",
+        "”",
+        "\\",
+        "🌊",
+        "ˈvedi",
+        "ʐ",
+        "\0",
+    ];
+    let mut random = 0x8bef_2515u32;
+    for case in 0..4096 {
+        let source = (0..case % 21)
+            .map(|_| {
+                random = random.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                tokens[(random >> 16) as usize % tokens.len()]
+            })
+            .collect::<Vec<_>>()
+            .join(" ");
+        for result in [language.analyze(&source), language.analyze_spoken(&source)] {
+            if let Err(error) = result
+                && let Some(span) = error.span()
+            {
+                assert!(
+                    source.get(span.clone()).is_some(),
+                    "{source:?}: {span:?}: {error}"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn names_do_not_inherit_measurement_symbol_restrictions() {
+    let language = Language::standard().unwrap();
+    assert_eq!(
+        assert_forms(&language, "na a"),
+        Meaning::Name { name: "a".into() }
+    );
+    assert_eq!(
+        assert_forms(&language, "na a-mari"),
+        Meaning::Name {
+            name: "a-mari".into()
+        }
+    );
+    assert!(language.analyze_spoken("uno a").is_err());
+}
+
+#[test]
+fn shorthand_quantifier_binds_all_arguments_of_its_predicate() {
+    let language = Language::standard().unwrap();
+    assert_eq!(
+        assert_forms(&language, "ra per don ref tu"),
+        assert_forms(&language, "ra ki ref per imp ref don ref tu ku")
+    );
+    assert_eq!(
+        assert_forms(&language, "ra per bel ki ref viv ku"),
+        assert_forms(&language, "ra ki ref per imp ref bel ki ref viv ku ku")
+    );
+}
+
+#[test]
+fn english_preserves_number_agreement_and_query_gaps() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("mini 1 per viv", "At least 1 person is alive."),
+        ("rov 3 per viv", "Exactly 3 people are alive."),
+        (
+            "mu ki ref mov ku",
+            "There is at least one entity for which that entity moves.",
+        ),
+        ("ke tu don kesi mi", "Who or what do you give to me?"),
+        (
+            "ke kesi amori mi forte",
+            "Who or what feels a strong lasting attachment to me?",
+        ),
+        ("ke kesi felis vasto", "Who or what is intensely joyful?"),
+        (
+            "ke mi viv prob 0.3",
+            "Is it true that the probability that I am alive is 0.3?",
+        ),
+        ("mi gov “alpha\\”beta”", "I say ‘alpha”beta’."),
+    ] {
+        assert_eq!(
+            language.analyze(source).unwrap().english,
+            expected,
+            "{source}"
+        );
+    }
+}
+
+#[test]
+fn a_calendar_interval_never_recurses_into_another_interval() {
+    let language = Language::standard().unwrap();
+    let malformed = "2024-01-01/".repeat(10_000) + "2024-01-01";
+    assert!(language.analyze(&malformed).is_err());
+    assert!(
+        language
+            .analyze("2024-01-01T04:00:00Z/2024-01-01T03:00:00Z")
+            .is_err()
+    );
+    assert!(language.analyze("2100-02-29").is_err());
+    for value in [
+        "2000-02-29",
+        "2400-02-29",
+        "2024-01-01T23:59:59Z/2024-01-02T00:00:00Z",
+    ] {
+        assert_forms(&language, value);
+    }
+}
+
+#[test]
+fn written_and_spoken_grammar_markers_can_be_name_parts() {
+    let language = Language::standard().unwrap();
+    for name in ["sit", "tis", "du", "sit-tis-du", "noma-noma", "a-mari"] {
+        assert_eq!(
+            assert_forms(&language, &format!("na {name}")),
+            Meaning::Name { name: name.into() }
+        );
+    }
+}
+
+#[test]
+fn a_query_gets_its_type_from_the_consuming_slot_across_grouping() {
+    let language = Language::standard().unwrap();
+    assert_eq!(
+        assert_forms(&language, "ke ki kesi ku vedi tu"),
+        assert_forms(&language, "ke kesi vedi tu")
+    );
+    assert_eq!(
+        assert_forms(&language, "ke mi vedi ki kesi ku"),
+        assert_forms(&language, "ke mi vedi kesi")
+    );
+    assert!(language.analyze("ke kesi").is_err());
+}
+
+#[test]
+fn long_clauses_and_spelled_quotes_have_controlled_limits() {
+    let language = Language::standard().unwrap();
+    let flat = ["mi viv"; 330].join(" va ");
+    assert_forms(&language, &flat);
+    let nested = format!("{}mi viv{}", "ki ".repeat(128), " ku".repeat(128));
+    assert!(
+        language
+            .analyze(&nested)
+            .unwrap_err()
+            .to_string()
+            .contains("nested too deeply")
+    );
+    let payload = "🌊字".repeat(512);
+    assert_eq!(
+        assert_forms(&language, &format!("“{payload}”")),
+        Meaning::Text { text: payload }
+    );
+}
+
+#[test]
+fn english_retains_scope_when_one_clause_has_two_operators() {
+    let language = Language::standard().unwrap();
+    for (a, b) in [
+        ("ki mi viv zo tu mov ku aro nau", "mi viv zo tu mov aro nau"),
+        (
+            "ki mi viv imp tu mov ku imp tu viv",
+            "mi viv imp ki tu mov imp tu viv ku",
+        ),
+    ] {
+        let a = language.analyze(a).unwrap();
+        let b = language.analyze(b).unwrap();
+        assert_ne!(a.meaning, b.meaning);
+        assert_ne!(a.english, b.english);
+    }
+}
+
+#[test]
+fn a_statement_index_starts_at_one_but_a_count_can_be_zero() {
+    let language = Language::standard().unwrap();
+    for input in ["ret 0", "0 kor mi viv", "0 klar mi viv", "ret 1.5"] {
+        assert!(
+            language
+                .analyze(input)
+                .unwrap_err()
+                .to_string()
+                .contains("StatementIndex"),
+            "{input}"
+        );
+    }
+    assert_forms(&language, "ret 1");
+    assert_forms(&language, "rov 0 per viv");
+}
