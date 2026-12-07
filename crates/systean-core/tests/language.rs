@@ -505,20 +505,34 @@ fn text_resolves_previous_roles_and_repairs() {
 #[test]
 fn contradictory_assertions_report_both_claims() {
     let language = Language::standard().unwrap();
-    for source in [
-        "Mi ne amori tu va mi amori tu.",
-        "Mi amori tu moder va tu mov va mi ne amori tu.",
-        "Mi ne amori tu va ki tu mov va mi amori tu ku.",
+    for (source, claims) in [
+        (
+            "Mi ne amori tu va mi amori tu.",
+            ["Mi ne amori tu", "mi amori tu"],
+        ),
+        (
+            "Mi amori tu moder va tu mov va mi ne amori tu.",
+            ["Mi amori tu moder", "mi ne amori tu"],
+        ),
+        (
+            "Mi ne amori tu va ki tu mov va mi amori tu ku.",
+            ["Mi ne amori tu", "mi amori tu"],
+        ),
+        (
+            "Ki mi ne amori tu ku va mi amori tu.",
+            ["Ki mi ne amori tu ku", "mi amori tu"],
+        ),
     ] {
         let error = language.analyze(source).unwrap_err();
         let guidance = error.guidance().unwrap();
         assert_eq!(guidance.title, "Conflicting claims");
-        assert_eq!(guidance.examples.len(), 2);
-        assert!(
-            guidance
-                .examples
+        assert_eq!(
+            error
+                .related_spans()
                 .iter()
-                .all(|claim| claim.contains("amori"))
+                .map(|span| &source[span.clone()])
+                .collect::<Vec<_>>(),
+            claims
         );
     }
 

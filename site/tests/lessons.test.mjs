@@ -62,12 +62,17 @@ test('Analyzer diagnostics explain the error and keep the original input range',
 			return true;
 		}
 	);
+	const conflict = 'Mi gov “🙂”. Mi ne amori tu va ki tu mov va mi amori tu ku.';
 	assert.throws(
-		() => inspect_text_json('Mi ne amori tu va mi amori tu.', false),
+		() => inspect_text_json(conflict, false),
 		(error) => {
-			const { guidance } = JSON.parse(String(error));
+			const { guidance, related } = JSON.parse(String(error));
 			assert.equal(guidance.title, 'Conflicting claims');
-			assert.deepEqual(guidance.examples, ['Mi ne amori tu.', 'Mi amori tu.']);
+			assert.deepEqual(
+				related.map(({ start, end }) => conflict.slice(start, end)),
+				['Mi ne amori tu', 'mi amori tu']
+			);
+			assert.deepEqual(guidance.examples, []);
 			return true;
 		}
 	);

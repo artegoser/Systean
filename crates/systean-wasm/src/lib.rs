@@ -75,12 +75,18 @@ fn input_error(source: &str, error: systean_core::Error) -> JsValue {
     let range = error
         .span()
         .and_then(|span| systean_core::TextRange::from_bytes(source, span));
+    let related = error
+        .related_spans()
+        .iter()
+        .filter_map(|span| systean_core::TextRange::from_bytes(source, span.clone()))
+        .collect::<Vec<_>>();
     JsValue::from_str(
         &serde_json::json!({
             "message": error.to_string(),
             "detail": error.detail(),
             "guidance": error.guidance(),
-            "range": range
+            "range": range,
+            "related": related
         })
         .to_string(),
     )

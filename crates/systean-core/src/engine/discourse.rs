@@ -55,12 +55,13 @@ impl<'a> Discourse<'a> {
 
     pub(super) fn resolve(
         &mut self,
-        meaning: &Meaning,
+        parsed: &super::parser::Parsed,
         written: &Phrase,
     ) -> Result<HashMap<Owner, TextReference>, Error> {
+        let meaning = &parsed.meaning;
         let mut references = HashMap::new();
         self.visit(meaning, &mut references)?;
-        self.language.check_conflicting_claims(meaning)?;
+        self.language.check_conflicting_claims(parsed)?;
         self.previous = Some(SentenceContext {
             participants: self.participants(meaning, &references, written),
             statement: self.is_statement(meaning).then(|| TextReference {

@@ -176,8 +176,11 @@
 		spellcheck="false"
 		autocapitalize="off"
 		aria-invalid={error ? 'true' : undefined}
-		aria-describedby={error ? 'analysis-error' : undefined}
+		aria-describedby={error ? 'analysis-error-title analysis-error' : undefined}
 	></textarea>
+	{#if error}
+		<AnalysisError {error} {source} spoken={realization === 'spoken'} onLocate={selectRange} />
+	{/if}
 	<div class="sample-list" aria-label="Examples">
 		{#each sampleSentences as sample (sample.label)}
 			<button class="chip" type="button" onclick={() => example(sample.source)}
@@ -188,9 +191,7 @@
 	</div>
 </section>
 
-{#if error}
-	<AnalysisError {error} {source} spoken={realization === 'spoken'} onLocate={selectRange} />
-{:else if loadError}
+{#if loadError}
 	<div class="feedback error" role="status">{loadError}</div>
 {:else if !engine}
 	<p class="feedback help" role="status">Loading the Systean engine…</p>

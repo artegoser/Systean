@@ -1,15 +1,21 @@
-use std::ops::Range;
+use std::{collections::HashMap, ops::Range};
 
 use super::spelling::{LocatedToken, Token};
 use super::{Error, FRAME_POWER, Form, Kind, Language, Marker, Meaning, Word};
 
 const MAX_NESTING: usize = 96;
 
+pub(super) struct Parsed {
+    pub meaning: Meaning,
+    // The operand Vec keeps its allocation when a conjunction moves into its parent.
+    pub conjunctions: HashMap<*const Meaning, [Range<usize>; 2]>,
+}
+
 pub(super) fn parse(
     language: &Language,
     tokens: &[LocatedToken],
     spoken: bool,
-) -> Result<Meaning, Error> {
+) -> Result<Parsed, Error> {
     let mut parser = Parser {
         language,
         tokens,
@@ -19,6 +25,7 @@ pub(super) fn parse(
         question: false,
         spoken,
         numbers: Vec::new(),
+        conjunctions: HashMap::new(),
     };
     if tokens.is_empty() {
         return Err(Error::new("Enter a Systean expression.".into()));
@@ -75,7 +82,10 @@ pub(super) fn parse(
         Kind::Any,
         &mut parser.numbers.into_iter(),
     )?;
-    Ok(meaning)
+    Ok(Parsed {
+        meaning,
+        conjunctions: parser.conjunctions,
+    })
 }
 
 fn check_arguments(
@@ -134,6 +144,7 @@ struct Parser<'a> {
     question: bool,
     spoken: bool,
     numbers: Vec<Range<usize>>,
+    conjunctions: HashMap<*const Meaning, [Range<usize>; 2]>,
 }
 
 impl Parser<'_> {
@@ -313,11 +324,22 @@ impl Parser<'_> {
             {
                 break;
             }
+            let connector = self.pos;
             self.pos += 1;
             let right = self
                 .expression(rule.takes[1], rule.precedence + 1, false)?
                 .0;
-            value = Meaning::word(root, vec![value, right]);
+            let arguments = vec![value, right];
+            if rule.marker == Some(Marker::Conjunction) {
+                self.conjunctions.insert(
+                    arguments.as_ptr(),
+                    [
+                        self.tokens[start].span.start..self.tokens[connector - 1].span.end,
+                        self.tokens[connector + 1].span.start..self.tokens[self.pos - 1].span.end,
+                    ],
+                );
+            }
+            value = Meaning::word(root, arguments);
             kind = rule.result;
             frame_used = true;
         }

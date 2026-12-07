@@ -53,7 +53,8 @@ export class InputError extends Error {
 		message: string,
 		readonly range: TextRange | null = null,
 		readonly guidance: Guidance | null = null,
-		readonly detail = message
+		readonly detail = message,
+		readonly related: TextRange[] = []
 	) {
 		super(message);
 	}
@@ -67,9 +68,16 @@ function inputError(cause: unknown): InputError {
 			detail?: string;
 			range: TextRange | null;
 			guidance?: Guidance | null;
+			related?: TextRange[];
 		};
 		if (typeof problem.message === 'string') {
-			return new InputError(problem.message, problem.range, problem.guidance, problem.detail);
+			return new InputError(
+				problem.message,
+				problem.range,
+				problem.guidance,
+				problem.detail,
+				problem.related
+			);
 		}
 	} catch {
 		// Module and platform errors need no source range.

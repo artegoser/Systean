@@ -31,6 +31,7 @@ pub struct Error {
     span: Option<std::ops::Range<usize>>,
     word: Option<(usize, Option<String>)>,
     guidance: Option<Box<ErrorGuidance>>,
+    related_spans: Vec<std::ops::Range<usize>>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -47,6 +48,7 @@ impl Error {
             span: None,
             word: None,
             guidance: None,
+            related_spans: Vec::new(),
         }
     }
 
@@ -61,6 +63,10 @@ impl Error {
 
     pub fn detail(&self) -> &str {
         &self.message
+    }
+
+    pub fn related_spans(&self) -> &[std::ops::Range<usize>] {
+        &self.related_spans
     }
 
     pub fn guidance(&self) -> Option<&ErrorGuidance> {
@@ -644,13 +650,13 @@ impl Language {
         inspect: bool,
         discourse: Option<&mut Discourse<'a>>,
     ) -> Result<Inspection, Error> {
-        let mut meaning = parser::parse(self, tokens, spoken)?;
-        let written = spelling::written(self, &meaning);
-        let (pronunciation, reading) = spelling::speech(self, &meaning);
+        let mut parsed = parser::parse(self, tokens, spoken)?;
+        let written = spelling::written(self, &parsed.meaning);
+        let (pronunciation, reading) = spelling::speech(self, &parsed.meaning);
         for (surface, spoken) in [(&written.text, false), (&pronunciation, true)] {
             let recovered =
                 parser::parse(self, &spelling::tokenize(self, surface, spoken)?, spoken)?;
-            if recovered != meaning {
+            if recovered.meaning != parsed.meaning {
                 return Err(Error::new(
                     "This expression changes meaning between written and spoken forms.".into(),
                 ));
@@ -658,25 +664,25 @@ impl Language {
         }
         let references = discourse
             .unwrap_or(&mut self.discourse())
-            .resolve(&meaning, &written)
+            .resolve(&parsed, &written)
             .map_err(|error| {
                 error.at(tokens.first().unwrap().span.start..tokens.last().unwrap().span.end)
             })?;
-        let english = english::translate(self, &meaning, &references);
+        let english = english::translate(self, &parsed.meaning, &references);
         let words = if inspect {
-            inspection::words(self, &meaning, &written, &english, &references)
+            inspection::words(self, &parsed.meaning, &written, &english, &references)
         } else {
             Vec::new()
         };
         // Fill implicit slots after rendering so only spoken or written words are inspected.
-        self.fill_default_intensities(&mut meaning);
+        self.fill_default_intensities(&mut parsed.meaning);
         Ok(Inspection {
             analysis: Analysis {
                 written: written.text,
                 pronunciation,
                 reading,
                 english: english.text,
-                meaning,
+                meaning: parsed.meaning,
             },
             words,
             source_range: None,
@@ -703,8 +709,8 @@ impl Language {
         }
     }
 
-    fn check_conflicting_claims(&self, meaning: &Meaning) -> Result<(), Error> {
-        let mut assertion = meaning;
+    fn check_conflicting_claims(&self, parsed: &parser::Parsed) -> Result<(), Error> {
+        let mut assertion = &parsed.meaning;
         while let Meaning::Word { root, arguments } = assertion {
             let word = self.word(root);
             assertion = match word.form {
@@ -723,9 +729,9 @@ impl Language {
             return Ok(());
         }
 
-        let mut pending = vec![assertion];
+        let mut pending = vec![(assertion, None)];
         let mut claims = HashMap::new();
-        while let Some(clause) = pending.pop() {
+        while let Some((clause, location)) = pending.pop() {
             let mut fact = clause;
             let mut positive = true;
             while let Meaning::Word { root, arguments } = fact {
@@ -739,7 +745,14 @@ impl Language {
                 && let Meaning::Word { root, arguments } = fact
                 && self.word(root).marker == Some(Marker::Conjunction)
             {
-                pending.extend(arguments.iter().rev());
+                let ranges = parsed.conjunctions.get(&arguments.as_ptr());
+                pending.extend(
+                    arguments
+                        .iter()
+                        .enumerate()
+                        .rev()
+                        .map(|(index, argument)| (argument, ranges.map(|ranges| &ranges[index]))),
+                );
                 continue;
             }
             let mut key = fact.clone();
@@ -747,15 +760,17 @@ impl Language {
             if let Some(&(sign, earlier)) = claims.get(&key)
                 && sign != positive
             {
-                let examples = [earlier, clause].map(|claim| spelling::written(self, claim).text);
-                return Err(Error::new("This sentence asserts a claim and its negation.".into())
-                    .with_guidance(
-                        "Conflicting claims",
-                        "One clause asserts what the other denies. Keep the claim you mean, or give the clauses different circumstances.",
-                        examples,
-                    ));
+                let mut error =
+                    Error::new("This sentence asserts a claim and its negation.".into())
+                        .with_guidance(
+                            "Conflicting claims",
+                            "One clause asserts what the other denies. Revise one of them.",
+                            [],
+                        );
+                error.related_spans = [earlier, location].into_iter().flatten().cloned().collect();
+                return Err(error);
             }
-            claims.insert(key, (positive, clause));
+            claims.insert(key, (positive, location));
         }
         Ok(())
     }
