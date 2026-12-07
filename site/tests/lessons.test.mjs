@@ -48,6 +48,31 @@ test('Workbench inspection reports text links and errors using document coordina
 	);
 });
 
+test('Analyzer diagnostics explain the error and keep the original input range', () => {
+	const source = 'Mi gov “🙂”. Mi ne amori tu va mi.';
+	assert.throws(
+		() => inspect_text_json(source, false),
+		(error) => {
+			const { detail, range, guidance } = JSON.parse(String(error));
+			assert.equal(source.slice(range.start, range.end), 'mi');
+			assert.equal(detail, 'Expected Proposition; found Entity.');
+			assert.equal(guidance.title, 'Complete the clause');
+			assert.match(guidance.help, /va joins two clauses/);
+			assert.equal(analyze(guidance.examples[0]).english, 'I am alive.');
+			return true;
+		}
+	);
+	assert.throws(
+		() => inspect_text_json('Mi ne amori tu va mi amori tu.', false),
+		(error) => {
+			const { guidance } = JSON.parse(String(error));
+			assert.equal(guidance.title, 'Conflicting claims');
+			assert.deepEqual(guidance.examples, ['Mi ne amori tu.', 'Mi amori tu.']);
+			return true;
+		}
+	);
+});
+
 for (const lesson of lessons) {
 	test(`${lesson.title} examples and generated exercises work in both forms`, () => {
 		for (const root of lesson.vocabulary) {

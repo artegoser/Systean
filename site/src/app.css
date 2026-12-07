@@ -281,6 +281,63 @@ textarea {
 	color: #230e0e;
 	padding-inline: 0.04rem;
 }
+.analysis-diagnostic {
+	display: grid;
+	gap: 0.55rem;
+	margin-top: 0.8rem;
+	padding: 0.85rem 1rem;
+	border: 1px solid #633f3a;
+	border-radius: var(--radius);
+	background: #241d1c;
+	overflow-wrap: anywhere;
+}
+.diagnostic-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.45rem 0.9rem;
+}
+.diagnostic-header h2 {
+	font-size: 1.05rem;
+	font-weight: 720;
+	color: #ffd1c9;
+}
+.analysis-diagnostic p {
+	color: #e2c9c4;
+}
+.diagnostic-excerpt {
+	display: block;
+	padding: 0.45rem 0.65rem;
+	border-radius: 6px;
+	background: #191616;
+	white-space: pre-wrap;
+}
+.diagnostic-excerpt mark {
+	border-radius: 2px;
+	background: #653b35;
+	color: #ffe4df;
+}
+.diagnostic-excerpt .insertion {
+	display: inline-block;
+	height: 1em;
+	border-inline-start: 2px solid #ffb6a9;
+	vertical-align: text-bottom;
+}
+.diagnostic-examples {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.32rem 0.6rem;
+	color: #d3b6b0;
+	font-size: 0.9rem;
+}
+.diagnostic-examples code {
+	padding: 0.18rem 0.4rem;
+	border-radius: 4px;
+	background: #3a2825;
+	color: #ffded7;
+}
 
 .workbench-heading {
 	margin-bottom: 1.15rem;
@@ -298,7 +355,7 @@ textarea {
 .workbench-editor .sample-list .help {
 	align-self: center;
 }
-:is(.workbench-editor, .workbench-results) :focus-visible {
+:is(.workbench-editor, .workbench-results, .analysis-diagnostic) :focus-visible {
 	outline-color: var(--ink);
 }
 .workbench-results {

@@ -60,6 +60,7 @@ impl<'a> Discourse<'a> {
     ) -> Result<HashMap<Owner, TextReference>, Error> {
         let mut references = HashMap::new();
         self.visit(meaning, &mut references)?;
+        self.language.check_conflicting_claims(meaning)?;
         self.previous = Some(SentenceContext {
             participants: self.participants(meaning, &references, written),
             statement: self.is_statement(meaning).then(|| TextReference {
@@ -98,10 +99,13 @@ impl<'a> Discourse<'a> {
             return Ok(());
         };
         if let Some(target) = self.language.word(root).relative_to {
-            let previous = self
-                .previous
-                .as_ref()
-                .ok_or_else(|| Error::new(format!("`{root}` needs a preceding sentence.")))?;
+            let previous = self.previous.as_ref().ok_or_else(|| {
+                Error::new(format!("`{root}` needs a preceding sentence.")).with_guidance(
+                    "Reference needs context",
+                    format!("Put the sentence that {root} refers to immediately before this one."),
+                    [],
+                )
+            })?;
             let participants = &previous.participants;
             let reference = match target {
                 RelativeTarget::Statement => previous.statement.clone().ok_or_else(|| {
@@ -111,9 +115,19 @@ impl<'a> Discourse<'a> {
                 })?,
                 RelativeTarget::Topic => participants.topic.clone().ok_or_else(|| {
                     Error::new(format!("`{root}` needs a named topic in the preceding sentence. Use a name or set the topic with `top`."))
+                        .with_guidance(
+                            "No named topic to refer to",
+                            "Name the subject in the preceding sentence, or use the person's name here.",
+                            [],
+                        )
                 })?,
                 RelativeTarget::Other => participants.other.clone().ok_or_else(|| {
                     Error::new(format!("`{root}` needs a single named counterpart in the preceding sentence. Use a name here."))
+                        .with_guidance(
+                            "No single counterpart to refer to",
+                            format!("The preceding clause must have one named participant besides its subject for {root} to work. Use the person's name here if you mean a particular participant."),
+                            [],
+                        )
                 })?,
             };
             references.insert(node.into(), reference);

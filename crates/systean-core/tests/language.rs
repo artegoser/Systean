@@ -503,6 +503,38 @@ fn text_resolves_previous_roles_and_repairs() {
 }
 
 #[test]
+fn contradictory_assertions_report_both_claims() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Mi ne amori tu va mi amori tu.",
+        "Mi amori tu moder va tu mov va mi ne amori tu.",
+        "Mi ne amori tu va ki tu mov va mi amori tu ku.",
+    ] {
+        let error = language.analyze(source).unwrap_err();
+        let guidance = error.guidance().unwrap();
+        assert_eq!(guidance.title, "Conflicting claims");
+        assert_eq!(guidance.examples.len(), 2);
+        assert!(
+            guidance
+                .examples
+                .iter()
+                .all(|claim| claim.contains("amori"))
+        );
+    }
+
+    for source in [
+        "Mi ne amori tu zo mi amori tu.",
+        "Ke mi ne amori tu va mi amori tu?",
+        "Ne ki mi ne amori tu va mi amori tu ku.",
+        "Mi ne amori tu va mi amori tu forte.",
+        "Mi ne amori tu aro 2020-01-01 va mi amori tu aro 2020-01-02.",
+        "Mi gov “Mi ne amori tu va mi amori tu.”.",
+    ] {
+        round_trip(&language, source);
+    }
+}
+
+#[test]
 fn inspection_tracks_explicit_arguments_in_grammar_order() {
     let language = Language::standard().unwrap();
     let nested = "Ki mi vedi tu zo tu audi mi ku va mi viv.";

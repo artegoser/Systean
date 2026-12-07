@@ -76,6 +76,12 @@ fn input_error(source: &str, error: systean_core::Error) -> JsValue {
         .span()
         .and_then(|span| systean_core::TextRange::from_bytes(source, span));
     JsValue::from_str(
-        &serde_json::json!({"message": error.to_string(), "range": range}).to_string(),
+        &serde_json::json!({
+            "message": error.to_string(),
+            "detail": error.detail(),
+            "guidance": error.guidance(),
+            "range": range
+        })
+        .to_string(),
     )
 }

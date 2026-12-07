@@ -34,7 +34,12 @@ pub(super) fn parse(
     }
     if let Some(Token::End(mark)) = parser.tokens.get(parser.pos).map(|entry| &entry.token) {
         if *mark == '?' && !language.has_marker(&meaning, Marker::Question) {
-            return Err(parser.error("A question must start with `ke`."));
+            let question = language.surface(language.marker(Marker::Question));
+            return Err(parser.error(format!("A question must start with `{question}`.")).with_guidance(
+                "Missing question marker",
+                format!("Start the sentence with {question} to ask a question, or use a period for a statement."),
+                [],
+            ));
         }
         if *mark == '!'
             && ![Marker::Command, Marker::Request, Marker::Expression]
@@ -48,7 +53,15 @@ pub(super) fn parse(
         parser.pos += 1;
     }
     if parser.pos != tokens.len() {
-        return Err(parser.error("Unexpected word after a complete expression."));
+        return Err(parser.error("Unexpected word after a complete expression.").with_guidance(
+            "Extra text after a complete expression",
+            if spoken {
+                format!("If a new sentence starts here, put {} before it.", language.syntax.utterance_end)
+            } else {
+                "If a new sentence starts here, put sentence punctuation before it. If this belongs to the same sentence, check which words the predicate takes.".into()
+            },
+            [],
+        ));
     }
     if meaning.question_values().nth(1).is_some() {
         return Err(Error::new(format!(
@@ -140,11 +153,96 @@ impl Parser<'_> {
                 let end = self.tokens.last().map_or(0, |token| token.span.end);
                 end..end
             });
-        Error::new(match token {
-            Some(token) => format!("Word {} (`{token}`): {message}", index + 1),
-            None => format!("Word {}: {message}", index + 1),
-        })
-        .at(span)
+        let mut error = Error::new(message).at(span);
+        error.word = Some((index + 1, token.map(str::to_owned)));
+        error
+    }
+
+    fn expected_error(
+        &self,
+        error: Error,
+        expected: Kind,
+        actual: Option<Kind>,
+        start: usize,
+    ) -> Error {
+        let title = if actual.is_none() {
+            "Missing argument"
+        } else {
+            "Wrong kind of argument"
+        };
+        let (help, example) = match expected {
+            Kind::Proposition => {
+                let connector = start
+                    .checked_sub(1)
+                    .and_then(|index| self.tokens[index].word())
+                    .and_then(|word| self.language.lookup(word))
+                    .filter(|(_, rule)| {
+                        rule.form == Form::Infix && rule.takes == [Kind::Proposition; 2]
+                    });
+                let instruction = if actual == Some(Kind::Entity) {
+                    "You have a subject here. Add a predicate to make it a complete clause."
+                } else {
+                    "Put a complete clause here, with a predicate and its arguments."
+                };
+                let help = connector.map_or_else(
+                    || instruction.to_owned(),
+                    |(root, _)| {
+                        format!(
+                            "{} joins two clauses. {instruction}",
+                            self.language.surface(root)
+                        )
+                    },
+                );
+                let predicate = |word: &Word| {
+                    word.form == Form::Frame
+                        && word.takes == [Kind::Entity]
+                        && Kind::Proposition.accepts(word.result)
+                };
+                let example = self
+                    .language
+                    .words
+                    .get_key_value("viv")
+                    .filter(|(_, word)| predicate(word))
+                    .or_else(|| self.language.words.iter().find(|(_, word)| predicate(word)))
+                    .map(|(root, _)| {
+                        format!(
+                            "{} {}",
+                            self.language.surface(self.language.marker(Marker::Speaker)),
+                            self.language.surface(root)
+                        )
+                    });
+                return error.with_guidance("Complete the clause", help, example);
+            }
+            Kind::Entity => (
+                "Use a name or a pronoun for the person, thing, or group in this slot.",
+                Some(
+                    self.language
+                        .surface(self.language.marker(Marker::Addressee))
+                        .to_owned(),
+                ),
+            ),
+            Kind::Text => (
+                "Put the text you want to quote in quotation marks.",
+                Some("“hello”".into()),
+            ),
+            Kind::Count => ("Use a whole number of zero or more.", Some("12".into())),
+            Kind::Number => ("Use an exact number here.", Some("2.5".into())),
+            Kind::Probability | Kind::Intensity => (
+                "Use a word for the degree, or a number between 0 and 1.",
+                Some("0.5".into()),
+            ),
+            Kind::Temporal | Kind::Instant => (
+                "Use a date or time for this slot.",
+                Some("2028-02-29".into()),
+            ),
+            Kind::Interval => (
+                "Give the start and end dates of the interval.",
+                Some("2028-02-29/2028-03-01".into()),
+            ),
+            Kind::Any => return error,
+            _ => return error,
+        };
+        error.with_guidance(title, help, example)
     }
 
     fn word(&self) -> Option<&str> {
@@ -224,7 +322,8 @@ impl Parser<'_> {
             frame_used = true;
         }
         if !expected.accepts(kind) {
-            return Err(self.error_at(start, format!("Expected {expected:?}; found {kind:?}.")));
+            let error = self.error_at(start, format!("Expected {expected:?}; found {kind:?}."));
+            return Err(self.expected_error(error, expected, Some(kind), start));
         }
         Ok((value, kind))
     }
@@ -269,7 +368,8 @@ impl Parser<'_> {
     fn atom(&mut self, expected: Kind, outer: bool) -> Result<(Meaning, Kind), Error> {
         let start = self.pos;
         let Some(token) = self.tokens.get(self.pos).map(|entry| &entry.token) else {
-            return Err(self.error(format!("Missing {expected:?}.")));
+            let error = self.error(format!("Missing {expected:?}."));
+            return Err(self.expected_error(error, expected, None, start));
         };
         if let Token::Name(name) = token {
             self.pos += 1;
@@ -280,7 +380,8 @@ impl Parser<'_> {
                 self.pos += 1;
                 return Ok((Meaning::Text { text: text.clone() }, Kind::Text));
             }
-            return Err(self.error(format!("Missing {expected:?} before punctuation.")));
+            let error = self.error(format!("Missing {expected:?} before punctuation."));
+            return Err(self.expected_error(error, expected, None, start));
         };
         self.pos += 1;
         let syntax = &self.language.syntax;
@@ -288,7 +389,14 @@ impl Parser<'_> {
             word if word == syntax.group[0] => {
                 let value = self.expression(Kind::Any, 0, false)?;
                 if self.word() != Some(&syntax.group[1]) {
-                    return Err(self.error(format!("Close the group with `{}`.", syntax.group[1])));
+                    let close = &syntax.group[1];
+                    return Err(self
+                        .error(format!("Close the group with `{close}`."))
+                        .with_guidance(
+                            "Unclosed group",
+                            format!("Add {close} where the group ends so its scope is clear."),
+                            [],
+                        ));
                 }
                 self.pos += 1;
                 return Ok(value);
@@ -350,7 +458,11 @@ impl Parser<'_> {
             return Ok((Meaning::Temporal { value, interval }, temporal_kind(text)));
         }
         let Some((root, rule)) = self.language.lookup(text) else {
-            return Err(self.error_at(self.pos - 1, "Unknown word."));
+            return Err(self.error_at(self.pos - 1, "Unknown word.").with_guidance(
+                "Unknown word",
+                "Check the spelling, or look up the word you need in the dictionary.",
+                [],
+            ));
         };
         let kind = if rule.result == Kind::Any {
             expected

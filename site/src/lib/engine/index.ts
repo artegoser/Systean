@@ -42,10 +42,18 @@ async function createEngine(): Promise<SysteanEngine> {
 	};
 }
 
+interface Guidance {
+	title: string;
+	help: string;
+	examples: string[];
+}
+
 export class InputError extends Error {
 	constructor(
 		message: string,
-		readonly range: TextRange | null = null
+		readonly range: TextRange | null = null,
+		readonly guidance: Guidance | null = null,
+		readonly detail = message
 	) {
 		super(message);
 	}
@@ -54,8 +62,15 @@ export class InputError extends Error {
 function inputError(cause: unknown): InputError {
 	const message = cause instanceof Error ? cause.message : String(cause);
 	try {
-		const problem = JSON.parse(message) as { message: string; range: TextRange | null };
-		if (typeof problem.message === 'string') return new InputError(problem.message, problem.range);
+		const problem = JSON.parse(message) as {
+			message: string;
+			detail?: string;
+			range: TextRange | null;
+			guidance?: Guidance | null;
+		};
+		if (typeof problem.message === 'string') {
+			return new InputError(problem.message, problem.range, problem.guidance, problem.detail);
+		}
 	} catch {
 		// Module and platform errors need no source range.
 	}

@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import AnalysisError from '$lib/components/AnalysisError.svelte';
 	import SentenceInspector from '$lib/components/SentenceInspector.svelte';
 	import { InputError, loadEngine, type SysteanEngine } from '$lib/engine';
 	import { linkedSentences, sampleSentences } from '$lib/examples';
-	import type { Inspection } from '$lib/types';
+	import type { Inspection, TextRange } from '$lib/types';
 
 	type InputForm = 'written' | 'spoken';
 
@@ -132,7 +133,11 @@
 
 	function selectInInput() {
 		const range = active?.source_range;
-		if (!current || !range || !editor) return;
+		if (current && range) selectRange(range);
+	}
+
+	function selectRange(range: TextRange) {
+		if (!editor) return;
 		editor.focus();
 		editor.setSelectionRange(range.start, range.end);
 	}
@@ -183,17 +188,10 @@
 	</div>
 </section>
 
-{#if error || loadError}
-	<div class="feedback error" id="analysis-error" role="status">
-		<p>{error?.message ?? loadError}</p>
-		{#if error?.range}
-			<code
-				>{source.slice(0, error.range.start)}<mark
-					>{source.slice(error.range.start, error.range.end) || ' '}</mark
-				>{source.slice(error.range.end)}</code
-			>
-		{/if}
-	</div>
+{#if error}
+	<AnalysisError {error} {source} spoken={realization === 'spoken'} onLocate={selectRange} />
+{:else if loadError}
+	<div class="feedback error" role="status">{loadError}</div>
 {:else if !engine}
 	<p class="feedback help" role="status">Loading the Systean engine…</p>
 {/if}

@@ -6,7 +6,7 @@ mod parser;
 mod phrase;
 mod spelling;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
@@ -29,6 +29,15 @@ const FRAME_POWER: u8 = 40;
 pub struct Error {
     message: String,
     span: Option<std::ops::Range<usize>>,
+    word: Option<(usize, Option<String>)>,
+    guidance: Option<Box<ErrorGuidance>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct ErrorGuidance {
+    pub title: &'static str,
+    pub help: String,
+    pub examples: Vec<String>,
 }
 
 impl Error {
@@ -36,6 +45,8 @@ impl Error {
         Self {
             message,
             span: None,
+            word: None,
+            guidance: None,
         }
     }
 
@@ -47,17 +58,46 @@ impl Error {
     pub fn span(&self) -> Option<std::ops::Range<usize>> {
         self.span.clone()
     }
+
+    pub fn detail(&self) -> &str {
+        &self.message
+    }
+
+    pub fn guidance(&self) -> Option<&ErrorGuidance> {
+        self.guidance.as_deref()
+    }
+
+    fn with_guidance(
+        mut self,
+        title: &'static str,
+        help: impl Into<String>,
+        examples: impl IntoIterator<Item = String>,
+    ) -> Self {
+        self.guidance = Some(Box::new(ErrorGuidance {
+            title,
+            help: help.into(),
+            examples: examples.into_iter().collect(),
+        }));
+        self
+    }
 }
 
 impl fmt::Display for Error {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if let Some((index, spelling)) = &self.word {
+            write!(out, "Word {index}")?;
+            if let Some(spelling) = spelling {
+                write!(out, " (`{spelling}`)")?;
+            }
+            out.write_str(": ")?;
+        }
         out.write_str(&self.message)
     }
 }
 
 impl std::error::Error for Error {}
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, PartialEq, Serialize)]
 pub enum Kind {
     Any,
     Entity,
@@ -228,7 +268,7 @@ pub struct Word {
     symbol: Option<String>,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Meaning {
     Word {
@@ -661,6 +701,63 @@ impl Language {
                 arguments.push(value.clone());
             }
         }
+    }
+
+    fn check_conflicting_claims(&self, meaning: &Meaning) -> Result<(), Error> {
+        let mut assertion = meaning;
+        while let Meaning::Word { root, arguments } = assertion {
+            let word = self.word(root);
+            assertion = match word.form {
+                Form::UtteranceInfix if word.takes[0] == Kind::Utterance => &arguments[0],
+                Form::UtteranceInfix if word.takes[1] == Kind::Proposition => &arguments[1],
+                _ if word.marker == Some(Marker::TimeAnchor) => &arguments[0],
+                Form::Utterance
+                    if matches!(word.relative_to, Some(discourse::RelativeTarget::Statement)) =>
+                {
+                    &arguments[0]
+                }
+                _ => break,
+            };
+        }
+        if !self.has_marker(assertion, Marker::Conjunction) {
+            return Ok(());
+        }
+
+        let mut pending = vec![assertion];
+        let mut claims = HashMap::new();
+        while let Some(clause) = pending.pop() {
+            let mut fact = clause;
+            let mut positive = true;
+            while let Meaning::Word { root, arguments } = fact {
+                if self.word(root).marker != Some(Marker::Negation) {
+                    break;
+                }
+                positive = !positive;
+                fact = &arguments[0];
+            }
+            if positive
+                && let Meaning::Word { root, arguments } = fact
+                && self.word(root).marker == Some(Marker::Conjunction)
+            {
+                pending.extend(arguments.iter().rev());
+                continue;
+            }
+            let mut key = fact.clone();
+            self.fill_default_intensities(&mut key);
+            if let Some(&(sign, earlier)) = claims.get(&key)
+                && sign != positive
+            {
+                let examples = [earlier, clause].map(|claim| spelling::written(self, claim).text);
+                return Err(Error::new("This sentence asserts a claim and its negation.".into())
+                    .with_guidance(
+                        "Conflicting claims",
+                        "One clause asserts what the other denies. Keep the claim you mean, or give the clauses different circumstances.",
+                        examples,
+                    ));
+            }
+            claims.insert(key, (positive, clause));
+        }
+        Ok(())
     }
 
     fn lookup<'a>(&'a self, spelling: &str) -> Option<(&'a str, &'a Word)> {
