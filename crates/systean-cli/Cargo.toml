@@ -7,6 +7,7 @@ authors.workspace = true
 description = "Native CLI for the Systean language engine"
 
 [dependencies]
-serde.workspace = true
+ariadne = "0.5"
+clap = { version = "4.6", features = ["derive"] }
 serde_json.workspace = true
 systean-core = { path = "../systean-core" }

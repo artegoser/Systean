@@ -1,310 +1,184 @@
-use std::fs;
-use std::path::{Path, PathBuf};
+use std::collections::BTreeSet;
 
-use systean_core::language::{Dictionary, LanguageError, LanguagePackage};
-use systean_core::semantics::{ContextSlotId, Type};
-use systean_core::syntax::{CompiledSurfaceBinding, SyntaxConfig};
+use systean_core::{Language, Meaning};
 
-fn repository() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+const ROOTS: &str = include_str!("../../../language/corpus/roots.tsv");
+const DIALOGUES: &str = include_str!("../../../language/corpus/dialogues.tsv");
+const REJECTED: &str = include_str!("../../../language/corpus/rejected.tsv");
+const ALPHABET: &str = include_str!("../../../language/alphabet.toml");
+const LEXICON: &str = include_str!("../../../language/lexicon.toml");
+
+fn rows(corpus: &str) -> impl Iterator<Item = &str> {
+    corpus
+        .lines()
+        .filter(|row| !row.is_empty() && !row.starts_with('#'))
 }
 
-fn typed_sources(repo: &Path) -> Vec<(String, String)> {
-    ["core.semsys", "lexicon.semsys", "effects.semsys", "units.semsys"]
-        .into_iter()
-        .map(|name| {
-            (
-                format!("language/typed/{name}"),
-                fs::read_to_string(repo.join("language/typed").join(name)).unwrap(),
-            )
-        })
-        .collect()
-}
-
-fn package_with_extra(
-    extra_dictionary: &str,
-    extra_typed: &str,
-) -> Result<LanguagePackage, LanguageError> {
-    let repo = repository();
-    let alphabet = fs::read_to_string(repo.join("language/alphabet.toml")).unwrap();
-    let phonology = fs::read_to_string(repo.join("language/phonology.toml")).unwrap();
-    let morphology = fs::read_to_string(repo.join("language/morphology.toml")).unwrap();
-    let syntax = fs::read_to_string(repo.join("language/syntax.toml")).unwrap();
-    let mut dictionary = fs::read_to_string(repo.join("language/dictionary.toml")).unwrap();
-    dictionary.push('\n');
-    dictionary.push_str(extra_dictionary);
-    let mut typed = typed_sources(&repo);
-    if !extra_typed.trim().is_empty() {
-        typed.push(("tests/extra.semsys".into(), extra_typed.into()));
-    }
-    let refs = typed
-        .iter()
-        .map(|(name, source)| (name.as_str(), source.as_str()))
-        .collect::<Vec<_>>();
-
-    LanguagePackage::from_sources(
-        &alphabet,
-        &phonology,
-        &morphology,
-        &syntax,
-        &dictionary,
-        &refs,
-    )
+fn round_trip(language: &Language, text: &str) -> Meaning {
+    let analysis = language
+        .analyze(text)
+        .unwrap_or_else(|error| panic!("{text}: {error}"));
+    let written = language
+        .analyze(&analysis.written)
+        .unwrap_or_else(|error| panic!("{text} → {}: {error}", analysis.written));
+    let spoken = language
+        .analyze_spoken(&analysis.pronunciation)
+        .unwrap_or_else(|error| panic!("{text} → {}: {error}", analysis.pronunciation));
+    assert_eq!(analysis, written, "written form of {text}");
+    assert_eq!(analysis, spoken, "spoken form of {text}");
+    analysis.meaning
 }
 
 #[test]
-fn canonical_language_package_loads_as_one_validated_unit() {
-    let language = LanguagePackage::load(repository().join("language")).unwrap();
-    assert_eq!(language.phonology().alphabet.letters().len(), 22);
-    assert_eq!(language.phonology().alphabet.pronounce("Systean").unwrap(), "sjstean");
-    assert_eq!(language.roots().roots().len(), 175);
-    assert_eq!(language.dictionary().entries().len(), 175);
-    for root in [
-        "sol", "ref", "mi", "tu", "na", "ke", "ne", "va", "zo", "ra", "mu", "da", "me",
-        "per", "vid", "mov", "viv", "gov", "skrib", "sta", "stop", "unk", "vak", "hid",
-        "rov", "mini", "maks", "tip", "stat", "prob", "frek", "imp", "hip", "emo", "fok",
-        "top", "ret", "kor", "klar", "felis", "trist", "eros", "eruz", "dolor", "superb",
-        "avari", "lusta", "gula", "leni",
+fn original_words_have_executable_examples() {
+    let language = Language::standard().unwrap();
+    let mut roots = BTreeSet::new();
+    for row in rows(ROOTS) {
+        let (root, example) = row.split_once('\t').unwrap();
+        assert!(language.words().contains_key(root), "missing root {root}");
+        assert!(roots.insert(root), "duplicate fixture for {root}");
+        let meaning = round_trip(&language, example);
+        assert!(
+            contains_root(&meaning, root),
+            "{example} does not exercise {root}"
+        );
+    }
+    assert_eq!(roots.len(), 175);
+}
+
+fn contains_root(meaning: &Meaning, expected: &str) -> bool {
+    match meaning {
+        Meaning::Word { root, arguments } => {
+            root == expected || arguments.iter().any(|term| contains_root(term, expected))
+        }
+        Meaning::Name { .. } => expected == "na",
+        Meaning::BoundEntity => expected == "ref",
+        _ => false,
+    }
+}
+
+#[test]
+fn everyday_dialogues_match_english_and_round_trip() {
+    let language = Language::standard().unwrap();
+    for row in rows(DIALOGUES) {
+        let [scene, text, english] = row.split('\t').collect::<Vec<_>>().try_into().unwrap();
+        let analysis = language
+            .analyze(text)
+            .unwrap_or_else(|error| panic!("{scene} / {text}: {error}"));
+        assert_eq!(analysis.english, english, "{scene} / {text}");
+        round_trip(&language, text);
+    }
+}
+
+#[test]
+fn incomplete_or_ill_typed_sentences_are_rejected() {
+    let language = Language::standard().unwrap();
+    for row in rows(REJECTED) {
+        let (condition, text) = row.split_once('\t').unwrap();
+        assert!(language.analyze(text).is_err(), "{condition}: {text}");
+    }
+}
+
+#[test]
+fn changing_scope_strength_or_kind_changes_the_formal_meaning() {
+    let language = Language::standard().unwrap();
+    for (a, b) in [
+        (
+            "mi vid tu va mi viv zo tu mov",
+            "mi vid tu va ki mi viv zo tu mov ku",
+        ),
+        ("ne ki mi vid tu va mi viv ku", "ne mi vid tu va mi viv"),
+        ("ke mi vid kesi", "ke mi vid unk tu"),
+        ("mi amori tu forte", "mi amori tu vasto"),
+        ("mi amori tu forte", "mi romat tu forte"),
+        ("ra ki ref per va ref viv ku", "ra per viv"),
     ] {
-        assert!(language.roots().roots().iter().any(|known| known == root));
-        assert!(language.typed_semantics().symbol_id(root).is_some());
+        assert_ne!(
+            round_trip(&language, a),
+            round_trip(&language, b),
+            "{a} and {b}"
+        );
     }
-    assert_eq!(language.generate_word("sol").unwrap(), "sol");
-    assert!(language.semantics().operator("stop").is_some());
-    assert_eq!(language.semantics().constant_type("sol"), Some(&Type::named("Entity")));
-    assert_eq!(language.syntax().config().scope.open, "ki");
-    assert_eq!(language.syntax().config().scope.close, "ku");
-    assert_eq!(language.syntax().config().quotation.open, "sit");
-    assert_eq!(language.syntax().config().quotation.close, "tis");
-    assert_eq!(language.syntax().config().text.utterance_spoken, "du");
-    assert_eq!(language.syntax().config().text.utterance_written, ".");
-    assert_eq!(language.syntax().config().discourse.alias, "ali");
-    assert_eq!(language.syntax().config().discourse.definition, "def");
-    assert_eq!(language.syntax().config().discourse.relative, "rel");
-    assert_eq!(language.syntax().config().discourse.frame, "fra");
-    let default_effect = language.typed_semantics().default_effect().expect("default effect");
-    assert_eq!(language.typed_semantics().source_name_for_symbol(default_effect), Some("assert"));
-    let emo = language.typed_semantics().symbol_id("emo").unwrap();
-    assert!(language.typed_semantics().effect_program(emo).is_some());
-    assert!(language.semantics().operator("emo").is_some());
-    assert!(language
-        .semantics()
-        .is_assignable(&Type::named("SubjectiveEvent"), &Type::named("Event")));
-    let va = language.typed_semantics().symbol_id("va").unwrap();
-    let zo = language.typed_semantics().symbol_id("zo").unwrap();
-    assert!(
-        language.typed_semantics().surface_rule(va).unwrap().precedence
-            > language.typed_semantics().surface_rule(zo).unwrap().precedence
-    );
-    assert!(language.typed_semantics().surface_rule(va).unwrap().associative);
-    assert!(language.typed_semantics().surface_rule(zo).unwrap().associative);
-    assert_eq!(language.syntax().lexicon().len(), language.roots().roots().len());
-}
-
-#[test]
-fn syntax_policy_contains_no_duplicate_lexical_root_table() {
-    let source = fs::read_to_string(repository().join("language/syntax.toml")).unwrap();
-    let value: toml::Value = toml::from_str(&source).unwrap();
-    assert!(value.get("lexemes").is_none());
-}
-
-#[test]
-fn syntax_config_rejects_legacy_duplicate_lexeme_tables() {
-    let mut source = fs::read_to_string(repository().join("language/syntax.toml")).unwrap();
-    source.push_str(
-        r#"
-
-[lexemes.ne]
-kind = "prefix"
-semantic = "not"
-role = "value"
-"#,
-    );
-    let error = SyntaxConfig::from_toml(&source).unwrap_err();
-    assert!(error.to_string().contains("unknown field `lexemes`"), "{error}");
-}
-
-#[test]
-fn language_package_can_be_built_from_embedded_sources() {
-    let repo = repository();
-    let alphabet = fs::read_to_string(repo.join("language/alphabet.toml")).unwrap();
-    let phonology = fs::read_to_string(repo.join("language/phonology.toml")).unwrap();
-    let morphology = fs::read_to_string(repo.join("language/morphology.toml")).unwrap();
-    let syntax = fs::read_to_string(repo.join("language/syntax.toml")).unwrap();
-    let dictionary = fs::read_to_string(repo.join("language/dictionary.toml")).unwrap();
-    let typed = typed_sources(&repo);
-    let refs = typed.iter().map(|(name, source)| (name.as_str(), source.as_str())).collect::<Vec<_>>();
-    let language = LanguagePackage::from_sources(
-        &alphabet,
-        &phonology,
-        &morphology,
-        &syntax,
-        &dictionary,
-        &refs,
-    )
-    .unwrap();
-    assert!(language.dictionary().entries().iter().any(|entry| entry.root == "sol"));
-    assert_eq!(language.generate_word("sol").unwrap(), "sol");
-    assert_eq!(language.analyze_surface("sol").unwrap().inferred_type, "Entity");
-}
-
-#[test]
-fn language_package_can_be_built_from_embedded_full_sources() {
-    let repo = repository();
-    let alphabet = fs::read_to_string(repo.join("language/alphabet.toml")).unwrap();
-    let phonology = fs::read_to_string(repo.join("language/phonology.toml")).unwrap();
-    let morphology = fs::read_to_string(repo.join("language/morphology.toml")).unwrap();
-    let syntax = fs::read_to_string(repo.join("language/syntax.toml")).unwrap();
-    let dictionary = fs::read_to_string(repo.join("language/dictionary.toml")).unwrap();
-    let literals = fs::read_to_string(repo.join("language/literals.toml")).unwrap();
-    let units = fs::read_to_string(repo.join("language/units.toml")).unwrap();
-    let typed = typed_sources(&repo);
-    let refs = typed.iter().map(|(name, source)| (name.as_str(), source.as_str())).collect::<Vec<_>>();
-    let language = LanguagePackage::from_sources_full(
-        &alphabet,
-        &phonology,
-        &morphology,
-        &syntax,
-        &dictionary,
-        &literals,
-        &units,
-        &refs,
-    )
-    .unwrap();
-    assert!(language.literals().is_some());
     assert_eq!(
-        language.literals().unwrap().parse_complete("mega uno pent").unwrap().canonical_written,
-        "1000005"
+        round_trip(&language, "mi vid tu"),
+        round_trip(&language, "Mi vedi tu.")
+    );
+    assert_eq!(
+        round_trip(&language, "mi ne vid tu"),
+        round_trip(&language, "ne mi vid tu")
+    );
+    assert_eq!(
+        round_trip(&language, "mi gov sit hello tis"),
+        round_trip(&language, "mi gov “hello”")
     );
 }
 
 #[test]
-fn dictionary_is_metadata_only_and_typed_words_own_semantics() {
-    let language = LanguagePackage::load(repository().join("language")).unwrap();
-    let sol = language.dictionary().entries().iter().find(|entry| entry.root == "sol").unwrap();
-    assert!(!sol.definition.is_empty());
-    let sol_id = language.typed_semantics().symbol_id("sol").unwrap();
-    let sol_symbol = language.typed_semantics().symbol(sol_id).unwrap();
-    assert!(sol_symbol.signature.parameters.is_empty());
-    assert_eq!(language.semantics().constant_type("sol"), Some(&Type::named("Entity")));
+fn combinations_keep_their_grouping_across_forms() {
+    let language = Language::standard().unwrap();
+    let clauses = ["mi viv", "tu mov", "mi vid tu", "na meri aud tu"];
+    for left in clauses {
+        for middle in clauses {
+            for right in clauses {
+                for conjunction in ["va", "zo", "imp"] {
+                    round_trip(
+                        &language,
+                        &format!("{left} {conjunction} ki {middle} {conjunction} {right} ku"),
+                    );
+                    round_trip(
+                        &language,
+                        &format!("ki {left} {conjunction} {middle} ku {conjunction} {right}"),
+                    );
+                }
+            }
+        }
+    }
 }
 
 #[test]
-fn dictionary_supports_reference_and_context_through_typed_definitions() {
-    let language = LanguagePackage::load(repository().join("language")).unwrap();
-    assert!(matches!(language.syntax().lexicon().get("ref"), Some(CompiledSurfaceBinding::Reference)));
-    let Some(CompiledSurfaceBinding::Context { slot, ty, .. }) = language.syntax().lexicon().get("mi") else {
-        panic!("mi must compile to a context lexeme")
-    };
-    assert_eq!(*slot, ContextSlotId::from_source("context", "speaker"));
-    assert_eq!(ty, &Type::named("Entity"));
+fn lexicon_is_the_source_of_spelling_and_translations() {
+    let updated = LEXICON
+        .replace("question_value = \"kesi\"", "question_value = \"kera\"")
+        .replace("[words.na]", "[words.nami]")
+        .replace("pronounced_as = \"vedi\"", "pronounced_as = \"veda\"");
+    let language = Language::from_sources(ALPHABET, &updated).unwrap();
+    let analysis = language.analyze("Ke nami Mari veda kera?").unwrap();
+    assert_eq!(analysis.written, "Ke nami Mari veda kera?");
+    assert_eq!(analysis.english, "Who or what does Mari see?");
+    round_trip(&language, &analysis.written);
+    assert!(language.analyze("ke na mari vid kesi").is_err());
 }
 
 #[test]
-fn dictionary_rejects_legacy_semantic_binding_fields() {
-    let error = Dictionary::from_toml(
+fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
+    let edits = [
+        LEXICON.replace("question_value = \"kesi\"", "question_value = \"ku\""),
+        LEXICON.replace("pronounced_as = \"audi\"", "pronounced_as = \"vedi\""),
+        LEXICON.replace("[words.afek]", "[words.afek]\nmarker = \"name\""),
+    ];
+    for source in edits {
+        assert!(Language::from_sources(ALPHABET, &source).is_err());
+    }
+    let broken_alphabet = ALPHABET.replace("pronunciation = \"ʐ\"", "pronunciation = \"x\"");
+    assert!(Language::from_sources(&broken_alphabet, LEXICON).is_err());
+}
+
+#[test]
+fn a_regular_word_needs_no_engine_changes() {
+    let lexicon = format!(
+        "{LEXICON}\n{}",
         r#"
-[sol]
-definition = "star"
-semantic = { kind = "constant", type = "Entity" }
-"#,
-    )
-    .unwrap_err();
-    let message = error.to_string();
-    assert!(message.contains("unsupported field `semantic`"), "{error}");
-    assert!(message.contains("language/typed/*.semsys"), "{error}");
-}
-
-#[test]
-fn dictionary_and_typed_words_must_cover_each_other_exactly() {
-    let error = package_with_extra(
-        r#"
-[lu]
-definition = "extra metadata without semantics"
-"#,
-        "",
-    )
-    .unwrap_err();
-    assert!(error.to_string().contains("ownership mismatch"), "{error}");
-
-    let error = package_with_extra("", "word lu : Entity;").unwrap_err();
-    assert!(error.to_string().contains("ownership mismatch"), "{error}");
-}
-
-#[test]
-fn language_package_rejects_phonologically_invalid_dictionary_roots() {
-    let error = package_with_extra(
-        r#"
-[str]
-definition = "invalid root without a vowel"
-"#,
-        "word str : Entity;",
-    )
-    .unwrap_err();
-    assert!(error.to_string().contains("root `str` is invalid"), "{error}");
-}
-
-#[test]
-fn language_package_reserves_scope_markers_from_lexical_roots() {
-    let error = package_with_extra(
-        r#"
-[ki]
-definition = "must collide with the reserved scope opener"
-"#,
-        "word ki : Entity;",
-    )
-    .unwrap_err();
-    assert!(error.to_string().contains("scope marker `ki` collides"), "{error}");
-}
-
-#[test]
-fn language_package_reserves_spoken_utterance_boundary_from_lexical_roots() {
-    let error = package_with_extra(
-        r#"
-[du]
-definition = "must collide with the reserved spoken utterance boundary"
-"#,
-        "word du : Entity;",
-    )
-    .unwrap_err();
-    assert!(error.to_string().contains("spoken utterance boundary `du` collides"), "{error}");
-}
-
-#[test]
-fn language_package_reserves_discourse_markers_from_lexical_roots() {
-    let error = package_with_extra(
-        r#"
-[fra]
-definition = "must collide with the reserved discourse frame marker"
-"#,
-        "word fra : Entity;",
-    )
-    .unwrap_err();
-    assert!(error.to_string().contains("discourse frame marker `fra` collides"), "{error}");
-}
-
-#[test]
-fn language_package_reserves_quotation_markers_from_lexical_roots() {
-    let error = package_with_extra(
-        r#"
-[sit]
-definition = "must collide with the reserved quotation opener"
-"#,
-        "word sit : Entity;",
-    )
-    .unwrap_err();
-    assert!(error.to_string().contains("quotation open marker `sit` collides"), "{error}");
-}
-
-#[test]
-fn typed_semantics_reject_unknown_types_before_surface_compilation() {
-    let error = package_with_extra(
-        r#"
-[zed]
-definition = "typed word with a missing type"
-"#,
-        "word zed : DefinitelyNotAType;",
-    )
-    .unwrap_err();
-    assert!(error.to_string().contains("unknown type `DefinitelyNotAType`"), "{error}");
+[words.beki]
+gloss = "welcome"
+definition = "Greet an arriving guest and receive them as a guest."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "welcome"
+english = "{0} {verb} {1}"
+"#
+    );
+    let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
+    let analysis = language.analyze("Na Lani beki tu.").unwrap();
+    assert_eq!(analysis.english, "Lani welcomes you.");
+    round_trip(&language, &analysis.written);
 }

@@ -1,0 +1,176 @@
+# Root	Systean example
+sol	sol
+ref	ra ki ref viv ku
+mi	mi
+tu	tu
+na	na artemi
+ke	ke sol viv
+ne	ne sol viv
+va	ki sol viv ku va ki sol viv ku
+zo	ki sol viv ku zo ki sol viv ku
+ra	ra per viv
+mu	mu per viv
+da	da sol viv
+me	me sol viv
+per	sol per
+anim	sol anim
+lok	sol lok
+obj	sol obj
+vid	sol vid sol
+aud	sol aud sol
+mov	sol mov
+ven	sol ven sol
+vad	sol vad sol
+don	sol don sol sol
+ten	sol ten sol
+hab	sol hab sol
+fak	sol fak sol
+viv	sol viv
+mor	sol mor
+nov	sol nov sol
+vet	sol vet sol
+bon	sol bon sol
+mal	sol mal sol
+ver	ver sol viv
+fal	fal sol viv
+sim	sol sim sol sol
+dif	sol dif sol sol
+par	sol par sol sol
+mag	sol mag sol sol
+min	sol min sol sol
+in	sol in sol
+sur	sol sur sol
+sub	sol sub sol
+prok	sol prok sol sol
+dist	sol dist sol sol
+zna	sol zna ki sol viv ku
+bel	sol bel ki sol viv ku
+mem	sol mem ki sol viv ku
+dum	sol dum ki sol viv ku
+nom	sit hello tis nom
+tekst	sit hello tis tekst
+ling	sol ling
+gov	sol gov sit hello tis
+skrib	sol skrib sit hello tis
+nau	nau
+ante	2026-08-11 ante 2026-08-12
+aft	2026-08-11 aft 2026-08-11
+pot	2026-08-11 pot 2026-08-11T12:00:00Z/2026-08-11T13:00:00Z
+temp	2026-08-11 temp
+sta	sta ki sol mov ku
+stop	stop ki sol mov ku
+dur	dur ki sol mov ku
+fin	fin ki sol mov ku
+rup	rup ki sol mov ku
+reg	reg ki sol mov ku
+rep	ki sol mov ku rep tri
+unk	sol vid unk na artemi
+vak	sol vid vak
+hid	sol vid hid
+rov	rov tri per viv
+mini	mini tri per viv
+maks	maks tri per viv
+set	sol set sol
+list	sol list sol
+grup	sol grup sol
+kol	kol sol viv
+dis	dis sol viv
+aso	sol aso sol
+imp	ki sol viv ku imp ki sol viv ku
+hip	ki sol viv ku hip ki sol viv ku
+tip	sol tip sol tri
+stat	sol stat sol tri
+prob	sol viv prob 0.3
+frek	ki reg sol mov ku frek sol tri
+emo	emo sol felis 0.8
+fok	sol fok sol viv
+top	sol top sol viv
+ret	ret uno
+kor	uno kor sol viv
+klar	uno klar sol viv
+felis	sol felis forte
+satis	sol satis ki sol viv ku forte
+seren	sol seren forte
+amuz	sol amuz ki sol viv ku forte
+entuz	sol entuz ki sol viv ku forte
+inter	sol inter sol forte
+kuri	sol kuri sol forte
+esper	sol esper ki sol viv ku forte
+relif	sol relif ki sol viv ku forte
+grati	sol grati sol forte
+admir	sol admir sol forte
+majes	sol majes sol forte
+tenda	sol tenda sol forte
+afek	sol afek sol forte
+amori	sol amori sol forte
+simpat	sol simpat sol forte
+kompa	sol kompa sol forte
+piti	sol piti sol forte
+empati	sol empati sol forte
+prid	sol prid sol forte
+trium	sol trium sol forte
+fidu	sol fidu sol forte
+unita	sol unita sol forte
+sekur	sol sekur forte
+trist	sol trist forte
+grif	sol grif sol forte
+timor	sol timor sol forte
+anks	sol anks forte
+dred	sol dred ki sol viv ku forte
+panik	sol panik forte
+furor	sol furor sol forte
+irit	sol irit sol forte
+frus	sol frus sol forte
+resent	sol resent sol forte
+odio	sol odio sol forte
+avers	sol avers sol forte
+kontem	sol kontem sol forte
+vergon	sol vergon forte
+kulpa	sol kulpa ki sol viv ku forte
+embar	sol embar forte
+humil	sol humil sol forte
+regri	sol regri ki sol viv ku forte
+remor	sol remor ki sol viv ku forte
+disap	sol disap ki sol viv ku forte
+desol	sol desol ki sol viv ku forte
+lonel	sol lonel forte
+envi	sol envi sol forte
+jelos	sol jelos sol forte
+boren	sol boren forte
+nemog	sol nemog forte
+stres	sol stres forte
+opres	sol opres forte
+surpri	sol surpri ki sol viv ku forte
+nosta	sol nosta sol forte
+langu	sol langu sol forte
+konfi	sol konfi ki sol viv ku forte
+dubia	sol dubia ki sol viv ku forte
+antik	sol antik ki sol viv ku forte
+avida	sol avida forte
+konfus	sol konfus ki sol viv ku forte
+romat	sol romat sol forte
+eros	sol eros sol forte
+eruz	sol eruz forte
+libid	sol libid forte
+orgaz	sol orgaz forte
+hedon	sol hedon forte
+komfor	sol komfor forte
+dolor	sol dolor forte
+nelag	sol nelag forte
+famen	sol famen forte
+tirst	sol tirst forte
+satur	sol satur forte
+nause	sol nause forte
+prur	sol prur forte
+verti	sol verti forte
+dispne	sol dispne forte
+fati	sol fati forte
+somni	sol somni forte
+vigir	sol vigir forte
+frigi	sol frigi forte
+kalor	sol kalor forte
+superb	sol superb forte
+avari	sol avari forte
+lusta	sol lusta sol forte
+gula	sol gula forte
+leni	sol leni forte

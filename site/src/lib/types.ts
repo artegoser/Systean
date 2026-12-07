@@ -1,41 +1,23 @@
-export type {
-	Alphabet,
-	AliasSlotView,
-	AmbiguityCandidateView,
-	AstNodeView,
-	ContextSlotView,
-	DiagnosticLayer,
-	Dictionary,
-	DictionaryEntry,
-	DocumentationDeclarationKind,
-	DocumentationEntry,
-	DocumentationExample,
-	DocumentationParameter,
-	DocumentationSearchEntry,
-	DiscourseStateView,
-	DiscourseWorkbenchAnalysis,
-	GenerationWorkbenchAnalysis,
-	EnglishAlignment,
-	EnglishRendering,
-	Letter,
-	LiteralWorkbenchAnalysis,
-	MorphemeAnalysis,
-	PackageManifest,
-	PackageProvenance,
-	PackageValidationReport,
-	PackageWorkbenchInfo,
-	ReferenceSlotView,
-	ResolvedBindingView,
-	SemanticAnalysis,
-	SemanticNodeView,
-	SourceProvenance,
-	SurfaceAnalysis,
-	SurfaceWorkbenchAnalysis,
-	SyntaxPolicy,
-	SyllableAnalysis,
-	UtteranceWorkbenchAnalysis,
-	WordAnalysis,
-	WordWorkbenchAnalysis,
-	WorkbenchDiagnostic,
-	WorkbenchDictionaryEntry
-} from '$lib/engine/types';
+export interface Letter {
+	symbol: string;
+	pronunciation: string;
+	_type: 'vowel' | 'consonant';
+}
+
+export interface Alphabet {
+	letters: Letter[];
+}
+
+export interface DictionaryEntry {
+	root: string;
+	gloss: string;
+	definition: string;
+	pronounced_as: string | null;
+}
+
+export interface Analysis {
+	written: string;
+	pronunciation: string;
+	english: string;
+	meaning: unknown;
+}

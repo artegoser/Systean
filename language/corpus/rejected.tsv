@@ -1,0 +1,28 @@
+# Condition<TAB>Input
+missing intensity	mi amori tu
+missing intensity	mi romat tu
+missing intensity	tu felis
+missing participant	mi vid
+unbound reference	mi vid ref
+wrong role	mi gov tu
+wrong role	mi vid “hello”
+question without marker	mi vid tu?
+query without question	mi vid kesi
+multiple queried positions	ke kesi vid kesi
+invalid time	2026-02-29 temp
+invalid UTC instant	2026-12-08T24:00:00Z temp
+unclosed scope	ki mi vid tu va mi viv
+unclosed quote	mi gov “hello
+unclosed spoken quote	mi gov sit hello
+structural marker after a complete sentence	mi viv du tu viv
+command in argument position	mi dum ki da tu mov ku
+wrong argument order	vid na artemi na mari
+stray quotation closer	tis
+repeated number magnitude	kilo kilo uno
+probability above one	mi viv prob 1.1
+probability below zero	mi viv prob -0.5
+negative strength	mi amori tu -0.8
+fractional count	mini 2.5 per viv
+intensity above one	mi amori tu 2
+untyped topic	vak top mi viv
+negative statement index	-1 kor mi viv

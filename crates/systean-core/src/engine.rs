@@ -1,0 +1,560 @@
+//! The Systean language shared by the terminal and browser.
+mod english;
+mod parser;
+mod spelling;
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fmt;
+
+use serde::{Deserialize, Serialize};
+
+pub use spelling::{Alphabet, Letter};
+
+macro_rules! language_source {
+    ($name:literal) => {
+        ($name, include_str!(concat!("../../../language/", $name)))
+    };
+}
+
+const ALPHABET: (&str, &str) = language_source!("alphabet.toml");
+const LEXICON: (&str, &str) = language_source!("lexicon.toml");
+const FRAME_POWER: u8 = 40;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Error {
+    message: String,
+    span: Option<std::ops::Range<usize>>,
+}
+
+impl Error {
+    fn new(message: String) -> Self {
+        Self {
+            message,
+            span: None,
+        }
+    }
+
+    fn at(mut self, span: std::ops::Range<usize>) -> Self {
+        self.span = Some(span);
+        self
+    }
+
+    pub fn span(&self) -> Option<std::ops::Range<usize>> {
+        self.span.clone()
+    }
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.write_str(&self.message)
+    }
+}
+
+impl std::error::Error for Error {}
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+pub enum Kind {
+    Any,
+    Entity,
+    Text,
+    Number,
+    Count,
+    Probability,
+    Measure,
+    Intensity,
+    Temporal,
+    Instant,
+    Interval,
+    Activity,
+    Affect,
+    SubjectiveExperience,
+    SubjectiveState,
+    SubjectiveEvent,
+    Proposition,
+    Utterance,
+}
+
+impl Kind {
+    fn accepts(self, actual: Self) -> bool {
+        self == actual
+            || self == Self::Any
+            || actual == Self::Any
+            || matches!(
+                (self, actual),
+                (Self::Temporal, Self::Interval | Self::Instant)
+                    | (
+                        Self::SubjectiveExperience,
+                        Self::Affect | Self::SubjectiveState | Self::SubjectiveEvent
+                    )
+                    | (
+                        Self::Proposition,
+                        Self::Affect | Self::SubjectiveState | Self::SubjectiveEvent
+                    )
+                    | (
+                        Self::Intensity | Self::Count | Self::Probability,
+                        Self::Number
+                    )
+            )
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum Form {
+    Value,
+    Prefix,
+    #[default]
+    Frame,
+    Infix,
+    Quantifier,
+    Utterance,
+    UtteranceInfix,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd)]
+#[serde(rename_all = "snake_case")]
+enum Marker {
+    Name,
+    Reference,
+    Negation,
+    Question,
+    Command,
+    Request,
+    Expression,
+    Implication,
+    Conjunction,
+    Disjunction,
+    Universal,
+    Speaker,
+    Addressee,
+    Now,
+    TimeAnchor,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Syntax {
+    group: [String; 2],
+    quotation: [String; 2],
+    name_part: String,
+    utterance_end: String,
+    question_value: String,
+    number: [String; 2],
+    calendar: [String; 2],
+    character_spelling: String,
+    minus: String,
+    plus: String,
+    decimal: String,
+    tens: String,
+    hundreds: String,
+    digits: [String; 10],
+    magnitudes: BTreeMap<String, u32>,
+    calendar_marks: BTreeMap<char, String>,
+}
+
+impl Syntax {
+    fn reserved(&self) -> impl Iterator<Item = &str> {
+        [
+            &self.utterance_end,
+            &self.question_value,
+            &self.character_spelling,
+            &self.name_part,
+            &self.minus,
+            &self.plus,
+            &self.decimal,
+            &self.tens,
+            &self.hundreds,
+        ]
+        .into_iter()
+        .chain(&self.group)
+        .chain(&self.quotation)
+        .chain(&self.number)
+        .chain(&self.calendar)
+        .chain(&self.digits)
+        .chain(self.magnitudes.keys())
+        .chain(self.calendar_marks.values())
+        .map(String::as_str)
+    }
+
+    fn digit(&self, word: &str) -> Option<u8> {
+        self.digits
+            .iter()
+            .position(|name| name == word)
+            .map(|digit| digit as u8)
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Lexicon {
+    syntax: Syntax,
+    words: BTreeMap<String, Word>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Word {
+    pub gloss: String,
+    pub definition: String,
+    pub result: Kind,
+    #[serde(default, skip_serializing)]
+    form: Form,
+    #[serde(default, skip_serializing)]
+    marker: Option<Marker>,
+    #[serde(default)]
+    pub takes: Vec<Kind>,
+    #[serde(default, skip_serializing)]
+    precedence: u8,
+    #[serde(default)]
+    pub pronounced_as: Option<String>,
+    #[serde(skip_serializing)]
+    english: String,
+    #[serde(default, skip_serializing)]
+    verb: Option<String>,
+    #[serde(default, skip_serializing)]
+    strength: Option<String>,
+    #[serde(default, skip_serializing)]
+    plural: Option<String>,
+    #[serde(default, skip_serializing)]
+    symbol: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum Meaning {
+    Word {
+        root: String,
+        arguments: Vec<Meaning>,
+    },
+    Name {
+        name: String,
+    },
+    Text {
+        text: String,
+    },
+    Number {
+        exact: String,
+    },
+    Temporal {
+        value: String,
+        interval: bool,
+    },
+    BoundEntity,
+    QuestionValue {
+        kind: Kind,
+    },
+}
+
+impl Meaning {
+    fn word(root: impl Into<String>, arguments: Vec<Self>) -> Self {
+        Self::Word {
+            root: root.into(),
+            arguments,
+        }
+    }
+
+    fn is(&self, expected: &str) -> bool {
+        matches!(self, Self::Word { root, .. } if root == expected)
+    }
+
+    fn question_values(&self) -> impl Iterator<Item = Kind> {
+        let mut stack = vec![self];
+        std::iter::from_fn(move || {
+            while let Some(node) = stack.pop() {
+                match node {
+                    Self::QuestionValue { kind } => return Some(*kind),
+                    Self::Word { arguments, .. } => stack.extend(arguments.iter().rev()),
+                    _ => {}
+                }
+            }
+            None
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Analysis {
+    pub written: String,
+    pub pronunciation: String,
+    pub english: String,
+    pub meaning: Meaning,
+}
+
+pub struct Language {
+    alphabet: Alphabet,
+    words: BTreeMap<String, Word>,
+    aliases: BTreeMap<String, String>,
+    syntax: Syntax,
+    markers: BTreeMap<Marker, String>,
+}
+
+impl Language {
+    pub fn standard() -> Result<Self, Error> {
+        Self::from_sources(ALPHABET.1, LEXICON.1)
+    }
+
+    pub fn from_directory(directory: impl AsRef<std::path::Path>) -> Result<Self, Error> {
+        let directory = directory.as_ref();
+        let read = |file| {
+            let path = directory.join(file);
+            std::fs::read_to_string(&path)
+                .map_err(|error| Error::new(format!("{}: {error}", path.display())))
+        };
+        Self::from_sources(&read(ALPHABET.0)?, &read(LEXICON.0)?)
+    }
+
+    pub fn from_sources(alphabet: &str, lexicon: &str) -> Result<Self, Error> {
+        let alphabet = Alphabet::read(alphabet)?;
+        let Lexicon { syntax, words } = toml::from_str(lexicon)
+            .map_err(|error| Error::new(format!("Invalid lexicon: {error}")))?;
+        let mut reserved = BTreeSet::new();
+        for token in syntax.reserved() {
+            if !alphabet.valid_word(token) || !reserved.insert(token) {
+                return Err(Error::new(format!(
+                    "Invalid or duplicate structural marker `{token}`."
+                )));
+            }
+        }
+        if syntax.calendar_marks.keys().copied().collect::<String>() != "-/:TZ"
+            || syntax
+                .magnitudes
+                .values()
+                .any(|exponent| *exponent == 0 || *exponent > 90 || exponent % 3 != 0)
+        {
+            return Err(Error::new("Invalid calendar or number notation.".into()));
+        }
+        let mut aliases = BTreeMap::new();
+        let mut markers = BTreeMap::new();
+        for (root, word) in &words {
+            if !alphabet.valid_word(root) || reserved.contains(root.as_str()) {
+                return Err(Error::new(format!("Invalid or reserved word `{root}`.")));
+            }
+            let count = word.takes.len();
+            let valid = match word.form {
+                Form::Value => count == 0,
+                Form::Prefix | Form::Utterance | Form::Frame => count > 0,
+                Form::Infix | Form::UtteranceInfix => {
+                    count == 2 && (1..FRAME_POWER).contains(&word.precedence)
+                }
+                Form::Quantifier => matches!(count, 1 | 2),
+            };
+            if !valid || word.english.trim().is_empty() || word.definition.trim().is_empty() {
+                return Err(Error::new(format!(
+                    "Incomplete grammar or translation for `{root}`."
+                )));
+            }
+            if word.result == Kind::Intensity
+                && (word.form != Form::Value || word.strength.as_deref().is_none_or(str::is_empty))
+                || word.plural.is_some()
+                    && word.result != Kind::Measure
+                    && (word.form != Form::Frame
+                        || word.takes != [Kind::Entity]
+                        || word.result != Kind::Proposition)
+                || word.form == Form::Quantifier
+                    && !(word.takes == [Kind::Proposition]
+                        || word.takes == [Kind::Count, Kind::Proposition])
+            {
+                return Err(Error::new(format!(
+                    "Invalid grammatical class for `{root}`."
+                )));
+            }
+            if word.result == Kind::Measure
+                && (word.form != Form::Frame
+                    || word.takes != [Kind::Number]
+                    || word.plural.as_deref().is_none_or(str::is_empty))
+            {
+                return Err(Error::new(format!(
+                    "An ordinary measurement word needs a number and a plural: `{root}`."
+                )));
+            }
+            english::validate_template(root, word)?;
+            if let Some(marker) = word.marker
+                && markers.insert(marker, root.clone()).is_some()
+            {
+                return Err(Error::new(format!(
+                    "More than one root claims the {marker:?} marker."
+                )));
+            }
+            for (alias, written_only) in word
+                .symbol
+                .iter()
+                .map(|symbol| (symbol, true))
+                .chain(word.pronounced_as.iter().map(|alias| (alias, false)))
+            {
+                let valid = if written_only {
+                    word.result == Kind::Measure
+                        && !alias.is_empty()
+                        && alias.bytes().all(|symbol| symbol.is_ascii_lowercase())
+                } else {
+                    alphabet.valid_word(alias)
+                };
+                if !valid
+                    || reserved.contains(alias.as_str())
+                    || words.contains_key(alias)
+                    || aliases.insert(alias.clone(), root.clone()).is_some()
+                {
+                    return Err(Error::new(format!("Invalid or duplicate form `{alias}`.")));
+                }
+            }
+        }
+        use Kind::*;
+        for (marker, form, takes, result) in [
+            (Marker::Speaker, Form::Value, &[][..], Entity),
+            (Marker::Addressee, Form::Value, &[][..], Entity),
+            (Marker::Now, Form::Value, &[][..], Instant),
+            (
+                Marker::TimeAnchor,
+                Form::Infix,
+                &[Proposition, Temporal][..],
+                Proposition,
+            ),
+            (Marker::Name, Form::Prefix, &[Text][..], Entity),
+            (Marker::Reference, Form::Value, &[][..], Any),
+            (
+                Marker::Negation,
+                Form::Prefix,
+                &[Proposition][..],
+                Proposition,
+            ),
+            (
+                Marker::Question,
+                Form::Utterance,
+                &[Proposition][..],
+                Utterance,
+            ),
+            (
+                Marker::Command,
+                Form::Utterance,
+                &[Proposition][..],
+                Utterance,
+            ),
+            (
+                Marker::Request,
+                Form::Utterance,
+                &[Proposition][..],
+                Utterance,
+            ),
+            (
+                Marker::Expression,
+                Form::Utterance,
+                &[SubjectiveExperience][..],
+                Utterance,
+            ),
+            (
+                Marker::Implication,
+                Form::Infix,
+                &[Proposition, Proposition][..],
+                Proposition,
+            ),
+            (
+                Marker::Conjunction,
+                Form::Infix,
+                &[Proposition, Proposition][..],
+                Proposition,
+            ),
+            (
+                Marker::Disjunction,
+                Form::Infix,
+                &[Proposition, Proposition][..],
+                Proposition,
+            ),
+            (
+                Marker::Universal,
+                Form::Quantifier,
+                &[Proposition][..],
+                Proposition,
+            ),
+        ] {
+            if !markers.get(&marker).is_some_and(|root| {
+                let word = &words[root];
+                word.form == form && word.takes == takes && word.result == result
+            }) {
+                return Err(Error::new(format!("Missing or invalid {marker:?} marker.")));
+            }
+        }
+        Ok(Self {
+            alphabet,
+            words,
+            aliases,
+            syntax,
+            markers,
+        })
+    }
+
+    pub fn alphabet(&self) -> &Alphabet {
+        &self.alphabet
+    }
+
+    pub fn words(&self) -> &BTreeMap<String, Word> {
+        &self.words
+    }
+
+    pub fn analyze(&self, source: &str) -> Result<Analysis, Error> {
+        self.analyze_tokens(spelling::tokenize(self, source, false)?)
+    }
+
+    pub fn analyze_spoken(&self, source: &str) -> Result<Analysis, Error> {
+        let tokens = spelling::tokenize(self, source, true)?;
+        self.analyze_tokens(tokens)
+    }
+
+    fn analyze_tokens(&self, tokens: Vec<spelling::LocatedToken>) -> Result<Analysis, Error> {
+        let meaning = parser::parse(self, &tokens)?;
+        let written = spelling::write(self, &meaning, false);
+        let pronunciation = spelling::write(self, &meaning, true);
+        for (surface, spoken) in [(&written, false), (&pronunciation, true)] {
+            let recovered = parser::parse(self, &spelling::tokenize(self, surface, spoken)?)?;
+            if recovered != meaning {
+                return Err(Error::new(
+                    "This expression changes meaning between written and spoken forms.".into(),
+                ));
+            }
+        }
+        Ok(Analysis {
+            written,
+            pronunciation,
+            english: english::translate(self, &meaning),
+            meaning,
+        })
+    }
+
+    fn lookup<'a>(&'a self, spelling: &str) -> Option<(&'a str, &'a Word)> {
+        let spelling = self.aliases.get(spelling).map_or(spelling, String::as_str);
+        self.words
+            .get_key_value(spelling)
+            .map(|(root, word)| (root.as_str(), word))
+    }
+
+    fn word(&self, root: &str) -> &Word {
+        &self.words[root]
+    }
+
+    fn marker(&self, marker: Marker) -> &str {
+        &self.markers[&marker]
+    }
+
+    fn surface<'a>(&'a self, root: &'a str) -> &'a str {
+        self.word(root).pronounced_as.as_deref().unwrap_or(root)
+    }
+
+    fn sentence_end(&self, meaning: &Meaning) -> Option<char> {
+        let Meaning::Word { root, .. } = meaning else {
+            return None;
+        };
+        let word = self.word(root);
+        match word.marker {
+            Some(Marker::Question) => Some('?'),
+            Some(Marker::Command) => Some('!'),
+            _ if word.result == Kind::Utterance
+                || Kind::Proposition.accepts(word.result) && word.result != Kind::Any =>
+            {
+                Some('.')
+            }
+            _ => None,
+        }
+    }
+
+    fn has_marker(&self, meaning: &Meaning, marker: Marker) -> bool {
+        meaning.is(self.marker(marker))
+    }
+}

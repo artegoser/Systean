@@ -1,9 +1,0 @@
-# mode<TAB>label<TAB>source<TAB>expected canonical surface for canonical mode
-reject	noncanonical argument order	vid na artemi na mari
-reject	stray quote close	tis
-reject	missing quote close	sit hello
-reject	noncanonical magnitude chain	kilo kilo uno
-canonical	redundant scope	ki na artemi viv ku	na artemi viv
-canonical	associative grouping	na artemi viv va ki na mari viv va na artemi vid na mari ku	na artemi viv va na mari viv va na artemi vid na mari
-canonical	required precedence scope	ki na artemi viv zo na mari viv ku va na artemi vid na mari	ki na artemi viv zo na mari viv ku va na artemi vid na mari
-canonical	explicit plus normalizes	plus pent	pent

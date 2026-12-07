@@ -1,16 +1,3 @@
-pub mod compiler;
-pub mod documentation;
-pub mod discourse;
-pub mod english;
-pub mod language;
-pub mod literals;
-pub mod morphology;
-pub mod phonology;
-pub mod pragmatics;
-pub mod rational;
-pub mod semantics;
-mod source_discovery;
-pub mod spec;
-pub mod syntax;
-pub mod units;
-pub mod workbench;
+mod engine;
+
+pub use engine::{Alphabet, Analysis, Error, Kind, Language, Letter, Meaning, Word};

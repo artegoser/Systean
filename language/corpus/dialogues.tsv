@@ -1,0 +1,33 @@
+# Situation<TAB>Systean<TAB>English
+perception	Mi vedi tu.	I see you.
+perception	Ke tu audi mi?	Do you hear me?
+perception	Mi ne vedi tu.	I do not see you.
+introductions	Na Artemi-Ivanov vedi na Mari.	Artemi Ivanov sees Mari.
+introductions	Mi gov “hello”.	I say “hello”.
+introductions	Mi gov “Привет! 🌊”.	I say “Привет! 🌊”.
+requests	Da tu vad na Porta-Nord!	Go toward Porta Nord!
+requests	Me tu skrib “hello”.	Please write “hello”.
+meeting	Ke tu mit mi aro 2026-12-08?	Do you meet me on December 8, 2026?
+meeting	Mi vad na Porta-Nord aro 2026-12-08T14:00:00Z.	I go toward Porta Nord at 14:00 UTC on December 8, 2026.
+meeting	Ne mi vad na Porta-Sud.	I do not go toward Porta Sud.
+meeting	1 kor mi vad na Porta-Nord.	For statement 1, the correction is that I go toward Porta Nord.
+questions	Ke tu vedi kesi?	Who or what do you see?
+questions	Ke kesi vedi tu?	Who or what sees you?
+questions	Ke tu mit mi aro kesi?	When do you meet me?
+questions	Ke mi vedi unk tu?	Do I see something unknown to you?
+feelings	Mi amori tu leto.	I feel a mild lasting attachment to you.
+feelings	Mi amori tu forte.	I feel a strong lasting attachment to you.
+feelings	Mi amori tu vasto.	I feel an intense lasting attachment to you.
+feelings	Mi amori tu 0.8.	I feel a lasting attachment to you (intensity 0.8).
+feelings	Mi romat tu forte.	I feel a strong romantic attraction to you.
+feelings	Mi afek tu forte.	I feel a strong affection for you.
+logic	Mi vedi tu zo tu audi mi va mi viv.	I see you or (you hear me and I am alive).
+logic	Ki mi vedi tu zo tu audi mi ku va mi viv.	(I see you or you hear me) and I am alive.
+logic	Ra per viv.	Every person is alive.
+logic	Rov tri per viv.	Exactly 3 people are alive.
+logic	Ne ne mi vedi tu.	It is not true that I do not see you.
+quantity	mega uno pent	1000005
+introductions	Sal.	Hello.
+measurements	1 m	1 meter
+measurements	pent metr	5 meters
+measurements	2.5 km	2.5 kilometers
