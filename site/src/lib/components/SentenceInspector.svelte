@@ -156,7 +156,6 @@
 			onpointerenter: (event: PointerEvent) => {
 				if (event.pointerType !== 'touch') hovered = selection;
 			},
-			onpointerleave: () => (hovered = null),
 			onfocus: () => (focused = selection),
 			onblur: () => (focused = null),
 			onclick: () => {
@@ -170,42 +169,48 @@
 </script>
 
 {#snippet words(parts: Piece[], text: string)}
-	{#each parts as piece, index (piece.start)}
-		{@const previous = parts[index - 1]}
-		{@const next = parts[index + 1]}
-		{@const color = highlight(piece)}
-		{@const operand = typeof color === 'number' ? color : undefined}
-		{@const joinedBefore =
-			color !== undefined && !piece.before.trim() && color === highlight(previous)}
-		{@const joinedAfter =
-			color !== undefined && next && !next.before.trim() && color === highlight(next)}
-		{@const pressedBefore = joins(previous, piece, pinned)}
-		{#if piece.before}
-			<span
+	<span role="group" onpointerleave={() => (hovered = null)}>
+		{#each parts as piece, index (piece.start)}
+			{@const previous = parts[index - 1]}
+			{@const next = parts[index + 1]}
+			{@const color = highlight(piece)}
+			{@const operand = typeof color === 'number' ? color : undefined}
+			{@const joinedBefore =
+				color !== undefined && !piece.before.trim() && color === highlight(previous)}
+			{@const joinedAfter =
+				color !== undefined && next && !next.before.trim() && color === highlight(next)}
+			{@const pressedBefore = joins(previous, piece, pinned)}
+			{#if piece.before}
+				<span
+					class={[
+						'analysis-gap',
+						{
+							space: !piece.before.trim(),
+							active: joinedBefore && color === 'active',
+							pressed: pressedBefore
+						}
+					]}
+					data-operand={joinedBefore ? operand : undefined}>{piece.before}</span
+				>
+			{/if}<button
+				type="button"
 				class={[
-					'analysis-gap',
-					{ active: joinedBefore && color === 'active', pressed: pressedBefore }
+					'analysis-token',
+					{
+						active: color === 'active',
+						'join-before': joinedBefore,
+						'join-after': joinedAfter,
+						'pressed-before': pressedBefore,
+						'pressed-after': joins(piece, next, pinned)
+					}
 				]}
-				data-operand={joinedBefore ? operand : undefined}>{piece.before}</span
+				data-operand={operand}
+				aria-pressed={matches(piece, pinned)}
+				aria-controls="word-inspector"
+				{...interaction(piece.selection)}>{piece.text}</button
 			>
-		{/if}<button
-			type="button"
-			class={[
-				'analysis-token',
-				{
-					active: color === 'active',
-					'join-before': joinedBefore,
-					'join-after': joinedAfter,
-					'pressed-before': pressedBefore,
-					'pressed-after': joins(piece, next, pinned)
-				}
-			]}
-			data-operand={operand}
-			aria-pressed={matches(piece, pinned)}
-			aria-controls="word-inspector"
-			{...interaction(piece.selection)}>{piece.text}</button
-		>
-	{/each}{text.slice(parts.at(-1)?.end ?? 0)}
+		{/each}{text.slice(parts.at(-1)?.end ?? 0)}
+	</span>
 {/snippet}
 
 <div class="analysis-grid">

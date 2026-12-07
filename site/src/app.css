@@ -510,8 +510,8 @@ textarea {
 .analysis-gap {
 	padding-block: 0.08em;
 }
-.analysis-gap:is(.active, [data-operand]),
-.analysis-gap.pressed {
+.analysis-gap.space {
+	position: relative;
 	display: inline-block;
 }
 .analysis-token {

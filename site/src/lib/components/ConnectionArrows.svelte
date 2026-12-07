@@ -3,6 +3,7 @@
 
 	type Point = { x: number; y: number };
 	type Span = { left: number; right: number; bottom: number };
+	type OperandPart = { operand: number; rows: Span[] };
 	type Arrow = { operand?: number; path: string; tip: string };
 
 	let {
@@ -51,28 +52,28 @@
 
 		const origin = host.getBoundingClientRect();
 		const from = anchor.getBoundingClientRect();
-		const spans = new Map<number, Span[]>();
-		let previous: number | undefined;
+		const parts: OperandPart[] = [];
 		for (const token of tokens) {
 			const operand = token.dataset.operand;
-			const index = operand === undefined ? undefined : Number(operand);
-			if (index !== undefined) {
-				const { left, right, bottom } = token.getBoundingClientRect();
-				const runs = spans.get(index) ?? [];
-				const last = runs.at(-1);
-				if (last && previous === index && Math.abs(last.bottom - bottom) < 1) {
-					last.right = right;
-				} else {
-					runs.push({ left, right, bottom });
-					spans.set(index, runs);
-				}
+			if (operand === undefined) continue;
+
+			let part = parts.at(-1);
+			if (!part || token.previousElementSibling?.getAttribute('data-operand') !== operand) {
+				part = { operand: Number(operand), rows: [] };
+				parts.push(part);
 			}
-			previous = index;
+			const { left, right, bottom } = token.getBoundingClientRect();
+			const lastRow = part.rows.at(-1);
+			if (lastRow && Math.abs(lastRow.bottom - bottom) < 1) {
+				lastRow.right = right;
+			} else {
+				part.rows.push({ left, right, bottom });
+			}
 		}
 
-		return [...spans].map(([operand, runs], index) => {
-			// Prefer a continuous run on the anchor's row, then the widest nearby run.
-			const target = runs.reduce((best, run) => {
+		return parts.map(({ operand, rows }, index) => {
+			// Wrapped text stays one part. Point to its widest stretch on the nearest row.
+			const target = rows.reduce((best, run) => {
 				const row = Math.abs(run.bottom - from.bottom);
 				const bestRow = Math.abs(best.bottom - from.bottom);
 				return row < bestRow - 1 ||
@@ -81,7 +82,7 @@
 					: best;
 			});
 			const start = {
-				x: from.left + (from.width * (index + 1)) / (spans.size + 1) - origin.left,
+				x: from.left + (from.width * (index + 1)) / (parts.length + 1) - origin.left,
 				y: from.bottom - origin.top + 2
 			};
 			const end = {
@@ -150,7 +151,7 @@
 {#if anchor !== null && measured?.anchor === anchor && measured.arrows.length}
 	{#key anchor}
 		<svg class="connection-arrows" aria-hidden="true">
-			{#each measured.arrows as arrow (arrow.operand)}
+			{#each measured.arrows as arrow, index (index)}
 				<g data-operand={arrow.operand}>
 					<path class="connection-shaft" d={arrow.path} pathLength="1" />
 					<path class="connection-tip" d={arrow.tip} />
