@@ -48,9 +48,11 @@ export interface InspectedWord {
 	syllables: { spelling: string; stressed: boolean }[];
 	pronunciation: string | null;
 	reference: TextReference | null;
+	operands: [number[], number[]] | null;
 }
 
 export interface Inspection {
 	analysis: Analysis;
 	words: InspectedWord[];
+	source_range: TextRange | null;
 }

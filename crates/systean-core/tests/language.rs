@@ -501,6 +501,46 @@ fn text_resolves_previous_roles_and_repairs() {
 }
 
 #[test]
+fn operator_inspection_tracks_both_nested_operands() {
+    let language = Language::standard().unwrap();
+    let result = language
+        .inspect("Ki mi vedi tu zo tu audi mi ku va mi viv.", false)
+        .unwrap();
+    for (operator, expected) in [
+        ("va", ["Ki mi vedi tu zo tu audi mi ku", "mi viv"]),
+        ("zo", ["mi vedi tu", "tu audi mi"]),
+    ] {
+        let word = result
+            .words
+            .iter()
+            .find(|word| word.surface == operator)
+            .unwrap();
+        let actual = word.operands.as_ref().unwrap().each_ref().map(|operand| {
+            operand
+                .iter()
+                .map(|&index| result.words[index].surface.as_str())
+                .collect::<Vec<_>>()
+                .join(" ")
+        });
+        assert_eq!(actual, expected);
+    }
+
+    let conjunction = result
+        .words
+        .iter()
+        .find(|word| word.surface == "va")
+        .unwrap();
+    let english = result.analysis.english.encode_utf16().collect::<Vec<_>>();
+    let [range] = conjunction.english.as_slice() else {
+        panic!("Only the conjunction should belong to `va`");
+    };
+    assert_eq!(
+        String::from_utf16(&english[range.start..range.end]).unwrap(),
+        "and"
+    );
+}
+
+#[test]
 fn an_explicit_topic_can_choose_a_name_from_a_compound_sentence() {
     let language = Language::standard().unwrap();
     let source = "Na Niko top ki na Vera viv va na Niko mov ku. Ela rabot.";

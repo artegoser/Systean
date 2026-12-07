@@ -21,6 +21,13 @@ test('Workbench inspection reports text links and errors using document coordina
 	assert.deepEqual(counterpart.reference, { name: 'Niko' });
 	assert.throws(() => inspect_text_json('Tara rabot.', false), /needs a preceding sentence/);
 
+	const quoted = '  Mi gov “Hi! 🙂”.\n  Mi viv.  ';
+	const sentences = JSON.parse(inspect_text_json(quoted, false));
+	assert.deepEqual(
+		sentences.map(({ source_range }) => quoted.slice(source_range.start, source_range.end)),
+		['Mi gov “Hi! 🙂”.', 'Mi viv.']
+	);
+
 	const input = 'Mi gov “Hi! 🙂”. Mi zorf.';
 	assert.throws(
 		() => inspect_text_json(input, false),

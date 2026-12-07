@@ -1,74 +1,155 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import SentenceInspector from '$lib/components/SentenceInspector.svelte';
 	import { InputError, loadEngine, type SysteanEngine } from '$lib/engine';
-	import { sampleSentences } from '$lib/examples';
+	import { linkedSentences, sampleSentences } from '$lib/examples';
 	import type { Inspection } from '$lib/types';
 
+	type InputForm = 'written' | 'spoken';
+
 	let engine = $state<SysteanEngine | null>(null);
-	let source = $state(sampleSentences[0].source);
-	let realization = $state<'written' | 'spoken'>('written');
-	let results = $state.raw<Inspection[]>([]);
-	let error = $state<InputError | null>(null);
-	let selectedSentence = $state(1);
+	let source = $state(linkedSentences);
+	let realization = $state<InputForm>('written');
+	let analyzed = $state.raw<{ source: string; form: InputForm; sentences: Inspection[] } | null>(
+		null
+	);
+	let failure = $state.raw<{ source: string; form: InputForm; error: InputError } | null>(null);
+	let loadError = $state('');
+	let selected = $state(0);
+	let editor = $state<HTMLTextAreaElement>();
+	let sentenceList = $state<HTMLOListElement>();
+	let cursor: number | null = null;
+
+	const sentences = $derived(analyzed?.sentences ?? []);
+	const active = $derived(sentences[selected]);
+	const current = $derived(analyzed?.source === source && analyzed?.form === realization);
+	const error = $derived(
+		failure?.source === source && failure.form === realization ? failure.error : null
+	);
 
 	onMount(async () => {
 		const text = new URLSearchParams(location.search).get('text');
-		if (text) source = text;
+		if (text !== null) source = text;
 		try {
 			engine = await loadEngine();
 		} catch (cause) {
-			error = new InputError(String(cause));
+			loadError = String(cause);
 		}
 	});
 
 	$effect(() => {
-		const current = engine;
+		const loaded = engine;
 		const input = source;
-		const spoken = realization === 'spoken';
-		if (!current) return;
+		const form = realization;
+		if (!loaded) return;
 		if (!input.trim()) {
-			results = [];
-			error = null;
+			analyzed = null;
+			failure = null;
 			return;
 		}
 		const timer = setTimeout(() => {
 			try {
-				results = current.inspectText(input, spoken);
-				error = null;
+				const next = loaded.inspectText(input, form === 'spoken');
+				const index =
+					cursor === null ? Math.min(selected, next.length - 1) : sentenceAt(next, cursor);
+				analyzed = { source: input, form, sentences: next };
+				failure = null;
+				void selectSentence(index);
 			} catch (cause) {
-				results = [];
-				error = cause instanceof InputError ? cause : new InputError(String(cause));
+				failure = {
+					source: input,
+					form,
+					error: cause instanceof InputError ? cause : new InputError(String(cause))
+				};
 			}
 		}, 110);
 		return () => clearTimeout(timer);
 	});
 
+	function sentenceAt(choices: Inspection[], offset: number) {
+		const index = choices.findIndex(
+			(choice) => choice.source_range && offset < choice.source_range.end
+		);
+		return index === -1 ? choices.length - 1 : index;
+	}
+
 	function example(text: string) {
 		source = text;
 		realization = 'written';
-		error = null;
-		selectedSentence = 1;
+		cursor = null;
+		void selectSentence(0);
 	}
 
-	function selectSentence(sentence: number) {
-		selectedSentence = sentence;
+	function readCaret(input: HTMLTextAreaElement) {
+		if (document.activeElement !== input) return;
+		cursor = input.selectionStart;
+		if (current && sentences.length) void selectSentence(sentenceAt(sentences, cursor));
+	}
+
+	async function selectSentence(index: number, focus = false) {
+		selected = index;
+		await tick();
+		if (!sentenceList || index !== selected) return;
+		const item = sentenceList.querySelector<HTMLButtonElement>(`[data-sentence="${index}"]`);
+		if (!item) return;
+		if (focus) item.focus({ preventScroll: true });
+		const list = sentenceList.getBoundingClientRect();
+		const bounds = item.getBoundingClientRect();
+		sentenceList.scrollBy({
+			left: Math.max(0, bounds.right - list.right) + Math.min(0, bounds.left - list.left),
+			top: Math.max(0, bounds.bottom - list.bottom) + Math.min(0, bounds.top - list.top)
+		});
+	}
+
+	function navigate(index: number, focus = false) {
+		cursor = null;
+		void selectSentence(index, focus);
+	}
+
+	function navigationKey(event: KeyboardEvent) {
+		let next: number;
+		switch (event.key) {
+			case 'ArrowDown':
+			case 'ArrowRight':
+				next = Math.min(selected + 1, sentences.length - 1);
+				break;
+			case 'ArrowUp':
+			case 'ArrowLeft':
+				next = Math.max(0, selected - 1);
+				break;
+			case 'Home':
+				next = 0;
+				break;
+			case 'End':
+				next = sentences.length - 1;
+				break;
+			default:
+				return;
+		}
+		event.preventDefault();
+		navigate(next, true);
+	}
+
+	function selectInInput() {
+		const range = active?.source_range;
+		if (!current || !range || !editor) return;
+		editor.focus();
+		editor.setSelectionRange(range.start, range.end);
 	}
 </script>
 
 <svelte:head><title>Text analyzer · Systean</title></svelte:head>
 
-<div class="page-heading">
+<header class="workbench-heading">
 	<h1>Text analyzer</h1>
-	<p>Inspect the meaning, pronunciation, and grammar of one or more sentences.</p>
-</div>
+</header>
 
-<section class="editor" aria-label="Sentence input">
+<section class="editor workbench-editor" aria-label="Text input">
 	<div class="editor-head">
-		<label for="sentence">Systean input</label>
-		<label class="select-label" for="realization"
-			><span>Input form</span>
-			<select id="realization" bind:value={realization} onchange={() => (error = null)}>
+		<label for="sentence">Systean text</label>
+		<label class="select-label" for="realization">
+			<span>Input form</span>
+			<select id="realization" bind:value={realization} onchange={() => (cursor = null)}>
 				<option value="written">Written</option>
 				<option value="spoken">Phonemes</option>
 			</select>
@@ -76,26 +157,36 @@
 	</div>
 	<textarea
 		id="sentence"
-		rows="4"
+		rows="3"
+		bind:this={editor}
 		bind:value={source}
-		oninput={() => (error = null)}
-		placeholder="Enter Systean text"
+		oninput={(event) => (cursor = event.currentTarget.selectionStart)}
+		onselect={(event) => readCaret(event.currentTarget)}
+		onclick={(event) => readCaret(event.currentTarget)}
+		onkeyup={(event) => {
+			if (event.key.startsWith('Arrow') || event.key === 'Home' || event.key === 'End')
+				readCaret(event.currentTarget);
+		}}
+		placeholder={realization === 'spoken' ? 'Separate sentences with du' : 'Enter Systean text'}
+		spellcheck="false"
+		autocapitalize="off"
 		aria-invalid={error ? 'true' : undefined}
+		aria-describedby={error ? 'analysis-error' : undefined}
 	></textarea>
-	<div class="sample-list" aria-label="Example sentences">
+	<div class="sample-list" aria-label="Examples">
 		{#each sampleSentences as sample (sample.label)}
 			<button class="chip" type="button" onclick={() => example(sample.source)}
 				>{sample.label}</button
 			>
 		{/each}
+		{#if realization === 'spoken'}<p class="help">Separate spoken sentences with du.</p>{/if}
 	</div>
-	{#if realization === 'spoken'}<p class="help">Use du between spoken sentences.</p>{/if}
 </section>
 
-{#if error}
-	<div class="feedback error" role="status">
-		<p>{error.message}</p>
-		{#if error.range}
+{#if error || loadError}
+	<div class="feedback error" id="analysis-error" role="status">
+		<p>{error?.message ?? loadError}</p>
+		{#if error?.range}
 			<code
 				>{source.slice(0, error.range.start)}<mark
 					>{source.slice(error.range.start, error.range.end) || ' '}</mark
@@ -103,39 +194,75 @@
 			>
 		{/if}
 	</div>
-{:else if source.trim() && results.length}
-	{#each results as result, index (result)}
-		{@const sentence = index + 1}
-		{@const expanded =
-			results.length === 1 || sentence === Math.min(selectedSentence, results.length)}
-		<article id={`sentence-${sentence}`} class="analysis-sentence">
-			{#if results.length > 1}
-				<button
-					class="sentence-preview"
-					aria-expanded={expanded}
-					aria-controls={`analysis-${sentence}`}
-					onclick={() => selectSentence(expanded ? 0 : sentence)}
-				>
-					{#if expanded}
-						<span class="field-label">Collapse analysis</span>
-					{:else}
-						<span>{result.analysis.written}</span>
-						<span class="help">{result.analysis.english}</span>
-					{/if}
-				</button>
-			{/if}
-			<div id={`analysis-${sentence}`} hidden={!expanded}>
-				{#if expanded}
-					<SentenceInspector
-						{result}
-						inspectorId={index === 0 ? 'word-inspector' : `word-inspector-${sentence}`}
-						previousSentence={index}
-						onReference={selectSentence}
-					/>
-				{/if}
-			</div>
-		</article>
-	{/each}
 {:else if !engine}
 	<p class="feedback help" role="status">Loading the Systean engine…</p>
+{/if}
+
+{#if active && source.trim() && !error}
+	<section class={['workbench-results', { multi: sentences.length > 1 }]} aria-label="Analysis">
+		{#if sentences.length > 1}
+			<nav class="sentence-navigator" aria-label="Sentences">
+				<h2>Sentences</h2>
+				<ol class="sentence-list" bind:this={sentenceList}>
+					{#each sentences as result, index (index)}
+						<li>
+							<button
+								type="button"
+								id={`sentence-${index + 1}`}
+								data-sentence={index}
+								aria-current={index === selected ? 'true' : undefined}
+								aria-controls="selected-analysis"
+								tabindex={index === selected ? 0 : -1}
+								onclick={() => navigate(index)}
+								onkeydown={navigationKey}
+							>
+								<span>{result.analysis.written}</span>
+								<span class="help">{result.analysis.english}</span>
+							</button>
+						</li>
+					{/each}
+				</ol>
+			</nav>
+		{/if}
+
+		<div class="workbench-detail" id="selected-analysis">
+			<div class="analysis-toolbar">
+				<div class="sentence-controls">
+					{#if sentences.length > 1}
+						<button
+							class="chip"
+							type="button"
+							disabled={selected === 0}
+							onclick={() => navigate(selected - 1)}
+						>
+							Previous
+						</button>
+						<button
+							class="chip"
+							type="button"
+							disabled={selected === sentences.length - 1}
+							onclick={() => navigate(selected + 1)}
+						>
+							Next
+						</button>
+					{/if}
+				</div>
+				<button
+					class="chip"
+					type="button"
+					disabled={!current || !active.source_range}
+					onclick={selectInInput}
+				>
+					Select in input
+				</button>
+			</div>
+			{#key `${selected}:${active.analysis.written}`}
+				<SentenceInspector
+					result={active}
+					previousSentence={selected}
+					onReference={(sentence) => navigate(sentence - 1, true)}
+				/>
+			{/key}
+		</div>
+	</section>
 {/if}

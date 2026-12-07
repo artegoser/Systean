@@ -475,7 +475,7 @@ impl Translator<'_> {
         if matches!(mode, Mode::Statement)
             && matches!(meaning, Meaning::Word { root, .. } if self.language.word(root).form == Form::Infix)
         {
-            phrase!("(", text, ")")
+            phrase!("(", text, ")").tag(meaning)
         } else {
             text
         }

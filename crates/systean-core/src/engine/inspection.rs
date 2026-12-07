@@ -4,7 +4,7 @@ use std::ops::Range;
 use serde::Serialize;
 
 use super::phrase::{Owner, Phrase};
-use super::{Analysis, Kind, Language, Letter, Marker, Meaning, TextReference};
+use super::{Analysis, Form, Kind, Language, Letter, Marker, Meaning, TextReference};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub struct TextRange {
@@ -25,6 +25,7 @@ impl TextRange {
 pub struct Inspection {
     pub analysis: Analysis,
     pub words: Vec<InspectedWord>,
+    pub source_range: Option<TextRange>,
 }
 
 #[derive(Debug, Serialize)]
@@ -42,6 +43,7 @@ pub struct InspectedWord {
     pub syllables: Vec<Syllable>,
     pub pronunciation: Option<String>,
     pub reference: Option<TextReference>,
+    pub operands: Option<[Vec<usize>; 2]>,
 }
 
 #[derive(Debug, Serialize)]
@@ -53,6 +55,7 @@ pub struct Syllable {
 struct Position<'a> {
     node: &'a Meaning,
     argument: Option<(&'a str, usize, Kind)>,
+    subtree: Range<usize>,
 }
 
 fn map_nodes<'a>(
@@ -61,7 +64,15 @@ fn map_nodes<'a>(
     argument: Option<(&'a str, usize, Kind)>,
     positions: &mut HashMap<Owner, Position<'a>>,
 ) {
-    positions.insert(node.into(), Position { node, argument });
+    let start = positions.len();
+    positions.insert(
+        node.into(),
+        Position {
+            node,
+            argument,
+            subtree: start..start + 1,
+        },
+    );
     if let Meaning::Word { root, arguments } = node {
         for (index, (arg, &kind)) in arguments.iter().zip(&language.word(root).takes).enumerate() {
             map_nodes(
@@ -72,6 +83,12 @@ fn map_nodes<'a>(
             );
         }
     }
+    let end = positions.len();
+    positions
+        .get_mut(&node.into())
+        .expect("mapped node")
+        .subtree
+        .end = end;
 }
 
 pub(super) fn words(
@@ -83,6 +100,11 @@ pub(super) fn words(
 ) -> Vec<InspectedWord> {
     let mut positions = HashMap::new();
     map_nodes(language, meaning, None, &mut positions);
+    let word_positions = written
+        .marks
+        .iter()
+        .map(|(_, owner)| positions[owner].subtree.start)
+        .collect::<Vec<_>>();
     let mut english_by_owner: HashMap<Owner, Vec<TextRange>> = HashMap::new();
     for (range, &owner) in english.marks.iter().map(|(range, owner)| (range, owner)) {
         english_by_owner.entry(owner).or_default().push(
@@ -213,6 +235,27 @@ pub(super) fn words(
             } else {
                 None
             };
+            let operands = match position.node {
+                Meaning::Word { root, arguments }
+                    if scope.is_none()
+                        && matches!(
+                            language.word(root).form,
+                            Form::Infix | Form::UtteranceInfix
+                        ) =>
+                {
+                    Some([0, 1].map(|index| {
+                        let subtree = &positions[&(&arguments[index]).into()].subtree;
+                        word_positions
+                            .iter()
+                            .enumerate()
+                            .filter_map(|(word, position)| {
+                                subtree.contains(position).then_some(word)
+                            })
+                            .collect()
+                    }))
+                }
+                _ => None,
+            };
             InspectedWord {
                 surface: surface.into(),
                 written: TextRange::from_bytes(&written.text, span.clone())
@@ -236,6 +279,7 @@ pub(super) fn words(
                 } else {
                     None
                 },
+                operands,
             }
         })
         .collect()

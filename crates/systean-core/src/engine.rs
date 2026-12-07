@@ -579,15 +579,21 @@ impl Language {
         let mut sentences =
             tokens.split_inclusive(|token| matches!(token.token, spelling::Token::End(_)));
         let first = sentences.next().unwrap_or(&[]);
-        if first.len() == tokens.len() {
-            return self
-                .project(first, spoken, true, None)
-                .map(|result| vec![result]);
-        }
         let mut discourse = self.discourse();
+        let (mut previous_byte, mut previous_utf16) = (0, 0);
         std::iter::once(first)
             .chain(sentences)
-            .map(|sentence| self.project(sentence, spoken, true, Some(&mut discourse)))
+            .map(|sentence| {
+                let mut result = self.project(sentence, spoken, true, Some(&mut discourse))?;
+                let first_byte = sentence.first().expect("parsed sentence").span.start;
+                let last_byte = sentence.last().expect("parsed sentence").span.end;
+                let start =
+                    previous_utf16 + source[previous_byte..first_byte].encode_utf16().count();
+                let end = start + source[first_byte..last_byte].encode_utf16().count();
+                (previous_byte, previous_utf16) = (last_byte, end);
+                result.source_range = Some(TextRange { start, end });
+                Ok(result)
+            })
             .collect()
     }
 
@@ -633,6 +639,7 @@ impl Language {
                 meaning,
             },
             words,
+            source_range: None,
         })
     }
 
