@@ -1,0 +1,17 @@
+export const simpleQuestion = 'Ke tu audi mi?';
+export const simpleNegation = 'Mi ne vedi tu.';
+export const simpleFeeling = 'Mi ne amori tu.';
+export const scopeExample = 'Ki mi vedi tu zo tu audi mi ku va mi viv.';
+export const quotedMessage = 'Na Vera-Petrova manda “Я у входа 3.” na Lev-Sokolov.';
+
+export const sampleSentences = [
+	{ label: 'Question', source: simpleQuestion },
+	{ label: 'Negation', source: simpleNegation },
+	{ label: 'Feeling', source: simpleFeeling },
+	{ label: 'Scope', source: scopeExample }
+];
+
+/** @param {string} source */
+export function analyzerLink(source) {
+	return `/analyzer?text=${encodeURIComponent(source)}`;
+}

@@ -82,6 +82,7 @@ strong {
 	@apply sticky top-0 z-50 flex items-center justify-center gap-2 overflow-x-auto;
 	@apply m-0 px-2 text-2xl font-black;
 	justify-content: safe center;
+	padding: var(--header-padding);
 }
 
 .section-link {
@@ -132,15 +133,13 @@ strong {
 	justify-items: center;
 	text-align: center;
 }
-.page-heading h1,
-.learn-intro h1 {
+.page-heading h1 {
 	font-size: 2.65rem;
 	line-height: 1.1;
 	font-weight: 770;
 	letter-spacing: -0.035em;
 }
-.page-heading p,
-.learn-intro > div > p {
+.page-heading p {
 	max-width: 62ch;
 	line-height: 1.6;
 	color: var(--muted);
@@ -436,42 +435,85 @@ pre {
 	color: var(--muted);
 }
 
-.learn-intro {
+.about {
 	display: grid;
-	justify-items: center;
-	text-align: center;
-	gap: 0.6rem;
-	margin-bottom: 2.4rem;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+	align-items: center;
+	gap: 2rem 3rem;
+	padding-block: 0.6rem 2.4rem;
 }
-.learn-intro img {
-	width: clamp(5rem, 14vw, 8rem);
-	height: auto;
-	margin-bottom: 0.4rem;
+.about-intro {
+	display: grid;
+	justify-items: start;
+	gap: 0.9rem;
 }
-.learn-intro h1 {
+.about-title {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+}
+.about-title h1 {
 	font-size: 3rem;
+	font-weight: 780;
+	line-height: 1.1;
+	letter-spacing: -0.035em;
 }
-.learn-intro > p {
+.about-intro p,
+.about-example figcaption,
+.lesson-rule {
 	color: var(--muted);
 	line-height: 1.6;
 }
-.learn-intro .primary {
-	margin-top: 0.35rem;
+.about-example {
+	display: grid;
+	gap: 0.6rem;
+	margin: 0;
+	padding: 1.25rem 1.45rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--surface);
+}
+.about-example blockquote {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 690;
+	line-height: 1.45;
+}
+.about-example figcaption {
+	display: grid;
+	gap: 0.6rem;
+}
+.about-example a,
+.practice-solution a {
+	justify-self: start;
+}
+.course-heading,
+.lesson-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.45rem 1rem;
+	flex-wrap: wrap;
+}
+.course-heading {
+	margin-bottom: 0.9rem;
+}
+.course-heading h1 {
+	font-size: 2.3rem;
+	font-weight: 760;
+	letter-spacing: -0.025em;
+}
+.course-heading p,
+.lesson-heading p {
+	color: var(--muted);
+	font-size: 0.85rem;
+	font-variant-numeric: tabular-nums;
 }
 .lesson-grid {
 	display: grid;
-	grid-template-columns: minmax(12rem, 0.6fr) minmax(0, 1.55fr);
+	grid-template-columns: minmax(12rem, 0.57fr) minmax(0, 1.6fr);
 	gap: 1.2rem;
 	align-items: start;
-}
-.lesson-nav {
-	min-width: 0;
-}
-.lesson-nav h2 {
-	margin: 0 0 0.45rem 0.65rem;
-	font-size: 0.85rem;
-	color: var(--muted);
-	font-weight: 700;
 }
 .lesson-nav ol {
 	display: grid;
@@ -483,96 +525,145 @@ pre {
 .lesson-nav button {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	width: 100%;
-	gap: 0.65rem;
-	padding: 0.55rem 0.65rem;
+	gap: 0.55rem;
+	padding: 0.55rem 0.75rem;
 	min-height: 2.7rem;
 	border-radius: 8px;
 	text-align: left;
-	font-weight: 670;
+	font-weight: 660;
 }
 .lesson-nav button:hover {
 	background: var(--raised);
 }
 .lesson-nav button[aria-current] {
 	background: var(--selected);
-	color: #ffffff;
 }
-.lesson-number {
-	min-width: 1.2rem;
+.lesson-done {
 	color: var(--muted);
-	font-size: 0.8rem;
-	font-variant-numeric: tabular-nums;
+	font-size: 0.74rem;
+}
+.lesson-picker {
+	display: none;
 }
 .lesson-panel {
-	padding: 1.35rem;
+	min-width: 0;
+	display: grid;
+	gap: 0.85rem;
+	padding: 1.3rem;
 	border-radius: var(--radius);
 	background: var(--surface);
 	border: 1px solid var(--border);
 }
-.lesson-panel h2 {
-	font-size: 1.55rem;
-	font-weight: 760;
-	letter-spacing: -0.025em;
-	margin-bottom: 0.55rem;
+.lesson-heading h2 {
+	font-size: 1.35rem;
+	font-weight: 750;
+	letter-spacing: -0.02em;
 }
-.lesson-panel > p {
-	color: var(--muted);
+.lesson-rule {
 	max-width: 68ch;
-	line-height: 1.6;
 }
 .lesson-examples {
 	display: grid;
-	gap: 0;
-	margin: 1rem 0;
+	margin: 0;
 	border-block: 1px solid var(--border);
 }
 .lesson-example {
 	display: flex;
-	align-items: center;
+	align-items: baseline;
 	justify-content: space-between;
-	gap: 0.7rem;
-	padding: 0.7rem 0;
+	gap: 0.4rem 1rem;
+	padding: 0.65rem 0;
 }
 .lesson-example + .lesson-example {
 	border-top: 1px solid var(--border);
 }
-.lesson-example dt {
-	font-weight: 730;
+.lesson-example dt,
+.practice-solution a {
+	overflow-wrap: anywhere;
 }
-.lesson-example dd {
-	color: var(--muted);
+.lesson-example dt,
+.vocabulary dt {
+	font-weight: 690;
+}
+.lesson-example dd,
+.vocabulary dd {
 	margin: 0.15rem 0 0;
+	color: var(--muted);
 	line-height: 1.45;
+}
+.vocabulary summary {
+	width: fit-content;
+	cursor: pointer;
+	font-size: 0.91rem;
+	font-weight: 680;
+}
+.vocabulary dl {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+	gap: 0.55rem;
+	margin: 0.55rem 0 0;
+}
+.vocabulary dd {
+	font-size: 0.85rem;
 }
 .practice {
 	display: grid;
-	gap: 0.55rem;
+	gap: 0.65rem;
+	border-top: 1px solid var(--border);
+	padding-top: 0.85rem;
 }
 .practice h3 {
-	font-weight: 750;
-	font-size: 1.08rem;
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.84rem;
+	font-weight: 690;
 }
-.practice label {
-	font-size: 0.95rem;
+#exercise-prompt {
+	font-size: 1.1rem;
+	line-height: 1.5;
 }
 .practice-action {
 	display: flex;
-	align-items: start;
+	align-items: center;
 	flex-wrap: wrap;
-	gap: 0.6rem;
+	gap: 0.55rem;
 }
-.practice-action input {
-	flex: 1 1 15rem;
+.practice fieldset {
+	display: grid;
+	gap: 0.4rem;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	min-width: 0;
+}
+.answer-choice {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.55rem;
+	align-items: baseline;
+	padding: 0.55rem 0.65rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	cursor: pointer;
+}
+.answer-choice:hover,
+.answer-choice:has(:checked) {
+	background: var(--raised);
+}
+.answer-choice input {
+	width: auto;
+	margin: 0;
+	accent-color: var(--accent);
 }
 .practice .feedback {
 	margin: 0;
 }
-.practice details p {
-	margin-top: 0.42rem;
-}
-.lesson-next {
-	margin-top: 1rem;
+.practice-solution {
+	display: grid;
+	gap: 0.25rem;
+	margin-top: 0.35rem;
 }
 
 .reference-panel {
@@ -659,31 +750,49 @@ pre {
 	.analysis-grid {
 		grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.85fr);
 	}
-	.learn-intro {
-		gap: 1.25rem;
-	}
 }
 @media (max-width: 40rem) {
+	.header {
+		gap: 0.125rem;
+		padding-inline: 0.4rem;
+		font-size: clamp(0.72rem, 3.65vw, 1.15rem);
+	}
+	.section-link,
+	.section-link:hover {
+		padding-inline: 0.3rem;
+	}
 	.site-main {
 		padding: 1.8rem 0.85rem 3rem;
 	}
 	.page-heading h1,
-	.learn-intro h1 {
+	.about-title h1 {
 		font-size: 2rem;
 	}
 	.analysis-grid,
+	.about,
 	.lesson-grid,
 	.dictionary-results {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.learn-intro {
-		margin-bottom: 1.5rem;
+	.about {
+		padding-block: 0 1.5rem;
+		gap: 1rem;
+	}
+	.about-example,
+	.lesson-panel {
+		padding: 0.9rem;
 	}
 	.lesson-nav ol {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		display: none;
 	}
-	.lesson-nav button {
-		font-size: 0.87rem;
+	.lesson-picker {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0.65rem;
+	}
+	.lesson-example {
+		flex-wrap: wrap;
 	}
 	.token-line,
 	.english-line {

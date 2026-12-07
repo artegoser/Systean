@@ -3,6 +3,7 @@
 
 	const sections = [
 		{ name: 'About', link: '/' },
+		{ name: 'Learn', link: '/learn' },
 		{ name: 'Alphabet', link: '/alphabet' },
 		{ name: 'Dictionary', link: '/dictionary' },
 		{ name: 'Workbench', link: '/analyzer' }
@@ -17,7 +18,7 @@
 <nav
 	aria-label="Main navigation"
 	class="header z-50"
-	style="background-color: rgba(0, 0, 0, {Math.max(anim, 0.4)}); padding: {2 -
+	style="background-color: rgba(0, 0, 0, {Math.max(anim, 0.4)}); --header-padding: {2 -
 		1.2 * anim}rem; -webkit-backdrop-filter: blur({12 * anim}px); backdrop-filter: blur({12 *
 		anim}px)"
 >

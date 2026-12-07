@@ -8,6 +8,7 @@
 		"preview": "vite preview",
 		"check": "pnpm wasm:build && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "pnpm wasm:build && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "pnpm wasm:build && node --test tests/*.test.mjs",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write ."
 	},

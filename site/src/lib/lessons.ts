@@ -1,103 +1,293 @@
+import {
+	quotedMessage,
+	scopeExample,
+	simpleFeeling,
+	simpleNegation,
+	simpleQuestion
+} from './examples.js';
+import type { Analysis } from './types';
+
 interface Lesson {
 	id: string;
 	title: string;
-	summary: string;
-	examples: { source: string; english: string }[];
-	prompt: string;
-	answer: string;
+	rule: string;
 	hint: string;
+	vocabulary: readonly string[];
+	examples: readonly string[];
+	sentences: readonly string[];
 }
 
-export const lessons: Lesson[] = [
+interface Exercise {
+	mode: 'write' | 'read' | 'phonemes';
+	prompt: string;
+	expected: Analysis;
+	choices: string[];
+}
+
+export const exercisesPerLesson = 8;
+
+const people = ['na Vera-Petrova', 'na Niko-Rossi', 'na Alina-Morozova'];
+const recipients = ['na Lev-Sokolov', 'na Mila-Rossi', 'na Ana-Orlova'];
+const places = ['na Severnaya-Stasion', 'na Aeroport-Nord', 'na Butika-Lipa'];
+const services = ['na Aero-Ekspres', 'na Tren-Sed', 'na Nord-Metro'];
+const dates = ['2027-05-06', '2027-11-18', '2028-02-29'];
+const instants = ['2027-05-06T08:30:00Z', '2028-02-29T17:15:00Z'];
+const texts = ['“I am at gate 3.”', '“Meet me at noon.”', '“Я у входа 3.”'];
+const counts = ['1', '2', '4', '12', '24'];
+const directions = ['vad', 'ven', 'parti'];
+const feelings = ['amori', 'afek', 'romat'];
+const degrees = ['', ' leto', ' forte', ' vasto'];
+function vary(patterns: string[], slots: Record<string, readonly string[]>): string[] {
+	return patterns.flatMap((pattern) =>
+		Object.entries(slots).reduce(
+			(forms, [name, values]) => {
+				const slot = `{${name}}`;
+				return pattern.includes(slot)
+					? forms.flatMap((form) => values.map((value) => form.replaceAll(slot, value)))
+					: forms;
+			},
+			[pattern]
+		)
+	);
+}
+
+const course: readonly Lesson[] = [
 	{
-		id: 'first-sentences',
-		title: 'Build a sentence',
-		summary:
-			'Put the first participant before the verb. With vedi, the first participant sees and the second is seen. Mi is the speaker and tu is the person being addressed.',
-		examples: [
-			{ source: 'Mi vedi tu.', english: 'I see you.' },
-			{ source: 'Tu audi mi.', english: 'You hear me.' }
-		],
-		prompt: 'Write “You see me.”',
-		answer: 'Tu vedi mi.',
-		hint: 'Start with tu, the person who sees.'
+		id: 'sentences',
+		title: 'First sentences',
+		rule: 'Put the first participant before the verb. With vedi and audi, put the person or thing perceived after the verb. A verb such as mov needs just one participant.',
+		hint: 'Mi is the speaker and tu is the addressee. Start with whoever sees, hears, or moves.',
+		vocabulary: ['mi', 'tu', 'vid', 'aud', 'mov', 'viv'],
+		examples: ['Mi vedi tu.', 'Tu audi mi.'],
+		sentences: vary(['mi {verb} tu.', 'tu {verb} mi.', '{person} {action}.'], {
+			verb: ['vedi', 'audi', 'mit', 'ajuta'],
+			person: ['mi', 'tu'],
+			action: ['mov', 'viv', 'rabot']
+		})
+	},
+	{
+		id: 'names',
+		title: 'Names and messages',
+		rule: 'Put na before each name. Use hyphens between the written parts of one name. Manda takes the sender, the exact message in quotes, and the recipient, in that order.',
+		hint: 'Mark both names with na. For a message put the quoted words before the recipient.',
+		vocabulary: ['na', 'manda', 'gov', 'skrib', 'mit'],
+		examples: [quotedMessage, 'Na Niko-Rossi mit tu.'],
+		sentences: vary(['{person} manda {text} {recipient}.', '{person} {verb} {recipient}.'], {
+			person: people,
+			text: texts,
+			recipient: recipients,
+			verb: ['mit', 'audi', 'vedi']
+		})
 	},
 	{
 		id: 'questions',
 		title: 'Ask a question',
-		summary:
-			'Start with ke and keep the usual word order. Replace one argument with kesi to ask what goes in that position.',
-		examples: [
-			{ source: 'Ke tu audi mi?', english: 'Do you hear me?' },
-			{ source: 'Ke tu vedi kesi?', english: 'Who or what do you see?' }
-		],
-		prompt: 'Write “Do you see me?”',
-		answer: 'Ke tu vedi mi?',
-		hint: 'Keep “You see me” in the same order after ke.'
+		rule: 'Start a yes-or-no question with ke and keep the usual word order. Use kesi in a participant or value slot when you want to ask for that value.',
+		hint: 'Use ke at the beginning. Keep the participants in place, or put kesi in the one position you’re asking about.',
+		vocabulary: ['ke', 'mit', 'vid', 'aud', 'manda'],
+		examples: [simpleQuestion, 'Ke na Vera-Petrova mit kesi?'],
+		sentences: vary(
+			['ke {person} {verb} {other}?', 'ke {person} {verb} kesi?', 'ke kesi {verb} {other}?'],
+			{ person: ['tu', ...people], verb: ['mit', 'vedi', 'audi'], other: ['mi', ...recipients] }
+		)
 	},
 	{
 		id: 'negation',
-		title: 'Negate a statement',
-		summary:
-			'Place ne before the verb in a simple clause. Use ki and ku to mark the whole group when negation applies to a joined statement.',
-		examples: [
-			{ source: 'Mi ne vedi tu.', english: 'I do not see you.' },
-			{ source: 'Tu ne audi mi.', english: 'You do not hear me.' }
-		],
-		prompt: 'Write “I do not hear you.”',
-		answer: 'Mi ne audi tu.',
-		hint: 'Use audi for hear.'
+		title: 'Negation and scope',
+		rule: 'Put ne before the verb to deny a single claim. Use ne ki … ku to deny an entire group. Va (and) binds more tightly than zo (or). Grouping gives you control over what each operator applies to.',
+		hint: 'Check whether “not” applies to one verb or to the whole statement. Use ki and ku around a joined claim.',
+		vocabulary: ['ne', 'va', 'zo'],
+		examples: [simpleNegation, scopeExample],
+		sentences: vary(
+			[
+				'{person} ne {verb} {recipient}.',
+				'ne ki {person} {verb} {recipient} va tu viv ku.',
+				'ki {person} {verb} {recipient} zo tu viv ku va mi mov.',
+				'{person} {verb} {recipient} zo ki tu viv va mi mov ku.'
+			],
+			{ person: ['mi', ...people], verb: ['mit', 'vedi', 'audi'], recipient: recipients }
+		)
 	},
 	{
-		id: 'names-and-quotes',
-		title: 'Name and quote',
-		summary:
-			'Introduce a name with na. Join written name parts with a hyphen. Put quoted text in quotation marks so its contents are kept exactly.',
+		id: 'numbers',
+		title: 'Numbers and quantities',
+		rule: 'Use digits in writing or spell the number with place markers. Dek uno dva gives one ten and two ones, or twelve. Dot introduces decimal digits. A unit follows its amount. A seat count is a whole number.',
+		hint: 'Use an exact integer for people. Use digits and a decimal point for fractional measurements.',
+		vocabulary: ['reserva', 'bilet', 'rov', 'metr', 'litro', 'gram'],
+		examples: ['12 metr', 'Na Vera-Petrova reserva dek uno dva na Aero-Ekspres.'],
+		sentences: vary(
+			[
+				'{amount} {unit}',
+				'{person} reserva {count} {service}.',
+				'rov {count} ki ref bilet va ref in {place} ku.'
+			],
+			{
+				amount: ['1', '2.5', '12', '450', '2048'],
+				unit: ['metr', 'litro', 'gram'],
+				person: people,
+				count: counts,
+				service: services,
+				place: places
+			}
+		)
+	},
+	{
+		id: 'travel',
+		title: 'Getting around',
+		rule: 'Use vad for heading somewhere, ven for arriving, and parti for leaving. Start with da to give an instruction or me to make a request. An explicit date or time follows aro.',
+		hint: 'Choose the verb for the direction of travel. Put the destination or point of departure after it and the time after aro.',
+		vocabulary: ['vad', 'ven', 'parti', 'jdi', 'da', 'me', 'aro', 'stasion'],
 		examples: [
-			{ source: 'Na Artemi-Ivanov vedi na Mari.', english: 'Artemi Ivanov sees Mari.' },
-			{ source: 'Mi gov “hello”.', english: 'I say “hello”.' }
+			'Me tu reserva 2 na Aero-Ekspres aro 2028-02-29!',
+			'Da tu parti na Severnaya-Stasion!'
 		],
-		prompt: 'Write “Mari sees you.”',
-		answer: 'Na Mari vedi tu.',
-		hint: 'Put na before Mari.'
+		sentences: vary(
+			[
+				'{request} tu {action} {place}!',
+				'{request} tu jdi {service}!',
+				'{person} {action} {place} aro {date}.',
+				'me tu reserva {count} {service} aro {date}!'
+			],
+			{
+				request: ['me', 'da'],
+				action: directions,
+				place: places,
+				person: people,
+				date: dates,
+				count: counts,
+				service: services
+			}
+		)
+	},
+	{
+		id: 'errands',
+		title: 'Food and errands',
+		rule: 'Kupi gives the buyer and the purchase. Pagi gives the person paying and what they pay for. Use words such as hleb and voda directly for the substance. To specify a particular shop or brand by name, use na.',
+		hint: 'The person comes before the verb and the item or substance follows it.',
+		vocabulary: ['kupi', 'pagi', 'hleb', 'voda', 'nuz', 'edi', 'bibe', 'apteka', 'butika'],
+		examples: ['Mi kupi hleb va tu bibe voda.', 'Na Lipa apteka va mi vad na Lipa.'],
+		sentences: vary(
+			[
+				'{person} {action} {goods}.',
+				'{person} nuz {goods} va {recipient} kupi {goods}.',
+				'{person} edi hleb va {recipient} bibe voda.',
+				'ke {person} {action} {goods}?'
+			],
+			{
+				person: ['mi', ...people],
+				action: ['kupi', 'pagi', 'nuz'],
+				goods: ['hleb', 'voda'],
+				recipient: recipients
+			}
+		)
 	},
 	{
 		id: 'feelings',
-		title: 'Describe a feeling',
-		summary:
-			'Amori expresses lasting attachment. Romat expresses romantic attraction. Choose the feeling, who it is directed at, and how strong it is. Leto is mild, forte is strong, and vasto is intense.',
-		examples: [
-			{ source: 'Mi amori tu forte.', english: 'I feel a strong lasting attachment to you.' },
-			{ source: 'Mi romat tu forte.', english: 'I feel a strong romantic attraction to you.' }
-		],
-		prompt: 'Write “I feel an intense lasting attachment to you.”',
-		answer: 'Mi amori tu vasto.',
-		hint: 'Choose amori for lasting attachment and vasto for intense.'
+		title: 'Feelings and degree',
+		rule: 'Choose a word for the kind of feeling. The degree comes last and defaults to moder. Use leto for mild, forte for strong, or vasto for intense. The same default applies in a question or with ne.',
+		hint: 'Put the person feeling it first, then the feeling, its target, and any degree you want to state.',
+		vocabulary: ['amori', 'afek', 'romat', 'leto', 'moder', 'forte', 'vasto'],
+		examples: [simpleFeeling, 'Mi romat tu forte.'],
+		sentences: vary(
+			['{person} {feeling} {target}{degree}.', '{person} ne {feeling} {target}{degree}.'],
+			{
+				person: ['mi', ...people],
+				feeling: feelings,
+				target: ['tu', ...recipients],
+				degree: degrees
+			}
+		)
 	},
 	{
-		id: 'scope',
-		title: 'Group ideas',
-		summary:
-			'Va means and. Zo means or. Va binds more closely, and ki … ku can group a different part. Compare which two statements are grouped in each example.',
+		id: 'appointments',
+		title: 'Times and appointments',
+		rule: 'Use aro with a calendar date, a UTC instant, or an interval between two UTC instants. The whole clause before aro takes that time. In a ke question, aro kesi asks when.',
+		hint: 'Write dates as year-month-day. Use ki and ku around several claims if they share one time.',
+		vocabulary: ['aro', 'nau', 'mit', 'manda', 'rabot'],
 		examples: [
-			{
-				source: 'Mi vedi tu zo tu audi mi va mi viv.',
-				english: 'I see you or (you hear me and I am alive).'
-			},
-			{
-				source: 'Ki mi vedi tu zo tu audi mi ku va mi viv.',
-				english: '(I see you or you hear me) and I am alive.'
-			}
+			'Ke tu mit na Mila-Rossi aro kesi?',
+			'Na Alina-Morozova rabot aro 2027-05-06T09:00:00Z/2027-05-06T11:00:00Z.'
 		],
-		prompt: 'Join “I see you” and “You hear me.”',
-		answer: 'Mi vedi tu va tu audi mi.',
-		hint: 'Put va between the two complete clauses.'
+		sentences: vary(
+			[
+				'ke {person} mit {recipient} aro kesi?',
+				'{person} mit {recipient} aro {time}.',
+				'{person} manda {text} {recipient} aro {time}.',
+				'ki {person} mit {recipient} va {person} rabot ku aro {time}.'
+			],
+			{
+				person: ['tu', ...people],
+				recipient: recipients,
+				time: [...dates, ...instants],
+				text: texts
+			}
+		)
+	},
+	{
+		id: 'coordination',
+		title: 'Plans and corrections',
+		rule: 'Imp joins a condition to its consequence. Use a statement number before kor to replace a specific earlier statement. Keep names, dates, and quoted messages in their original slots when combining clauses.',
+		hint: 'For a conditional, write the condition first. For a correction, start with the positive statement number and kor.',
+		vocabulary: ['imp', 'kor', 'reserva', 'manda', 'aro'],
+		examples: [
+			'Na Lev-Sokolov ven na Aeroport-Nord imp mi manda “Ready” na Vera-Petrova.',
+			'4 kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.'
+		],
+		sentences: vary(
+			[
+				'{index} kor {person} reserva {count} {service} aro {date}.',
+				'ki {person} ven {place} aro {date} ku imp mi manda {text} {recipient}.',
+				'ne ki {person} reserva {count} {service} zo {recipient} parti {place} ku.'
+			],
+			{
+				index: ['1', '4', '12'],
+				person: people,
+				count: counts,
+				service: services,
+				date: dates,
+				place: places,
+				text: texts,
+				recipient: recipients
+			}
+		)
 	}
 ];
 
-export const sampleSentences = [
-	{ label: 'Question', source: lessons[1].examples[0].source },
-	{ label: 'Negation', source: lessons[2].examples[0].source },
-	{ label: 'Feeling', source: lessons[4].examples[0].source },
-	{ label: 'Scope', source: lessons[5].examples[1].source }
-];
+export const lessons = course.map((lesson) => {
+	const examples = new Set(lesson.examples.map((source) => source.toLowerCase()));
+	return {
+		...lesson,
+		sentences: lesson.sentences.filter((source) => !examples.has(source.toLowerCase()))
+	};
+});
+
+export function exerciseAt(
+	lesson: Lesson,
+	cursor: number,
+	analyze: (source: string) => Analysis
+): Exercise {
+	const { sentences } = lesson;
+	// Alternate the early, middle, and late parts of the bank to mix its sentence patterns.
+	const lane = cursor % 3;
+	const offset = Math.floor(cursor / 3);
+	const start = Math.floor((lane * sentences.length) / 3);
+	const length = Math.floor(((lane + 1) * sentences.length) / 3) - start;
+	const index = start + (offset % length);
+	const expected = analyze(sentences[index]);
+	const mode = cursor % 5 === 4 ? 'phonemes' : cursor % 3 === 1 ? 'read' : 'write';
+	if (mode === 'write') return { mode, prompt: expected.english, expected, choices: [] };
+
+	const alternatives: string[] = [];
+	for (let step = 1; step < sentences.length && alternatives.length < 2; step++) {
+		const { english } = analyze(sentences[(index + step) % sentences.length]);
+		if (english !== expected.english && !alternatives.includes(english)) alternatives.push(english);
+	}
+	alternatives.splice(cursor % (alternatives.length + 1), 0, expected.english);
+	return {
+		mode,
+		prompt:
+			mode === 'read' ? expected.written : (expected.reading ?? `/${expected.pronunciation}/`),
+		expected,
+		choices: alternatives
+	};
+}

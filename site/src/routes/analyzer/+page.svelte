@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import SentenceInspector from '$lib/components/SentenceInspector.svelte';
 	import { InputError, loadEngine, type SysteanEngine } from '$lib/engine';
-	import { sampleSentences } from '$lib/lessons';
+	import { sampleSentences } from '$lib/examples';
 	import type { Inspection } from '$lib/types';
 
 	let engine = $state<SysteanEngine | null>(null);
