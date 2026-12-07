@@ -2,20 +2,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { linkedSentences } from '../src/lib/examples.js';
-import { exerciseAt, exercisesPerLesson, lessons } from '../src/lib/lessons.ts';
-import {
-	analyze_json,
-	dictionary_json,
-	hear_json,
-	inspect_text_json,
-	initSync
-} from '../src/lib/wasm/pkg/systean_wasm.js';
+import { exerciseAt, exercisesPerLesson, lessons, practiceAnalysis } from '../src/lib/lessons.ts';
+import { dictionary_json, inspect_text_json, initSync } from '../src/lib/wasm/pkg/systean_wasm.js';
 
 initSync({
 	module: readFileSync(new URL('../src/lib/wasm/pkg/systean_wasm_bg.wasm', import.meta.url))
 });
 
-const analyze = (source) => JSON.parse(analyze_json(source));
+const analyze = (source, spoken = false) =>
+	practiceAnalysis(JSON.parse(inspect_text_json(source, spoken)));
 const dictionary = JSON.parse(dictionary_json());
 
 test('Workbench inspection reports text links and errors using document coordinates', () => {
@@ -24,6 +19,7 @@ test('Workbench inspection reports text links and errors using document coordina
 	assert.equal(parts[1].analysis.english, 'Niko works.');
 	const counterpart = parts[1].words.find((word) => word.root === 'tara');
 	assert.deepEqual(counterpart.reference, { name: 'Niko' });
+	assert.throws(() => inspect_text_json('Tara rabot.', false), /needs a preceding sentence/);
 
 	const input = 'Mi gov “Hi! 🙂”. Mi zorf.';
 	assert.throws(
@@ -46,7 +42,7 @@ for (const lesson of lessons) {
 		for (const source of [...lesson.examples, ...sources]) {
 			const analysis = analyze(source);
 			assert.deepEqual(analyze(analysis.written), analysis, source);
-			assert.deepEqual(JSON.parse(hear_json(analysis.pronunciation)), analysis, source);
+			assert.deepEqual(analyze(analysis.pronunciation, true), analysis, source);
 		}
 		const firstRound = new Set();
 		const modes = new Set();

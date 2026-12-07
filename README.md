@@ -40,7 +40,7 @@ cargo run --bin systean -- --help
 
 `Na Vera vedi na Niko. Tara rabot.` means “Vera sees Niko. Niko works.” `tara` refers to the previous clause’s single named counterpart. `ela` refers to the previous sentence’s named subject or the topic explicitly set with `top`. A resolved reference can serve as a participant in the next sentence. When the preceding sentence leaves the target unclear, use its name.
 
-The Workbench accepts full text separated by sentence punctuation. In phoneme input you can separate sentences with `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` refer to the preceding statement. An isolated expression displays the relative reference. Resolving it requires the preceding sentence.
+The Workbench accepts full text separated by sentence punctuation. In phoneme input you can separate sentences with `du`. The `discourse` CLI reads one expression per line. Every relative reference requires the preceding sentence. `ret`, `kor`, and `klar` require that sentence to make a statement, and entity references require a single clear target.
 
 ## Writing and speech
 

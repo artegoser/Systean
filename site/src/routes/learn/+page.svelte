@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import { loadEngine, type SysteanEngine } from '$lib/engine';
 	import { analyzerLink } from '$lib/examples';
-	import { exerciseAt, exercisesPerLesson, lessons } from '$lib/lessons';
+	import { exerciseAt, exercisesPerLesson, lessons, practiceAnalysis } from '$lib/lessons';
 
 	interface Progress {
 		cursor: number;
@@ -25,8 +25,12 @@
 	let writingInput = $state<HTMLInputElement>();
 
 	const lesson = $derived(lessons[current]);
-	const exercise = $derived(engine && exerciseAt(lesson, cursor, engine.analyze));
-	const examples = $derived(engine ? lesson.examples.map(engine.analyze) : []);
+	const analyze = $derived.by(() => {
+		const currentEngine = engine;
+		return currentEngine && ((text: string) => practiceAnalysis(currentEngine.inspectText(text)));
+	});
+	const exercise = $derived(analyze && exerciseAt(lesson, cursor, analyze));
+	const examples = $derived(analyze ? lesson.examples.map(analyze) : []);
 	const dictionary = $derived(new Map(engine?.dictionary().map((entry) => [entry.root, entry])));
 	const completed = $derived(
 		lessons.filter((item) => progress[item.id]?.correct >= exercisesPerLesson).length
@@ -110,10 +114,10 @@
 
 	function checkAnswer(event: SubmitEvent) {
 		event.preventDefault();
-		if (!engine || !exercise || !answer.trim() || answered) return;
+		if (!analyze || !exercise || !answer.trim() || answered) return;
 		try {
 			if (exercise.mode === 'write') {
-				const actual = engine.analyze(answer);
+				const actual = analyze(answer);
 				if (JSON.stringify(actual.meaning) !== JSON.stringify(exercise.expected.meaning)) {
 					result = {
 						status: 'retry',

@@ -2,7 +2,7 @@ mod stress;
 
 use std::collections::BTreeSet;
 
-use systean_core::{Language, Meaning, TextReference};
+use systean_core::{Inspection, Language, Meaning, TextReference};
 
 const ROOTS: &str = include_str!("../../../language/corpus/roots.tsv");
 const DIALOGUES: &str = include_str!("../../../language/corpus/dialogues.tsv");
@@ -31,6 +31,45 @@ fn round_trip(language: &Language, text: &str) -> Meaning {
     analysis.meaning
 }
 
+fn document_round_trip(language: &Language, source: &str) -> (Vec<Inspection>, Vec<Inspection>) {
+    let written = language
+        .inspect_text(source, false)
+        .unwrap_or_else(|error| panic!("{source}: {error}"));
+    let phonemes = written
+        .iter()
+        .map(|part| part.analysis.pronunciation.as_str())
+        .collect::<Vec<_>>()
+        .join(" du ");
+    let spoken = language
+        .inspect_text(&phonemes, true)
+        .unwrap_or_else(|error| panic!("{source} → {phonemes}: {error}"));
+    let canonical = written
+        .iter()
+        .map(|part| {
+            let text = &part.analysis.written;
+            if written.len() == 1 || text.ends_with(['.', '?', '!']) {
+                text.clone()
+            } else {
+                format!("{text}.")
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
+    let reparsed = language
+        .inspect_text(&canonical, false)
+        .unwrap_or_else(|error| panic!("{source} → {canonical}: {error}"));
+    for recovered in [&spoken, &reparsed] {
+        assert!(
+            written
+                .iter()
+                .map(|part| &part.analysis)
+                .eq(recovered.iter().map(|part| &part.analysis)),
+            "{source}"
+        );
+    }
+    (written, spoken)
+}
+
 #[test]
 fn original_words_have_executable_examples() {
     let language = Language::standard().unwrap();
@@ -39,9 +78,11 @@ fn original_words_have_executable_examples() {
         let (root, example) = row.split_once('\t').unwrap();
         assert!(language.words().contains_key(root), "missing root {root}");
         assert!(roots.insert(root), "duplicate fixture for {root}");
-        let meaning = round_trip(&language, example);
+        let (inspections, _) = document_round_trip(&language, example);
         assert!(
-            contains_root(&meaning, root),
+            inspections
+                .iter()
+                .any(|part| contains_root(&part.analysis.meaning, root)),
             "{example} does not exercise {root}"
         );
     }
@@ -64,11 +105,13 @@ fn everyday_dialogues_match_english_and_round_trip() {
     let language = Language::standard().unwrap();
     for row in rows(DIALOGUES) {
         let [scene, text, english] = row.split('\t').collect::<Vec<_>>().try_into().unwrap();
-        let analysis = language
-            .analyze(text)
-            .unwrap_or_else(|error| panic!("{scene} / {text}: {error}"));
-        assert_eq!(analysis.english, english, "{scene} / {text}");
-        round_trip(&language, text);
+        let (inspections, _) = document_round_trip(&language, text);
+        let translation = inspections
+            .iter()
+            .map(|part| part.analysis.english.as_str())
+            .collect::<Vec<_>>()
+            .join(" ");
+        assert_eq!(translation, english, "{scene} / {text}");
     }
 }
 
@@ -468,6 +511,29 @@ fn an_explicit_topic_can_choose_a_name_from_a_compound_sentence() {
 #[test]
 fn relative_references_require_a_clear_previous_target() {
     let language = Language::standard().unwrap();
+    for standalone in [
+        "Tara rabot.",
+        "Ela viv.",
+        "Kor mi viv.",
+        "Klar tu mov.",
+        "Ret.",
+        "Na Vera vedi tara.",
+    ] {
+        let phonemes = language
+            .alphabet()
+            .pronounce(standalone.trim_end_matches('.'))
+            .unwrap();
+        for error in [
+            language.analyze(standalone).unwrap_err(),
+            language.analyze_spoken(&phonemes).unwrap_err(),
+            language.inspect_text(standalone, false).unwrap_err(),
+        ] {
+            assert!(
+                error.to_string().contains("needs a preceding sentence"),
+                "{standalone}: {error}"
+            );
+        }
+    }
     for (input, message) in [
         ("Ela viv. Na Vera rabot.", "needs a preceding sentence"),
         (
@@ -485,6 +551,22 @@ fn relative_references_require_a_clear_previous_target() {
         ),
         ("Na Vera viv. Ref rabot.", "needs an explicit binder"),
         ("Kor mi viv. Tu mov.", "needs a preceding sentence"),
+        (
+            "Sal. Kor mi viv.",
+            "needs a statement in the preceding sentence",
+        ),
+        (
+            "Ke na Vera rabot? Ret.",
+            "needs a statement in the preceding sentence",
+        ),
+        (
+            "Da tu mov! Klar mi viv.",
+            "needs a statement in the preceding sentence",
+        ),
+        (
+            "Mi viv. Ret. Ret.",
+            "needs a statement in the preceding sentence",
+        ),
     ] {
         let error = language.inspect_text(input, false).unwrap_err();
         assert!(error.to_string().contains(message), "{input}: {error}");
@@ -504,49 +586,47 @@ fn inspection_preserves_ranges_and_letter_details_across_corpus() {
     let language = Language::standard().unwrap();
     for row in rows(ROOTS).chain(rows(DIALOGUES)) {
         let source = row.split('\t').nth(1).unwrap();
-        let inspection = language.inspect(source, false).unwrap();
-        let spoken = language
-            .inspect(&inspection.analysis.pronunciation, true)
-            .unwrap();
-        assert_eq!(spoken.analysis, inspection.analysis);
-        assert_eq!(spoken.words.len(), inspection.words.len());
-        let written = inspection
-            .analysis
-            .written
-            .encode_utf16()
-            .collect::<Vec<_>>();
-        let english = inspection
-            .analysis
-            .english
-            .encode_utf16()
-            .collect::<Vec<_>>();
-        let translation_ranges = inspection
-            .words
-            .iter()
-            .flat_map(|word| word.english.iter().map(|range| (range.start, range.end)))
-            .collect::<BTreeSet<_>>();
-        let mut translation_end = 0;
-        for (start, end) in translation_ranges {
-            assert!(
-                start >= translation_end,
-                "overlapping translation spans in {source}"
-            );
-            translation_end = end;
-        }
-        let mut end = 0;
-        for (word, spoken_word) in inspection.words.iter().zip(&spoken.words) {
-            assert!(word.written.start >= end, "{source}: {word:?}");
-            end = word.written.end;
-            assert_eq!(
-                String::from_utf16(&written[word.written.start..end]).unwrap(),
-                word.surface
-            );
-            assert_eq!(word.english, spoken_word.english);
-            for span in &word.english {
+        let (inspections, pronunciations) = document_round_trip(&language, source);
+        for (inspection, spoken) in inspections.into_iter().zip(pronunciations) {
+            assert_eq!(spoken.words.len(), inspection.words.len());
+            let written = inspection
+                .analysis
+                .written
+                .encode_utf16()
+                .collect::<Vec<_>>();
+            let english = inspection
+                .analysis
+                .english
+                .encode_utf16()
+                .collect::<Vec<_>>();
+            let translation_ranges = inspection
+                .words
+                .iter()
+                .flat_map(|word| word.english.iter().map(|range| (range.start, range.end)))
+                .collect::<BTreeSet<_>>();
+            let mut translation_end = 0;
+            for (start, end) in translation_ranges {
                 assert!(
-                    span.start < span.end
-                        && String::from_utf16(&english[span.start..span.end]).is_ok()
+                    start >= translation_end,
+                    "overlapping translation spans in {source}"
                 );
+                translation_end = end;
+            }
+            let mut end = 0;
+            for (word, spoken_word) in inspection.words.iter().zip(&spoken.words) {
+                assert!(word.written.start >= end, "{source}: {word:?}");
+                end = word.written.end;
+                assert_eq!(
+                    String::from_utf16(&written[word.written.start..end]).unwrap(),
+                    word.surface
+                );
+                assert_eq!(word.english, spoken_word.english);
+                for span in &word.english {
+                    assert!(
+                        span.start < span.end
+                            && String::from_utf16(&english[span.start..span.end]).is_ok()
+                    );
+                }
             }
         }
     }
@@ -575,11 +655,12 @@ fn every_dictionary_entry_has_a_written_and_spoken_use() {
     let language = Language::standard().unwrap();
     let corpus = rows(ROOTS)
         .chain(rows(DIALOGUES))
-        .map(|row| {
+        .flat_map(|row| {
             language
-                .analyze(row.split('\t').nth(1).unwrap())
+                .inspect_text(row.split('\t').nth(1).unwrap(), false)
                 .unwrap()
-                .meaning
+                .into_iter()
+                .map(|part| part.analysis.meaning)
         })
         .collect::<Vec<_>>();
     for (root, entry) in language.words() {

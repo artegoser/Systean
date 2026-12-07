@@ -24,10 +24,15 @@ struct Participants {
     other: Option<String>,
 }
 
+struct SentenceContext {
+    participants: Participants,
+    is_statement: bool,
+}
+
 /// Resolves explicit references across expressions in the order they are analyzed.
 pub struct Discourse<'a> {
     language: &'a Language,
-    previous: Option<Participants>,
+    previous: Option<SentenceContext>,
 }
 
 impl<'a> Discourse<'a> {
@@ -52,8 +57,27 @@ impl<'a> Discourse<'a> {
     ) -> Result<HashMap<Owner, TextReference>, Error> {
         let mut references = HashMap::new();
         self.visit(meaning, &mut references)?;
-        self.previous = Some(self.participants(meaning, &references));
+        self.previous = Some(SentenceContext {
+            participants: self.participants(meaning, &references),
+            is_statement: self.is_statement(meaning),
+        });
         Ok(references)
+    }
+
+    fn is_statement(&self, node: &Meaning) -> bool {
+        let Meaning::Word { root, arguments } = node else {
+            return false;
+        };
+        let word = self.language.word(root);
+        Kind::Proposition.accepts(word.result)
+            || match word.form {
+                Form::UtteranceInfix if word.takes[0] == Kind::Utterance => {
+                    self.is_statement(&arguments[0])
+                }
+                Form::UtteranceInfix => Kind::Proposition.accepts(word.takes[1]),
+                Form::Utterance => matches!(word.relative_to, Some(RelativeTarget::Statement)),
+                _ => false,
+            }
     }
 
     fn visit(
@@ -69,12 +93,18 @@ impl<'a> Discourse<'a> {
                 .previous
                 .as_ref()
                 .ok_or_else(|| Error::new(format!("`{root}` needs a preceding sentence.")))?;
+            let participants = &previous.participants;
             let name = match target {
-                RelativeTarget::Statement => None,
-                RelativeTarget::Topic => Some(previous.topic.clone().ok_or_else(|| {
+                RelativeTarget::Statement if previous.is_statement => None,
+                RelativeTarget::Statement => {
+                    return Err(Error::new(format!(
+                        "`{root}` needs a statement in the preceding sentence."
+                    )));
+                }
+                RelativeTarget::Topic => Some(participants.topic.clone().ok_or_else(|| {
                     Error::new(format!("`{root}` needs a named topic in the preceding sentence. Use a name or set the topic with `top`."))
                 })?),
-                RelativeTarget::Other => Some(previous.other.clone().ok_or_else(|| {
+                RelativeTarget::Other => Some(participants.other.clone().ok_or_else(|| {
                     Error::new(format!("`{root}` needs a single named counterpart in the preceding sentence. Use a name here."))
                 })?),
             };

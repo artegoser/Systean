@@ -6,7 +6,7 @@ import {
 	simpleNegation,
 	simpleQuestion
 } from './examples.js';
-import type { Analysis } from './types';
+import type { Analysis, Inspection } from './types';
 
 interface Lesson {
 	id: string;
@@ -26,6 +26,22 @@ interface Exercise {
 }
 
 export const exercisesPerLesson = 8;
+
+export function practiceAnalysis(inspections: Inspection[]): Analysis {
+	const parts = inspections.map((part) => part.analysis);
+	if (parts.length === 1) return parts[0];
+	return {
+		written: parts
+			.map(({ written }) => (/[.!?]$/.test(written) ? written : `${written}.`))
+			.join(' '),
+		english: parts.map(({ english }) => english).join(' '),
+		pronunciation: parts.map(({ pronunciation }) => pronunciation).join(' du '),
+		reading: parts.some(({ reading }) => reading)
+			? parts.map(({ reading, pronunciation }) => reading ?? `/${pronunciation}/`).join(' /du/ ')
+			: null,
+		meaning: parts.map(({ meaning }) => meaning)
+	};
+}
 
 const people = ['na Vera-Petrova', 'na Niko-Rossi', 'na Alina-Morozova'];
 const recipients = ['na Lev-Sokolov', 'na Mila-Rossi', 'na Ana-Orlova'];
@@ -235,11 +251,11 @@ const course: readonly Lesson[] = [
 		vocabulary: ['imp', 'kor', 'reserva', messageVerb, 'aro'],
 		examples: [
 			`Na Lev-Sokolov ven na Aeroport-Nord imp mi ${messageVerb} “Ready” na Vera-Petrova.`,
-			'Kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.'
+			'Na Niko-Rossi reserva 3 na Aero-Ekspres aro 2028-02-29. Kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.'
 		],
 		sentences: vary(
 			[
-				'kor {person} reserva {count} {service} aro {date}.',
+				'{person} reserva 3 {service} aro {date}. Kor {person} reserva {count} {service} aro {date}.',
 				`ki {person} ven {place} aro {date} ku imp mi ${messageVerb} {text} {recipient}.`,
 				'ne ki {person} reserva {count} {service} zo {recipient} parti {place} ku.'
 			],

@@ -591,12 +591,12 @@ impl Language {
             .collect()
     }
 
-    fn project(
-        &self,
+    fn project<'a>(
+        &'a self,
         tokens: &[spelling::LocatedToken],
         spoken: bool,
         inspect: bool,
-        discourse: Option<&mut Discourse<'_>>,
+        discourse: Option<&mut Discourse<'a>>,
     ) -> Result<Inspection, Error> {
         let mut meaning = parser::parse(self, tokens, spoken)?;
         let written = spelling::written(self, &meaning);
@@ -610,13 +610,12 @@ impl Language {
                 ));
             }
         }
-        let references = if let Some(discourse) = discourse {
-            discourse.resolve(&meaning).map_err(|error| {
+        let references = discourse
+            .unwrap_or(&mut self.discourse())
+            .resolve(&meaning)
+            .map_err(|error| {
                 error.at(tokens.first().unwrap().span.start..tokens.last().unwrap().span.end)
-            })?
-        } else {
-            std::collections::HashMap::new()
-        };
+            })?;
         let english = english::translate(self, &meaning, &references);
         let words = if inspect {
             inspection::words(self, &meaning, &written, &english, &references)
