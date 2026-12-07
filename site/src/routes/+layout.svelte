@@ -1,15 +1,13 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import Header from '$lib/components/Header.svelte';
 	import '../app.css';
-	interface Props {
-		children?: import('svelte').Snippet;
-	}
 
-	let { children }: Props = $props();
+	let { children }: { children: Snippet } = $props();
 </script>
 
+<a class="skip-link" href="#content">Skip to content</a>
 <Header />
-
-<div class="flex flex-col items-center p-4">
-	{@render children?.()}
-</div>
+<main class="site-main" id="content">
+	{@render children()}
+</main>

@@ -1,4 +1,4 @@
-import type { Alphabet, Analysis, DictionaryEntry } from '$lib/types';
+import type { Alphabet, Analysis, DictionaryEntry, Inspection, TextRange } from '$lib/types';
 
 export interface SysteanEngine {
 	alphabet(): Alphabet;
@@ -6,6 +6,7 @@ export interface SysteanEngine {
 	pronounce(text: string): string;
 	analyze(text: string): Analysis;
 	hear(phonemes: string): Analysis;
+	inspect(text: string, spoken?: boolean): Inspection;
 }
 
 let enginePromise: Promise<SysteanEngine> | undefined;
@@ -30,6 +31,33 @@ async function createEngine(): Promise<SysteanEngine> {
 		},
 		pronounce: (text) => wasm.pronounce(text),
 		analyze: (text) => JSON.parse(wasm.analyze_json(text)) as Analysis,
-		hear: (phonemes) => JSON.parse(wasm.hear_json(phonemes)) as Analysis
+		hear: (phonemes) => JSON.parse(wasm.hear_json(phonemes)) as Analysis,
+		inspect: (text, spoken = false) => {
+			try {
+				return JSON.parse(wasm.inspect_json(text, spoken)) as Inspection;
+			} catch (cause) {
+				throw inputError(cause);
+			}
+		}
 	};
+}
+
+export class InputError extends Error {
+	constructor(
+		message: string,
+		readonly range: TextRange | null = null
+	) {
+		super(message);
+	}
+}
+
+function inputError(cause: unknown): InputError {
+	const message = cause instanceof Error ? cause.message : String(cause);
+	try {
+		const problem = JSON.parse(message) as { message: string; range: TextRange | null };
+		if (typeof problem.message === 'string') return new InputError(problem.message, problem.range);
+	} catch {
+		// Module and platform errors need no source range.
+	}
+	return new InputError(message);
 }

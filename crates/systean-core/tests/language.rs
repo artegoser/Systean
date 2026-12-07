@@ -184,3 +184,167 @@ english = "{0} {verb} {1}"
     assert_eq!(analysis.english, "Lani welcomes you.");
     round_trip(&language, &analysis.written);
 }
+
+#[test]
+fn inspection_tracks_reordering_repetition_and_split_translations() {
+    let language = Language::standard().unwrap();
+    let select = |text: &str, span: systean_core::TextRange| {
+        String::from_utf16(&text.encode_utf16().collect::<Vec<_>>()[span.start..span.end]).unwrap()
+    };
+    for (source, expected) in [
+        (
+            "Ke tu audi mi?",
+            vec![
+                ("Ke", vec!["Do", "?"]),
+                ("tu", vec!["you"]),
+                ("audi", vec!["hear"]),
+                ("mi", vec!["me"]),
+            ],
+        ),
+        (
+            "Mi vedi mi.",
+            vec![("Mi", vec!["I"]), ("vedi", vec!["see"]), ("mi", vec!["me"])],
+        ),
+        (
+            "Mi amori tu forte.",
+            vec![
+                ("Mi", vec!["I"]),
+                ("amori", vec!["feel", "lasting attachment to"]),
+                ("tu", vec!["you"]),
+                ("forte", vec!["a strong"]),
+            ],
+        ),
+        (
+            "Mi ne vedi tu.",
+            vec![
+                ("Mi", vec!["I"]),
+                ("ne", vec!["do", "not"]),
+                ("vedi", vec!["see"]),
+                ("tu", vec!["you"]),
+            ],
+        ),
+    ] {
+        let inspected = language.inspect(source, false).unwrap();
+        assert_eq!(inspected.analysis, language.analyze(source).unwrap());
+        let pairs = inspected
+            .words
+            .iter()
+            .map(|word| {
+                assert_eq!(
+                    select(&inspected.analysis.written, word.written),
+                    word.surface
+                );
+                let pieces = word
+                    .english
+                    .iter()
+                    .map(|range| select(&inspected.analysis.english, *range))
+                    .collect::<Vec<_>>();
+                (word.surface.as_str(), pieces)
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(pairs.len(), expected.len(), "{source}");
+        for ((written, translation), (expected_word, expected_translation)) in
+            pairs.into_iter().zip(expected)
+        {
+            assert_eq!(written, expected_word, "{source}");
+            assert_eq!(translation, expected_translation, "{source} · {written}");
+        }
+    }
+}
+
+#[test]
+fn inspection_preserves_ranges_and_letter_details_across_corpus() {
+    let language = Language::standard().unwrap();
+    for row in rows(ROOTS).chain(rows(DIALOGUES)) {
+        let source = row.split('\t').nth(1).unwrap();
+        let inspection = language.inspect(source, false).unwrap();
+        let spoken = language
+            .inspect(&inspection.analysis.pronunciation, true)
+            .unwrap();
+        assert_eq!(spoken.analysis, inspection.analysis);
+        assert_eq!(spoken.words.len(), inspection.words.len());
+        let written = inspection
+            .analysis
+            .written
+            .encode_utf16()
+            .collect::<Vec<_>>();
+        let english = inspection
+            .analysis
+            .english
+            .encode_utf16()
+            .collect::<Vec<_>>();
+        let translation_ranges = inspection
+            .words
+            .iter()
+            .flat_map(|word| word.english.iter().map(|range| (range.start, range.end)))
+            .collect::<BTreeSet<_>>();
+        let mut translation_end = 0;
+        for (start, end) in translation_ranges {
+            assert!(
+                start >= translation_end,
+                "overlapping translation spans in {source}"
+            );
+            translation_end = end;
+        }
+        let mut end = 0;
+        for (word, spoken_word) in inspection.words.iter().zip(&spoken.words) {
+            assert!(word.written.start >= end, "{source}: {word:?}");
+            end = word.written.end;
+            assert_eq!(
+                String::from_utf16(&written[word.written.start..end]).unwrap(),
+                word.surface
+            );
+            assert_eq!(word.english, spoken_word.english);
+            for span in &word.english {
+                assert!(
+                    span.start < span.end
+                        && String::from_utf16(&english[span.start..span.end]).is_ok()
+                );
+            }
+        }
+    }
+    let inspection = language.inspect("Mi vedi na Ki.", false).unwrap();
+    assert_eq!(inspection.words.last().unwrap().gloss, "Proper name");
+    let word = &inspection.words[1];
+    assert_eq!(word.root.as_deref(), Some("vid"));
+    assert_eq!(
+        word.letters
+            .iter()
+            .map(|letter| letter.symbol)
+            .collect::<String>(),
+        "vedi"
+    );
+    assert_eq!(
+        word.syllables
+            .iter()
+            .map(|part| (part.spelling.as_str(), part.stressed))
+            .collect::<Vec<_>>(),
+        vec![("ve", true), ("di", false)]
+    );
+}
+
+#[test]
+fn every_dictionary_entry_has_a_written_and_spoken_use() {
+    let language = Language::standard().unwrap();
+    let corpus = rows(ROOTS)
+        .chain(rows(DIALOGUES))
+        .map(|row| {
+            language
+                .analyze(row.split('\t').nth(1).unwrap())
+                .unwrap()
+                .meaning
+        })
+        .collect::<Vec<_>>();
+    for (root, entry) in language.words() {
+        if corpus.iter().any(|meaning| contains_root(meaning, root)) {
+            continue;
+        }
+        assert_eq!(
+            entry.result,
+            systean_core::Kind::Measure,
+            "add a corpus example for {root}"
+        );
+        let meaning = round_trip(&language, &format!("2 {root}"));
+        assert!(contains_root(&meaning, root));
+    }
+}

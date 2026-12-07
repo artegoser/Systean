@@ -13,6 +13,8 @@ export interface DictionaryEntry {
 	gloss: string;
 	definition: string;
 	pronounced_as: string | null;
+	result: string;
+	takes: string[];
 }
 
 export interface Analysis {
@@ -20,4 +22,29 @@ export interface Analysis {
 	pronunciation: string;
 	english: string;
 	meaning: unknown;
+}
+
+export interface TextRange {
+	start: number;
+	end: number;
+}
+
+export interface InspectedWord {
+	surface: string;
+	written: TextRange;
+	english: TextRange[];
+	root: string | null;
+	gloss: string;
+	definition: string;
+	role: string;
+	kind: string | null;
+	morphology: string[];
+	letters: Letter[];
+	syllables: { spelling: string; stressed: boolean }[];
+	pronunciation: string | null;
+}
+
+export interface Inspection {
+	analysis: Analysis;
+	words: InspectedWord[];
 }

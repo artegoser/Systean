@@ -1,16 +1,12 @@
 <script lang="ts">
 	import type { Letter } from '$lib/types';
-
-	interface Props {
-		letter: Letter;
-	}
-
-	let { letter }: Props = $props();
+	let { letter }: { letter: Letter } = $props();
 </script>
 
-<div class="letter">
-	<div class={letter._type === 'consonant' ? 'text-cyan-500' : 'text-red-500'}>
-		{letter.symbol.toLocaleUpperCase()}{letter.symbol}
-	</div>
-	<div class="text-accent/50">/{letter.pronunciation}/</div>
+<div
+	class={{ letter: true, 'letter-vowel': letter._type === 'vowel' }}
+	aria-label={`${letter.symbol}, ${letter._type}, /${letter.pronunciation}/`}
+>
+	<strong>{letter.symbol.toUpperCase()}{letter.symbol}</strong>
+	<span class="phonemes">/{letter.pronunciation}/</span>
 </div>

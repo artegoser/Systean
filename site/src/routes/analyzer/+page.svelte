@@ -1,80 +1,103 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { loadEngine, type SysteanEngine } from '$lib/engine';
-	import { app_state } from '$lib/state.svelte';
-	import type { Analysis } from '$lib/types';
+	import SentenceInspector from '$lib/components/SentenceInspector.svelte';
+	import { InputError, loadEngine, type SysteanEngine } from '$lib/engine';
+	import { sampleSentences } from '$lib/lessons';
+	import type { Inspection } from '$lib/types';
 
 	let engine = $state<SysteanEngine | null>(null);
-	let source = $state('Ke tu audi mi?');
+	let source = $state(sampleSentences[0].source);
 	let realization = $state<'written' | 'spoken'>('written');
-	let result = $state<Analysis | null>(null);
-	let error = $state('');
-
-	app_state.current_tab = 3;
+	let result = $state.raw<Inspection | null>(null);
+	let error = $state<InputError | null>(null);
 
 	onMount(async () => {
+		const text = new URLSearchParams(location.search).get('text');
+		if (text) source = text;
 		try {
 			engine = await loadEngine();
-			analyze();
 		} catch (cause) {
-			error = String(cause);
+			error = new InputError(String(cause));
 		}
 	});
 
-	function analyze() {
-		if (!engine) return;
-		try {
-			result = realization === 'written' ? engine.analyze(source) : engine.hear(source);
-			error = '';
-		} catch (cause) {
+	$effect(() => {
+		const current = engine;
+		const input = source;
+		const spoken = realization === 'spoken';
+		if (!current) return;
+		if (!input.trim()) {
 			result = null;
-			error = String(cause);
+			error = null;
+			return;
 		}
+		const timer = setTimeout(() => {
+			try {
+				result = current.inspect(input, spoken);
+				error = null;
+			} catch (cause) {
+				result = null;
+				error = cause instanceof InputError ? cause : new InputError(String(cause));
+			}
+		}, 110);
+		return () => clearTimeout(timer);
+	});
+
+	function example(text: string) {
+		source = text;
+		realization = 'written';
+		error = null;
 	}
 </script>
 
-<svelte:head>
-	<title>Systean analyzer</title>
-</svelte:head>
+<svelte:head><title>Sentence analyzer · Systean</title></svelte:head>
 
-<div class="w-full max-w-220 space-y-4 my-6">
-	<h1 class="big-text">Systean analyzer</h1>
-	<form
-		class="space-y-3"
-		onsubmit={(event) => {
-			event.preventDefault();
-			analyze();
-		}}
-	>
-		<label class="block" for="realization">Input form</label>
-		<select id="realization" class="input m-0" bind:value={realization}>
-			<option value="written">Written Systean</option>
-			<option value="spoken">Systean phonemes</option>
-		</select>
-		<label class="block" for="sentence">Sentence</label>
-		<textarea id="sentence" class="input m-0 w-full" rows="3" bind:value={source}></textarea>
-		<button class="input m-0" type="submit" disabled={!engine || !source.trim()}> Analyze </button>
-	</form>
-	{#if error}
-		<p class="text-red-400" role="alert">{error}</p>
-	{:else if result}
-		<dl class="space-y-3" aria-live="polite">
-			<div>
-				<dt class="small-text">English</dt>
-				<dd class="text-2xl font-bold">{result.english}</dd>
-			</div>
-			<div>
-				<dt class="small-text">Systean</dt>
-				<dd>{result.written}</dd>
-			</div>
-			<div>
-				<dt class="small-text">Pronunciation</dt>
-				<dd class="font-mono">/{result.pronunciation}/</dd>
-			</div>
-		</dl>
-		<details>
-			<summary>Formal meaning</summary>
-			<pre class="overflow-auto">{JSON.stringify(result.meaning, null, 2)}</pre>
-		</details>
-	{/if}
+<div class="page-heading">
+	<h1>Sentence analyzer</h1>
+	<p>See what each word means and how the sentence fits together.</p>
 </div>
+
+<section class="editor" aria-label="Sentence input">
+	<div class="editor-head">
+		<label for="sentence">Systean input</label>
+		<label class="select-label" for="realization"
+			><span>Input form</span>
+			<select id="realization" bind:value={realization} onchange={() => (error = null)}>
+				<option value="written">Written</option>
+				<option value="spoken">Phonemes</option>
+			</select>
+		</label>
+	</div>
+	<textarea
+		id="sentence"
+		rows="2"
+		bind:value={source}
+		oninput={() => (error = null)}
+		placeholder="Enter a Systean sentence"
+		aria-invalid={error ? 'true' : undefined}
+	></textarea>
+	<div class="sample-list" aria-label="Example sentences">
+		{#each sampleSentences as sample (sample.label)}
+			<button class="chip" type="button" onclick={() => example(sample.source)}
+				>{sample.label}</button
+			>
+		{/each}
+	</div>
+</section>
+
+{#if error}
+	<div class="feedback error" role="status">
+		<p>{error.message}</p>
+		{#if error.range}
+			<code
+				>{source.slice(0, error.range.start)}<mark
+					>{source.slice(error.range.start, error.range.end) || ' '}</mark
+				>{source.slice(error.range.end)}</code
+			>
+		{/if}
+	</div>
+{:else if result && source.trim()}
+	{#key result}<SentenceInspector {result} />{/key}
+{:else if !engine}
+	<p class="feedback help" role="status">Loading the Systean engine…</p>
+{/if}

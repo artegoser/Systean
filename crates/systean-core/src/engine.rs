@@ -1,6 +1,8 @@
 //! The Systean language shared by the terminal and browser.
 mod english;
+mod inspection;
 mod parser;
+mod phrase;
 mod spelling;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -8,6 +10,7 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
+pub use inspection::{InspectedWord, Inspection, Syllable, TextRange};
 pub use spelling::{Alphabet, Letter};
 
 macro_rules! language_source {
@@ -491,18 +494,22 @@ impl Language {
     }
 
     pub fn analyze(&self, source: &str) -> Result<Analysis, Error> {
-        self.analyze_form(source, false)
+        Ok(self.project(source, false, false)?.analysis)
     }
 
     pub fn analyze_spoken(&self, source: &str) -> Result<Analysis, Error> {
-        self.analyze_form(source, true)
+        Ok(self.project(source, true, false)?.analysis)
     }
 
-    fn analyze_form(&self, source: &str, spoken: bool) -> Result<Analysis, Error> {
+    pub fn inspect(&self, source: &str, spoken: bool) -> Result<Inspection, Error> {
+        self.project(source, spoken, true)
+    }
+
+    fn project(&self, source: &str, spoken: bool, inspect: bool) -> Result<Inspection, Error> {
         let meaning = parser::parse(self, &spelling::tokenize(self, source, spoken)?, spoken)?;
-        let written = spelling::write(self, &meaning, false);
+        let written = spelling::written(self, &meaning);
         let pronunciation = spelling::write(self, &meaning, true);
-        for (surface, spoken) in [(&written, false), (&pronunciation, true)] {
+        for (surface, spoken) in [(&written.text, false), (&pronunciation, true)] {
             let recovered =
                 parser::parse(self, &spelling::tokenize(self, surface, spoken)?, spoken)?;
             if recovered != meaning {
@@ -511,11 +518,20 @@ impl Language {
                 ));
             }
         }
-        Ok(Analysis {
-            written,
-            pronunciation,
-            english: english::translate(self, &meaning),
-            meaning,
+        let english = english::translate(self, &meaning);
+        let words = if inspect {
+            inspection::words(self, &meaning, &written, &english)
+        } else {
+            Vec::new()
+        };
+        Ok(Inspection {
+            analysis: Analysis {
+                written: written.text,
+                pronunciation,
+                english: english.text,
+                meaning,
+            },
+            words,
         })
     }
 

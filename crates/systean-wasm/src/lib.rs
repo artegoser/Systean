@@ -50,3 +50,18 @@ pub fn analyze_json(sentence: &str) -> Result<String, JsValue> {
 pub fn hear_json(phonemes: &str) -> Result<String, JsValue> {
     with_language(|language| json(&language.analyze_spoken(phonemes).map_err(js_error)?))
 }
+
+#[wasm_bindgen]
+pub fn inspect_json(source: &str, spoken: bool) -> Result<String, JsValue> {
+    with_language(|language| {
+        let inspection = language.inspect(source, spoken).map_err(|error| {
+            let range = error
+                .span()
+                .and_then(|span| systean_core::TextRange::from_bytes(source, span));
+            JsValue::from_str(
+                &serde_json::json!({"message": error.to_string(), "range": range}).to_string(),
+            )
+        })?;
+        json(&inspection)
+    })
+}

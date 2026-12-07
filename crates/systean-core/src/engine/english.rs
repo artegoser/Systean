@@ -1,3 +1,4 @@
+use super::phrase::{Owner, Phrase, phrase};
 use super::spelling::capitalize;
 use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
 
@@ -64,15 +65,22 @@ enum Mode {
     Command,
 }
 
-pub(super) fn translate(language: &Language, meaning: &Meaning) -> String {
+pub(super) fn translate(language: &Language, meaning: &Meaning) -> Phrase {
     let result = Translator {
         language,
         bound: "they",
         query_label: None,
+        operator: None,
     }
     .render(meaning, Mode::Statement);
     if let Some(terminal) = language.sentence_end(meaning) {
-        format!("{}{terminal}", capitalize(&result))
+        let ending = Phrase::from(terminal.to_string());
+        let ending = if terminal == '.' {
+            ending
+        } else {
+            ending.tag(meaning)
+        };
+        phrase!(result.capitalize(), ending)
     } else {
         result
     }
@@ -82,20 +90,22 @@ struct Translator<'a> {
     language: &'a Language,
     bound: &'a str,
     query_label: Option<&'a str>,
+    operator: Option<Owner>,
 }
 
 impl Translator<'_> {
-    fn render(&self, meaning: &Meaning, mode: Mode) -> String {
-        match meaning {
+    fn render(&self, meaning: &Meaning, mode: Mode) -> Phrase {
+        let rendered = match meaning {
             Meaning::Name { name } => name
                 .split('-')
                 .map(capitalize)
                 .collect::<Vec<_>>()
-                .join(" "),
-            Meaning::Text { text } if !text.contains(['“', '”']) => format!("“{text}”"),
-            Meaning::Text { text } if !text.contains(['‘', '’']) => format!("‘{text}’"),
-            Meaning::Text { text } => super::spelling::quote(text),
-            Meaning::Number { exact } => exact.clone(),
+                .join(" ")
+                .into(),
+            Meaning::Text { text } if !text.contains(['“', '”']) => format!("“{text}”").into(),
+            Meaning::Text { text } if !text.contains(['‘', '’']) => format!("‘{text}’").into(),
+            Meaning::Text { text } => super::spelling::quote(text).into(),
+            Meaning::Number { exact } => exact.into(),
             Meaning::Temporal { value, interval } => {
                 if *interval {
                     let (start, end) = value.split_once('/').expect("interval has two endpoints");
@@ -104,8 +114,9 @@ impl Translator<'_> {
                         english_time(start),
                         english_time(end)
                     )
+                    .into()
                 } else {
-                    english_time(value)
+                    english_time(value).into()
                 }
             }
             Meaning::BoundEntity => self.bound.into(),
@@ -116,22 +127,25 @@ impl Translator<'_> {
             Meaning::Word { root, arguments } => {
                 let word = self.language.word(root);
                 match word.marker {
-                    Some(Marker::Question) => self.question(&arguments[0]),
-                    Some(Marker::Negation) if matches!(mode, Mode::Question) => format!(
-                        "is it false that {}",
+                    Some(Marker::Question) => self.for_operator(meaning).question(&arguments[0]),
+                    Some(Marker::Negation) if matches!(mode, Mode::Question) => phrase!(
+                        self.operator_text("is it "),
+                        "false that ",
                         self.render(&arguments[0], Mode::Statement)
                     ),
-                    Some(Marker::Negation) if matches!(mode, Mode::Statement) => {
-                        self.render(&arguments[0], Mode::Negative)
+                    Some(Marker::Negation) if matches!(mode, Mode::Statement) => self
+                        .for_operator(meaning)
+                        .render(&arguments[0], Mode::Negative),
+                    Some(Marker::Negation) => {
+                        self.qualify(self.render(meaning, Mode::Statement), mode)
                     }
-                    Some(Marker::Negation) => qualify(self.render(meaning, Mode::Statement), mode),
                     Some(Marker::TimeAnchor) => self.anchored(&arguments[0], &arguments[1], mode),
                     Some(Marker::Command | Marker::Request)
                         if has_addressee_subject(self.language, &arguments[0]) =>
                     {
                         let command = self.render(&arguments[0], Mode::Command);
                         if word.marker == Some(Marker::Request) {
-                            format!("please {command}")
+                            phrase!("please ", command)
                         } else {
                             command
                         }
@@ -150,7 +164,11 @@ impl Translator<'_> {
                         } else {
                             word.plural.as_ref().expect("validated unit plural")
                         };
-                        expand(&word.english, |index| self.object(&arguments[index]), unit)
+                        expand(
+                            &word.english,
+                            |index| self.object(&arguments[index]),
+                            unit.into(),
+                        )
                     }
                     _ => {
                         let operand = |index: usize| {
@@ -161,14 +179,31 @@ impl Translator<'_> {
                                 self.object(arg)
                             }
                         };
-                        qualify(expand(&word.english, operand, "a"), mode)
+                        self.qualify(expand(&word.english, operand, "a".into()), mode)
                     }
                 }
             }
+        };
+        rendered.tag(meaning)
+    }
+
+    fn for_operator(&self, node: &Meaning) -> Self {
+        Self {
+            operator: Some(node.into()),
+            ..*self
         }
     }
 
-    fn question(&self, meaning: &Meaning) -> String {
+    fn operator_text(&self, text: &str) -> Phrase {
+        let phrase = Phrase::from(text);
+        if let Some(owner) = self.operator {
+            phrase.tag(owner)
+        } else {
+            phrase
+        }
+    }
+
+    fn question(&self, meaning: &Meaning) -> Phrase {
         let Some(kind) = meaning.question_values().next() else {
             return self.render(meaning, Mode::Question);
         };
@@ -200,30 +235,34 @@ impl Translator<'_> {
             query_label: Some(&placeholder),
             ..*self
         };
-        format!(
-            "for which {label} is the following true: {}",
+        phrase!(
+            format!("for which {label} is the following true: "),
             context.render(meaning, Mode::Statement)
         )
     }
 
-    fn object(&self, argument: &Meaning) -> String {
+    fn object(&self, argument: &Meaning) -> Phrase {
         if self.language.has_marker(argument, Marker::Speaker) {
-            "me".into()
+            Phrase::from("me").tag(argument)
         } else {
             self.render(argument, Mode::Statement)
         }
     }
 
-    fn anchored(&self, statement: &Meaning, time: &Meaning, mode: Mode) -> String {
+    fn anchored(&self, statement: &Meaning, time: &Meaning, mode: Mode) -> Phrase {
         if matches!(mode, Mode::Negative) {
-            return qualify(self.anchored(statement, time, Mode::Statement), mode);
+            return self.qualify(self.anchored(statement, time, Mode::Statement), mode);
         }
         if matches!(time, Meaning::QuestionValue { .. }) && matches!(mode, Mode::Question) {
-            return format!("when {}", self.render(statement, Mode::Question));
+            return phrase!(
+                Phrase::from("when").tag(time),
+                " ",
+                self.render(statement, Mode::Question)
+            );
         }
         let statement = self.grouped_clause(statement, mode);
         if self.language.has_marker(time, Marker::Now) {
-            return format!("{statement} now");
+            return phrase!(statement, " ", self.object(time));
         }
         let preposition = match time {
             Meaning::Temporal { interval: true, .. } => "during",
@@ -231,14 +270,14 @@ impl Translator<'_> {
             Meaning::Temporal { .. } => "on",
             _ => "at",
         };
-        format!("{statement} {preposition} {}", self.object(time))
+        phrase!(statement, " ", preposition, " ", self.object(time))
     }
 
-    fn clause(&self, word: &Word, args: &[Meaning], mode: Mode) -> String {
+    fn clause(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let subject = self.render(&args[0], Mode::Statement);
         let person = if self.language.has_marker(&args[0], Marker::Speaker) {
             Person::First
-        } else if self.language.has_marker(&args[0], Marker::Addressee) || subject == "they" {
+        } else if self.language.has_marker(&args[0], Marker::Addressee) || subject.text == "they" {
             Person::Second
         } else {
             Person::Third
@@ -260,32 +299,35 @@ impl Translator<'_> {
         } else {
             None
         };
-        let mut preverb = String::new();
-        let mut degree_tail = String::new();
-        let mut strength = "a";
+        let mut preverb = Phrase::default();
+        let mut degree_tail = Phrase::default();
+        let mut strength = Phrase::from("a");
         let has_strength_phrase = body.contains("{strength}");
         if word.takes.last() == Some(&Kind::Intensity) {
             match args.last().expect("required intensity") {
-                Meaning::Number { exact } => degree_tail = format!(" (intensity {exact})"),
+                value @ Meaning::Number { .. } => {
+                    degree_tail = phrase!(" (intensity ", self.render(value, Mode::Statement), ")")
+                }
                 Meaning::QuestionValue { .. } => {}
                 value @ Meaning::Word { root, .. }
                     if self.language.word(root).result == Kind::Intensity =>
                 {
                     let level = self.language.word(root);
                     if has_strength_phrase {
-                        strength = level
-                            .strength
-                            .as_deref()
-                            .expect("validated degree has a strength phrase");
+                        strength = Phrase::from(
+                            level
+                                .strength
+                                .as_deref()
+                                .expect("validated degree has a strength phrase"),
+                        )
+                        .tag(value);
                     } else {
-                        preverb = format!("{} ", self.render(value, Mode::Statement));
+                        preverb = phrase!(self.render(value, Mode::Statement), " ");
                     }
                 }
                 value => {
-                    degree_tail = format!(
-                        " at an intensity of {}",
-                        self.render(value, Mode::Statement)
-                    )
+                    degree_tail =
+                        phrase!(" at an intensity of ", self.render(value, Mode::Statement));
                 }
             }
         }
@@ -293,7 +335,7 @@ impl Translator<'_> {
             body,
             |index| {
                 if Some(index) == question_slot {
-                    String::new()
+                    Phrase::default()
                 } else {
                     self.object(&args[index])
                 }
@@ -306,64 +348,93 @@ impl Translator<'_> {
         } else {
             mode
         };
-        let phrase = match inflection_mode {
-            Mode::Command => format!("{preverb}{stem}{transformed}{degree_tail}"),
-            Mode::Negative if stem == "be" => format!(
-                "{subject} {verb} not {preverb}{}{degree_tail}",
-                transformed.trim_start()
+        let clause = match inflection_mode {
+            Mode::Command => phrase!(preverb, stem, transformed, degree_tail),
+            Mode::Negative if stem == "be" => phrase!(
+                subject,
+                " ",
+                verb,
+                " ",
+                self.operator_text("not"),
+                " ",
+                preverb,
+                transformed.trim(),
+                degree_tail
             ),
-            Mode::Negative => {
-                format!("{subject} {auxiliary} not {preverb}{stem}{transformed}{degree_tail}")
-            }
-            Mode::Statement if stem == "be" => format!(
-                "{subject} {verb} {preverb}{}{degree_tail}",
-                transformed.trim_start()
+            Mode::Negative => phrase!(
+                subject,
+                " ",
+                self.operator_text(auxiliary),
+                " ",
+                self.operator_text("not"),
+                " ",
+                preverb,
+                stem,
+                transformed,
+                degree_tail
             ),
-            Mode::Statement => format!("{subject} {preverb}{verb}{transformed}{degree_tail}"),
-            Mode::Question if stem == "be" => format!("{verb} {subject}{transformed}{degree_tail}"),
-            Mode::Question => {
-                format!("{auxiliary} {subject} {preverb}{stem}{transformed}{degree_tail}")
-            }
+            Mode::Statement if stem == "be" => phrase!(
+                subject,
+                " ",
+                verb,
+                " ",
+                preverb,
+                transformed.trim(),
+                degree_tail
+            ),
+            Mode::Statement => phrase!(subject, " ", preverb, verb, transformed, degree_tail),
+            Mode::Question if stem == "be" => phrase!(verb, " ", subject, transformed, degree_tail),
+            Mode::Question => phrase!(
+                self.operator_text(auxiliary),
+                " ",
+                subject,
+                " ",
+                preverb,
+                stem,
+                transformed,
+                degree_tail
+            ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
-            format!(
-                "{} {phrase}",
-                capitalize(&self.render(&args[index], Mode::Statement))
+            phrase!(
+                self.render(&args[index], Mode::Statement).capitalize(),
+                " ",
+                clause
             )
         } else {
-            phrase
+            clause
         }
     }
 
-    fn coordination(&self, word: &Word, args: &[Meaning], mode: Mode) -> String {
+    fn coordination(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let left = self.grouped_clause(&args[0], Mode::Statement);
         let right = self.grouped_clause(&args[1], Mode::Statement);
         let coordinator = &word.gloss;
-        let coordinated = format!("{left} {coordinator} {right}");
+        let coordinated = phrase!(left, " ", coordinator, " ", right);
         if matches!(mode, Mode::Statement) {
             coordinated
         } else {
-            qualify(format!("({coordinated})"), mode)
+            self.qualify(phrase!("(", coordinated, ")"), mode)
         }
     }
 
-    fn grouped_clause(&self, meaning: &Meaning, mode: Mode) -> String {
+    fn grouped_clause(&self, meaning: &Meaning, mode: Mode) -> Phrase {
         let text = self.render(meaning, mode);
         if matches!(mode, Mode::Statement)
             && matches!(meaning, Meaning::Word { root, .. } if self.language.word(root).form == Form::Infix)
         {
-            format!("({text})")
+            phrase!("(", text, ")")
         } else {
             text
         }
     }
 
-    fn quantifier(&self, word: &Word, args: &[Meaning], mode: Mode) -> String {
+    fn quantifier(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let body = args.last().expect("validated quantifier");
         let universal = word.marker == Some(Marker::Universal);
         let counted = word.takes.len() == 2;
         let quantifier = if counted {
-            format!("{} {}", word.gloss, self.object(&args[0]))
+            phrase!(&word.gloss, " ", self.object(&args[0]))
         } else if universal {
             "every".into()
         } else {
@@ -391,41 +462,49 @@ impl Translator<'_> {
             } else {
                 &self.language.word(restriction).gloss
             };
+            let noun = Phrase::from(noun).tag(&arguments[0]);
             let predicate = context.render(&arguments[1], Mode::Statement);
-            if let Some(predicate) = predicate
+            if predicate
+                .text
                 .strip_prefix(bound)
-                .filter(|suffix| suffix.starts_with(' '))
+                .is_some_and(|suffix| suffix.starts_with(' '))
             {
-                format!("{quantifier} {noun}{predicate}")
+                phrase!(quantifier, " ", noun, predicate.suffix(bound.len()))
             } else {
-                format!("{quantifier} {noun} satisfies this condition: {predicate}")
+                phrase!(
+                    quantifier,
+                    " ",
+                    noun,
+                    " satisfies this condition: ",
+                    predicate
+                )
             }
         } else if universal {
-            format!(
-                "for every entity, {}",
-                context.render(body, Mode::Statement)
-            )
+            phrase!("for every entity, ", context.render(body, Mode::Statement))
         } else {
             let (verb, noun) = if plural {
                 ("are", "entities")
             } else {
                 ("is", "entity")
             };
-            format!(
-                "there {verb} {quantifier} {noun} for which {}",
+            phrase!(
+                format!("there {verb} "),
+                quantifier,
+                format!(" {noun} for which "),
                 context.render(body, Mode::Statement)
             )
         };
-        qualify(text, mode)
+        self.qualify(text, mode)
     }
-}
 
-fn qualify(expression: String, mode: Mode) -> String {
-    match mode {
-        Mode::Statement => expression,
-        Mode::Question => format!("is it true that {expression}"),
-        Mode::Negative => format!("it is not true that {expression}"),
-        Mode::Command => format!("make sure that {expression}"),
+    fn qualify(&self, expression: Phrase, mode: Mode) -> Phrase {
+        let prefix = match mode {
+            Mode::Statement => return expression,
+            Mode::Question => "is it true that ",
+            Mode::Negative => "it is not true that ",
+            Mode::Command => "make sure that ",
+        };
+        phrase!(self.operator_text(prefix), expression)
     }
 }
 
@@ -445,24 +524,24 @@ fn has_addressee_subject(language: &Language, expression: &Meaning) -> bool {
         && arguments.first().is_some_and(|argument| language.has_marker(argument, Marker::Addressee)))
 }
 
-fn expand(template: &str, mut argument: impl FnMut(usize) -> String, strength: &str) -> String {
-    let mut result = String::new();
+fn expand(template: &str, mut argument: impl FnMut(usize) -> Phrase, strength: Phrase) -> Phrase {
+    let mut result = Phrase::default();
     let mut remaining = template;
     while let Some((head, tail)) = remaining.split_once('{') {
         let (slot, rest) = tail.split_once('}').expect("validated template");
-        result.push_str(head);
+        result.push(head);
         if matches!(slot, "strength" | "unit") {
-            result.push_str(strength);
+            result.push(strength.clone());
         } else {
             let value = argument(slot.parse().expect("validated slot"));
-            if value.is_empty() && result.ends_with(' ') && rest.starts_with(' ') {
-                result.pop();
+            if value.text.is_empty() && result.text.ends_with(' ') && rest.starts_with(' ') {
+                result.text.pop();
             }
-            result.push_str(&value);
+            result.push(value);
         }
         remaining = rest;
     }
-    result.push_str(remaining);
+    result.push(remaining);
     result
 }
 
