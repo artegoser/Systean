@@ -324,11 +324,18 @@ textarea {
 	background: #653b35;
 }
 .diagnostic-location.insertion {
-	display: inline-block;
-	min-inline-size: 0.6em;
-	height: 1.15em;
-	border-inline-start: 2px solid #ffb6a9;
+	display: inline-grid;
+	place-items: center;
+	min-inline-size: 0.8em;
+	block-size: 1.15em;
 	vertical-align: text-bottom;
+}
+.diagnostic-location.insertion::before {
+	content: '';
+	inline-size: 2px;
+	block-size: 0.85em;
+	border-radius: 1px;
+	background: #ffb6a9;
 }
 .diagnostic-examples {
 	display: flex;
