@@ -597,7 +597,8 @@ textarea {
 }
 .analysis-token:is(.active, [data-operand]),
 .analysis-gap:is(.active, [data-operand]) {
-	background: var(--token-highlight, var(--selected));
+	--analysis-fill: var(--token-highlight, var(--selected));
+	background: var(--analysis-fill);
 	color: #f5f5f5;
 	text-decoration: none;
 }
@@ -709,10 +710,25 @@ pre {
 	.workbench-results {
 		--workbench-ease: cubic-bezier(0.16, 1, 0.3, 1);
 	}
-	.analysis-token,
-	.analysis-gap:where(.space) {
-		background-color: var(--surface);
+	.aligned-line {
+		isolation: isolate;
+	}
+	.analysis-token {
+		background-color: var(--analysis-fill, var(--surface));
 		transition: background-color 120ms ease-out;
+	}
+	.analysis-gap.space {
+		background-color: transparent;
+	}
+	/* Paint beneath the words while keeping the gap's hit area in front. */
+	.analysis-gap.space::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: var(--analysis-fill, var(--surface));
+		transition: background-color 120ms ease-out;
+		pointer-events: none;
 	}
 	.sentence-list button,
 	:is(.workbench-editor, .workbench-results) .chip {
