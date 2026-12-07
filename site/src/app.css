@@ -704,6 +704,42 @@ pre {
 	line-height: 1.45;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	.workbench-editor,
+	.workbench-results {
+		--workbench-ease: cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.analysis-token,
+	.analysis-gap:where(.space) {
+		background-color: var(--surface);
+		transition: background-color 120ms ease-out;
+	}
+	.sentence-list button,
+	:is(.workbench-editor, .workbench-results) .chip {
+		transition:
+			background-color 120ms ease-out,
+			border-color 120ms ease-out;
+	}
+	.animate-sentence > .analysis-grid {
+		animation: workbench-sentence-in 180ms var(--workbench-ease);
+	}
+	.word-identity.previewing,
+	.analysis-diagnostic,
+	.analysis-details details[open] > :is(p, pre) {
+		animation: workbench-detail-in 140ms var(--workbench-ease);
+	}
+	@keyframes workbench-sentence-in {
+		from {
+			opacity: 0.8;
+		}
+	}
+	@keyframes workbench-detail-in {
+		from {
+			opacity: 0.75;
+		}
+	}
+}
+
 @container (max-width: 34rem) {
 	.analysis-grid {
 		grid-template-columns: minmax(0, 1fr);

@@ -17,6 +17,7 @@
 	let failure = $state.raw<{ source: string; form: InputForm; error: InputError } | null>(null);
 	let loadError = $state('');
 	let selected = $state(0);
+	let animateSentence = $state(false);
 	let editor = $state<HTMLTextAreaElement>();
 	let sentenceList = $state<HTMLOListElement>();
 	let cursor: number | null = null;
@@ -87,7 +88,8 @@
 		if (current && sentences.length) void selectSentence(sentenceAt(sentences, cursor));
 	}
 
-	async function selectSentence(index: number, focus = false) {
+	async function selectSentence(index: number, { focus = false, animate = false } = {}) {
+		animateSentence = animate && index !== selected;
 		selected = index;
 		await tick();
 		if (!sentenceList || index !== selected) return;
@@ -104,7 +106,7 @@
 
 	function navigate(index: number, focus = false) {
 		cursor = null;
-		void selectSentence(index, focus);
+		void selectSentence(index, { focus, animate: true });
 	}
 
 	function navigationKey(event: KeyboardEvent) {
@@ -224,7 +226,10 @@
 			</nav>
 		{/if}
 
-		<div class="workbench-detail" id="selected-analysis">
+		<div
+			class={['workbench-detail', { 'animate-sentence': animateSentence }]}
+			id="selected-analysis"
+		>
 			<div class="analysis-toolbar">
 				<div class="sentence-controls">
 					{#if sentences.length > 1}

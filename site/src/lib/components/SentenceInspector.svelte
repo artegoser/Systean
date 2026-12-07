@@ -258,10 +258,12 @@
 	{#if word}
 		<aside class="word-inspector" id="word-inspector" aria-label="Word inspector">
 			<div class="word-heading">
-				<div>
-					<h2>{word.surface}</h2>
-					{#if word.pronunciation}<p class="phonemes">/{word.pronunciation}/</p>{/if}
-				</div>
+				{#key active.primary}
+					<div class="word-identity" class:previewing={inspected !== null}>
+						<h2>{word.surface}</h2>
+						{#if word.pronunciation}<p class="phonemes">/{word.pronunciation}/</p>{/if}
+					</div>
+				{/key}
 				<div class="word-actions">
 					{#if pinned}
 						<button class="chip" type="button" onclick={() => (pinned = null)}>Unpin</button>
