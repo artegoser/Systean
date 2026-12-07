@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { routeOperands, type Point } from '$lib/connection-layout';
+	import { cornerRadius, routeOperands, type Point } from '$lib/connection-layout';
 
 	type Span = { left: number; right: number; top: number; bottom: number };
 	type OperandPart = { operand: number; rows: Span[] };
@@ -25,17 +25,23 @@
 		let path = `M ${point(points[0])}`;
 		for (let index = 1; index < points.length - 1; index++) {
 			const [before, bend, after] = points.slice(index - 1, index + 2);
+			const turn =
+				(bend.x - before.x) * (after.y - bend.y) - (bend.y - before.y) * (after.x - bend.x);
 			const radius = Math.min(
-				2.5,
-				Math.hypot(before.x - bend.x, before.y - bend.y) / 2,
-				Math.hypot(after.x - bend.x, after.y - bend.y) / 2
+				bend.radius ?? cornerRadius,
+				Math.hypot(before.x - bend.x, before.y - bend.y) / (index === 1 ? 1 : 2),
+				Math.hypot(after.x - bend.x, after.y - bend.y) / (index === points.length - 2 ? 1 : 2)
 			);
+			if (!turn || !radius) {
+				path += ` L ${point(bend)}`;
+				continue;
+			}
 			const toward = (next: Point) =>
 				point({
 					x: bend.x + Math.sign(next.x - bend.x) * radius,
 					y: bend.y + Math.sign(next.y - bend.y) * radius
 				});
-			path += ` L ${toward(before)} Q ${point(bend)} ${toward(after)}`;
+			path += ` L ${toward(before)} A ${radius} ${radius} 0 0 ${Number(turn > 0)} ${toward(after)}`;
 		}
 		return `${path} L ${point(points[points.length - 1])}`;
 	}
@@ -82,11 +88,12 @@
 					? run
 					: best;
 			});
+			const onAnchorRow = Math.abs(target.bottom - from.bottom) < 1;
 			const end = {
 				x: (target.left + target.right) / 2 - origin.left,
-				y: target.bottom - origin.top + 2
+				y: (onAnchorRow ? from.bottom : target.bottom) - origin.top + 2
 			};
-			return { operand, end, top: target.top - origin.top - 2 };
+			return { operand, end, top: (onAnchorRow ? from.top : target.top) - origin.top - 2 };
 		});
 		const source = {
 			left: from.left - origin.left,

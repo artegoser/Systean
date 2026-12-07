@@ -1,4 +1,4 @@
-export type Point = { x: number; y: number };
+export type Point = { x: number; y: number; radius?: number };
 type Target = { operand: number; end: Point; top?: number };
 type Anchor = { left: number; right: number; y: number };
 type Space = { below: number; above?: { y: number; depth: number } };
@@ -7,15 +7,15 @@ type Route = Target & {
 	depth: number;
 	endDepth: number;
 	gutter: number | null;
+	startRadius: number;
+	gutterStartRadius: number;
+	gutterEndRadius: number;
 };
 
-const firstDepth = 7;
-const laneGap = 5;
+export const cornerRadius = 2.5;
+const laneGap = 8;
+const firstDepth = 6;
 const maxDepth = firstDepth + 2 * laneGap;
-
-function laneDepth(index: number, count: number, depth: number) {
-	return firstDepth + index * Math.min(laneGap, (depth - firstDepth) / Math.max(1, count - 1));
-}
 
 function routeBelow(targets: Target[], anchor: Anchor, width: number, depth: number) {
 	const center = (anchor.left + anchor.right) / 2;
@@ -24,7 +24,10 @@ function routeBelow(targets: Target[], anchor: Anchor, width: number, depth: num
 		startX: center,
 		depth: firstDepth,
 		endDepth: firstDepth,
-		gutter: null
+		gutter: null,
+		startRadius: cornerRadius,
+		gutterStartRadius: cornerRadius,
+		gutterEndRadius: cornerRadius
 	}));
 	const sameRow = routes.filter(({ end }) => Math.abs(end.y - anchor.y) < 1);
 	const left = sameRow.filter(({ end }) => end.x < center).sort((a, b) => b.end.x - a.end.x);
@@ -36,42 +39,72 @@ function routeBelow(targets: Target[], anchor: Anchor, width: number, depth: num
 		.filter(({ end }) => end.y >= anchor.y + 1)
 		.sort((a, b) => b.end.y - a.end.y || a.end.x - b.end.x);
 	const rightward = [...right, ...above, ...below];
+	const starts = [...left, ...rightward.slice().reverse()];
+	const maxStack = Math.max(left.length, rightward.length);
+	const maxGutters = Math.max(above.length, below.length);
+	const startRoom = (anchor.right - anchor.left) / (starts.length + 1);
+	const spacing = Math.min(
+		laneGap,
+		startRoom,
+		maxStack > 1 ? (depth - firstDepth) / (maxStack - 1) : laneGap,
+		maxGutters > 1 ? 8 / (maxGutters - 1) : laneGap
+	);
 
 	// Put the starts of longer routes outside the shorter routes they surround.
 	for (const side of [left, rightward]) {
 		side.forEach((route, index) => {
-			route.depth = laneDepth(index, side.length, depth);
+			route.depth = firstDepth + index * spacing;
+			route.startRadius = cornerRadius + index * spacing;
 		});
 	}
-	const starts = [...left, ...rightward.slice().reverse()];
+	const startSpacing = spacing > 0 ? spacing : Math.min(laneGap, startRoom);
 	starts.forEach((route, index) => {
-		route.startX = anchor.left + ((anchor.right - anchor.left) * (index + 1)) / (starts.length + 1);
+		route.startX = center + (index - (starts.length - 1) / 2) * startSpacing;
 	});
 
 	// Upward and downward branches approach their destination rows from opposite directions.
 	for (const group of [above, below]) {
 		group.forEach((route, index) => {
 			const track = group === above ? group.length - 1 - index : index;
-			route.gutter = width - 4 - track * Math.min(4, 8 / Math.max(1, group.length - 1));
+			route.gutter = width - 4 - track * spacing;
+			route.gutterStartRadius = cornerRadius + (group.length - 1 - track) * spacing;
 			const peers = group.filter((peer) => Math.abs(peer.end.y - route.end.y) < 1);
-			route.endDepth = laneDepth(peers.length - 1 - peers.indexOf(route), peers.length, depth);
+			const arrival = peers.length - 1 - peers.indexOf(route);
+			route.endDepth = firstDepth + arrival * spacing;
+			route.gutterEndRadius =
+				cornerRadius + (group === above ? peers.indexOf(route) : arrival) * spacing;
 		});
 	}
 
-	return routes.map(({ operand, end, startX, depth, endDepth, gutter }) => {
-		const startLane = anchor.y + depth;
-		const points = [
-			{ x: startX, y: anchor.y },
-			{ x: startX, y: startLane }
-		];
-		let endLane = startLane;
-		if (gutter !== null) {
-			endLane = end.y + endDepth;
-			points.push({ x: gutter, y: startLane }, { x: gutter, y: endLane });
+	return routes.map(
+		({
+			operand,
+			end,
+			startX,
+			depth,
+			endDepth,
+			gutter,
+			startRadius,
+			gutterStartRadius,
+			gutterEndRadius
+		}) => {
+			const startLane = anchor.y + depth;
+			const points = [
+				{ x: startX, y: anchor.y },
+				{ x: startX, y: startLane, radius: startRadius }
+			];
+			let endLane = startLane;
+			if (gutter !== null) {
+				endLane = end.y + endDepth;
+				points.push(
+					{ x: gutter, y: startLane, radius: gutterStartRadius },
+					{ x: gutter, y: endLane, radius: gutterEndRadius }
+				);
+			}
+			points.push({ x: end.x, y: endLane }, { x: end.x, y: end.y + 3 });
+			return { operand, end, points, above: false };
 		}
-		points.push({ x: end.x, y: endLane }, { x: end.x, y: end.y + 4 });
-		return { operand, end, points, above: false };
-	});
+	);
 }
 
 export function routeOperands(targets: Target[], anchor: Anchor, width: number, space?: Space) {
@@ -108,7 +141,7 @@ export function routeOperands(targets: Target[], anchor: Anchor, width: number, 
 	);
 	if (!above || !raised.size) return lower;
 
-	const reflect = ({ x, y }: Point) => ({ x, y: -y });
+	const reflect = (point: Point) => ({ ...point, y: -point.y });
 	const upper = routeBelow(
 		[...raised].map(({ operand, end, top }) => ({
 			operand,

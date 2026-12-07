@@ -36,13 +36,26 @@ test('arrows to two targets on the same side nest without crossing', () => {
 	}
 });
 
-test('three stacked arrows use the same vertical gap', () => {
+test('stacked arrows share the same spacing and center of curvature', () => {
 	const anchor = { left: 140, right: 210, y: 38 };
 	const targets = [270, 350, 440].map((x, operand) => ({ operand, end: { x, y: anchor.y } }));
 	const routes = routeOperands(targets, anchor, 500);
 	assert.deepEqual(
 		routes.map(({ points }) => points[1].y - anchor.y),
-		[7, 12, 17]
+		[6, 14, 22]
+	);
+	const bends = routes.map(({ points }) => points[1]);
+	assert.deepEqual(
+		bends.map(({ radius }) => radius),
+		[2.5, 10.5, 18.5]
+	);
+	assert.deepEqual(
+		bends.map(({ x, y, radius }) => [x + radius, y - radius]),
+		[
+			[185.5, 41.5],
+			[185.5, 41.5],
+			[185.5, 41.5]
+		]
 	);
 	assertDisjoint(routes);
 });
@@ -54,13 +67,13 @@ test('a same-row arrow moves above when the lower lanes are full', () => {
 		end: { x, y: anchor.y },
 		top: 12
 	}));
-	const routes = routeOperands(targets, anchor, 500, { below: 12, above: { y: 12, depth: 10 } });
+	const routes = routeOperands(targets, anchor, 500, { below: 16, above: { y: 12, depth: 10 } });
 	assert.deepEqual(
 		routes.map(({ above }) => above),
 		[false, false, true]
 	);
 	assert.equal(routes[2].points[0].y, 12);
-	assert.equal(routes[2].points[1].y, 5);
+	assert.equal(routes[2].points[1].y, 6);
 	assertDisjoint(routes);
 });
 
