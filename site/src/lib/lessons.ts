@@ -1,4 +1,5 @@
 import {
+	messageVerb,
 	quotedMessage,
 	scopeExample,
 	simpleFeeling,
@@ -68,23 +69,26 @@ const course: readonly Lesson[] = [
 	{
 		id: 'names',
 		title: 'Names and messages',
-		rule: 'Put na before each name. Use hyphens between the written parts of one name. Vestel takes the sender, the exact message in quotes, and the recipient, in that order.',
+		rule: 'Put na before each name. Use hyphens between the written parts of one name. The message verb takes the sender, the exact message in quotes, and the recipient, in that order.',
 		hint: 'Mark both names with na. For a message put the quoted words before the recipient.',
-		vocabulary: ['na', 'vestel', 'gov', 'skrib', 'mit'],
+		vocabulary: ['na', messageVerb, 'gov', 'skrib', 'mit'],
 		examples: [quotedMessage, 'Na Niko-Rossi mit tu.'],
-		sentences: vary(['{person} vestel {text} {recipient}.', '{person} {verb} {recipient}.'], {
-			person: people,
-			text: texts,
-			recipient: recipients,
-			verb: ['mit', 'audi', 'vedi']
-		})
+		sentences: vary(
+			[`{person} ${messageVerb} {text} {recipient}.`, '{person} {verb} {recipient}.'],
+			{
+				person: people,
+				text: texts,
+				recipient: recipients,
+				verb: ['mit', 'audi', 'vedi']
+			}
+		)
 	},
 	{
 		id: 'questions',
 		title: 'Ask a question',
 		rule: 'Start a yes-or-no question with ke and keep the usual word order. Use kesi in a participant or value slot when you want to ask for that value.',
 		hint: 'Use ke at the beginning. Keep the participants in place, or put kesi in the one position you’re asking about.',
-		vocabulary: ['ke', 'mit', 'vid', 'aud', 'vestel'],
+		vocabulary: ['ke', 'mit', 'vid', 'aud', messageVerb],
 		examples: [simpleQuestion, 'Ke na Vera-Petrova mit kesi?'],
 		sentences: vary(
 			['ke {person} {verb} {other}?', 'ke {person} {verb} kesi?', 'ke kesi {verb} {other}?'],
@@ -203,7 +207,7 @@ const course: readonly Lesson[] = [
 		title: 'Times and appointments',
 		rule: 'Use aro with a calendar date, a UTC instant, or an interval between two UTC instants. The whole clause before aro takes that time. In a ke question, aro kesi asks when.',
 		hint: 'Write dates as year-month-day. Use ki and ku around several claims if they share one time.',
-		vocabulary: ['aro', 'nau', 'mit', 'vestel', 'rabot'],
+		vocabulary: ['aro', 'nau', 'mit', messageVerb, 'rabot'],
 		examples: [
 			'Ke tu mit na Mila-Rossi aro kesi?',
 			'Na Alina-Morozova rabot aro 2027-05-06T09:00:00Z/2027-05-06T11:00:00Z.'
@@ -212,7 +216,7 @@ const course: readonly Lesson[] = [
 			[
 				'ke {person} mit {recipient} aro kesi?',
 				'{person} mit {recipient} aro {time}.',
-				'{person} vestel {text} {recipient} aro {time}.',
+				`{person} ${messageVerb} {text} {recipient} aro {time}.`,
 				'ki {person} mit {recipient} va {person} rabot ku aro {time}.'
 			],
 			{
@@ -228,15 +232,15 @@ const course: readonly Lesson[] = [
 		title: 'Plans and corrections',
 		rule: 'Imp joins a condition to its consequence. Use a statement number before kor to replace a specific earlier statement. Keep names, dates, and quoted messages in their original slots when combining clauses.',
 		hint: 'For a conditional, write the condition first. For a correction, start with the positive statement number and kor.',
-		vocabulary: ['imp', 'kor', 'reserva', 'vestel', 'aro'],
+		vocabulary: ['imp', 'kor', 'reserva', messageVerb, 'aro'],
 		examples: [
-			'Na Lev-Sokolov ven na Aeroport-Nord imp mi vestel “Ready” na Vera-Petrova.',
+			`Na Lev-Sokolov ven na Aeroport-Nord imp mi ${messageVerb} “Ready” na Vera-Petrova.`,
 			'4 kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.'
 		],
 		sentences: vary(
 			[
 				'{index} kor {person} reserva {count} {service} aro {date}.',
-				'ki {person} ven {place} aro {date} ku imp mi vestel {text} {recipient}.',
+				`ki {person} ven {place} aro {date} ku imp mi ${messageVerb} {text} {recipient}.`,
 				'ne ki {person} reserva {count} {service} zo {recipient} parti {place} ku.'
 			],
 			{
