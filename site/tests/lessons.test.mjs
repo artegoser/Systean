@@ -18,7 +18,16 @@ test('Workbench inspection reports text links and errors using document coordina
 	assert.equal(parts.length, 2);
 	assert.equal(parts[1].analysis.english, 'Niko works.');
 	const counterpart = parts[1].words.find((word) => word.root === 'tara');
-	assert.deepEqual(counterpart.reference, { name: 'Niko' });
+	assert.equal(counterpart.reference.name, 'Niko');
+	const { start, end } = counterpart.reference.target;
+	assert.equal(parts[0].analysis.written.slice(start, end), 'Niko');
+	const repeated = JSON.parse(inspect_text_json('Na Niko vestel “🙂” na Niko. Tara rabot.', false));
+	const repeatedTarget = repeated[1].words[0].reference.target;
+	assert.equal(repeatedTarget.start, repeated[0].analysis.written.lastIndexOf('Niko'));
+	assert.equal(
+		repeated[0].analysis.written.slice(repeatedTarget.start, repeatedTarget.end),
+		'Niko'
+	);
 	assert.throws(() => inspect_text_json('Tara rabot.', false), /needs a preceding sentence/);
 
 	const quoted = '  Mi gov “Hi! 🙂”.\n  Mi viv.  ';

@@ -618,7 +618,7 @@ impl Language {
         }
         let references = discourse
             .unwrap_or(&mut self.discourse())
-            .resolve(&meaning)
+            .resolve(&meaning, &written)
             .map_err(|error| {
                 error.at(tokens.first().unwrap().span.start..tokens.last().unwrap().span.end)
             })?;

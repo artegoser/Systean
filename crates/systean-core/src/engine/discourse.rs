@@ -2,8 +2,8 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::phrase::Owner;
-use super::{Analysis, Error, Form, Kind, Language, Marker, Meaning, spelling};
+use super::phrase::{Owner, Phrase};
+use super::{Analysis, Error, Form, Kind, Language, Marker, Meaning, TextRange, spelling};
 
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -16,17 +16,19 @@ pub(super) enum RelativeTarget {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct TextReference {
     pub name: Option<String>,
+    /// UTF-16 range in the canonical spelling of the preceding sentence.
+    pub target: TextRange,
 }
 
 #[derive(Default)]
 struct Participants {
-    topic: Option<String>,
-    other: Option<String>,
+    topic: Option<TextReference>,
+    other: Option<TextReference>,
 }
 
 struct SentenceContext {
     participants: Participants,
-    is_statement: bool,
+    statement: Option<TextReference>,
 }
 
 /// Resolves explicit references across expressions in the order they are analyzed.
@@ -54,12 +56,19 @@ impl<'a> Discourse<'a> {
     pub(super) fn resolve(
         &mut self,
         meaning: &Meaning,
+        written: &Phrase,
     ) -> Result<HashMap<Owner, TextReference>, Error> {
         let mut references = HashMap::new();
         self.visit(meaning, &mut references)?;
         self.previous = Some(SentenceContext {
-            participants: self.participants(meaning, &references),
-            is_statement: self.is_statement(meaning),
+            participants: self.participants(meaning, &references, written),
+            statement: self.is_statement(meaning).then(|| TextReference {
+                name: None,
+                target: TextRange {
+                    start: 0,
+                    end: written.text.encode_utf16().count(),
+                },
+            }),
         });
         Ok(references)
     }
@@ -94,21 +103,20 @@ impl<'a> Discourse<'a> {
                 .as_ref()
                 .ok_or_else(|| Error::new(format!("`{root}` needs a preceding sentence.")))?;
             let participants = &previous.participants;
-            let name = match target {
-                RelativeTarget::Statement if previous.is_statement => None,
-                RelativeTarget::Statement => {
-                    return Err(Error::new(format!(
+            let reference = match target {
+                RelativeTarget::Statement => previous.statement.clone().ok_or_else(|| {
+                    Error::new(format!(
                         "`{root}` needs a statement in the preceding sentence."
-                    )));
-                }
-                RelativeTarget::Topic => Some(participants.topic.clone().ok_or_else(|| {
+                    ))
+                })?,
+                RelativeTarget::Topic => participants.topic.clone().ok_or_else(|| {
                     Error::new(format!("`{root}` needs a named topic in the preceding sentence. Use a name or set the topic with `top`."))
-                })?),
-                RelativeTarget::Other => Some(participants.other.clone().ok_or_else(|| {
+                })?,
+                RelativeTarget::Other => participants.other.clone().ok_or_else(|| {
                     Error::new(format!("`{root}` needs a single named counterpart in the preceding sentence. Use a name here."))
-                })?),
+                })?,
             };
-            references.insert(node.into(), TextReference { name });
+            references.insert(node.into(), reference);
         }
         for argument in arguments {
             self.visit(argument, references)?;
@@ -120,6 +128,7 @@ impl<'a> Discourse<'a> {
         &self,
         node: &Meaning,
         references: &HashMap<Owner, TextReference>,
+        written: &Phrase,
     ) -> Participants {
         let Meaning::Word { root, arguments } = node else {
             return Participants::default();
@@ -127,20 +136,20 @@ impl<'a> Discourse<'a> {
         let word = self.language.word(root);
         if word.marker == Some(Marker::Topic) {
             return Participants {
-                topic: named_entity(&arguments[0], references),
+                topic: named_entity(&arguments[0], references, written),
                 other: None,
             };
         }
         if matches!(word.marker, Some(Marker::Negation | Marker::TimeAnchor))
             || word.form == Form::Utterance && Kind::Proposition.accepts(word.takes[0])
         {
-            return self.participants(&arguments[0], references);
+            return self.participants(&arguments[0], references, written);
         }
         if word.form != Form::Frame || !Kind::Proposition.accepts(word.result) {
             return Participants::default();
         }
 
-        let topic = named_entity(&arguments[0], references);
+        let topic = named_entity(&arguments[0], references, written);
         let mut counterparts = arguments[1..]
             .iter()
             .zip(&word.takes[1..])
@@ -148,18 +157,31 @@ impl<'a> Discourse<'a> {
         let other = counterparts
             .next()
             .filter(|_| counterparts.next().is_none())
-            .and_then(|argument| named_entity(argument, references));
+            .and_then(|argument| named_entity(argument, references, written));
 
         Participants { topic, other }
     }
 }
 
-fn named_entity(node: &Meaning, references: &HashMap<Owner, TextReference>) -> Option<String> {
-    if let Meaning::Name { name } = node {
+fn named_entity(
+    node: &Meaning,
+    references: &HashMap<Owner, TextReference>,
+    written: &Phrase,
+) -> Option<TextReference> {
+    let owner = node.into();
+    let name = if let Meaning::Name { name } = node {
         Some(spelling::format_name(name, " "))
     } else {
         references
-            .get(&node.into())
+            .get(&owner)
             .and_then(|reference| reference.name.clone())
-    }
+    }?;
+    // The final mark on a named entity is the name itself, after its introducer.
+    let (range, _) = written.marks.iter().rfind(|(_, mark)| *mark == owner)?;
+    let target = TextRange::from_bytes(&written.text, range.clone())
+        .expect("renderer produces character boundaries");
+    Some(TextReference {
+        name: Some(name),
+        target,
+    })
 }

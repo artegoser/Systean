@@ -32,6 +32,7 @@ export interface TextRange {
 
 export interface TextReference {
 	name: string | null;
+	target: TextRange;
 }
 
 export interface InspectedWord {
@@ -48,7 +49,7 @@ export interface InspectedWord {
 	syllables: { spelling: string; stressed: boolean }[];
 	pronunciation: string | null;
 	reference: TextReference | null;
-	operands: [number[], number[]] | null;
+	operands: number[][] | null;
 }
 
 export interface Inspection {

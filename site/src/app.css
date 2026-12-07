@@ -422,39 +422,69 @@ textarea {
 	position: relative;
 }
 .aligned-line.with-operands {
-	padding-bottom: 0.875rem;
+	padding-inline-end: 1rem;
+	padding-bottom: 0.625rem;
 }
-.operand-first {
+.with-operands :is(.token-line, .english-line) {
+	line-height: calc(1.65em + 1.125rem);
+}
+.with-operands :is(.analysis-token, .analysis-gap) {
+	line-height: 1.65;
+}
+.reference-preview {
+	margin-bottom: 0.9rem;
+	color: var(--muted);
+	font-size: 0.93rem;
+}
+.reference-preview .subtle-link {
+	font-size: 0.78rem;
+}
+.reference-preview p {
+	line-height: 1.85;
+	overflow-wrap: anywhere;
+}
+.reference-preview mark {
+	border-radius: 3px;
+	padding: 0.12em 0.14em;
+	margin-inline: -0.14em;
+	color: var(--ink);
+	background: var(--token-highlight);
+}
+[data-operand='0'],
+.reference-preview,
+.connection-arrows g:not([data-operand]) {
 	--token-highlight: #493c25;
 	--arrow-stroke: #c4a26a;
 }
-.operand-second {
+[data-operand='1'] {
 	--token-highlight: #463346;
 	--arrow-stroke: #c495bb;
 }
-.operand-arrows {
+[data-operand]:not([data-operand='0'], [data-operand='1']) {
+	--token-highlight: #304337;
+	--arrow-stroke: #a0b79b;
+}
+.connection-arrows {
 	position: absolute;
-	inset: auto 0 0;
+	inset: 0;
 	width: 100%;
-	height: 0.875rem;
+	height: 100%;
 	pointer-events: none;
-	overflow: visible;
 	fill: none;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
-.operand-arrows g {
+.connection-shaft {
 	stroke: var(--arrow-stroke);
 	stroke-width: 1.25;
-}
-.operand-arrow-shaft {
 	stroke-dasharray: 1;
-	animation: draw-operand-arrow 200ms ease-out both;
+	animation: draw-connection 200ms ease-out both;
 }
-.operand-arrow-tip {
-	animation: reveal-operand-tip 110ms 140ms ease-out both;
+.connection-tip {
+	fill: var(--arrow-stroke);
+	animation: reveal-connection-tip 100ms 145ms ease-out both;
 }
-@keyframes draw-operand-arrow {
+@keyframes draw-connection {
 	from {
 		stroke-dashoffset: 1;
 	}
@@ -462,7 +492,7 @@ textarea {
 		stroke-dashoffset: 0;
 	}
 }
-@keyframes reveal-operand-tip {
+@keyframes reveal-connection-tip {
 	from {
 		opacity: 0;
 	}
@@ -471,8 +501,8 @@ textarea {
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.operand-arrow-shaft,
-	.operand-arrow-tip {
+	.connection-shaft,
+	.connection-tip {
 		animation: none;
 	}
 }
@@ -480,7 +510,7 @@ textarea {
 .analysis-gap {
 	padding-block: 0.08em;
 }
-.analysis-gap:is(.active, .operand-first, .operand-second),
+.analysis-gap:is(.active, [data-operand]),
 .analysis-gap.pressed {
 	display: inline-block;
 }
@@ -495,8 +525,8 @@ textarea {
 	text-decoration: underline dotted #949494;
 	text-underline-offset: 0.2em;
 }
-.analysis-token:is(.active, .operand-first, .operand-second),
-.analysis-gap:is(.active, .operand-first, .operand-second) {
+.analysis-token:is(.active, [data-operand]),
+.analysis-gap:is(.active, [data-operand]) {
 	background: var(--token-highlight, var(--selected));
 	color: #f5f5f5;
 	text-decoration: none;
@@ -528,7 +558,7 @@ textarea {
 		inset var(--pressed-right, -1px) 0 var(--workbench-selected-border);
 }
 @media (hover: hover) {
-	.analysis-token:hover:not(.active, .operand-first, .operand-second) {
+	.analysis-token:hover:not(.active, [data-operand]) {
 		background: var(--raised);
 	}
 }

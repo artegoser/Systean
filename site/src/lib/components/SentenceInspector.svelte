@@ -1,5 +1,5 @@
 <script lang="ts">
-	import OperandArrows from '$lib/components/OperandArrows.svelte';
+	import ConnectionArrows from '$lib/components/ConnectionArrows.svelte';
 	import type { Inspection } from '$lib/types';
 
 	interface Selection {
@@ -19,18 +19,20 @@
 	let {
 		result,
 		previousSentence,
+		preceding,
 		onReference
 	}: {
 		result: Inspection;
 		previousSentence: number;
+		preceding: string | undefined;
 		onReference: (sentence: number) => void;
 	} = $props();
 
 	let hovered = $state<Selection | null>(null);
 	let focused = $state<Selection | null>(null);
 	let pinned = $state<Selection | null>(null);
-	let sourceLine = $state<HTMLParagraphElement>();
-	let englishLine = $state<HTMLParagraphElement>();
+	let sourceLine = $state<HTMLDivElement>();
+	let englishLine = $state<HTMLDivElement>();
 
 	const alignment = $derived.by(() => {
 		const { english } = result.analysis;
@@ -95,12 +97,29 @@
 	const firstPredicate = $derived(result.words.findIndex((word) => word.kind === 'Proposition'));
 	const firstReference = $derived(result.words.findIndex((word) => word.reference));
 	const initialWord = $derived(firstReference >= 0 ? firstReference : Math.max(firstPredicate, 0));
-	const active = $derived(hovered ?? focused ?? pinned ?? alignment.sourceWords[initialWord]);
+	const inspected = $derived(hovered ?? focused ?? pinned);
+	const active = $derived(inspected ?? alignment.sourceWords[initialWord]);
 	const word = $derived(result.words[active.primary]);
-	const hasOperators = $derived(result.words.some((piece) => piece.operands));
-	const operator = $derived(word?.operands ? word.written.start : null);
-	const firstOperand = $derived(new Set(word?.operands?.[0]));
-	const secondOperand = $derived(new Set(word?.operands?.[1]));
+	const hasOperands = $derived(result.words.some((piece) => piece.operands));
+	const operandAnchor = $derived(inspected && word?.operands ? word.written.start : null);
+	const reference = $derived(word?.reference);
+	const sourceAnchor = $derived(
+		reference
+			? `${word.written.start}:${reference.target.start}:${reference.target.end}:${preceding}`
+			: operandAnchor
+	);
+	const englishAnchor = $derived(
+		operandAnchor === null ? null : `${operandAnchor}:${result.analysis.english}`
+	);
+	const operandsByWord = $derived.by(() => {
+		const byWord = new Map<number, number>();
+		if (operandAnchor !== null) {
+			word.operands?.forEach((words, index) => {
+				for (const wordIndex of words) byWord.set(wordIndex, index);
+			});
+		}
+		return byWord;
+	});
 	const context = $derived(
 		englishParts.reduce((text, part, index) => {
 			if (!part.matches.includes(active.primary)) return text;
@@ -115,12 +134,13 @@
 		return piece?.matches.some((index) => selection?.linked.includes(index)) ?? false;
 	}
 
-	function highlight(piece: Piece | undefined) {
-		if (!piece) return '';
+	function highlight(piece: Piece | undefined): 'active' | number | undefined {
+		if (!piece) return;
 		if (matches(piece, active)) return 'active';
-		if (piece.matches.some((index) => firstOperand.has(index))) return 'operand-first';
-		if (piece.matches.some((index) => secondOperand.has(index))) return 'operand-second';
-		return '';
+		for (const index of piece.matches) {
+			const operand = operandsByWord.get(index);
+			if (operand !== undefined) return operand;
+		}
 	}
 
 	function joins(
@@ -154,25 +174,33 @@
 		{@const previous = parts[index - 1]}
 		{@const next = parts[index + 1]}
 		{@const color = highlight(piece)}
-		{@const joinedBefore = color && !piece.before.trim() && color === highlight(previous)}
-		{@const joinedAfter = color && next && !next.before.trim() && color === highlight(next)}
+		{@const operand = typeof color === 'number' ? color : undefined}
+		{@const joinedBefore =
+			color !== undefined && !piece.before.trim() && color === highlight(previous)}
+		{@const joinedAfter =
+			color !== undefined && next && !next.before.trim() && color === highlight(next)}
 		{@const pressedBefore = joins(previous, piece, pinned)}
 		{#if piece.before}
-			<span class={['analysis-gap', joinedBefore ? color : '', { pressed: pressedBefore }]}
-				>{piece.before}</span
+			<span
+				class={[
+					'analysis-gap',
+					{ active: joinedBefore && color === 'active', pressed: pressedBefore }
+				]}
+				data-operand={joinedBefore ? operand : undefined}>{piece.before}</span
 			>
 		{/if}<button
 			type="button"
 			class={[
 				'analysis-token',
-				color,
 				{
+					active: color === 'active',
 					'join-before': joinedBefore,
 					'join-after': joinedAfter,
 					'pressed-before': pressedBefore,
 					'pressed-after': joins(piece, next, pinned)
 				}
 			]}
+			data-operand={operand}
 			aria-pressed={matches(piece, pinned)}
 			aria-controls="word-inspector"
 			{...interaction(piece.selection)}>{piece.text}</button
@@ -184,20 +212,39 @@
 	<section class="analysis-main" aria-label="Sentence and translation">
 		<div class="analysis-line">
 			<h2 class="field-label">Systean</h2>
-			<div class={['aligned-line', { 'with-operands': hasOperators }]}>
-				<p class="token-line" bind:this={sourceLine}>
+			<div class={['aligned-line', { 'with-operands': hasOperands }]} bind:this={sourceLine}>
+				{#if preceding && firstReference >= 0}
+					<div class="reference-preview">
+						<a
+							class="subtle-link"
+							href={`#sentence-${previousSentence}`}
+							aria-label={reference?.name ? `Previous sentence · ${reference.name}` : undefined}
+							onclick={() => onReference(previousSentence)}>Previous sentence</a
+						>
+						<p>
+							{#if reference}
+								{preceding.slice(0, reference.target.start)}<mark
+									>{preceding.slice(reference.target.start, reference.target.end)}</mark
+								>{preceding.slice(reference.target.end)}
+							{:else}
+								{preceding}
+							{/if}
+						</p>
+					</div>
+				{/if}
+				<p class="token-line">
 					{@render words(sourceParts, result.analysis.written)}
 				</p>
-				<OperandArrows line={sourceLine} {operator} />
+				<ConnectionArrows host={sourceLine} anchor={sourceAnchor} reference={Boolean(reference)} />
 			</div>
 		</div>
 		<div class="analysis-line">
 			<h2 class="field-label">English</h2>
-			<div class={['aligned-line', { 'with-operands': hasOperators }]}>
-				<p class="english-line" bind:this={englishLine}>
+			<div class={['aligned-line', { 'with-operands': hasOperands }]} bind:this={englishLine}>
+				<p class="english-line">
 					{@render words(englishParts, result.analysis.english)}
 				</p>
-				<OperandArrows line={englishLine} {operator} />
+				<ConnectionArrows host={englishLine} anchor={englishAnchor} />
 			</div>
 		</div>
 		<p class="help analysis-hint">Select a word in either line to inspect it.</p>
@@ -234,15 +281,6 @@
 				<h3 class="field-label">In this sentence</h3>
 				{#if context}<p>{context}</p>{/if}
 				<p class="help">{word.role}</p>
-				{#if word.reference}
-					<a
-						class="subtle-link"
-						href={`#sentence-${previousSentence}`}
-						onclick={() => onReference(previousSentence)}
-					>
-						Previous sentence{word.reference.name ? ` · ${word.reference.name}` : ''}
-					</a>
-				{/if}
 			</div>
 			{#if word.morphology.length > 1 || word.syllables.length || word.letters.length}
 				<div class="word-section">

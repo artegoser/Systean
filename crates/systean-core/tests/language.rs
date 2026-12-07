@@ -2,7 +2,7 @@ mod stress;
 
 use std::collections::BTreeSet;
 
-use systean_core::{Inspection, Language, Meaning, TextReference};
+use systean_core::{Inspection, Language, Meaning};
 
 const ROOTS: &str = include_str!("../../../language/corpus/roots.tsv");
 const DIALOGUES: &str = include_str!("../../../language/corpus/dialogues.tsv");
@@ -439,24 +439,26 @@ fn text_resolves_previous_roles_and_repairs() {
         expected
     );
 
-    for (position, root, name) in [
-        (1, "tara", Some("Niko Rossi")),
-        (1, "ela", Some("Vera Petrova")),
-        (2, "ela", Some("Niko Rossi")),
-        (3, "kor", None),
-        (4, "klar", None),
-        (5, "ret", None),
+    for (position, root, name, mention) in [
+        (1, "tara", Some("Niko Rossi"), Some("Niko-Rossi")),
+        (1, "ela", Some("Vera Petrova"), Some("Vera-Petrova")),
+        (2, "ela", Some("Niko Rossi"), Some("Tara")),
+        (3, "kor", None, None),
+        (4, "klar", None, None),
+        (5, "ret", None, None),
     ] {
         let word = results[position]
             .words
             .iter()
             .find(|word| word.root.as_deref() == Some(root))
             .unwrap();
+        let reference = word.reference.as_ref().unwrap();
+        let previous = &results[position - 1].analysis.written;
+        let spelling = previous.encode_utf16().collect::<Vec<_>>();
+        assert_eq!(reference.name.as_deref(), name);
         assert_eq!(
-            word.reference.as_ref(),
-            Some(&TextReference {
-                name: name.map(str::to_owned)
-            })
+            String::from_utf16(&spelling[reference.target.start..reference.target.end]).unwrap(),
+            mention.unwrap_or(previous)
         );
         assert!(
             !word.english.is_empty(),
@@ -501,30 +503,46 @@ fn text_resolves_previous_roles_and_repairs() {
 }
 
 #[test]
-fn operator_inspection_tracks_both_nested_operands() {
+fn inspection_tracks_explicit_arguments_in_grammar_order() {
     let language = Language::standard().unwrap();
-    let result = language
-        .inspect("Ki mi vedi tu zo tu audi mi ku va mi viv.", false)
-        .unwrap();
-    for (operator, expected) in [
-        ("va", ["Ki mi vedi tu zo tu audi mi ku", "mi viv"]),
-        ("zo", ["mi vedi tu", "tu audi mi"]),
+    let nested = "Ki mi vedi tu zo tu audi mi ku va mi viv.";
+    let negation = "Mi ne amori tu.";
+    for (source, root, expected) in [
+        (
+            nested,
+            "va",
+            &["Ki mi vedi tu zo tu audi mi ku", "mi viv"][..],
+        ),
+        (nested, "zo", &["mi vedi tu", "tu audi mi"]),
+        (negation, "ne", &["Mi amori tu"]),
+        (negation, "amori", &["Mi", "tu"]),
+        ("Mi don hleb tu.", "don", &["Mi", "hleb", "tu"]),
+        ("Ke tu vedi mi?", "ke", &["tu vedi mi"]),
+        ("Mi viv.", "viv", &["Mi"]),
     ] {
+        let result = language.inspect(source, false).unwrap();
         let word = result
             .words
             .iter()
-            .find(|word| word.surface == operator)
+            .find(|word| word.root.as_deref() == Some(root))
             .unwrap();
-        let actual = word.operands.as_ref().unwrap().each_ref().map(|operand| {
-            operand
-                .iter()
-                .map(|&index| result.words[index].surface.as_str())
-                .collect::<Vec<_>>()
-                .join(" ")
-        });
-        assert_eq!(actual, expected);
+        let actual = word
+            .operands
+            .as_ref()
+            .unwrap()
+            .iter()
+            .map(|operand| {
+                operand
+                    .iter()
+                    .map(|&index| result.words[index].surface.as_str())
+                    .collect::<Vec<_>>()
+                    .join(" ")
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(actual, expected, "{source} / {root}");
     }
 
+    let result = language.inspect(nested, false).unwrap();
     let conjunction = result
         .words
         .iter()

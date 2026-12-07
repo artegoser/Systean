@@ -260,6 +260,7 @@
 				<SentenceInspector
 					result={active}
 					previousSentence={selected}
+					preceding={sentences[selected - 1]?.analysis.written}
 					onReference={(sentence) => navigate(sentence - 1, true)}
 				/>
 			{/key}

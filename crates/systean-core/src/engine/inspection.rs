@@ -4,7 +4,7 @@ use std::ops::Range;
 use serde::Serialize;
 
 use super::phrase::{Owner, Phrase};
-use super::{Analysis, Form, Kind, Language, Letter, Marker, Meaning, TextReference};
+use super::{Analysis, Kind, Language, Letter, Marker, Meaning, TextReference};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub struct TextRange {
@@ -43,7 +43,8 @@ pub struct InspectedWord {
     pub syllables: Vec<Syllable>,
     pub pronunciation: Option<String>,
     pub reference: Option<TextReference>,
-    pub operands: Option<[Vec<usize>; 2]>,
+    /// Indices into the inspected words for each explicit argument, in grammar order.
+    pub operands: Option<Vec<Vec<usize>>>,
 }
 
 #[derive(Debug, Serialize)]
@@ -236,23 +237,22 @@ pub(super) fn words(
                 None
             };
             let operands = match position.node {
-                Meaning::Word { root, arguments }
-                    if scope.is_none()
-                        && matches!(
-                            language.word(root).form,
-                            Form::Infix | Form::UtteranceInfix
-                        ) =>
-                {
-                    Some([0, 1].map(|index| {
-                        let subtree = &positions[&(&arguments[index]).into()].subtree;
-                        word_positions
+                Meaning::Word { arguments, .. } if scope.is_none() && !arguments.is_empty() => {
+                    Some(
+                        arguments
                             .iter()
-                            .enumerate()
-                            .filter_map(|(word, position)| {
-                                subtree.contains(position).then_some(word)
+                            .map(|argument| {
+                                let subtree = &positions[&argument.into()].subtree;
+                                word_positions
+                                    .iter()
+                                    .enumerate()
+                                    .filter_map(|(word, position)| {
+                                        subtree.contains(position).then_some(word)
+                                    })
+                                    .collect()
                             })
-                            .collect()
-                    }))
+                            .collect(),
+                    )
                 }
                 _ => None,
             };
