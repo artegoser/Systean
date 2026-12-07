@@ -35,6 +35,15 @@ result = "Any"
 form = "value"
 english = "the referent"
 
+[words.adres]
+marker = "discourse_entity"
+gloss = "earlier name mention"
+definition = "Selects a named entity by its sentence number and the position of its mention in that sentence."
+result = "Entity"
+form = "prefix"
+takes = ["StatementIndex", "MentionIndex"]
+english = "name mention {1} in sentence {0}"
+
 [words.mi]
 marker = "speaker"
 gloss = "speaker"
@@ -1722,6 +1731,38 @@ result = "Proposition"
 takes = ["Entity", "Text", "Entity"]
 verb = "send"
 english = "{0} {verb} {1} to {2}"
+
+[words.zamen]
+gloss = "replace a word"
+definition = "Substitute a different word for the quoted text."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "replace"
+english = "{0} {verb} {1} with another word"
+
+[words.ridikul]
+gloss = "ridiculous"
+definition = "So absurd or comic that it invites laughter or ridicule."
+result = "Proposition"
+takes = ["Any"]
+verb = "be"
+english = "{0} {verb} ridiculous"
+
+[words.kare]
+gloss = "because"
+definition = "Gives the speaker's reason for making the preceding utterance."
+result = "Utterance"
+form = "utterance_infix"
+takes = ["Utterance", "Proposition"]
+precedence = 4
+english = "{0} because {1}"
+
+[words.lol]
+gloss = "lol"
+definition = "A brief written expression of laughter."
+result = "Utterance"
+form = "value"
+english = "lol"
 
 [words.rabot]
 gloss = "work"

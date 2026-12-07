@@ -4,7 +4,7 @@ use std::ops::Range;
 use serde::Serialize;
 
 use super::phrase::{Owner, Phrase};
-use super::{Analysis, Kind, Language, Letter, Marker, Meaning};
+use super::{Analysis, Kind, Language, Letter, Marker, Meaning, TextReference};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub struct TextRange {
@@ -41,6 +41,7 @@ pub struct InspectedWord {
     pub letters: Vec<Letter>,
     pub syllables: Vec<Syllable>,
     pub pronunciation: Option<String>,
+    pub reference: Option<TextReference>,
 }
 
 #[derive(Debug, Serialize)]
@@ -78,6 +79,7 @@ pub(super) fn words(
     meaning: &Meaning,
     written: &Phrase,
     english: &Phrase,
+    references: &HashMap<Owner, TextReference>,
 ) -> Vec<InspectedWord> {
     let mut positions = HashMap::new();
     map_nodes(language, meaning, None, &mut positions);
@@ -229,6 +231,11 @@ pub(super) fn words(
                 letters,
                 syllables,
                 pronunciation,
+                reference: if scope.is_none() {
+                    references.get(owner).cloned()
+                } else {
+                    None
+                },
             }
         })
         .collect()

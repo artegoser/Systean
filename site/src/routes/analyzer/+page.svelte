@@ -8,8 +8,9 @@
 	let engine = $state<SysteanEngine | null>(null);
 	let source = $state(sampleSentences[0].source);
 	let realization = $state<'written' | 'spoken'>('written');
-	let result = $state.raw<Inspection | null>(null);
+	let results = $state.raw<Inspection[]>([]);
 	let error = $state<InputError | null>(null);
+	let selectedSentence = $state(1);
 
 	onMount(async () => {
 		const text = new URLSearchParams(location.search).get('text');
@@ -27,16 +28,16 @@
 		const spoken = realization === 'spoken';
 		if (!current) return;
 		if (!input.trim()) {
-			result = null;
+			results = [];
 			error = null;
 			return;
 		}
 		const timer = setTimeout(() => {
 			try {
-				result = current.inspect(input, spoken);
+				results = current.inspectText(input, spoken);
 				error = null;
 			} catch (cause) {
-				result = null;
+				results = [];
 				error = cause instanceof InputError ? cause : new InputError(String(cause));
 			}
 		}, 110);
@@ -47,14 +48,19 @@
 		source = text;
 		realization = 'written';
 		error = null;
+		selectedSentence = 1;
+	}
+
+	function selectSentence(sentence: number) {
+		selectedSentence = sentence;
 	}
 </script>
 
-<svelte:head><title>Sentence analyzer · Systean</title></svelte:head>
+<svelte:head><title>Text analyzer · Systean</title></svelte:head>
 
 <div class="page-heading">
-	<h1>Sentence analyzer</h1>
-	<p>See what each word means and how the sentence fits together.</p>
+	<h1>Text analyzer</h1>
+	<p>Inspect the meaning, pronunciation, and grammar of one or more sentences.</p>
 </div>
 
 <section class="editor" aria-label="Sentence input">
@@ -70,10 +76,10 @@
 	</div>
 	<textarea
 		id="sentence"
-		rows="2"
+		rows="4"
 		bind:value={source}
 		oninput={() => (error = null)}
-		placeholder="Enter a Systean sentence"
+		placeholder="Enter Systean text"
 		aria-invalid={error ? 'true' : undefined}
 	></textarea>
 	<div class="sample-list" aria-label="Example sentences">
@@ -83,6 +89,7 @@
 			>
 		{/each}
 	</div>
+	{#if realization === 'spoken'}<p class="help">Use du between spoken sentences.</p>{/if}
 </section>
 
 {#if error}
@@ -96,8 +103,37 @@
 			>
 		{/if}
 	</div>
-{:else if result && source.trim()}
-	{#key result}<SentenceInspector {result} />{/key}
+{:else if source.trim() && results.length}
+	{#each results as result, index (result)}
+		{@const sentence = index + 1}
+		{@const expanded =
+			results.length === 1 || sentence === Math.min(selectedSentence, results.length)}
+		<article id={`sentence-${sentence}`} class="analysis-sentence">
+			{#if results.length > 1}
+				<button
+					class="sentence-preview"
+					aria-expanded={expanded}
+					aria-controls={`analysis-${sentence}`}
+					onclick={() => selectSentence(expanded ? 0 : sentence)}
+				>
+					<span class="field-label">Sentence {sentence}</span>
+					{#if !expanded}
+						<span>{result.analysis.written}</span>
+						<span class="help">{result.analysis.english}</span>
+					{/if}
+				</button>
+			{/if}
+			<div id={`analysis-${sentence}`} hidden={!expanded}>
+				{#if expanded}
+					<SentenceInspector
+						{result}
+						inspectorId={index === 0 ? 'word-inspector' : `word-inspector-${sentence}`}
+						onReference={selectSentence}
+					/>
+				{/if}
+			</div>
+		</article>
+	{/each}
 {:else if !engine}
 	<p class="feedback help" role="status">Loading the Systean engine…</p>
 {/if}

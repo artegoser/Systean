@@ -484,6 +484,13 @@ pub(super) fn capitalize(text: &str) -> String {
         .unwrap_or_default()
 }
 
+pub(super) fn format_name(name: &str, separator: &str) -> String {
+    name.split('-')
+        .map(capitalize)
+        .collect::<Vec<_>>()
+        .join(separator)
+}
+
 fn grouped(language: &Language, node: &Meaning, text: Phrase) -> Phrase {
     let [open, close] = &language.syntax.group;
     phrase!(
@@ -525,10 +532,7 @@ fn render(language: &Language, meaning: &Meaning, spoken: bool) -> Phrase {
             let name = if spoken {
                 name.replace('-', &format!(" {} ", language.syntax.name_part))
             } else {
-                name.split('-')
-                    .map(capitalize)
-                    .collect::<Vec<_>>()
-                    .join("-")
+                format_name(name, "-")
             };
             return phrase!(
                 Phrase::from(language.surface(language.marker(Marker::Name))).tag(meaning),

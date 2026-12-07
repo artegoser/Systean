@@ -1,4 +1,5 @@
 //! The Systean language shared by the terminal and browser.
+mod discourse;
 mod english;
 mod inspection;
 mod parser;
@@ -10,6 +11,7 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
+pub use discourse::{Discourse, TextReference};
 pub use inspection::{InspectedWord, Inspection, Syllable, TextRange};
 pub use spelling::{Alphabet, Letter};
 
@@ -63,6 +65,7 @@ pub enum Kind {
     Number,
     Count,
     StatementIndex,
+    MentionIndex,
     Probability,
     Measure,
     Intensity,
@@ -95,7 +98,11 @@ impl Kind {
                         Self::Affect | Self::SubjectiveState | Self::SubjectiveEvent
                     )
                     | (
-                        Self::Intensity | Self::Count | Self::StatementIndex | Self::Probability,
+                        Self::Intensity
+                            | Self::Count
+                            | Self::StatementIndex
+                            | Self::MentionIndex
+                            | Self::Probability,
                         Self::Number
                     )
             )
@@ -120,6 +127,7 @@ enum Form {
 enum Marker {
     Name,
     Reference,
+    DiscourseEntity,
     Negation,
     Question,
     Command,
@@ -484,6 +492,15 @@ impl Language {
                 return Err(Error::new(format!("Missing or invalid {marker:?} marker.")));
             }
         }
+        if let Some(root) = markers.get(&Marker::DiscourseEntity) {
+            let word = &words[root];
+            if word.form != Form::Prefix
+                || word.takes != [StatementIndex, MentionIndex]
+                || word.result != Entity
+            {
+                return Err(Error::new(format!("Invalid entity reference `{root}`.")));
+            }
+        }
         let default_intensity = default_intensity
             .map(|root| {
                 if words
@@ -515,19 +532,60 @@ impl Language {
     }
 
     pub fn analyze(&self, source: &str) -> Result<Analysis, Error> {
-        Ok(self.project(source, false, false)?.analysis)
+        Ok(self
+            .project(
+                &spelling::tokenize(self, source, false)?,
+                false,
+                false,
+                None,
+            )?
+            .analysis)
     }
 
     pub fn analyze_spoken(&self, source: &str) -> Result<Analysis, Error> {
-        Ok(self.project(source, true, false)?.analysis)
+        Ok(self
+            .project(&spelling::tokenize(self, source, true)?, true, false, None)?
+            .analysis)
     }
 
     pub fn inspect(&self, source: &str, spoken: bool) -> Result<Inspection, Error> {
-        self.project(source, spoken, true)
+        self.project(
+            &spelling::tokenize(self, source, spoken)?,
+            spoken,
+            true,
+            None,
+        )
     }
 
-    fn project(&self, source: &str, spoken: bool, inspect: bool) -> Result<Inspection, Error> {
-        let mut meaning = parser::parse(self, &spelling::tokenize(self, source, spoken)?, spoken)?;
+    pub fn discourse(&self) -> Discourse<'_> {
+        Discourse::new(self)
+    }
+
+    pub fn inspect_text(&self, source: &str, spoken: bool) -> Result<Vec<Inspection>, Error> {
+        let tokens = spelling::tokenize(self, source, spoken)?;
+        let mut sentences =
+            tokens.split_inclusive(|token| matches!(token.token, spelling::Token::End(_)));
+        let first = sentences.next().unwrap_or(&[]);
+        if first.len() == tokens.len() {
+            return self
+                .project(first, spoken, true, None)
+                .map(|result| vec![result]);
+        }
+        let mut discourse = self.discourse();
+        std::iter::once(first)
+            .chain(sentences)
+            .map(|sentence| self.project(sentence, spoken, true, Some(&mut discourse)))
+            .collect()
+    }
+
+    fn project(
+        &self,
+        tokens: &[spelling::LocatedToken],
+        spoken: bool,
+        inspect: bool,
+        discourse: Option<&mut Discourse<'_>>,
+    ) -> Result<Inspection, Error> {
+        let mut meaning = parser::parse(self, tokens, spoken)?;
         let written = spelling::written(self, &meaning);
         let (pronunciation, reading) = spelling::speech(self, &meaning);
         for (surface, spoken) in [(&written.text, false), (&pronunciation, true)] {
@@ -539,9 +597,16 @@ impl Language {
                 ));
             }
         }
-        let english = english::translate(self, &meaning);
+        let references = if let Some(discourse) = discourse {
+            discourse.resolve(&meaning).map_err(|error| {
+                error.at(tokens.first().unwrap().span.start..tokens.last().unwrap().span.end)
+            })?
+        } else {
+            std::collections::HashMap::new()
+        };
+        let english = english::translate(self, &meaning, &references);
         let words = if inspect {
-            inspection::words(self, &meaning, &written, &english)
+            inspection::words(self, &meaning, &written, &english, &references)
         } else {
             Vec::new()
         };

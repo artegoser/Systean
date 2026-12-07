@@ -6,12 +6,22 @@
 		linked: number[];
 	}
 
-	let { result }: { result: Inspection } = $props();
+	let {
+		result,
+		inspectorId,
+		onReference
+	}: {
+		result: Inspection;
+		inspectorId: string;
+		onReference: (sentence: number) => void;
+	} = $props();
 	let hovered = $state<Selection | null>(null);
 	let focused = $state<Selection | null>(null);
 	let pinned = $state<Selection | null>(null);
 	const firstPredicate = $derived(result.words.findIndex((word) => word.kind === 'Proposition'));
-	const active = $derived(hovered ?? focused ?? pinned ?? sourceWord(Math.max(firstPredicate, 0)));
+	const firstReference = $derived(result.words.findIndex((word) => word.reference));
+	const initialWord = $derived(firstReference >= 0 ? firstReference : Math.max(firstPredicate, 0));
+	const active = $derived(hovered ?? focused ?? pinned ?? sourceWord(initialWord));
 	const word = $derived(result.words[active.primary]);
 	const englishParts = $derived.by(() => {
 		const { english } = result.analysis;
@@ -78,7 +88,7 @@
 						type="button"
 						class={{ active: active.linked.includes(index) }}
 						aria-pressed={pinned?.linked.includes(index) ?? false}
-						aria-controls="word-inspector"
+						aria-controls={inspectorId}
 						{...interaction(sourceWord(index))}>{token.surface}</button
 					>
 				{/each}{result.analysis.written.slice(result.words.at(-1)?.written.end ?? 0)}
@@ -91,7 +101,7 @@
 				{#each englishParts as piece (piece.start)}{piece.before}<button
 						type="button"
 						aria-pressed={sameSelection(pinned, piece.selection)}
-						aria-controls="word-inspector"
+						aria-controls={inspectorId}
 						{...interaction(piece.selection)}
 						>{#if piece.selection.linked.some((index) => active.linked.includes(index))}<mark
 								>{piece.text}</mark
@@ -116,7 +126,7 @@
 	</section>
 
 	{#if word}
-		<aside class="word-inspector" id="word-inspector" aria-label="Word inspector">
+		<aside class="word-inspector" id={inspectorId} aria-label="Word inspector">
 			<div class="word-heading">
 				<div>
 					<h2>{word.surface}</h2>
@@ -140,6 +150,18 @@
 				<h3 class="field-label">In this sentence</h3>
 				<p>{context || 'Expressed by the sentence structure'}</p>
 				<p class="help">{word.role}</p>
+				{#if word.reference}
+					{@const reference = word.reference}
+					<a
+						class="subtle-link"
+						href={`#sentence-${reference.sentence}`}
+						onclick={() => onReference(reference.sentence)}
+					>
+						Sentence {reference.sentence}{reference.mention === null
+							? ''
+							: ` · Name ${reference.mention} (${reference.name})`}
+					</a>
+				{/if}
 			</div>
 			{#if word.morphology.length}
 				<div class="word-section">

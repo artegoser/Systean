@@ -30,6 +30,12 @@ export interface TextRange {
 	end: number;
 }
 
+export interface TextReference {
+	sentence: number;
+	mention: number | null;
+	name: string | null;
+}
+
 export interface InspectedWord {
 	surface: string;
 	written: TextRange;
@@ -43,6 +49,7 @@ export interface InspectedWord {
 	letters: Letter[];
 	syllables: { spelling: string; stressed: boolean }[];
 	pronunciation: string | null;
+	reference: TextReference | null;
 }
 
 export interface Inspection {

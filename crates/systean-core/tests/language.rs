@@ -2,7 +2,7 @@ mod stress;
 
 use std::collections::BTreeSet;
 
-use systean_core::{Language, Meaning};
+use systean_core::{Language, Meaning, TextReference};
 
 const ROOTS: &str = include_str!("../../../language/corpus/roots.tsv");
 const DIALOGUES: &str = include_str!("../../../language/corpus/dialogues.tsv");
@@ -335,6 +335,151 @@ fn the_pronunciation_guide_keeps_quoted_text_readable() {
         analysis
     );
     assert!(language.analyze("Mi gov “sal”.").unwrap().reading.is_none());
+}
+
+#[test]
+fn text_keeps_quoted_punctuation_and_decimals_inside_their_sentences() {
+    let language = Language::standard().unwrap();
+    let input = "Da tu skrib “vestel”! Mi amuz ki tu gov “manda? 🙂” ku vasto. 2.5 l.";
+    let inspections = language.inspect_text(input, false).unwrap();
+    assert_eq!(inspections.len(), 3);
+    assert_eq!(inspections[0].analysis.english, "Write “vestel”!");
+    assert_eq!(
+        inspections[1].analysis.written,
+        "Mi amuz ki tu gov “manda? 🙂” ku vasto."
+    );
+    assert_eq!(inspections[2].analysis.english, "2.5 liters");
+
+    let phonemes = inspections
+        .iter()
+        .map(|part| part.analysis.pronunciation.as_str())
+        .collect::<Vec<_>>()
+        .join(" du ");
+    let spoken = language
+        .inspect_text(&format!("/{phonemes}/"), true)
+        .unwrap();
+    assert_eq!(spoken.len(), inspections.len());
+    for (heard, written) in spoken.iter().zip(&inspections) {
+        assert_eq!(heard.analysis, written.analysis);
+    }
+
+    let bad_input = "Mi gov “Hi! 🙂”. Mi zorf.";
+    let error = language.inspect_text(bad_input, false).unwrap_err();
+    assert_eq!(&bad_input[error.span().unwrap()], "zorf");
+}
+
+#[test]
+fn text_resolves_previous_names_and_statement_links_in_order() {
+    let language = Language::standard().unwrap();
+    let input = concat!(
+        "Na Vera-Petrova vedi na Niko-Rossi. ",
+        "Adres 1 2 bibe voda. ",
+        "Adres 2 1 rabot. ",
+        "2 kor adres 1 1 rabot. ",
+        "Ret 1. ",
+        "1 klar adres 1 2 edi hleb."
+    );
+    let results = language.inspect_text(input, false).unwrap();
+    assert_eq!(results.len(), 6);
+    assert_eq!(results[1].analysis.english, "Niko Rossi drinks water.");
+    assert_eq!(results[2].analysis.english, "Niko Rossi works.");
+    assert_eq!(
+        results[3].analysis.english,
+        "For statement 2, the correction is that Vera Petrova works."
+    );
+    assert_eq!(
+        results[5].analysis.english,
+        "To clarify statement 1, Niko Rossi eats bread."
+    );
+
+    for (position, sentence, mention, name) in [
+        (1, 1, 2, "Niko Rossi"),
+        (2, 2, 1, "Niko Rossi"),
+        (3, 1, 1, "Vera Petrova"),
+        (5, 1, 2, "Niko Rossi"),
+    ] {
+        let word = results[position]
+            .words
+            .iter()
+            .find(|word| word.root.as_deref() == Some("adres"))
+            .unwrap();
+        assert_eq!(
+            word.reference.as_ref(),
+            Some(&TextReference {
+                sentence,
+                mention: Some(mention),
+                name: Some(name.into())
+            })
+        );
+        assert!(
+            !word.english.is_empty(),
+            "the displayed name should highlight its reference word"
+        );
+    }
+    for (position, sentence) in [(3, 2), (4, 1), (5, 1)] {
+        assert!(results[position].words.iter().any(|word| word.reference
+            == Some(TextReference {
+                sentence,
+                mention: None,
+                name: None
+            })));
+    }
+
+    let phonemes = results
+        .iter()
+        .map(|part| part.analysis.pronunciation.as_str())
+        .collect::<Vec<_>>()
+        .join(" du ");
+    let spoken = language.inspect_text(&phonemes, true).unwrap();
+    assert_eq!(spoken.len(), results.len());
+    for (heard, written) in spoken.iter().zip(&results) {
+        assert_eq!(heard.analysis, written.analysis);
+        assert!(
+            heard
+                .words
+                .iter()
+                .zip(&written.words)
+                .all(|(a, b)| a.reference == b.reference)
+        );
+    }
+}
+
+#[test]
+fn text_rejects_missing_forward_and_nonliteral_references() {
+    let language = Language::standard().unwrap();
+    for (input, message) in [
+        ("Na Vera viv. Adres 2 1 rabot.", "Sentence 2 is unavailable"),
+        ("Na Vera viv. Adres 1 2 rabot.", "has no name mention 2"),
+        (
+            "Mi gov “na Vera”. Adres 1 1 rabot.",
+            "has no name mention 1",
+        ),
+        (
+            "Na Vera viv. Adres 1 0 rabot.",
+            "outside the domain of MentionIndex",
+        ),
+        (
+            "Na Vera viv. Adres vak 1 rabot.",
+            "needs a sentence number and a mention number",
+        ),
+        (
+            "Na Vera viv. 3 kor mi viv. Tu mov.",
+            "Sentence 3 is unavailable",
+        ),
+        ("Na Vera viv. Ref rabot.", "needs an explicit binder"),
+    ] {
+        let error = language.inspect_text(input, false).unwrap_err();
+        assert!(error.to_string().contains(message), "{input}: {error}");
+    }
+
+    let mut discourse = language.discourse();
+    discourse.analyze("Na Vera viv.").unwrap();
+    assert!(discourse.analyze("Adres 2 1 rabot.").is_err());
+    discourse.analyze("Adres 1 1 rabot.").unwrap();
+    assert_eq!(
+        discourse.analyze("Adres 2 1 mov.").unwrap().english,
+        "Vera moves."
+    );
 }
 
 #[test]

@@ -1,6 +1,8 @@
+use std::collections::HashMap;
+
 use super::phrase::{Owner, Phrase, phrase};
-use super::spelling::capitalize;
-use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
+use super::spelling::format_name;
+use super::{Error, Form, Kind, Language, Marker, Meaning, TextReference, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     if word.verb.is_some() && (word.form != Form::Frame || !word.english.starts_with("{0} {verb}"))
@@ -65,9 +67,14 @@ enum Mode {
     Command,
 }
 
-pub(super) fn translate(language: &Language, meaning: &Meaning) -> Phrase {
+pub(super) fn translate(
+    language: &Language,
+    meaning: &Meaning,
+    references: &HashMap<Owner, TextReference>,
+) -> Phrase {
     let result = Translator {
         language,
+        references,
         bound: "they",
         query_label: None,
         operator: None,
@@ -88,6 +95,7 @@ pub(super) fn translate(language: &Language, meaning: &Meaning) -> Phrase {
 
 struct Translator<'a> {
     language: &'a Language,
+    references: &'a HashMap<Owner, TextReference>,
     bound: &'a str,
     query_label: Option<&'a str>,
     operator: Option<Owner>,
@@ -96,12 +104,7 @@ struct Translator<'a> {
 impl Translator<'_> {
     fn render(&self, meaning: &Meaning, mode: Mode) -> Phrase {
         let rendered = match meaning {
-            Meaning::Name { name } => name
-                .split('-')
-                .map(capitalize)
-                .collect::<Vec<_>>()
-                .join(" ")
-                .into(),
+            Meaning::Name { name } => format_name(name, " ").into(),
             Meaning::Text { text } if !text.contains(['“', '”']) => format!("“{text}”").into(),
             Meaning::Text { text } if !text.contains(['‘', '’']) => format!("‘{text}’").into(),
             Meaning::Text { text } => super::spelling::quote(text).into(),
@@ -140,6 +143,14 @@ impl Translator<'_> {
                         self.qualify(self.render(meaning, Mode::Statement), mode)
                     }
                     Some(Marker::TimeAnchor) => self.anchored(&arguments[0], &arguments[1], mode),
+                    Some(Marker::DiscourseEntity)
+                        if let Some(name) = self
+                            .references
+                            .get(&meaning.into())
+                            .and_then(|reference| reference.name.as_ref()) =>
+                    {
+                        name.into()
+                    }
                     Some(Marker::Command | Marker::Request)
                         if has_addressee_subject(self.language, &arguments[0]) =>
                     {
@@ -218,7 +229,7 @@ impl Translator<'_> {
         }
         let label = match kind {
             Kind::Entity => "entity",
-            Kind::Number | Kind::Count => "number",
+            Kind::Number | Kind::Count | Kind::StatementIndex | Kind::MentionIndex => "number",
             Kind::Probability => "probability",
             Kind::Intensity => "intensity",
             Kind::Temporal | Kind::Instant => "time",
@@ -289,6 +300,15 @@ impl Translator<'_> {
 
     fn clause(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let subject = self.render(&args[0], Mode::Statement);
+        let subject = if let Meaning::Word { root, .. } = &args[0]
+            && let result = self.language.word(root).result
+            && result != Kind::Any
+            && Kind::Proposition.accepts(result)
+        {
+            phrase!("the fact that ", subject)
+        } else {
+            subject
+        };
         let person = if self.language.has_marker(&args[0], Marker::Speaker) {
             Person::First
         } else if self.language.has_marker(&args[0], Marker::Addressee) || subject.text == "they" {
@@ -548,7 +568,7 @@ fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
         Kind::Temporal | Kind::Instant | Kind::Interval => "what time",
-        Kind::Number | Kind::Count => "what number",
+        Kind::Number | Kind::Count | Kind::StatementIndex | Kind::MentionIndex => "what number",
         Kind::Probability => "what probability",
         Kind::Intensity => "how strongly",
         _ => "what",

@@ -79,6 +79,15 @@ fn check_arguments(
                     "`{root}` needs a position that determines its type."
                 )));
             }
+            if word.marker == Some(Marker::DiscourseEntity)
+                && !arguments
+                    .iter()
+                    .all(|arg| matches!(arg, Meaning::Number { .. }))
+            {
+                return Err(Error::new(format!(
+                    "`{root}` needs a sentence number and a mention number."
+                )));
+            }
             for (argument, &kind) in arguments.iter_mut().zip(&word.takes) {
                 check_arguments(language, argument, kind, numbers)?;
             }
@@ -86,7 +95,7 @@ fn check_arguments(
         Meaning::Number { exact } => {
             let span = numbers.next().expect("a number has a source span");
             let valid = match expected {
-                Kind::Count | Kind::StatementIndex => {
+                Kind::Count | Kind::StatementIndex | Kind::MentionIndex => {
                     !exact.starts_with('-')
                         && !exact.contains('.')
                         && (expected == Kind::Count || exact != "0")
@@ -290,7 +299,7 @@ impl Parser<'_> {
         let syntax = &self.language.syntax;
         match text.as_str() {
             word if word == syntax.group[0] => {
-                let value = self.expression(expected, 0, false)?;
+                let value = self.expression(Kind::Any, 0, false)?;
                 if self.word() != Some(&syntax.group[1]) {
                     return Err(self.error(format!("Close the group with `{}`.", syntax.group[1])));
                 }

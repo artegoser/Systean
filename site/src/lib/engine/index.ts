@@ -6,7 +6,7 @@ export interface SysteanEngine {
 	pronounce(text: string): string;
 	analyze(text: string): Analysis;
 	hear(phonemes: string): Analysis;
-	inspect(text: string, spoken?: boolean): Inspection;
+	inspectText(text: string, spoken?: boolean): Inspection[];
 }
 
 let enginePromise: Promise<SysteanEngine> | undefined;
@@ -32,9 +32,9 @@ async function createEngine(): Promise<SysteanEngine> {
 		pronounce: (text) => wasm.pronounce(text),
 		analyze: (text) => JSON.parse(wasm.analyze_json(text)) as Analysis,
 		hear: (phonemes) => JSON.parse(wasm.hear_json(phonemes)) as Analysis,
-		inspect: (text, spoken = false) => {
+		inspectText: (text, spoken = false) => {
 			try {
-				return JSON.parse(wasm.inspect_json(text, spoken)) as Inspection;
+				return JSON.parse(wasm.inspect_text_json(text, spoken)) as Inspection[];
 			} catch (cause) {
 				throw inputError(cause);
 			}

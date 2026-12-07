@@ -1,6 +1,6 @@
 mod engine;
 
 pub use engine::{
-    Alphabet, Analysis, Error, InspectedWord, Inspection, Kind, Language, Letter, Meaning,
-    Syllable, TextRange, Word,
+    Alphabet, Analysis, Discourse, Error, InspectedWord, Inspection, Kind, Language, Letter,
+    Meaning, Syllable, TextRange, TextReference, Word,
 };

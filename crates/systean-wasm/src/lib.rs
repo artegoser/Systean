@@ -54,14 +54,28 @@ pub fn hear_json(phonemes: &str) -> Result<String, JsValue> {
 #[wasm_bindgen]
 pub fn inspect_json(source: &str, spoken: bool) -> Result<String, JsValue> {
     with_language(|language| {
-        let inspection = language.inspect(source, spoken).map_err(|error| {
-            let range = error
-                .span()
-                .and_then(|span| systean_core::TextRange::from_bytes(source, span));
-            JsValue::from_str(
-                &serde_json::json!({"message": error.to_string(), "range": range}).to_string(),
-            )
-        })?;
+        let inspection = language
+            .inspect(source, spoken)
+            .map_err(|error| input_error(source, error))?;
         json(&inspection)
     })
+}
+
+#[wasm_bindgen]
+pub fn inspect_text_json(source: &str, spoken: bool) -> Result<String, JsValue> {
+    with_language(|language| {
+        let inspections = language
+            .inspect_text(source, spoken)
+            .map_err(|error| input_error(source, error))?;
+        json(&inspections)
+    })
+}
+
+fn input_error(source: &str, error: systean_core::Error) -> JsValue {
+    let range = error
+        .span()
+        .and_then(|span| systean_core::TextRange::from_bytes(source, span));
+    JsValue::from_str(
+        &serde_json::json!({"message": error.to_string(), "range": range}).to_string(),
+    )
 }

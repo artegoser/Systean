@@ -4,12 +4,14 @@ export const simpleFeeling = 'Mi ne amori tu.';
 export const scopeExample = 'Ki mi vedi tu zo tu audi mi ku va mi viv.';
 export const messageVerb = 'vestel';
 export const quotedMessage = `Na Vera-Petrova ${messageVerb} “Я у входа 3.” na Lev-Sokolov.`;
+export const linkedSentences = 'Na Vera vedi na Niko. Adres 1 2 rabot.';
 
 export const sampleSentences = [
 	{ label: 'Question', source: simpleQuestion },
 	{ label: 'Negation', source: simpleNegation },
 	{ label: 'Feeling', source: simpleFeeling },
-	{ label: 'Scope', source: scopeExample }
+	{ label: 'Scope', source: scopeExample },
+	{ label: 'References', source: linkedSentences }
 ];
 
 /** @param {string} source */

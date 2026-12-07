@@ -36,6 +36,12 @@ cargo run --bin systean -- --help
 - `aro` anchors a clause to a stated date, UTC instant, or interval. An unanchored clause conveys the predicate and its arguments without asserting a specific calendar date or clock time.
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
 
+## References across sentences
+
+`Na Vera vedi na Niko. Adres 1 2 rabot.` means “Vera sees Niko. Niko works.” The numbers after `adres` select an earlier sentence and then a name mention in that sentence. Both count from one. The engine counts proper names and resolved `adres` references from left to right, including repeated mentions.
+
+The Workbench accepts full text separated by sentence punctuation. In phoneme input you can separate sentences with `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` link to the original numbered sentence. A correction or retraction preserves the numbering of earlier sentences. An isolated expression can display its reference address on its own. Resolving it requires the earlier sentence.
+
 ## Writing and speech
 
 Capitalization and commas help readers. The grammar takes its question, scope, and reference cues from words. Written quotation marks correspond to spoken `sit … tis`. Plain quoted words can be pronounced directly. Exact foreign characters, punctuation, and spaces can be spelled with the `liter` construction. Written name parts use hyphens, and spoken name parts use `noma`. The older spellings `vid` and `aud` are accepted and normalize to `vedi` and `audi`.

@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { linkedSentences } from '../src/lib/examples.js';
 import { exerciseAt, exercisesPerLesson, lessons } from '../src/lib/lessons.ts';
 import {
 	analyze_json,
 	dictionary_json,
 	hear_json,
+	inspect_text_json,
 	initSync
 } from '../src/lib/wasm/pkg/systean_wasm.js';
 
@@ -15,6 +17,24 @@ initSync({
 
 const analyze = (source) => JSON.parse(analyze_json(source));
 const dictionary = JSON.parse(dictionary_json());
+
+test('Workbench inspection reports text links and errors using document coordinates', () => {
+	const parts = JSON.parse(inspect_text_json(linkedSentences, false));
+	assert.equal(parts.length, 2);
+	assert.equal(parts[1].analysis.english, 'Niko works.');
+	const address = parts[1].words.find((word) => word.root === 'adres');
+	assert.deepEqual(address.reference, { sentence: 1, mention: 2, name: 'Niko' });
+
+	const input = 'Mi gov “Hi! 🙂”. Mi zorf.';
+	assert.throws(
+		() => inspect_text_json(input, false),
+		(error) => {
+			const { range } = JSON.parse(String(error));
+			assert.equal(input.slice(range.start, range.end), 'zorf');
+			return true;
+		}
+	);
+});
 
 for (const lesson of lessons) {
 	test(`${lesson.title} examples and generated exercises work in both forms`, () => {

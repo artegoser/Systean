@@ -282,12 +282,34 @@ textarea {
 	padding-inline: 0.04rem;
 }
 
+.analysis-sentence {
+	margin-top: 1.15rem;
+	scroll-margin-top: 6rem;
+}
+
+.sentence-preview {
+	display: grid;
+	width: 100%;
+	gap: 0.25rem;
+	padding: 0.8rem 1rem;
+	text-align: left;
+	overflow-wrap: anywhere;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+}
+.sentence-preview:hover {
+	background: var(--raised);
+}
+.sentence-preview[aria-expanded='true'] {
+	margin-bottom: 0.55rem;
+}
+
 .analysis-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.65fr) minmax(18rem, 1fr);
 	align-items: start;
 	gap: 1.1rem;
-	margin-top: 1.15rem;
 }
 .analysis-main,
 .word-inspector {

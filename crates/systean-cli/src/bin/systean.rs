@@ -35,7 +35,7 @@ enum Command {
     Pronounce(Source),
     /// Transcribe Systean phonemes into letters.
     Spell(Source),
-    /// Analyze one written expression per line of standard input.
+    /// Analyze a document, with one written expression per line of standard input.
     Discourse,
     #[command(hide = true)]
     Syntax {
@@ -195,12 +195,13 @@ fn run(cli: Cli) -> Result<()> {
 }
 
 fn analyze_lines(language: &Language) -> Result<()> {
+    let mut discourse = language.discourse();
     for line in io::stdin().lock().lines() {
         let line = line?;
         if line.trim().is_empty() {
             continue;
         }
-        match language.analyze(&line) {
+        match discourse.analyze(&line) {
             Ok(result) => println!("{}\n{}", result.written, result.english),
             Err(error) => report(&line, &error),
         }
