@@ -116,8 +116,9 @@
 					aria-controls={`analysis-${sentence}`}
 					onclick={() => selectSentence(expanded ? 0 : sentence)}
 				>
-					<span class="field-label">Sentence {sentence}</span>
-					{#if !expanded}
+					{#if expanded}
+						<span class="field-label">Collapse analysis</span>
+					{:else}
 						<span>{result.analysis.written}</span>
 						<span class="help">{result.analysis.english}</span>
 					{/if}
@@ -128,6 +129,7 @@
 					<SentenceInspector
 						{result}
 						inspectorId={index === 0 ? 'word-inspector' : `word-inspector-${sentence}`}
+						previousSentence={index}
 						onReference={selectSentence}
 					/>
 				{/if}

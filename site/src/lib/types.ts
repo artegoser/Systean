@@ -31,8 +31,6 @@ export interface TextRange {
 }
 
 export interface TextReference {
-	sentence: number;
-	mention: number | null;
 	name: string | null;
 }
 

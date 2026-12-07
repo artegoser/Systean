@@ -79,15 +79,6 @@ fn check_arguments(
                     "`{root}` needs a position that determines its type."
                 )));
             }
-            if word.marker == Some(Marker::DiscourseEntity)
-                && !arguments
-                    .iter()
-                    .all(|arg| matches!(arg, Meaning::Number { .. }))
-            {
-                return Err(Error::new(format!(
-                    "`{root}` needs a sentence number and a mention number."
-                )));
-            }
             for (argument, &kind) in arguments.iter_mut().zip(&word.takes) {
                 check_arguments(language, argument, kind, numbers)?;
             }
@@ -95,11 +86,7 @@ fn check_arguments(
         Meaning::Number { exact } => {
             let span = numbers.next().expect("a number has a source span");
             let valid = match expected {
-                Kind::Count | Kind::StatementIndex | Kind::MentionIndex => {
-                    !exact.starts_with('-')
-                        && !exact.contains('.')
-                        && (expected == Kind::Count || exact != "0")
-                }
+                Kind::Count => !exact.starts_with('-') && !exact.contains('.'),
                 Kind::Intensity | Kind::Probability => {
                     exact == "1" || exact == "0" || exact.starts_with("0.")
                 }

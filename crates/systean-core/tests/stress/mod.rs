@@ -304,19 +304,18 @@ fn english_retains_scope_when_one_clause_has_two_operators() {
 }
 
 #[test]
-fn a_statement_index_starts_at_one_but_a_count_can_be_zero() {
+fn a_count_is_a_nonnegative_integer() {
     let language = Language::standard().unwrap();
-    for input in ["ret 0", "0 kor mi viv", "0 klar mi viv", "ret 1.5"] {
+    for input in ["rov -1 per viv", "rov 1.5 per viv"] {
         assert!(
             language
                 .analyze(input)
                 .unwrap_err()
                 .to_string()
-                .contains("StatementIndex"),
+                .contains("Count"),
             "{input}"
         );
     }
-    assert_forms(&language, "ret 1");
     assert_forms(&language, "rov 0 per viv");
 }
 

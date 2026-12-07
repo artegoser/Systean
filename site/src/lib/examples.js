@@ -4,7 +4,7 @@ export const simpleFeeling = 'Mi ne amori tu.';
 export const scopeExample = 'Ki mi vedi tu zo tu audi mi ku va mi viv.';
 export const messageVerb = 'vestel';
 export const quotedMessage = `Na Vera-Petrova ${messageVerb} “Я у входа 3.” na Lev-Sokolov.`;
-export const linkedSentences = 'Na Vera vedi na Niko. Adres 1 2 rabot.';
+export const linkedSentences = 'Na Vera vedi na Niko. Tara rabot.';
 
 export const sampleSentences = [
 	{ label: 'Question', source: simpleQuestion },

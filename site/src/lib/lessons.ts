@@ -230,21 +230,20 @@ const course: readonly Lesson[] = [
 	{
 		id: 'coordination',
 		title: 'Plans and corrections',
-		rule: 'Imp joins a condition to its consequence. Use a statement number before kor to replace a specific earlier statement. Keep names, dates, and quoted messages in their original slots when combining clauses.',
-		hint: 'For a conditional, write the condition first. For a correction, start with the positive statement number and kor.',
+		rule: 'Imp joins a condition to its consequence. Start with kor to correct the preceding statement. Keep names, dates, and quoted messages in their original slots when combining clauses.',
+		hint: 'For a conditional, write the condition first. For a correction, put kor before the replacement statement.',
 		vocabulary: ['imp', 'kor', 'reserva', messageVerb, 'aro'],
 		examples: [
 			`Na Lev-Sokolov ven na Aeroport-Nord imp mi ${messageVerb} “Ready” na Vera-Petrova.`,
-			'4 kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.'
+			'Kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.'
 		],
 		sentences: vary(
 			[
-				'{index} kor {person} reserva {count} {service} aro {date}.',
+				'kor {person} reserva {count} {service} aro {date}.',
 				`ki {person} ven {place} aro {date} ku imp mi ${messageVerb} {text} {recipient}.`,
 				'ne ki {person} reserva {count} {service} zo {recipient} parti {place} ku.'
 			],
 			{
-				index: ['1', '4', '12'],
 				person: people,
 				count: counts,
 				service: services,

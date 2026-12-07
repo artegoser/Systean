@@ -22,8 +22,8 @@ test('Workbench inspection reports text links and errors using document coordina
 	const parts = JSON.parse(inspect_text_json(linkedSentences, false));
 	assert.equal(parts.length, 2);
 	assert.equal(parts[1].analysis.english, 'Niko works.');
-	const address = parts[1].words.find((word) => word.root === 'adres');
-	assert.deepEqual(address.reference, { sentence: 1, mention: 2, name: 'Niko' });
+	const counterpart = parts[1].words.find((word) => word.root === 'tara');
+	assert.deepEqual(counterpart.reference, { name: 'Niko' });
 
 	const input = 'Mi gov “Hi! 🙂”. Mi zorf.';
 	assert.throws(

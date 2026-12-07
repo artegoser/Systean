@@ -64,8 +64,6 @@ pub enum Kind {
     Text,
     Number,
     Count,
-    StatementIndex,
-    MentionIndex,
     Probability,
     Measure,
     Intensity,
@@ -98,11 +96,7 @@ impl Kind {
                         Self::Affect | Self::SubjectiveState | Self::SubjectiveEvent
                     )
                     | (
-                        Self::Intensity
-                            | Self::Count
-                            | Self::StatementIndex
-                            | Self::MentionIndex
-                            | Self::Probability,
+                        Self::Intensity | Self::Count | Self::Probability,
                         Self::Number
                     )
             )
@@ -127,7 +121,7 @@ enum Form {
 enum Marker {
     Name,
     Reference,
-    DiscourseEntity,
+    Topic,
     Negation,
     Question,
     Command,
@@ -214,6 +208,8 @@ pub struct Word {
     form: Form,
     #[serde(default, skip_serializing)]
     marker: Option<Marker>,
+    #[serde(default, skip_serializing)]
+    relative_to: Option<discourse::RelativeTarget>,
     #[serde(default)]
     pub takes: Vec<Kind>,
     #[serde(default, skip_serializing)]
@@ -492,13 +488,30 @@ impl Language {
                 return Err(Error::new(format!("Missing or invalid {marker:?} marker.")));
             }
         }
-        if let Some(root) = markers.get(&Marker::DiscourseEntity) {
+        if let Some(root) = markers.get(&Marker::Topic) {
             let word = &words[root];
-            if word.form != Form::Prefix
-                || word.takes != [StatementIndex, MentionIndex]
-                || word.result != Entity
+            if word.form != Form::UtteranceInfix
+                || word.takes != [Any, Proposition]
+                || word.result != Utterance
             {
-                return Err(Error::new(format!("Invalid entity reference `{root}`.")));
+                return Err(Error::new(format!("Invalid topic marker `{root}`.")));
+            }
+        }
+        for (root, word) in &words {
+            use discourse::RelativeTarget;
+            let valid = match word.relative_to {
+                Some(RelativeTarget::Topic | RelativeTarget::Other) => {
+                    word.form == Form::Value && word.result == Entity
+                }
+                Some(RelativeTarget::Statement) => {
+                    word.result == Utterance
+                        && (word.form == Form::Value
+                            || word.form == Form::Utterance && word.takes == [Proposition])
+                }
+                None => true,
+            };
+            if !valid {
+                return Err(Error::new(format!("Invalid relative reference `{root}`.")));
             }
         }
         let default_intensity = default_intensity

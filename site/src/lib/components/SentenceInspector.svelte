@@ -9,10 +9,12 @@
 	let {
 		result,
 		inspectorId,
+		previousSentence,
 		onReference
 	}: {
 		result: Inspection;
 		inspectorId: string;
+		previousSentence: number;
 		onReference: (sentence: number) => void;
 	} = $props();
 	let hovered = $state<Selection | null>(null);
@@ -154,12 +156,10 @@
 					{@const reference = word.reference}
 					<a
 						class="subtle-link"
-						href={`#sentence-${reference.sentence}`}
-						onclick={() => onReference(reference.sentence)}
+						href={`#sentence-${previousSentence}`}
+						onclick={() => onReference(previousSentence)}
 					>
-						Sentence {reference.sentence}{reference.mention === null
-							? ''
-							: ` · Name ${reference.mention} (${reference.name})`}
+						Previous sentence{reference.name ? ` · ${reference.name}` : ''}
 					</a>
 				{/if}
 			</div>

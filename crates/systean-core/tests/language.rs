@@ -369,61 +369,74 @@ fn text_keeps_quoted_punctuation_and_decimals_inside_their_sentences() {
 }
 
 #[test]
-fn text_resolves_previous_names_and_statement_links_in_order() {
+fn text_resolves_previous_roles_and_repairs() {
     let language = Language::standard().unwrap();
     let input = concat!(
         "Na Vera-Petrova vedi na Niko-Rossi. ",
-        "Adres 1 2 bibe voda. ",
-        "Adres 2 1 rabot. ",
-        "2 kor adres 1 1 rabot. ",
-        "Ret 1. ",
-        "1 klar adres 1 2 edi hleb."
+        "Tara don hleb ela. ",
+        "Ela bibe voda. ",
+        "Kor ela edi hleb. ",
+        "Klar ela rabot. ",
+        "Ret."
     );
     let results = language.inspect_text(input, false).unwrap();
-    assert_eq!(results.len(), 6);
-    assert_eq!(results[1].analysis.english, "Niko Rossi drinks water.");
-    assert_eq!(results[2].analysis.english, "Niko Rossi works.");
+    let expected = [
+        "Vera Petrova sees Niko Rossi.",
+        "Niko Rossi gives bread to Vera Petrova.",
+        "Niko Rossi drinks water.",
+        "Correction: Niko Rossi eats bread.",
+        "To clarify, Niko Rossi works.",
+        "I take that back.",
+    ];
     assert_eq!(
-        results[3].analysis.english,
-        "For statement 2, the correction is that Vera Petrova works."
-    );
-    assert_eq!(
-        results[5].analysis.english,
-        "To clarify statement 1, Niko Rossi eats bread."
+        results
+            .iter()
+            .map(|result| result.analysis.english.as_str())
+            .collect::<Vec<_>>(),
+        expected
     );
 
-    for (position, sentence, mention, name) in [
-        (1, 1, 2, "Niko Rossi"),
-        (2, 2, 1, "Niko Rossi"),
-        (3, 1, 1, "Vera Petrova"),
-        (5, 1, 2, "Niko Rossi"),
+    for (position, root, name) in [
+        (1, "tara", Some("Niko Rossi")),
+        (1, "ela", Some("Vera Petrova")),
+        (2, "ela", Some("Niko Rossi")),
+        (3, "kor", None),
+        (4, "klar", None),
+        (5, "ret", None),
     ] {
         let word = results[position]
             .words
             .iter()
-            .find(|word| word.root.as_deref() == Some("adres"))
+            .find(|word| word.root.as_deref() == Some(root))
             .unwrap();
         assert_eq!(
             word.reference.as_ref(),
             Some(&TextReference {
-                sentence,
-                mention: Some(mention),
-                name: Some(name.into())
+                name: name.map(str::to_owned)
             })
         );
         assert!(
             !word.english.is_empty(),
-            "the displayed name should highlight its reference word"
+            "the English should highlight the source word"
         );
     }
-    for (position, sentence) in [(3, 2), (4, 1), (5, 1)] {
-        assert!(results[position].words.iter().any(|word| word.reference
-            == Some(TextReference {
-                sentence,
-                mention: None,
-                name: None
-            })));
-    }
+    let prefixed = language
+        .inspect_text(&format!("Sal. {input}"), false)
+        .unwrap();
+    assert_eq!(
+        prefixed[1..]
+            .iter()
+            .map(|result| result.analysis.english.as_str())
+            .collect::<Vec<_>>(),
+        expected
+    );
+    assert!(
+        prefixed[2]
+            .words
+            .iter()
+            .map(|word| &word.reference)
+            .eq(results[1].words.iter().map(|word| &word.reference))
+    );
 
     let phonemes = results
         .iter()
@@ -438,35 +451,40 @@ fn text_resolves_previous_names_and_statement_links_in_order() {
             heard
                 .words
                 .iter()
-                .zip(&written.words)
-                .all(|(a, b)| a.reference == b.reference)
+                .map(|word| &word.reference)
+                .eq(written.words.iter().map(|word| &word.reference))
         );
     }
 }
 
 #[test]
-fn text_rejects_missing_forward_and_nonliteral_references() {
+fn an_explicit_topic_can_choose_a_name_from_a_compound_sentence() {
+    let language = Language::standard().unwrap();
+    let source = "Na Niko top ki na Vera viv va na Niko mov ku. Ela rabot.";
+    let result = language.inspect_text(source, false).unwrap();
+    assert_eq!(result[1].analysis.english, "Niko works.");
+}
+
+#[test]
+fn relative_references_require_a_clear_previous_target() {
     let language = Language::standard().unwrap();
     for (input, message) in [
-        ("Na Vera viv. Adres 2 1 rabot.", "Sentence 2 is unavailable"),
-        ("Na Vera viv. Adres 1 2 rabot.", "has no name mention 2"),
+        ("Ela viv. Na Vera rabot.", "needs a preceding sentence"),
         (
-            "Mi gov “na Vera”. Adres 1 1 rabot.",
-            "has no name mention 1",
+            "Na Vera viv. Tara rabot.",
+            "needs a single named counterpart",
         ),
         (
-            "Na Vera viv. Adres 1 0 rabot.",
-            "outside the domain of MentionIndex",
+            "Na Vera don na Buku na Niko. Tara rabot.",
+            "needs a single named counterpart",
         ),
+        ("Mi gov “na Vera”. Ela rabot.", "needs a named topic"),
         (
-            "Na Vera viv. Adres vak 1 rabot.",
-            "needs a sentence number and a mention number",
-        ),
-        (
-            "Na Vera viv. 3 kor mi viv. Tu mov.",
-            "Sentence 3 is unavailable",
+            "Na Vera viv va na Niko mov. Ela rabot.",
+            "needs a named topic",
         ),
         ("Na Vera viv. Ref rabot.", "needs an explicit binder"),
+        ("Kor mi viv. Tu mov.", "needs a preceding sentence"),
     ] {
         let error = language.inspect_text(input, false).unwrap_err();
         assert!(error.to_string().contains(message), "{input}: {error}");
@@ -474,10 +492,9 @@ fn text_rejects_missing_forward_and_nonliteral_references() {
 
     let mut discourse = language.discourse();
     discourse.analyze("Na Vera viv.").unwrap();
-    assert!(discourse.analyze("Adres 2 1 rabot.").is_err());
-    discourse.analyze("Adres 1 1 rabot.").unwrap();
+    assert!(discourse.analyze("Tara rabot.").is_err());
     assert_eq!(
-        discourse.analyze("Adres 2 1 mov.").unwrap().english,
+        discourse.analyze("Ela mov.").unwrap().english,
         "Vera moves."
     );
 }

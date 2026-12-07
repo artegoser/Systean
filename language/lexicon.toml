@@ -35,14 +35,21 @@ result = "Any"
 form = "value"
 english = "the referent"
 
-[words.adres]
-marker = "discourse_entity"
-gloss = "earlier name mention"
-definition = "Selects a named entity by its sentence number and the position of its mention in that sentence."
+[words.ela]
+relative_to = "topic"
+gloss = "the previous topic"
+definition = "Refers to the named topic of the preceding sentence, or its named subject when the topic is implicit."
 result = "Entity"
-form = "prefix"
-takes = ["StatementIndex", "MentionIndex"]
-english = "name mention {1} in sentence {0}"
+form = "value"
+english = "the previous topic"
+
+[words.tara]
+relative_to = "other"
+gloss = "the other participant"
+definition = "Refers to the single named participant besides the subject of the preceding clause."
+result = "Entity"
+form = "value"
+english = "the other participant"
 
 [words.mi]
 marker = "speaker"
@@ -722,6 +729,7 @@ precedence = 2
 english = "with emphasis on {0}: {1}"
 
 [words.top]
+marker = "topic"
 gloss = "topic"
 definition = "Marks an explicit semantic value already present in propositional content as topic without changing semantic roles or quantifier scope."
 result = "Utterance"
@@ -731,30 +739,30 @@ precedence = 2
 english = "as for {0}, {1}"
 
 [words.ret]
+relative_to = "statement"
 gloss = "retract"
-definition = "Withdraws the prior statement identified by its number."
+definition = "Withdraws the preceding statement."
 result = "Utterance"
-form = "utterance"
-takes = ["StatementIndex"]
-english = "I retract statement {0}"
+form = "value"
+english = "I take that back"
 
 [words.kor]
+relative_to = "statement"
 gloss = "correct"
-definition = "Replaces the prior statement identified by its number with the supplied statement."
+definition = "Replaces the preceding statement with the supplied statement."
 result = "Utterance"
-form = "utterance_infix"
-takes = ["StatementIndex", "Proposition"]
-precedence = 1
-english = "for statement {0}, the correction is that {1}"
+form = "utterance"
+takes = ["Proposition"]
+english = "correction: {0}"
 
 [words.klar]
+relative_to = "statement"
 gloss = "clarify"
-definition = "Adds information to explain the prior statement identified by its number."
+definition = "Adds information to explain the preceding statement."
 result = "Utterance"
-form = "utterance_infix"
-takes = ["StatementIndex", "Proposition"]
-precedence = 1
-english = "to clarify statement {0}, {1}"
+form = "utterance"
+takes = ["Proposition"]
+english = "to clarify, {0}"
 
 [words.felis]
 gloss = "Joy"

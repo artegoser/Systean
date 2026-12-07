@@ -143,11 +143,10 @@ impl Translator<'_> {
                         self.qualify(self.render(meaning, Mode::Statement), mode)
                     }
                     Some(Marker::TimeAnchor) => self.anchored(&arguments[0], &arguments[1], mode),
-                    Some(Marker::DiscourseEntity)
-                        if let Some(name) = self
-                            .references
-                            .get(&meaning.into())
-                            .and_then(|reference| reference.name.as_ref()) =>
+                    _ if let Some(name) = self
+                        .references
+                        .get(&meaning.into())
+                        .and_then(|reference| reference.name.as_ref()) =>
                     {
                         name.into()
                     }
@@ -229,7 +228,7 @@ impl Translator<'_> {
         }
         let label = match kind {
             Kind::Entity => "entity",
-            Kind::Number | Kind::Count | Kind::StatementIndex | Kind::MentionIndex => "number",
+            Kind::Number | Kind::Count => "number",
             Kind::Probability => "probability",
             Kind::Intensity => "intensity",
             Kind::Temporal | Kind::Instant => "time",
@@ -568,7 +567,7 @@ fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
         Kind::Temporal | Kind::Instant | Kind::Interval => "what time",
-        Kind::Number | Kind::Count | Kind::StatementIndex | Kind::MentionIndex => "what number",
+        Kind::Number | Kind::Count => "what number",
         Kind::Probability => "what probability",
         Kind::Intensity => "how strongly",
         _ => "what",
