@@ -6,6 +6,8 @@
 		primary: number;
 		linked: number[];
 	}
+	type Line = 'source' | 'english';
+	type InspectedWord = Selection & { line: Line; start: number };
 
 	interface Piece {
 		start: number;
@@ -28,9 +30,9 @@
 		onReference: (sentence: number) => void;
 	} = $props();
 
-	let hovered = $state<Selection | null>(null);
-	let focused = $state<Selection | null>(null);
-	let pinned = $state<Selection | null>(null);
+	let hovered = $state<InspectedWord | null>(null);
+	let focused = $state<InspectedWord | null>(null);
+	let pinned = $state<InspectedWord | null>(null);
 	let sourceLine = $state<HTMLDivElement>();
 	let englishLine = $state<HTMLDivElement>();
 
@@ -111,6 +113,10 @@
 	const englishAnchor = $derived(
 		operandAnchor === null ? null : `${operandAnchor}:${result.analysis.english}`
 	);
+	const sourceOrigin = $derived(
+		inspected?.line === 'source' ? inspected.start : word?.written.start
+	);
+	const englishOrigin = $derived(inspected?.line === 'english' ? inspected.start : undefined);
 	const operandsByWord = $derived.by(() => {
 		const byWord = new Map<number, number>();
 		if (operandAnchor !== null) {
@@ -151,7 +157,8 @@
 		return right && !right.before.trim() && matches(left, selection) && matches(right, selection);
 	}
 
-	function interaction(selection: Selection) {
+	function interaction(piece: Piece, line: Line) {
+		const selection = { ...piece.selection, line, start: piece.start };
 		return {
 			onpointerenter: (event: PointerEvent) => {
 				if (event.pointerType !== 'touch') hovered = selection;
@@ -168,7 +175,7 @@
 	}
 </script>
 
-{#snippet words(parts: Piece[], text: string)}
+{#snippet words(parts: Piece[], text: string, line: Line)}
 	<span role="group" onpointerleave={() => (hovered = null)}>
 		{#each parts as piece, index (piece.start)}
 			{@const previous = parts[index - 1]}
@@ -204,10 +211,11 @@
 						'pressed-after': joins(piece, next, pinned)
 					}
 				]}
+				data-start={piece.start}
 				data-operand={operand}
 				aria-pressed={matches(piece, pinned)}
 				aria-controls="word-inspector"
-				{...interaction(piece.selection)}>{piece.text}</button
+				{...interaction(piece, line)}>{piece.text}</button
 			>
 		{/each}{text.slice(parts.at(-1)?.end ?? 0)}
 	</span>
@@ -238,18 +246,23 @@
 					</div>
 				{/if}
 				<p class="token-line">
-					{@render words(sourceParts, result.analysis.written)}
+					{@render words(sourceParts, result.analysis.written, 'source')}
 				</p>
-				<ConnectionArrows host={sourceLine} anchor={sourceAnchor} reference={Boolean(reference)} />
+				<ConnectionArrows
+					host={sourceLine}
+					anchor={sourceAnchor}
+					originStart={sourceOrigin}
+					reference={Boolean(reference)}
+				/>
 			</div>
 		</div>
 		<div class="analysis-line">
 			<h2 class="field-label">English</h2>
 			<div class={['aligned-line', { 'with-operands': hasOperands }]} bind:this={englishLine}>
 				<p class="english-line">
-					{@render words(englishParts, result.analysis.english)}
+					{@render words(englishParts, result.analysis.english, 'english')}
 				</p>
-				<ConnectionArrows host={englishLine} anchor={englishAnchor} />
+				<ConnectionArrows host={englishLine} anchor={englishAnchor} originStart={englishOrigin} />
 			</div>
 		</div>
 		<p class="help analysis-hint">Select a word in either line to inspect it.</p>

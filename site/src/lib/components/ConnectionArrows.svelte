@@ -9,24 +9,27 @@
 	let {
 		host,
 		anchor,
+		originStart,
 		reference = false
 	}: {
 		host: HTMLElement | undefined;
 		anchor: string | number | null;
+		originStart: number | undefined;
 		reference?: boolean;
 	} = $props();
-	let measured = $state.raw<{ anchor: string | number; arrows: Arrow[] }>();
+	const routeKey = $derived(anchor === null ? null : `${anchor}:${originStart ?? ''}`);
+	let measured = $state.raw<{ key: string; arrows: Arrow[] }>();
 
 	function tip({ x, y }: Point, above = false) {
 		return `M ${x} ${y} l -2.5 ${above ? -arrowheadHeight : arrowheadHeight} h 5 Z`;
 	}
 
-	function operandArrows(host: HTMLElement, useTop: boolean): Arrow[] {
-		const tokens = [...host.querySelectorAll<HTMLButtonElement>('.analysis-token')];
-		const active = tokens.filter((token) => token.classList.contains('active'));
-		const anchor = active.find((token) => /\p{L}/u.test(token.textContent ?? '')) ?? active[0];
-		if (!anchor) return [];
-
+	function operandArrows(
+		host: HTMLElement,
+		tokens: HTMLButtonElement[],
+		anchor: HTMLButtonElement,
+		useTop: boolean
+	): Arrow[] {
 		const origin = host.getBoundingClientRect();
 		const from = anchor.getBoundingClientRect();
 		const parts: OperandPart[] = [];
@@ -98,11 +101,10 @@
 		);
 	}
 
-	function referenceArrow(host: HTMLElement): Arrow[] {
-		const current = host.querySelector('.token-line .analysis-token.active');
+	function referenceArrow(host: HTMLElement, current: HTMLButtonElement): Arrow[] {
 		const preview = host.querySelector('.reference-preview p');
 		const target = [...(preview?.querySelector('mark')?.getClientRects() ?? [])].at(-1);
-		if (!current || !preview || !target) return [];
+		if (!preview || !target) return [];
 		const origin = host.getBoundingClientRect();
 		const from = current.getBoundingClientRect();
 		const start = { x: from.left + from.width / 2 - origin.left, y: from.top - origin.top - 2 };
@@ -124,16 +126,23 @@
 
 	$effect(() => {
 		const element = host;
-		const currentAnchor = anchor;
+		const key = routeKey;
+		const start = originStart;
 		const showReference = reference;
-		if (!element || currentAnchor === null) return;
+		if (!element || key === null) return;
 
 		let cancelled = false;
 		const update = () => {
 			if (cancelled) return;
-			const arrows = operandArrows(element, !showReference);
-			if (showReference) arrows.push(...referenceArrow(element));
-			measured = { anchor: currentAnchor, arrows };
+			const tokens = [...element.querySelectorAll<HTMLButtonElement>('.analysis-token')];
+			const active = tokens.filter((token) => token.classList.contains('active'));
+			const origin =
+				active.find((token) => token.dataset.start === String(start)) ??
+				active.find((token) => /\p{L}/u.test(token.textContent ?? '')) ??
+				active[0];
+			const arrows = origin ? operandArrows(element, tokens, origin, !showReference) : [];
+			if (origin && showReference) arrows.push(...referenceArrow(element, origin));
+			measured = { key, arrows };
 		};
 		const resize = new ResizeObserver(update);
 		resize.observe(element);
@@ -145,8 +154,8 @@
 	});
 </script>
 
-{#if anchor !== null && measured?.anchor === anchor && measured.arrows.length}
-	{#key anchor}
+{#if routeKey !== null && measured?.key === routeKey && measured.arrows.length}
+	{#key routeKey}
 		<svg class="connection-arrows" aria-hidden="true">
 			{#each measured.arrows as arrow, index (index)}
 				<g data-operand={arrow.operand}>
