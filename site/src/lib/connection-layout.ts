@@ -12,10 +12,44 @@ type Route = Target & {
 	gutterEndRadius: number;
 };
 
-export const cornerRadius = 2.5;
+const cornerRadius = 2.5;
+export const arrowheadHeight = 3;
 const laneGap = 8;
-const firstDepth = 6;
+const firstDepth = cornerRadius + arrowheadHeight + 0.5;
 const maxDepth = firstDepth + 2 * laneGap;
+
+function point({ x, y }: Point) {
+	return `${x} ${y}`;
+}
+
+export function roundedPath(points: Point[]) {
+	// Keep a short straight section between two corners, even on compact arrows.
+	const sharedRadius = (length: number) => (length - Math.min(1, length / 3)) / 2;
+	let path = `M ${point(points[0])}`;
+	for (let index = 1; index < points.length - 1; index++) {
+		const [before, bend, after] = points.slice(index - 1, index + 2);
+		const turn =
+			(bend.x - before.x) * (after.y - bend.y) - (bend.y - before.y) * (after.x - bend.x);
+		const incoming = Math.hypot(before.x - bend.x, before.y - bend.y);
+		const outgoing = Math.hypot(after.x - bend.x, after.y - bend.y);
+		const radius = Math.min(
+			bend.radius ?? cornerRadius,
+			index === 1 ? incoming : sharedRadius(incoming),
+			index === points.length - 2 ? outgoing : sharedRadius(outgoing)
+		);
+		if (!turn || !radius) {
+			path += ` L ${point(bend)}`;
+			continue;
+		}
+		const toward = (next: Point) =>
+			point({
+				x: bend.x + Math.sign(next.x - bend.x) * radius,
+				y: bend.y + Math.sign(next.y - bend.y) * radius
+			});
+		path += ` L ${toward(before)} A ${radius} ${radius} 0 0 ${Number(turn > 0)} ${toward(after)}`;
+	}
+	return `${path} L ${point(points[points.length - 1])}`;
+}
 
 function routeBelow(targets: Target[], anchor: Anchor, width: number, depth: number) {
 	const center = (anchor.left + anchor.right) / 2;
@@ -101,7 +135,11 @@ function routeBelow(targets: Target[], anchor: Anchor, width: number, depth: num
 					{ x: gutter, y: endLane, radius: gutterEndRadius }
 				);
 			}
-			points.push({ x: end.x, y: endLane }, { x: end.x, y: end.y + 3 });
+			const arrivalDepth = gutter === null ? depth : endDepth;
+			points.push(
+				{ x: end.x, y: endLane, radius: cornerRadius + arrivalDepth - firstDepth },
+				{ x: end.x, y: end.y + arrowheadHeight }
+			);
 			return { operand, end, points, above: false };
 		}
 	);

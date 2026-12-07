@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { routeOperands } from '../src/lib/connection-layout.ts';
+import { arrowheadHeight, roundedPath, routeOperands } from '../src/lib/connection-layout.ts';
 
 function assertDisjoint(routes) {
 	const segments = routes.map(({ points }) => points.slice(1).map((end, i) => [points[i], end]));
@@ -57,7 +57,24 @@ test('stacked arrows share the same spacing and center of curvature', () => {
 			[185.5, 41.5]
 		]
 	);
+	for (const { end, points } of routes) {
+		const radii = [...roundedPath(points).matchAll(/ A ([\d.]+)/g)].map(([, r]) => Number(r));
+		assert.deepEqual(radii, [points[1].radius, points[1].radius]);
+		assert.deepEqual(points.at(-1), { x: end.x, y: end.y + arrowheadHeight });
+	}
 	assertDisjoint(routes);
+});
+
+test('a short arrow keeps equal bends and a straight section between them', () => {
+	const [route] = routeOperands(
+		[{ operand: 0, end: { x: 104, y: 30 } }],
+		{ left: 92, right: 108, y: 30 },
+		200
+	);
+	assert.equal(
+		roundedPath(route.points),
+		'M 100 30 L 100 34.5 A 1.5 1.5 0 0 0 101.5 36 L 102.5 36 A 1.5 1.5 0 0 0 104 34.5 L 104 33'
+	);
 });
 
 test('a same-row arrow moves above when the lower lanes are full', () => {

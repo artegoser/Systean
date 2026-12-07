@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { cornerRadius, routeOperands, type Point } from '$lib/connection-layout';
+	import { arrowheadHeight, roundedPath, routeOperands, type Point } from '$lib/connection-layout';
 
 	type Span = { left: number; right: number; top: number; bottom: number };
 	type OperandPart = { operand: number; rows: Span[] };
@@ -17,37 +17,8 @@
 	} = $props();
 	let measured = $state.raw<{ anchor: string | number; arrows: Arrow[] }>();
 
-	function point({ x, y }: Point) {
-		return `${x} ${y}`;
-	}
-
-	function roundedPath(points: Point[]) {
-		let path = `M ${point(points[0])}`;
-		for (let index = 1; index < points.length - 1; index++) {
-			const [before, bend, after] = points.slice(index - 1, index + 2);
-			const turn =
-				(bend.x - before.x) * (after.y - bend.y) - (bend.y - before.y) * (after.x - bend.x);
-			const radius = Math.min(
-				bend.radius ?? cornerRadius,
-				Math.hypot(before.x - bend.x, before.y - bend.y) / (index === 1 ? 1 : 2),
-				Math.hypot(after.x - bend.x, after.y - bend.y) / (index === points.length - 2 ? 1 : 2)
-			);
-			if (!turn || !radius) {
-				path += ` L ${point(bend)}`;
-				continue;
-			}
-			const toward = (next: Point) =>
-				point({
-					x: bend.x + Math.sign(next.x - bend.x) * radius,
-					y: bend.y + Math.sign(next.y - bend.y) * radius
-				});
-			path += ` L ${toward(before)} A ${radius} ${radius} 0 0 ${Number(turn > 0)} ${toward(after)}`;
-		}
-		return `${path} L ${point(points[points.length - 1])}`;
-	}
-
 	function tip({ x, y }: Point, above = false) {
-		return `M ${x} ${y} l -3 ${above ? -5 : 5} h 6 Z`;
+		return `M ${x} ${y} l -2.5 ${above ? -arrowheadHeight : arrowheadHeight} h 5 Z`;
 	}
 
 	function operandArrows(host: HTMLElement, useTop: boolean): Arrow[] {
@@ -147,7 +118,7 @@
 			destinationLane = end.y + 6;
 			path.push({ x: gutter, y: lane }, { x: gutter, y: destinationLane });
 		}
-		path.push({ x: end.x, y: destinationLane }, { x: end.x, y: end.y + 4 });
+		path.push({ x: end.x, y: destinationLane }, { x: end.x, y: end.y + arrowheadHeight });
 		return [{ path: roundedPath(path), tip: tip(end) }];
 	}
 
