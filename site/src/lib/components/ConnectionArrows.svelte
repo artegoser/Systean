@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import { routeOperands, type Point } from '$lib/connection-layout';
 
-	type Point = { x: number; y: number };
-	type Span = { left: number; right: number; bottom: number };
+	type Span = { left: number; right: number; top: number; bottom: number };
 	type OperandPart = { operand: number; rows: Span[] };
 	type Arrow = { operand?: number; path: string; tip: string };
 
@@ -40,11 +40,11 @@
 		return `${path} L ${point(points[points.length - 1])}`;
 	}
 
-	function tip({ x, y }: Point) {
-		return `M ${x} ${y} l -3 5 h 6 Z`;
+	function tip({ x, y }: Point, above = false) {
+		return `M ${x} ${y} l -3 ${above ? -5 : 5} h 6 Z`;
 	}
 
-	function operandArrows(host: HTMLElement): Arrow[] {
+	function operandArrows(host: HTMLElement, useTop: boolean): Arrow[] {
 		const tokens = [...host.querySelectorAll<HTMLButtonElement>('.analysis-token')];
 		const active = tokens.filter((token) => token.classList.contains('active'));
 		const anchor = active.find((token) => /\p{L}/u.test(token.textContent ?? '')) ?? active[0];
@@ -53,7 +53,8 @@
 		const origin = host.getBoundingClientRect();
 		const from = anchor.getBoundingClientRect();
 		const parts: OperandPart[] = [];
-		for (const token of tokens) {
+		const bounds = tokens.map((token) => token.getBoundingClientRect());
+		for (const [index, token] of tokens.entries()) {
 			const operand = token.dataset.operand;
 			if (operand === undefined) continue;
 
@@ -62,16 +63,16 @@
 				part = { operand: Number(operand), rows: [] };
 				parts.push(part);
 			}
-			const { left, right, bottom } = token.getBoundingClientRect();
+			const { left, right, top, bottom } = bounds[index];
 			const lastRow = part.rows.at(-1);
 			if (lastRow && Math.abs(lastRow.bottom - bottom) < 1) {
 				lastRow.right = right;
 			} else {
-				part.rows.push({ left, right, bottom });
+				part.rows.push({ left, right, top, bottom });
 			}
 		}
 
-		return parts.map(({ operand, rows }, index) => {
+		const targets = parts.map(({ operand, rows }) => {
 			// Wrapped text stays one part. Point to its widest stretch on the nearest row.
 			const target = rows.reduce((best, run) => {
 				const row = Math.abs(run.bottom - from.bottom);
@@ -81,24 +82,42 @@
 					? run
 					: best;
 			});
-			const start = {
-				x: from.left + (from.width * (index + 1)) / (parts.length + 1) - origin.left,
-				y: from.bottom - origin.top + 2
-			};
 			const end = {
 				x: (target.left + target.right) / 2 - origin.left,
 				y: target.bottom - origin.top + 2
 			};
-			const depth = 7 + (index % 3) * 3;
-			const path = [start, { x: start.x, y: start.y + depth }];
-			if (Math.abs(start.y - end.y) >= 1) {
-				// Route across rows in the gutter, clear of the text.
-				const gutter = origin.width - 4 - (index % 3) * 4;
-				path.push({ x: gutter, y: start.y + depth }, { x: gutter, y: end.y + depth });
-			}
-			path.push({ x: end.x, y: end.y + depth }, { x: end.x, y: end.y + 4 });
-			return { operand, path: roundedPath(path), tip: tip(end) };
+			return { operand, end, top: target.top - origin.top - 2 };
 		});
+		const source = {
+			left: from.left - origin.left,
+			right: from.right - origin.left,
+			y: from.bottom - origin.top + 2
+		};
+		const clearanceBelow = (bottom: number) =>
+			bounds.reduce(
+				(edge, rect) => (rect.top > bottom ? Math.min(edge, rect.top) : edge),
+				origin.bottom
+			) -
+			bottom -
+			3;
+		const previousRowBottom = bounds.reduce(
+			(edge, rect) => (rect.bottom < from.top ? Math.max(edge, rect.bottom) : edge),
+			origin.top
+		);
+		const above = useTop
+			? { y: from.top - origin.top - 2, depth: from.top - previousRowBottom - 3 }
+			: undefined;
+		const below = Math.min(
+			clearanceBelow(from.bottom),
+			...targets.map(({ end }) => clearanceBelow(end.y + origin.top - 2))
+		);
+		return routeOperands(targets, source, origin.width, { above, below }).map(
+			({ operand, end, points, above }) => ({
+				operand,
+				path: roundedPath(points),
+				tip: tip(end, above)
+			})
+		);
 	}
 
 	function referenceArrow(host: HTMLElement): Arrow[] {
@@ -134,7 +153,7 @@
 		let cancelled = false;
 		const update = () => {
 			if (cancelled) return;
-			const arrows = operandArrows(element);
+			const arrows = operandArrows(element, !showReference);
 			if (showReference) arrows.push(...referenceArrow(element));
 			measured = { anchor: currentAnchor, arrows };
 		};
