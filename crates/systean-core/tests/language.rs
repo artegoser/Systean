@@ -617,6 +617,50 @@ fn contradictory_assertions_report_both_claims() {
 }
 
 #[test]
+fn contradiction_checks_which_quantifier_binds_a_reference() {
+    let language = Language::standard().unwrap();
+    for (assertion, denial) in [
+        (
+            "Ra na Vero per ki ref viv ku",
+            "ne ra na Niko per ki ref na Niko viv ku",
+        ),
+        ("Ra na Vero ki ref viv ku", "ne ra ki ref viv ku"),
+        (
+            "Ra na Vero per ki mu na Niko per ki ref na Vero vedi ref ku ku",
+            "ne ra na Lira per ki mu na Sara per ki ref na Lira vedi ref na Sara ku ku",
+        ),
+        (
+            "Mu na Vera temp ki mi rabot aro ref ku",
+            "ne mu na Niko temp ki mi rabot aro ref na Niko ku",
+        ),
+    ] {
+        let source = format!("{assertion} va {denial}");
+        let spoken = language.alphabet().pronounce(&source).unwrap();
+        for error in [
+            language.analyze(&source).unwrap_err(),
+            language.analyze_spoken(&spoken).unwrap_err(),
+        ] {
+            assert_eq!(
+                error.guidance().unwrap().title,
+                "Conflicting claims",
+                "{source}"
+            );
+            assert_eq!(error.related_spans().len(), 2);
+        }
+    }
+    for source in [
+        concat!(
+            "Ra na Vero per ki mu na Niko per ki ref na Vero vedi ref ku ku va ",
+            "ne ra na Lira per ki mu na Sara per ki ref na Sara vedi ref ku ku."
+        ),
+        "Ra na Vero per ki ref viv ku va ne ra na Niko anim ki ref viv ku.",
+        "Na Vera viv va na Niko ne viv.",
+    ] {
+        round_trip(&language, source);
+    }
+}
+
+#[test]
 fn inspection_tracks_explicit_arguments_in_grammar_order() {
     let language = Language::standard().unwrap();
     let nested = "Ki mi vedi tu zo tu audi mi ku va mi viv.";

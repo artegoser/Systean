@@ -950,6 +950,7 @@ impl Language {
             }
             let mut key = fact.clone();
             self.fill_default_intensities(&mut key);
+            let key = self.claim_without_labels(key, &mut Vec::new());
             if let Some(&(sign, earlier)) = claims.get(&key)
                 && sign != positive
             {
@@ -966,6 +967,72 @@ impl Language {
             claims.insert(key, (positive, location));
         }
         Ok(())
+    }
+
+    // This comparison key uses lexical depth for references. The public tree keeps its labels.
+    fn claim_without_labels(&self, claim: Meaning, labels: &mut Vec<Option<String>>) -> Meaning {
+        match claim {
+            Meaning::Word {
+                root,
+                mut arguments,
+            } => {
+                let anonymous_body = if self.word(&root).form == Form::Quantifier
+                    && !matches!(arguments.last(), Some(Meaning::Binding { .. }))
+                {
+                    arguments.pop()
+                } else {
+                    None
+                };
+                let mut arguments = arguments
+                    .into_iter()
+                    .map(|child| self.claim_without_labels(child, labels))
+                    .collect::<Vec<_>>();
+                if let Some(body) = anonymous_body {
+                    labels.push(None);
+                    arguments.push(self.claim_without_labels(body, labels));
+                    labels.pop();
+                }
+                Meaning::word(root, arguments)
+            }
+            Meaning::Binding {
+                name,
+                restriction,
+                body,
+            } => {
+                labels.push(Some(name));
+                let body = self.claim_without_labels(*body, labels);
+                labels.pop();
+                if restriction.is_some() {
+                    Meaning::Binding {
+                        name: String::new(),
+                        restriction,
+                        body: Box::new(body),
+                    }
+                } else {
+                    body
+                }
+            }
+            Meaning::BoundReference { name, kind } => {
+                let depth = labels
+                    .iter()
+                    .rev()
+                    .position(|label| label.as_ref() == Some(&name))
+                    .expect("a bound reference has a lexical binder");
+                Meaning::BoundReference {
+                    name: depth.to_string(),
+                    kind,
+                }
+            }
+            Meaning::BoundEntity => Meaning::BoundReference {
+                name: "0".into(),
+                kind: Kind::Entity,
+            },
+            Meaning::BoundValue { kind } => Meaning::BoundReference {
+                name: "0".into(),
+                kind,
+            },
+            other => other,
+        }
     }
 
     fn lookup<'a>(&'a self, spelling: &str) -> Option<(&'a str, &'a Word)> {

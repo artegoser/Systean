@@ -16,7 +16,7 @@ For “each person meets at least one person,” a test uses the following expre
 
 > Ra na Vero ki ref per imp mu na Niko ki ref per va ref na Vero mit ref na Niko ku ku.
 
-The meeting tree contains `ref na Vero` and `ref na Niko` as separate arguments. With bare `ref`, both arguments would refer to the innermost quantifier. The nested label `Niko` is available only within its body. A plain name such as `na Vero` in a participant slot names an entity directly.
+The meeting tree contains `ref na Vero` and `ref na Niko` as separate arguments. With bare `ref`, both arguments would refer to the innermost quantifier. The nested label `Niko` is available only within its body. A plain name such as `na Vero` in a participant slot names an entity directly. Renaming a local label preserves what its quantifier asserts, including when the analyzer compares a claim with its negation.
 
 The lexicon extension test loads a new five-argument transfer predicate and a new entity-valued term meaning “the sister of.” The new term fills the recipient slot and a UTC instant fills the fifth slot. The existing engine composes and round-trips both. [Lexicon extension test](../crates/systean-core/tests/language.rs)
 
