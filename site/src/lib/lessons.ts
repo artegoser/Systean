@@ -47,8 +47,8 @@ const people = ['na Vera-Petrova', 'na Niko-Rossi', 'na Alina-Morozova'];
 const recipients = ['na Lev-Sokolov', 'na Mila-Rossi', 'na Ana-Orlova'];
 const places = ['na Severnaya-Stasion', 'na Aeroport-Nord', 'na Butika-Lipa'];
 const services = ['na Aero-Ekspres', 'na Tren-Sed', 'na Nord-Metro'];
-const dates = ['2027-05-06', '2027-11-18', '2028-02-29'];
-const instants = ['2027-05-06T08:30:00Z', '2028-02-29T17:15:00Z'];
+const dates = ['6 maio 2027', '18 novem 2027', '29 fevral 2028'];
+const instants = ['6 maio 2027 at 8:30', '29 fevral 2028 at 17:15 utu'];
 const texts = ['“I am at gate 3.”', '“Meet me at noon.”', '“Я у входа 3.”'];
 const counts = ['1', '2', '4', '12', '24'];
 const directions = ['vad', 'ven', 'parti'];
@@ -74,7 +74,7 @@ const course: readonly Lesson[] = [
 		title: 'First sentences',
 		rule: 'Put the first participant before the verb. With vedi and audi, put the person or thing perceived after the verb. A verb such as mov needs just one participant.',
 		hint: 'Mi is the speaker and tu is the addressee. Start with whoever sees, hears, or moves.',
-		vocabulary: ['mi', 'tu', 'vid', 'aud', 'mov', 'viv'],
+		vocabulary: ['mi', 'tu', 'vedi', 'audi', 'mov', 'viv'],
 		examples: ['Mi vedi tu.', 'Tu audi mi.'],
 		sentences: vary(['mi {verb} tu.', 'tu {verb} mi.', '{person} {action}.'], {
 			verb: ['vedi', 'audi', 'mit', 'ajuta'],
@@ -102,9 +102,9 @@ const course: readonly Lesson[] = [
 	{
 		id: 'questions',
 		title: 'Ask a question',
-		rule: 'Start a yes-or-no question with ke and keep the usual word order. Use kesi in a participant or value slot when you want to ask for that value.',
-		hint: 'Use ke at the beginning. Keep the participants in place, or put kesi in the one position you’re asking about.',
-		vocabulary: ['ke', 'mit', 'vid', 'aud', messageVerb],
+		rule: 'Start a question with ke. Put kesi in each slot you want to ask about within one predicate.',
+		hint: 'Keep the usual word order. A question with no kesi asks for yes or no.',
+		vocabulary: ['ke', 'mit', 'vedi', 'audi', messageVerb],
 		examples: [simpleQuestion, 'Ke na Vera-Petrova mit kesi?'],
 		sentences: vary(
 			['ke {person} {verb} {other}?', 'ke {person} {verb} kesi?', 'ke kesi {verb} {other}?'],
@@ -158,7 +158,7 @@ const course: readonly Lesson[] = [
 		hint: 'Choose the verb for the direction of travel. Put the destination or point of departure after it and the time after aro.',
 		vocabulary: ['vad', 'ven', 'parti', 'jdi', 'da', 'me', 'aro', 'stasion'],
 		examples: [
-			'Me tu reserva 2 na Aero-Ekspres aro 2028-02-29!',
+			'Me tu reserva 2 na Aero-Ekspres aro 29 fevral 2028!',
 			'Da tu parti na Severnaya-Stasion!'
 		],
 		sentences: vary(
@@ -221,16 +221,19 @@ const course: readonly Lesson[] = [
 	{
 		id: 'appointments',
 		title: 'Times and appointments',
-		rule: 'Use aro with a calendar date, a UTC instant, or an interval between two UTC instants. The whole clause before aro takes that time. In a ke question, aro kesi asks when.',
-		hint: 'Write dates as year-month-day. Use ki and ku around several claims if they share one time.',
-		vocabulary: ['aro', 'nau', 'mit', messageVerb, 'rabot'],
+		rule: 'Use pre for the past and pos for the future. Use aro to give a day or a time window. After at, a clock time uses the speaker’s local time unless they specify a zone.',
+		hint: 'Write dates as day, month, year. Use til for a time window, utu for UTC, and aro kesi to ask when.',
+		vocabulary: ['pre', 'pos', 'aro', 'yeri', 'odi', 'doman', 'preyeri', 'posdoman'],
 		examples: [
 			'Ke tu mit na Mila-Rossi aro kesi?',
-			'Na Alina-Morozova rabot aro 2027-05-06T09:00:00Z/2027-05-06T11:00:00Z.'
+			'Pre mi mit tu.',
+			'Mi mit tu aro doman at 8:30.',
+			'Na Alina-Morozova rabot aro 6 maio 2027 at 9:00 til 11:00.'
 		],
 		sentences: vary(
 			[
 				'ke {person} mit {recipient} aro kesi?',
+				'{tense} {person} mit {recipient}.',
 				'{person} mit {recipient} aro {time}.',
 				`{person} ${messageVerb} {text} {recipient} aro {time}.`,
 				'ki {person} mit {recipient} va {person} rabot ku aro {time}.'
@@ -238,7 +241,8 @@ const course: readonly Lesson[] = [
 			{
 				person: ['tu', ...people],
 				recipient: recipients,
-				time: [...dates, ...instants],
+				time: [...dates, ...instants, 'yeri', 'odi', 'doman', 'di -3', 'di +4'],
+				tense: ['pre', 'pos'],
 				text: texts
 			}
 		)
@@ -251,7 +255,7 @@ const course: readonly Lesson[] = [
 		vocabulary: ['imp', 'kor', 'reserva', messageVerb, 'aro'],
 		examples: [
 			`Na Lev-Sokolov ven na Aeroport-Nord imp mi ${messageVerb} “Ready” na Vera-Petrova.`,
-			'Na Niko-Rossi reserva 3 na Aero-Ekspres aro 2028-02-29. Kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.'
+			'Na Niko-Rossi reserva 3 na Aero-Ekspres aro 29 fevral 2028. Kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 29 fevral 2028.'
 		],
 		sentences: vary(
 			[

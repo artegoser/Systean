@@ -212,7 +212,7 @@
 							{@const word = dictionary.get(root)}
 							{#if word}
 								<div>
-									<dt>{word.pronounced_as ?? word.root}</dt>
+									<dt>{word.root}</dt>
 									<dd>{word.gloss}</dd>
 								</div>
 							{/if}

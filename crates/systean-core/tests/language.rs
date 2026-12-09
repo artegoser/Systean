@@ -129,11 +129,11 @@ fn changing_scope_strength_or_kind_changes_the_formal_meaning() {
     let language = Language::standard().unwrap();
     for (a, b) in [
         (
-            "mi vid tu va mi viv zo tu mov",
-            "mi vid tu va ki mi viv zo tu mov ku",
+            "mi vedi tu va mi viv zo tu mov",
+            "mi vedi tu va ki mi viv zo tu mov ku",
         ),
-        ("ne ki mi vid tu va mi viv ku", "ne mi vid tu va mi viv"),
-        ("ke mi vid kesi", "ke mi vid unk tu"),
+        ("ne ki mi vedi tu va mi viv ku", "ne mi vedi tu va mi viv"),
+        ("ke mi vedi kesi", "ke mi vedi unk tu"),
         ("mi amori tu forte", "mi amori tu vasto"),
         ("mi amori tu forte", "mi romat tu forte"),
         ("ra ki ref per va ref viv ku", "ra per viv"),
@@ -145,12 +145,12 @@ fn changing_scope_strength_or_kind_changes_the_formal_meaning() {
         );
     }
     assert_eq!(
-        round_trip(&language, "mi vid tu"),
+        round_trip(&language, "mi vedi tu"),
         round_trip(&language, "Mi vedi tu.")
     );
     assert_eq!(
-        round_trip(&language, "mi ne vid tu"),
-        round_trip(&language, "ne mi vid tu")
+        round_trip(&language, "mi ne vedi tu"),
+        round_trip(&language, "ne mi vedi tu")
     );
     assert_eq!(
         round_trip(&language, "mi gov sit hello tis"),
@@ -217,7 +217,7 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
 #[test]
 fn combinations_keep_their_grouping_across_forms() {
     let language = Language::standard().unwrap();
-    let clauses = ["mi viv", "tu mov", "mi vid tu", "na meri aud tu"];
+    let clauses = ["mi viv", "tu mov", "mi vedi tu", "na meri audi tu"];
     for left in clauses {
         for middle in clauses {
             for right in clauses {
@@ -241,20 +241,20 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
     let updated = LEXICON
         .replace("question_value = \"kesi\"", "question_value = \"kera\"")
         .replace("[words.na]", "[words.nami]")
-        .replace("pronounced_as = \"vedi\"", "pronounced_as = \"veda\"");
+        .replace("[words.vedi]", "[words.veda]");
     let language = Language::from_sources(ALPHABET, &updated).unwrap();
     let analysis = language.analyze("Ke nami Mari veda kera?").unwrap();
     assert_eq!(analysis.written, "Ke nami Mari veda kera?");
     assert_eq!(analysis.english, "Who or what does Mari see?");
     round_trip(&language, &analysis.written);
-    assert!(language.analyze("ke na mari vid kesi").is_err());
+    assert!(language.analyze("ke na mari vedi kesi").is_err());
 }
 
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
         LEXICON.replace("question_value = \"kesi\"", "question_value = \"ku\""),
-        LEXICON.replace("pronounced_as = \"audi\"", "pronounced_as = \"vedi\""),
+        LEXICON.replace("[words.audi]", "[words.vedi]"),
         LEXICON.replace("[words.afek]", "[words.afek]\nmarker = \"name\""),
         LEXICON.replace(
             "default_intensity = \"moder\"",
@@ -771,7 +771,7 @@ fn inspection_preserves_ranges_and_letter_details_across_corpus() {
     let inspection = language.inspect("Mi vedi na Ki.", false).unwrap();
     assert_eq!(inspection.words.last().unwrap().gloss, "Proper name");
     let word = &inspection.words[1];
-    assert_eq!(word.root.as_deref(), Some("vid"));
+    assert_eq!(word.root.as_deref(), Some("vedi"));
     assert_eq!(
         word.letters
             .iter()
@@ -803,6 +803,17 @@ fn every_dictionary_entry_has_a_written_and_spoken_use() {
         .collect::<Vec<_>>();
     for (root, entry) in language.words() {
         if corpus.iter().any(|meaning| contains_root(meaning, root)) {
+            continue;
+        }
+        if let Some(days) = entry.day_offset {
+            assert_eq!(
+                round_trip(&language, root),
+                Meaning::RelativeTime {
+                    days,
+                    clock: None,
+                    offset_minutes: None,
+                }
+            );
             continue;
         }
         assert_eq!(

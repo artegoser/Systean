@@ -96,6 +96,9 @@ impl<'a> Discourse<'a> {
         node: &Meaning,
         references: &mut HashMap<Owner, TextReference>,
     ) -> Result<(), Error> {
+        if let Meaning::Binding { body, .. } = node {
+            return self.visit(body, references);
+        }
         let Meaning::Word { root, arguments } = node else {
             return Ok(());
         };
@@ -155,8 +158,10 @@ impl<'a> Discourse<'a> {
                 other: None,
             };
         }
-        if matches!(word.marker, Some(Marker::Negation | Marker::TimeAnchor))
-            || word.form == Form::Utterance && Kind::Proposition.accepts(word.takes[0])
+        if matches!(
+            word.marker,
+            Some(Marker::Negation | Marker::TimeAnchor | Marker::Past | Marker::Future)
+        ) || word.form == Form::Utterance && Kind::Proposition.accepts(word.takes[0])
         {
             return self.participants(&arguments[0], references, written);
         }

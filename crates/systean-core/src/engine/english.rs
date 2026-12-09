@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use super::phrase::{Owner, Phrase, phrase};
-use super::spelling::format_name;
+use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Kind, Language, Marker, Meaning, TextReference, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
@@ -9,6 +9,15 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     {
         return Err(Error::new(format!(
             "The English clause for `{root}` must start with `{{0}} {{verb}}`."
+        )));
+    }
+    if word
+        .past
+        .as_ref()
+        .is_some_and(|past| past.trim().is_empty() || word.verb.is_none())
+    {
+        return Err(Error::new(format!(
+            "Invalid English past form in `{root}`."
         )));
     }
     let mut remaining = word.english.as_str();
@@ -63,8 +72,18 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
 enum Mode {
     Statement,
     Question,
+    IndirectQuestion,
     Negative,
     Command,
+}
+
+#[derive(Clone, Copy)]
+enum Tense {
+    Present,
+    Past,
+    Future,
+    Hypothetical,
+    Conditional,
 }
 
 pub(super) fn translate(
@@ -78,6 +97,8 @@ pub(super) fn translate(
         bound: "they",
         query_label: None,
         operator: None,
+        tense: Tense::Present,
+        tense_owner: None,
     }
     .render(meaning, Mode::Statement);
     if let Some(terminal) = language.sentence_end(meaning) {
@@ -99,6 +120,8 @@ struct Translator<'a> {
     bound: &'a str,
     query_label: Option<&'a str>,
     operator: Option<Owner>,
+    tense: Tense,
+    tense_owner: Option<Owner>,
 }
 
 impl Translator<'_> {
@@ -122,7 +145,32 @@ impl Translator<'_> {
                     english_time(value).into()
                 }
             }
+            Meaning::RelativeTime {
+                days,
+                clock,
+                offset_minutes,
+            } => {
+                let day = self.relative_day_label(*days);
+                if let Some(clock) = clock {
+                    format!(
+                        "{day} at {}{}",
+                        clock_label(clock),
+                        english_zone(*offset_minutes)
+                    )
+                    .into()
+                } else {
+                    day.into()
+                }
+            }
+            Meaning::RelativeInterval { start, end } => format!(
+                "the period from {} to {}",
+                self.object(start).text,
+                self.object(end).text
+            )
+            .into(),
             Meaning::BoundEntity => self.bound.into(),
+            Meaning::BoundReference { name } => format_name(name, " ").into(),
+            Meaning::Binding { body, .. } => self.render(body, mode),
             Meaning::QuestionValue { kind } => self
                 .query_label
                 .unwrap_or_else(|| question_word(*kind))
@@ -130,7 +178,9 @@ impl Translator<'_> {
             Meaning::Word { root, arguments } => {
                 let word = self.language.word(root);
                 match word.marker {
-                    Some(Marker::Question) => self.for_operator(meaning).question(&arguments[0]),
+                    Some(Marker::Question) => self
+                        .for_operator(meaning)
+                        .question(&arguments[0], Mode::Question),
                     Some(Marker::Negation) if matches!(mode, Mode::Question) => phrase!(
                         self.operator_text("is it "),
                         "false that ",
@@ -143,6 +193,31 @@ impl Translator<'_> {
                         self.qualify(self.render(meaning, Mode::Statement), mode)
                     }
                     Some(Marker::TimeAnchor) => self.anchored(&arguments[0], &arguments[1], mode),
+                    Some(marker @ (Marker::Past | Marker::Future)) => {
+                        self.tensed(meaning, &arguments[0], marker, mode)
+                    }
+                    Some(Marker::Counterfactual)
+                        if arguments.iter().all(|arg| self.can_inflect(arg)) =>
+                    {
+                        let assumption = Translator {
+                            tense: Tense::Hypothetical,
+                            ..*self
+                        };
+                        let consequence = Translator {
+                            tense: Tense::Conditional,
+                            ..*self
+                        };
+                        self.qualify(
+                            phrase!(
+                                Phrase::from("if").tag(meaning),
+                                " ",
+                                assumption.render(&arguments[0], Mode::Statement),
+                                ", ",
+                                consequence.render(&arguments[1], Mode::Statement)
+                            ),
+                            mode,
+                        )
+                    }
                     _ if let Some(name) = self
                         .references
                         .get(&meaning.into())
@@ -219,12 +294,23 @@ impl Translator<'_> {
         }
     }
 
-    fn question(&self, meaning: &Meaning) -> Phrase {
-        let Some(kind) = meaning.question_values().next() else {
-            return self.render(meaning, Mode::Question);
+    fn question(&self, meaning: &Meaning, mode: Mode) -> Phrase {
+        let Some(kind) = meaning
+            .question_values(self.language.marker(Marker::Question))
+            .next()
+        else {
+            return if matches!(mode, Mode::IndirectQuestion) {
+                phrase!(
+                    self.operator_text("whether"),
+                    " ",
+                    self.render(meaning, Mode::Statement)
+                )
+            } else {
+                self.render(meaning, mode)
+            };
         };
         if self.has_direct_question_slot(meaning) {
-            return self.render(meaning, Mode::Question);
+            return self.render(meaning, mode);
         }
         let label = match kind {
             Kind::Entity => "entity",
@@ -241,10 +327,12 @@ impl Translator<'_> {
             query_label: Some(&placeholder),
             ..*self
         };
-        phrase!(
-            format!("for which {label} is the following true: "),
-            context.render(meaning, Mode::Statement)
-        )
+        let question = if matches!(mode, Mode::IndirectQuestion) {
+            format!("which {label} makes the following true: ")
+        } else {
+            format!("for which {label} is the following true: ")
+        };
+        phrase!(question, context.render(meaning, Mode::Statement))
     }
 
     fn has_direct_question_slot(&self, meaning: &Meaning) -> bool {
@@ -252,7 +340,9 @@ impl Translator<'_> {
             return false;
         };
         let word = self.language.word(root);
-        if word.marker == Some(Marker::TimeAnchor) {
+        if matches!(word.marker, Some(Marker::Past | Marker::Future)) {
+            self.can_inflect(&arguments[0]) && self.has_direct_question_slot(&arguments[0])
+        } else if word.marker == Some(Marker::TimeAnchor) {
             matches!(&arguments[1], Meaning::QuestionValue { .. })
                 || self.has_direct_question_slot(&arguments[0])
         } else {
@@ -269,27 +359,166 @@ impl Translator<'_> {
         } else if matches!(argument, Meaning::BoundEntity) && self.bound == "they" {
             Phrase::from("them").tag(argument)
         } else {
-            self.render(argument, Mode::Statement)
+            let context = Translator {
+                tense: Tense::Present,
+                tense_owner: None,
+                ..*self
+            };
+            if self.language.has_marker(argument, Marker::Question)
+                && let Meaning::Word { arguments, .. } = argument
+            {
+                return context
+                    .for_operator(argument)
+                    .question(&arguments[0], Mode::IndirectQuestion)
+                    .tag(argument);
+            }
+            context.render(argument, Mode::Statement)
         }
+    }
+
+    fn can_inflect(&self, meaning: &Meaning) -> bool {
+        let Meaning::Word { root, arguments } = meaning else {
+            return false;
+        };
+        let word = self.language.word(root);
+        word.verb.is_some()
+            || word.marker == Some(Marker::TimeAnchor) && self.can_inflect(&arguments[0])
+    }
+
+    fn tensed(&self, node: &Meaning, statement: &Meaning, marker: Marker, mode: Mode) -> Phrase {
+        let past = marker == Marker::Past;
+        let context = Translator {
+            tense: if past { Tense::Past } else { Tense::Future },
+            tense_owner: Some(node.into()),
+            ..*self
+        };
+        if self.language.has_marker(statement, Marker::Negation)
+            && let Meaning::Word { arguments, .. } = statement
+            && self.can_inflect(&arguments[0])
+        {
+            let timing = if past {
+                "at some earlier time, "
+            } else {
+                "at some later time, "
+            };
+            return self.qualify(
+                phrase!(timing, context.render(statement, Mode::Statement)),
+                mode,
+            );
+        }
+        if self.can_inflect(statement) {
+            if matches!(mode, Mode::Command) {
+                return self.qualify(context.render(statement, Mode::Statement), mode);
+            }
+            return context.render(statement, mode);
+        }
+        let prefix = if past {
+            "at some earlier time, the following was true: "
+        } else {
+            "at some later time, the following will be true: "
+        };
+        self.qualify(phrase!(prefix, self.object(statement)), mode)
+    }
+
+    fn tense_text(&self, word: &str) -> Phrase {
+        let text = Phrase::from(word);
+        match self.tense_owner {
+            Some(owner) => text.tag(owner),
+            None => text,
+        }
+    }
+
+    fn relative_day_label(&self, days: i16) -> String {
+        self.language
+            .relative_day(days)
+            .map(|(_, word)| word.english.clone())
+            .unwrap_or_else(|| {
+                if days < 0 {
+                    format!("{} days ago", days.unsigned_abs())
+                } else {
+                    format!("in {days} days")
+                }
+            })
     }
 
     fn anchored(&self, statement: &Meaning, time: &Meaning, mode: Mode) -> Phrase {
         if matches!(mode, Mode::Negative) {
             return self.qualify(self.anchored(statement, time, Mode::Statement), mode);
         }
-        if matches!(time, Meaning::QuestionValue { .. }) && matches!(mode, Mode::Question) {
+        if matches!(time, Meaning::QuestionValue { .. })
+            && matches!(mode, Mode::Question | Mode::IndirectQuestion)
+        {
             return phrase!(
                 Phrase::from("when").tag(time),
                 " ",
-                self.render(statement, Mode::Question)
+                self.render(
+                    statement,
+                    if matches!(mode, Mode::IndirectQuestion) {
+                        Mode::Statement
+                    } else {
+                        mode
+                    }
+                )
             );
         }
-        let statement = self.grouped_clause(statement, mode);
+        let relative_direction = match time {
+            Meaning::RelativeTime { days, .. } => days.signum(),
+            Meaning::RelativeInterval { start, end } => match (&**start, &**end) {
+                (
+                    Meaning::RelativeTime { days: first, .. },
+                    Meaning::RelativeTime { days: last, .. },
+                ) if first.signum() == last.signum() => first.signum(),
+                _ => 0,
+            },
+            _ => 0,
+        };
+        let context = if relative_direction != 0 && matches!(self.tense, Tense::Present) {
+            Translator {
+                tense: if relative_direction < 0 {
+                    Tense::Past
+                } else {
+                    Tense::Future
+                },
+                tense_owner: Some(time.into()),
+                ..*self
+            }
+        } else {
+            Translator { ..*self }
+        };
+        let statement = context.grouped_clause(statement, mode);
+        if matches!(time, Meaning::RelativeTime { .. }) {
+            return phrase!(statement, " ", self.object(time));
+        }
+        if let Meaning::RelativeInterval { start, end } = time
+            && let (
+                Meaning::RelativeTime {
+                    days,
+                    clock: Some(first),
+                    offset_minutes,
+                },
+                Meaning::RelativeTime {
+                    days: last,
+                    clock: Some(second),
+                    ..
+                },
+            ) = (&**start, &**end)
+            && days == last
+        {
+            let period = Phrase::from(format!(
+                "{} from {} to {}{}",
+                self.relative_day_label(*days),
+                clock_label(first),
+                clock_label(second),
+                english_zone(*offset_minutes)
+            ))
+            .tag(time);
+            return phrase!(statement, " ", period);
+        }
         if self.language.has_marker(time, Marker::Now) {
             return phrase!(statement, " ", self.object(time));
         }
         let preposition = match time {
-            Meaning::Temporal { interval: true, .. } => "during",
+            Meaning::Temporal { interval: true, .. } | Meaning::RelativeInterval { .. } => "during",
             Meaning::Temporal { value, .. } if value.contains('T') => "at",
             Meaning::Temporal { .. } => "on",
             _ => "at",
@@ -316,17 +545,21 @@ impl Translator<'_> {
             Person::Third
         };
         let stem = word.verb.as_deref().expect("validated verb");
-        let verb = inflect(stem, person);
-        let auxiliary = if matches!(person, Person::Third) {
-            "does"
-        } else {
-            "do"
+        let verb = match self.tense {
+            Tense::Hypothetical if stem == "be" => "were".into(),
+            Tense::Past | Tense::Hypothetical => past(stem, person, word.past.as_deref()),
+            _ => inflect(stem, person),
+        };
+        let auxiliary = match self.tense {
+            Tense::Past => self.tense_text("did"),
+            _ if matches!(person, Person::Third) => self.operator_text("does"),
+            _ => self.operator_text("do"),
         };
         let body = word
             .english
             .strip_prefix("{0} {verb}")
             .expect("frame translation starts with subject and verb");
-        let question_slot = if matches!(mode, Mode::Question) {
+        let question_slot = if matches!(mode, Mode::Question | Mode::IndirectQuestion) {
             args.iter()
                 .position(|value| matches!(value, Meaning::QuestionValue { .. }))
         } else {
@@ -378,6 +611,11 @@ impl Translator<'_> {
             |index| {
                 if Some(index) == question_slot {
                     Phrase::default()
+                } else if question_slot.is_some()
+                    && let Some(value @ Meaning::QuestionValue { kind: Kind::Entity }) =
+                        args.get(index)
+                {
+                    Phrase::from("whom or what").tag(value)
                 } else {
                     args.get(index).map_or_else(
                         || {
@@ -392,13 +630,43 @@ impl Translator<'_> {
             strength,
         );
         let transformed = complement.trim_end();
-        let inflection_mode = if question_slot == Some(0) {
+        let inflection_mode = if question_slot == Some(0) || matches!(mode, Mode::IndirectQuestion)
+        {
             Mode::Statement
         } else {
             mode
         };
+        let future_predicate = || {
+            let tail = if stem == "be" {
+                phrase!(" ", transformed.trim())
+            } else {
+                transformed.clone()
+            };
+            phrase!(preverb.clone(), stem, tail, degree_tail.clone())
+        };
+        let modal = match self.tense {
+            Tense::Future => Some("will"),
+            Tense::Conditional => Some("would"),
+            _ => None,
+        };
+        let modal_text = || self.tense_text(modal.expect("validated modal"));
         let clause = match inflection_mode {
             Mode::Command => phrase!(preverb, stem, transformed, degree_tail),
+            Mode::Statement if modal.is_some() => {
+                phrase!(subject, " ", modal_text(), " ", future_predicate())
+            }
+            Mode::Question if modal.is_some() => {
+                phrase!(modal_text(), " ", subject, " ", future_predicate())
+            }
+            Mode::Negative if modal.is_some() => phrase!(
+                subject,
+                " ",
+                modal_text(),
+                " ",
+                self.operator_text("not"),
+                " ",
+                future_predicate()
+            ),
             Mode::Negative if stem == "be" => phrase!(
                 subject,
                 " ",
@@ -413,7 +681,7 @@ impl Translator<'_> {
             Mode::Negative => phrase!(
                 subject,
                 " ",
-                self.operator_text(auxiliary),
+                auxiliary,
                 " ",
                 self.operator_text("not"),
                 " ",
@@ -431,13 +699,15 @@ impl Translator<'_> {
                 transformed.trim(),
                 degree_tail
             ),
-            Mode::Statement => phrase!(subject, " ", preverb, verb, transformed, degree_tail),
+            Mode::Statement | Mode::IndirectQuestion => {
+                phrase!(subject, " ", preverb, verb, transformed, degree_tail)
+            }
             Mode::Question if stem == "be" => {
                 let predicate = phrase!(" ", preverb, transformed.trim()).trim_end();
                 phrase!(verb, " ", subject, predicate, degree_tail)
             }
             Mode::Question => phrase!(
-                self.operator_text(auxiliary),
+                auxiliary,
                 " ",
                 subject,
                 " ",
@@ -448,11 +718,7 @@ impl Translator<'_> {
             ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
-            phrase!(
-                self.render(&args[index], Mode::Statement).capitalize(),
-                " ",
-                clause
-            )
+            phrase!(self.render(&args[index], Mode::Statement), " ", clause)
         } else {
             clause
         }
@@ -492,6 +758,29 @@ impl Translator<'_> {
         } else {
             "at least one".into()
         };
+        if let Meaning::Binding {
+            name,
+            body: condition,
+        } = body
+        {
+            let label = format_name(name, " ");
+            let context = Translator {
+                bound: &label,
+                ..*self
+            };
+            let label = Phrase::from(label.as_str()).tag(body);
+            let introduction = if universal {
+                phrase!("for every entity labeled ", label, ", ")
+            } else if counted {
+                phrase!("for ", quantifier, " entities labeled ", label, ", ")
+            } else {
+                phrase!("there is an entity labeled ", label, " for which ")
+            };
+            return self.qualify(
+                phrase!(introduction, context.render(condition, Mode::Statement)),
+                mode,
+            );
+        }
         let plural = counted && !matches!(&args[0], Meaning::Number { exact } if exact == "1");
         let bound = if plural { "they" } else { "that entity" };
         let context = Translator { bound, ..*self };
@@ -554,7 +843,7 @@ impl Translator<'_> {
 
     fn qualify(&self, expression: Phrase, mode: Mode) -> Phrase {
         let prefix = match mode {
-            Mode::Statement => return expression,
+            Mode::Statement | Mode::IndirectQuestion => return expression,
             Mode::Question => "is it true that ",
             Mode::Negative => "it is not true that ",
             Mode::Command => "make sure that ",
@@ -648,6 +937,49 @@ fn inflect(verb: &str, person: Person) -> String {
     }
 }
 
+fn past(verb: &str, person: Person, override_form: Option<&str>) -> String {
+    if let Some(form) = override_form {
+        return form.into();
+    }
+    let irregular = match verb {
+        "be" if matches!(person, Person::Second) => "were",
+        "be" => "was",
+        "buy" => "bought",
+        "drink" => "drank",
+        "eat" => "ate",
+        "feel" => "felt",
+        "give" => "gave",
+        "go" => "went",
+        "have" => "had",
+        "hear" => "heard",
+        "hold" => "held",
+        "know" => "knew",
+        "leave" => "left",
+        "make" => "made",
+        "meet" => "met",
+        "pay" => "paid",
+        "say" => "said",
+        "see" => "saw",
+        "send" => "sent",
+        "think" => "thought",
+        "write" => "wrote",
+        _ if verb.ends_with('e') => return format!("{verb}d"),
+        _ if let Some(stem) = verb.strip_suffix('y')
+            && stem.ends_with(|ch: char| ch.is_ascii_alphabetic() && !"aeiou".contains(ch)) =>
+        {
+            return format!("{stem}ied");
+        }
+        _ => return format!("{verb}ed"),
+    };
+    irregular.into()
+}
+
+fn english_zone(offset: Option<i16>) -> String {
+    offset
+        .map(|offset| format!(" {}", zone_label(offset)))
+        .unwrap_or_default()
+}
+
 fn english_time(value: &str) -> String {
     let mut parts = value.split(['-', 'T', 'Z']);
     let year = parts.next().expect("year");
@@ -675,7 +1007,8 @@ fn english_time(value: &str) -> String {
     let date = format!("{} {day}, {year}", names[month]);
     if let Some(time) = parts.next() {
         let time = time.strip_suffix(":00").unwrap_or(time);
-        format!("{time} UTC on {date}")
+        let zone = if value.ends_with('Z') { " UTC" } else { "" };
+        format!("{time}{zone} on {date}")
     } else {
         date
     }

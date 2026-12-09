@@ -21,7 +21,7 @@ pub(super) fn parse(
         tokens,
         pos: 0,
         depth: 0,
-        binder: false,
+        binders: Vec::new(),
         question: false,
         spoken,
         numbers: Vec::new(),
@@ -41,7 +41,7 @@ pub(super) fn parse(
     }
     if let Some(Token::End(mark)) = parser.tokens.get(parser.pos).map(|entry| &entry.token) {
         if *mark == '?' && !language.has_marker(&meaning, Marker::Question) {
-            let question = language.surface(language.marker(Marker::Question));
+            let question = language.marker(Marker::Question);
             return Err(parser.error(format!("A question must start with `{question}`.")).with_guidance(
                 "Missing question marker",
                 format!("Start the sentence with {question} to ask a question, or use a period for a statement."),
@@ -69,12 +69,6 @@ pub(super) fn parse(
             },
             [],
         ));
-    }
-    if meaning.question_values().nth(1).is_some() {
-        return Err(Error::new(format!(
-            "Use exactly one `{}` in a value question.",
-            language.syntax.question_value
-        )));
     }
     check_arguments(
         language,
@@ -106,6 +100,7 @@ fn check_arguments(
                 check_arguments(language, argument, kind, numbers)?;
             }
         }
+        Meaning::Binding { body, .. } => check_arguments(language, body, expected, numbers)?,
         Meaning::Number { exact } => {
             let span = numbers.next().expect("a number has a source span");
             let valid = match expected {
@@ -140,7 +135,7 @@ struct Parser<'a> {
     tokens: &'a [LocatedToken],
     pos: usize,
     depth: usize,
-    binder: bool,
+    binders: Vec<Option<String>>,
     question: bool,
     spoken: bool,
     numbers: Vec<Range<usize>>,
@@ -197,12 +192,7 @@ impl Parser<'_> {
                 };
                 let help = connector.map_or_else(
                     || instruction.to_owned(),
-                    |(root, _)| {
-                        format!(
-                            "{} joins two clauses. {instruction}",
-                            self.language.surface(root)
-                        )
-                    },
+                    |(root, _)| format!("{} joins two clauses. {instruction}", root),
                 );
                 let predicate = |word: &Word| {
                     word.form == Form::Frame
@@ -215,22 +205,12 @@ impl Parser<'_> {
                     .get_key_value("viv")
                     .filter(|(_, word)| predicate(word))
                     .or_else(|| self.language.words.iter().find(|(_, word)| predicate(word)))
-                    .map(|(root, _)| {
-                        format!(
-                            "{} {}",
-                            self.language.surface(self.language.marker(Marker::Speaker)),
-                            self.language.surface(root)
-                        )
-                    });
+                    .map(|(root, _)| format!("{} {}", self.language.marker(Marker::Speaker), root));
                 return error.with_guidance("Complete the clause", help, example);
             }
             Kind::Entity => (
                 "Use a name or a pronoun for the person, thing, or group in this slot.",
-                Some(
-                    self.language
-                        .surface(self.language.marker(Marker::Addressee))
-                        .to_owned(),
-                ),
+                Some(self.language.marker(Marker::Addressee).to_owned()),
             ),
             Kind::Text => (
                 "Put the text you want to quote in quotation marks.",
@@ -409,7 +389,12 @@ impl Parser<'_> {
         let syntax = &self.language.syntax;
         match text.as_str() {
             word if word == syntax.group[0] => {
-                let value = self.expression(Kind::Any, 0, false)?;
+                let grouped_kind = if expected == Kind::Utterance {
+                    expected
+                } else {
+                    Kind::Any
+                };
+                let value = self.expression(grouped_kind, 0, false)?;
                 if self.word() != Some(&syntax.group[1]) {
                     let close = &syntax.group[1];
                     return Err(self
@@ -444,7 +429,17 @@ impl Parser<'_> {
                 .lookup(word)
                 .is_some_and(|(_, word)| word.marker == Some(Marker::Reference)) =>
             {
-                if self.binder {
+                if let Some(Token::Name(name)) = self.tokens.get(self.pos).map(|entry| &entry.token)
+                {
+                    if self.binders.iter().flatten().any(|label| label == name) {
+                        self.pos += 1;
+                        return Ok((Meaning::BoundReference { name: name.clone() }, Kind::Entity));
+                    }
+                    return Err(
+                        self.error(format!("No visible quantifier binds the label `{name}`."))
+                    );
+                }
+                if !self.binders.is_empty() {
                     return Ok((Meaning::BoundEntity, Kind::Entity));
                 }
                 return Err(
@@ -457,6 +452,11 @@ impl Parser<'_> {
             }
             word if word == syntax.calendar[0] => return self.spoken_calendar(),
             _ => {}
+        }
+        if let Some(calendar) = &self.language.syntax.named_calendar
+            && self.calendar_start(text, calendar)
+        {
+            return self.named_calendar(text, calendar);
         }
         if let Some(exact) = normalize_number(text) {
             return Ok(self.number(exact, start));
@@ -493,7 +493,11 @@ impl Parser<'_> {
         };
         let arguments = match rule.form {
             Form::Value => Vec::new(),
-            Form::Prefix | Form::Utterance if rule.form != Form::Utterance || outer => {
+            Form::Prefix | Form::Utterance
+                if rule.form != Form::Utterance
+                    || outer
+                    || expected == Kind::Utterance && rule.marker == Some(Marker::Question) =>
+            {
                 let previous_question = self.question;
                 self.question |= rule.marker == Some(Marker::Question);
                 let precedence = if rule.form == Form::Utterance {
@@ -506,6 +510,14 @@ impl Parser<'_> {
                     arguments.push(self.expression(*expected, precedence, false)?.0);
                 }
                 self.question = previous_question;
+                if rule.marker == Some(Marker::Question) {
+                    let body = &arguments[0];
+                    let queries = body.question_values(root).count();
+                    if queries > 1 && self.direct_question_slots(body) != queries {
+                        return Err(self.error_at(start,
+                            "A question with more than one requested value needs all of them in one predicate."));
+                    }
+                }
                 arguments
             }
             Form::Quantifier => self.quantifier(rule)?,
@@ -519,18 +531,59 @@ impl Parser<'_> {
         Ok((Meaning::word(root, arguments), kind))
     }
 
+    fn direct_question_slots(&self, body: &Meaning) -> usize {
+        let Meaning::Word { root, arguments } = body else {
+            return 0;
+        };
+        let word = self.language.word(root);
+        if matches!(
+            word.marker,
+            Some(Marker::Past | Marker::Future | Marker::TimeAnchor)
+        ) {
+            self.direct_question_slots(&arguments[0])
+        } else if word.verb.is_some() {
+            arguments
+                .iter()
+                .filter(|value| matches!(value, Meaning::QuestionValue { .. }))
+                .count()
+        } else {
+            0
+        }
+    }
+
     fn quantifier(&mut self, rule: &Word) -> Result<Vec<Meaning>, Error> {
         let mut arguments = Vec::new();
         if rule.takes.len() == 2 {
             arguments.push(self.expression(Kind::Count, FRAME_POWER + 1, false)?.0);
         }
-        let previous_binder = std::mem::replace(&mut self.binder, true);
+        let label =
+            if let Some(Token::Name(name)) = self.tokens.get(self.pos).map(|entry| &entry.token) {
+                if self.binders.iter().flatten().any(|label| label == name) {
+                    return Err(self.error(format!(
+                        "The label `{name}` is already bound in this scope."
+                    )));
+                }
+                self.pos += 1;
+                Some(name.clone())
+            } else {
+                None
+            };
+        self.binders.push(label.clone());
         if self.word() == Some(&self.language.syntax.group[0]) {
-            arguments.push(
-                self.expression(Kind::Proposition, FRAME_POWER + 1, false)?
-                    .0,
-            );
+            let body = self
+                .expression(Kind::Proposition, FRAME_POWER + 1, false)?
+                .0;
+            arguments.push(match label {
+                Some(name) => Meaning::Binding {
+                    name,
+                    body: Box::new(body),
+                },
+                None => body,
+            });
         } else {
+            if label.is_some() {
+                return Err(self.error("A named quantifier needs a grouped body."));
+            }
             let Some((restriction_root, restriction)) =
                 self.word().and_then(|word| self.language.lookup(word))
             else {
@@ -559,7 +612,7 @@ impl Parser<'_> {
                 ],
             ));
         }
-        self.binder = previous_binder;
+        self.binders.pop();
         Ok(arguments)
     }
 
@@ -694,25 +747,26 @@ impl Parser<'_> {
         let mut text = String::new();
         let syntax = &self.language.syntax;
         while self.word() != Some(&syntax.calendar[1]) {
-            let part = self
-                .word()
-                .and_then(|word| {
-                    syntax
-                        .digit(word)
-                        .map(|digit| char::from(b'0' + digit))
-                        .or_else(|| {
-                            syntax.calendar_marks.iter().find_map(|(mark, name)| {
-                                (name == word).then_some(mark.to_ascii_lowercase())
-                            })
-                        })
-                })
-                .ok_or_else(|| {
-                    self.error(format!(
-                        "Close a valid calendar value with `{}`.",
-                        syntax.calendar[1]
-                    ))
-                })?;
-            text.push(part);
+            let part = self.word().ok_or_else(|| {
+                self.error(format!(
+                    "Close a valid calendar value with `{}`.",
+                    syntax.calendar[1]
+                ))
+            })?;
+            if let Some(digit) = syntax.digit(part) {
+                text.push(char::from(b'0' + digit));
+            } else if let Some((mark, _)) =
+                syntax.calendar_marks.iter().find(|(_, name)| *name == part)
+            {
+                text.push(mark.to_ascii_lowercase());
+            } else if let Some(digits) = syntax
+                .unpack_digits(part)
+                .filter(|digits| digits.len() == 2)
+            {
+                text.push_str(&digits);
+            } else {
+                return Err(self.error(format!("Invalid calendar word `{part}`.")));
+            }
             self.pos += 1;
         }
         self.pos += 1;
@@ -720,6 +774,400 @@ impl Parser<'_> {
         let interval = value.contains('/');
         Ok((Meaning::Temporal { value, interval }, temporal_kind(&text)))
     }
+
+    fn calendar_digits(&self, word: &str) -> Option<String> {
+        if !self.spoken && !word.is_empty() && word.bytes().all(|byte| byte.is_ascii_digit()) {
+            return Some(word.to_owned());
+        }
+        if let Some(digit) = self.language.syntax.digit(word) {
+            return Some(digit.to_string());
+        }
+        self.language.syntax.unpack_digits(word)
+    }
+
+    fn take_calendar_digits(&mut self) -> Result<String, Error> {
+        let digits = self
+            .word()
+            .and_then(|word| self.calendar_digits(word))
+            .ok_or_else(|| self.error("Expected a calendar number."))?;
+        self.pos += 1;
+        Ok(digits)
+    }
+
+    fn calendar_start(&self, word: &str, calendar: &super::NamedCalendar) -> bool {
+        word == calendar.day_unit
+            || self
+                .language
+                .lookup(word)
+                .is_some_and(|(_, entry)| entry.day_offset.is_some())
+            || self.calendar_digits(word).is_some()
+                && self
+                    .word()
+                    .is_some_and(|month| calendar.months.iter().any(|name| name == month))
+    }
+
+    fn named_calendar(
+        &mut self,
+        first_day: &str,
+        calendar: &super::NamedCalendar,
+    ) -> Result<(Meaning, Kind), Error> {
+        let start = self.named_endpoint(first_day, calendar)?;
+        if self.word() != Some(&calendar.until) {
+            let kind = match &start {
+                Meaning::Temporal { interval: true, .. } | Meaning::RelativeInterval { .. } => {
+                    Kind::Interval
+                }
+                Meaning::Temporal { value, .. } if value.contains('T') => Kind::Instant,
+                Meaning::RelativeTime { clock: Some(_), .. } => Kind::Instant,
+                _ => Kind::Temporal,
+            };
+            return Ok((start, kind));
+        }
+        self.pos += 1;
+        let day = self
+            .word()
+            .ok_or_else(|| self.error("An interval needs an ending date."))?
+            .to_owned();
+        self.pos += 1;
+        let end = self.named_endpoint(&day, calendar)?;
+        self.calendar_interval(start, end)
+    }
+
+    fn calendar_interval(&self, start: Meaning, end: Meaning) -> Result<(Meaning, Kind), Error> {
+        match (&start, &end) {
+            (
+                Meaning::Temporal {
+                    value: first,
+                    interval: false,
+                },
+                Meaning::Temporal {
+                    value: last,
+                    interval: false,
+                },
+            ) => {
+                if first.ends_with('Z') != last.ends_with('Z') {
+                    return Err(self
+                        .error("Both endpoints need the same choice of local or explicit time."));
+                }
+                let at_start = |value: &str| {
+                    if value.contains('T') {
+                        value.to_owned()
+                    } else {
+                        format!("{value}T00:00:00")
+                    }
+                };
+                let (first, last) = (at_start(first), at_start(last));
+                if first >= last {
+                    return Err(self.error("The end of the interval must follow its start."));
+                }
+                Ok((
+                    Meaning::Temporal {
+                        value: format!("{first}/{last}"),
+                        interval: true,
+                    },
+                    Kind::Interval,
+                ))
+            }
+            (
+                Meaning::RelativeTime {
+                    days: first,
+                    clock: first_clock,
+                    offset_minutes: first_offset,
+                },
+                Meaning::RelativeTime {
+                    days: last,
+                    clock: last_clock,
+                    offset_minutes: last_offset,
+                },
+            ) => {
+                if first_offset != last_offset {
+                    return Err(self.error("Both relative endpoints must use the same UTC offset."));
+                }
+                if (first, first_clock.as_deref().unwrap_or("00:00:00"))
+                    >= (last, last_clock.as_deref().unwrap_or("00:00:00"))
+                {
+                    return Err(self.error("The end of the interval must follow its start."));
+                }
+                Ok((
+                    Meaning::RelativeInterval {
+                        start: Box::new(start),
+                        end: Box::new(end),
+                    },
+                    Kind::Interval,
+                ))
+            }
+            _ => {
+                Err(self
+                    .error("An interval needs either two calendar dates or two relative dates."))
+            }
+        }
+    }
+
+    fn named_endpoint(
+        &mut self,
+        first: &str,
+        calendar: &super::NamedCalendar,
+    ) -> Result<Meaning, Error> {
+        let relative = if first == calendar.day_unit {
+            Some(self.day_offset()?)
+        } else {
+            self.language
+                .lookup(first)
+                .and_then(|(_, word)| word.day_offset)
+        };
+        if let Some(days) = relative {
+            if self.word() == Some(&calendar.clock) {
+                let (start, end, offset_minutes) = self.clock_span(calendar)?;
+                let point = |clock| Meaning::RelativeTime {
+                    days,
+                    clock: Some(clock),
+                    offset_minutes,
+                };
+                let start = point(start);
+                if let Some(end) = end {
+                    return self
+                        .calendar_interval(start, point(end))
+                        .map(|(value, _)| value);
+                }
+                return Ok(start);
+            }
+            return Ok(Meaning::RelativeTime {
+                days,
+                clock: None,
+                offset_minutes: None,
+            });
+        }
+        let day = self
+            .calendar_digits(first)
+            .filter(|num| num.len() <= 2)
+            .and_then(|num| num.parse::<u8>().ok())
+            .ok_or_else(|| self.error("Invalid day of month."))?;
+        let month = calendar
+            .months
+            .iter()
+            .position(|name| Some(name.as_str()) == self.word())
+            .ok_or_else(|| self.error("Expected a month name after the day."))?
+            + 1;
+        self.pos += 1;
+        let mut year = self.take_calendar_digits()?;
+        while self.spoken && year.len() < 4 {
+            year.push_str(&self.take_calendar_digits()?);
+        }
+        let date = temporal_endpoint(&format!("{year}-{month:02}-{day:02}"))
+            .ok_or_else(|| self.error("Invalid calendar date."))?;
+        if self.word() == Some(&calendar.clock) {
+            let (start, end, offset) = self.clock_span(calendar)?;
+            let point = |clock: &str| {
+                offset
+                    .map_or_else(
+                        || Some(format!("{date}T{clock}")),
+                        |offset| utc_instant(&date, clock, offset),
+                    )
+                    .map(|value| Meaning::Temporal {
+                        value,
+                        interval: false,
+                    })
+                    .ok_or_else(|| self.error("The UTC date is out of range."))
+            };
+            let start = point(&start)?;
+            if let Some(end) = end {
+                return self
+                    .calendar_interval(start, point(&end)?)
+                    .map(|(value, _)| value);
+            }
+            return Ok(start);
+        }
+        Ok(Meaning::Temporal {
+            value: date,
+            interval: false,
+        })
+    }
+
+    fn day_offset(&mut self) -> Result<i16, Error> {
+        let syntax = &self.language.syntax;
+        let offset = if self.spoken {
+            let negative = self.word() == Some(&syntax.minus);
+            if !negative && self.word() != Some(&syntax.plus) {
+                return Err(self.error("Say plus or minus before the day count."));
+            }
+            self.pos += 1;
+            let number = self.take_calendar_digits()?.parse::<i16>().ok();
+            number.map(|amount| if negative { -amount } else { amount })
+        } else {
+            let offset = self
+                .word()
+                .filter(|word| word.starts_with(['+', '-']))
+                .and_then(|word| word.parse::<i16>().ok());
+            self.pos += 1;
+            offset
+        };
+        offset
+            .filter(|days| *days != 0 && days.unsigned_abs() <= 9999)
+            .ok_or_else(|| self.error("Give a signed day offset such as di -3 or di +4."))
+    }
+
+    fn clock_span(
+        &mut self,
+        calendar: &super::NamedCalendar,
+    ) -> Result<(String, Option<String>, Option<i16>), Error> {
+        self.pos += 1;
+        let start = self.clock_value()?;
+        let end = if self.word() == Some(&calendar.until) {
+            self.pos += 1;
+            Some(self.clock_value()?)
+        } else {
+            None
+        };
+        let offset = self.clock_zone()?;
+        Ok((start, end, offset))
+    }
+
+    fn clock_value(&mut self) -> Result<String, Error> {
+        if self.spoken {
+            let hour = self.take_calendar_digits()?;
+            let minute = self.take_calendar_digits()?;
+            let seconds = if self
+                .word()
+                .is_some_and(|word| self.calendar_digits(word).is_some())
+            {
+                Some(self.take_calendar_digits()?)
+            } else {
+                None
+            };
+            clock_time(&hour, &minute, seconds.as_deref())
+        } else {
+            let source = self
+                .word()
+                .ok_or_else(|| self.error("Expected a clock time such as 8:30."))?
+                .to_owned();
+            self.pos += 1;
+            let mut parts = source.split(':');
+            match (parts.next(), parts.next(), parts.next(), parts.next()) {
+                (Some(hour), Some(minute), seconds, None) => clock_time(hour, minute, seconds),
+                _ => None,
+            }
+        }
+        .ok_or_else(|| self.error("Invalid clock time. Use 24-hour time such as 8:30."))
+    }
+
+    fn clock_zone(&mut self) -> Result<Option<i16>, Error> {
+        let syntax = &self.language.syntax;
+        let marker = &syntax.calendar_marks[&'Z'];
+        let Some(zone) = self.word() else {
+            return Ok(None);
+        };
+        let offset = if self.spoken && zone == marker {
+            self.pos += 1;
+            let negative = self.word() == Some(&syntax.minus);
+            if negative || self.word() == Some(&syntax.plus) {
+                self.pos += 1;
+                let hours = self.take_calendar_digits()?;
+                let minutes = self.take_calendar_digits()?;
+                parse_utc_offset(&hours, &minutes, negative)
+            } else {
+                Some(0)
+            }
+        } else if !self.spoken
+            && let Some(suffix) = zone.strip_prefix(marker)
+        {
+            let offset = if suffix.is_empty() {
+                Some(0)
+            } else {
+                suffix.strip_prefix(['+', '-']).and_then(|unsigned| {
+                    let (hours, minutes) = unsigned.split_once(':').unwrap_or((unsigned, "00"));
+                    parse_utc_offset(hours, minutes, suffix.starts_with('-'))
+                })
+            };
+            self.pos += 1;
+            offset
+        } else {
+            return Ok(None);
+        };
+        offset
+            .map(Some)
+            .ok_or_else(|| self.error("Use a valid offset such as utu+3."))
+    }
+}
+
+fn parse_utc_offset(hours: &str, minutes: &str, negative: bool) -> Option<i16> {
+    if hours.is_empty()
+        || hours.len() > 2
+        || minutes.len() != 2
+        || ![hours, minutes]
+            .iter()
+            .all(|part| part.bytes().all(|byte| byte.is_ascii_digit()))
+    {
+        return None;
+    }
+    let hours: i16 = hours.parse().ok()?;
+    let minutes: i16 = minutes.parse().ok()?;
+    let offset = hours * 60 + minutes;
+    (minutes < 60 && offset <= 14 * 60).then_some(if negative { -offset } else { offset })
+}
+
+fn utc_instant(date: &str, clock: &str, offset: i16) -> Option<String> {
+    let [year, month, day] = date.split('-').collect::<Vec<_>>().try_into().ok()?;
+    let [hour, minute, seconds] = clock.split(':').collect::<Vec<_>>().try_into().ok()?;
+    let total = hour.parse::<i16>().ok()? * 60 + minute.parse::<i16>().ok()? - offset;
+    let (mut year, mut month, mut day) = (
+        year.parse::<u32>().ok()?,
+        month.parse::<usize>().ok()?,
+        day.parse::<u32>().ok()?,
+    );
+    if total < 0 {
+        if day > 1 {
+            day -= 1;
+        } else {
+            if month == 1 {
+                year = year.checked_sub(1)?;
+                month = 12;
+            } else {
+                month -= 1;
+            }
+            day = days_in_month(year, month)?;
+        }
+    } else if total >= 1440 {
+        if day < days_in_month(year, month)? {
+            day += 1;
+        } else {
+            day = 1;
+            if month == 12 {
+                year += 1;
+                month = 1;
+            } else {
+                month += 1;
+            }
+        }
+    }
+    let clock = total.rem_euclid(1440);
+    (year <= 9999).then(|| {
+        format!(
+            "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{seconds}Z",
+            clock / 60,
+            clock % 60
+        )
+    })
+}
+
+fn clock_time(hour: &str, minute: &str, seconds: Option<&str>) -> Option<String> {
+    let seconds = seconds.unwrap_or("00");
+    if hour.is_empty()
+        || hour.len() > 2
+        || minute.len() > 2
+        || seconds.len() > 2
+        || [hour, minute, seconds]
+            .into_iter()
+            .any(|part| !part.bytes().all(|byte| byte.is_ascii_digit()))
+    {
+        return None;
+    }
+    let [hour, minute, seconds] = [
+        hour.parse::<u8>().ok()?,
+        minute.parse::<u8>().ok()?,
+        seconds.parse::<u8>().ok()?,
+    ];
+    (hour <= 23 && minute <= 59 && seconds <= 59)
+        .then(|| format!("{hour:02}:{minute:02}:{seconds:02}"))
 }
 
 fn temporal_kind(text: &str) -> Kind {
@@ -789,23 +1237,7 @@ fn temporal_endpoint(text: &str) -> Option<String> {
     let year: u32 = year.parse().ok()?;
     let month: usize = month.parse().ok()?;
     let day: u32 = day.parse().ok()?;
-    let leap = year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
-    let days = [
-        0,
-        31,
-        if leap { 29 } else { 28 },
-        31,
-        30,
-        31,
-        30,
-        31,
-        31,
-        30,
-        31,
-        30,
-        31,
-    ];
-    if day == 0 || day > *days.get(month)? {
+    if day == 0 || day > days_in_month(year, month)? {
         return None;
     }
     if let Some(time) = time {
@@ -826,4 +1258,24 @@ fn temporal_endpoint(text: &str) -> Option<String> {
         return Some(format!("{date}T{time}Z"));
     }
     Some(date.into())
+}
+
+fn days_in_month(year: u32, month: usize) -> Option<u32> {
+    let leap = year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
+    let days = [
+        0,
+        31,
+        if leap { 29 } else { 28 },
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+    ];
+    days.get(month).copied()
 }

@@ -30,11 +30,28 @@ cargo run --bin systean -- --help
 ## Grammar
 
 - A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Every required slot must be filled.
-- `ke` introduces a question. `kesi` asks for the value of one typed slot. `unk` describes something unknown to an explicit person. A question may contain an unknown value without requesting it.
+- `ke` introduces a question. Each `kesi` asks for the value of its typed slot. Several slots in the same predicate can be requested together. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
 - `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
-- `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. `ref` denotes the entity bound by the innermost quantifier. A proper name or another explicit expression is required outside that scope. A name is a designation in the conversation. Distinct people who share a name need distinct designations, such as `na Mari-Ivanov` and `na Mari-Petrov`.
-- `aro` anchors a clause to a stated date, instant, or interval. `aro nau` places it at the moment of speaking. An unanchored clause leaves its time open. The verb itself carries no past, present, or future form.
+- `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. Bare `ref` denotes the innermost bound entity. `ra na Vero ki … ku` names the binding, and `ref na Vero` can still refer to it inside an inner quantifier. Distinct people who share a proper name need distinct designations, such as `na Mari-Ivanov` and `na Mari-Petrov`.
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
+
+## Time
+
+| Systean | English |
+| --- | --- |
+| `Pre mi mit tu.` | I met you. |
+| `Pos mi mit tu.` | I will meet you. |
+| `Mi mit tu aro nau.` | I meet you now. |
+| `Mi mit tu aro doman at 8:30.` | I will meet you tomorrow at 8:30. |
+| `Mi mit tu aro doman at 8:30 utu+3.` | I will meet you tomorrow at 8:30 UTC+3. |
+| `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow from 8:30 to 9:15 UTC+3. |
+| `Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.` | Vera meets Niko at 08:30 UTC on February 29, 2028. |
+
+Use `pre` or `pos` when the only time you want to give is past or future. `aro` attaches a stated time to the clause. An unmarked clause leaves its time open.
+
+The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from two days ago through two days from now. `di` followed by a signed count extends the same calendar convention, as in `di -3` and `di +4`. Calendar days and clock times use the speaker’s local time unless the speaker specifies an offset. With an explicit offset, the relative day is reckoned in that zone.
+
+Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify a zone, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A shared-day window needs the date once. An explicit offset identifies the instant when a local clock reading recurs during a clock change.
 
 ## References across sentences
 
@@ -44,15 +61,15 @@ The Workbench accepts full text separated by sentence punctuation. In phoneme in
 
 ## Writing and speech
 
-Capitalization and commas help readers. The grammar takes its question, scope, and reference cues from words. Written quotation marks correspond to spoken `sit … tis`. Plain quoted words can be pronounced directly. Exact foreign characters, punctuation, and spaces can be spelled with the `liter` construction. Written name parts use hyphens, and spoken name parts use `noma`. The older spellings `vid` and `aud` are accepted and normalize to `vedi` and `audi`.
+Capitalization and commas help readers. The grammar takes its question, scope, and reference cues from words. Written quotation marks correspond to spoken `sit … tis`. Plain quoted words can be pronounced directly. `kapi` marks a quote that starts with a capital letter. `liter` encodes exact text as consonant–vowel groups, one group of syllables per Unicode character. Written name parts use hyphens, and spoken name parts use `noma`.
 
 Pronunciation is defined over sequences of phonemes with audible word boundaries. Spaces in the phoneme transcription represent those boundaries. A token can be pronounced as one continuous word, and speakers keep a boundary audible wherever two words would otherwise merge. Lexical stress falls on the first syllable, marked with `ˈ` on words of more than one syllable. The engine requires both canonical forms of an accepted expression to recover its original tree. Whether near-sounding forms remain easy to distinguish at conversational speed is a separate listening question.
 
-The [expressiveness audit](language/EXPRESSIVENESS.md) gives the Boolean proof, examines structural limits, and compares real examples in writing, speech, and English.
+The expressiveness audit gives the Boolean proof and the first-order construction, examines structural limits, and compares real examples in writing, speech, and English. [Expressiveness audit](language/EXPRESSIVENESS.md)
 
 ## Add a word
 
-[`language/lexicon.toml`](language/lexicon.toml) is the source for grammar marker spellings, word definitions, argument types, alternative forms, and English. The letter-to-sound mapping lives in [`language/alphabet.toml`](language/alphabet.toml).
+The key in `[words]` is the word's spelling. The alphabet supplies one sound for each letter. The lexicon records the word's definition, argument types, and English template. [Lexicon](language/lexicon.toml) · [Alphabet](language/alphabet.toml)
 
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 

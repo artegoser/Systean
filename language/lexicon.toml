@@ -11,6 +11,7 @@ question_value = "kesi"
 number = ["num", "finum"]
 calendar = ["dat", "fidat"]
 character_spelling = "liter"
+capitalized_quote = "kapi"
 minus = "minus"
 plus = "plus"
 decimal = "dot"
@@ -19,6 +20,12 @@ hundreds = "hek"
 digits = ["nul", "uno", "dva", "tri", "kvar", "pent", "siks", "sev", "okt", "nin"]
 magnitudes = { kilo = 3, mega = 6, giga = 9, tera = 12, peta = 15, eksa = 18, zeta = 21, yota = 24, rona = 27, keta = 30 }
 calendar_marks = { "-" = "lin", ":" = "kolon", T = "tempa", Z = "utu", "/" = "del" }
+
+[syntax.named_calendar]
+months = ["ianu", "fevral", "marte", "april", "maio", "iuno", "iulio", "avgust", "septem", "oktober", "novem", "dekabr"]
+clock = "at"
+until = "til"
+day_unit = "di"
 
 [words.sol]
 gloss = "Sun"
@@ -185,21 +192,19 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a physical object"
 
-[words.vid]
+[words.vedi]
 gloss = "see"
 definition = "Perceive an entity by sight."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-pronounced_as = "vedi"
 verb = "see"
 english = "{0} {verb} {1}"
 
-[words.aud]
+[words.audi]
 gloss = "hear"
 definition = "Perceive sound from the stated source."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-pronounced_as = "audi"
 verb = "hear"
 english = "{0} {verb} {1}"
 
@@ -475,6 +480,14 @@ takes = ["Entity", "Text"]
 verb = "write"
 english = "{0} {verb} {1}"
 
+[words.asker]
+gloss = "ask"
+definition = "Ask the question given in the second argument."
+result = "Proposition"
+takes = ["Entity", "Utterance"]
+verb = "ask"
+english = "{0} {verb} {1}"
+
 [words.nau]
 marker = "now"
 gloss = "now"
@@ -482,6 +495,46 @@ definition = "The current instant supplied by the explicit runtime context; no c
 result = "Instant"
 form = "value"
 english = "now"
+
+[words.preyeri]
+gloss = "the day before yesterday"
+definition = "The calendar day two days before today."
+result = "Temporal"
+form = "value"
+day_offset = -2
+english = "the day before yesterday"
+
+[words.yeri]
+gloss = "yesterday"
+definition = "The calendar day immediately before today."
+result = "Temporal"
+form = "value"
+day_offset = -1
+english = "yesterday"
+
+[words.odi]
+gloss = "today"
+definition = "The calendar day containing the utterance instant."
+result = "Temporal"
+form = "value"
+day_offset = 0
+english = "today"
+
+[words.doman]
+gloss = "tomorrow"
+definition = "The calendar day immediately after today."
+result = "Temporal"
+form = "value"
+day_offset = 1
+english = "tomorrow"
+
+[words.posdoman]
+gloss = "the day after tomorrow"
+definition = "The calendar day two days after today."
+result = "Temporal"
+form = "value"
+day_offset = 2
+english = "the day after tomorrow"
 
 [words.ante]
 gloss = "before"
@@ -672,13 +725,14 @@ precedence = 5
 english = "if {0}, then {1}"
 
 [words.hip]
+marker = "counterfactual"
 gloss = "counterfactually if"
 definition = "Counterfactual causal relation between an explicit antecedent and consequence; distinct from material implication."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
 precedence = 5
-english = "if it were the case that {0}, then {1} would follow"
+english = "if it were the case that {0}, it would follow that {1}"
 
 [words.tip]
 gloss = "typical"
@@ -1501,6 +1555,24 @@ form = "infix"
 takes = ["Proposition", "Temporal"]
 precedence = 25
 english = "{0} on {1}"
+
+[words.pre]
+marker = "past"
+gloss = "in the past"
+definition = "Places the stated event or state before the utterance instant."
+result = "Proposition"
+form = "prefix"
+takes = ["Proposition"]
+english = "in the past, {0}"
+
+[words.pos]
+marker = "future"
+gloss = "in the future"
+definition = "Places the stated event or state after the utterance instant."
+result = "Proposition"
+form = "prefix"
+takes = ["Proposition"]
+english = "in the future, {0}"
 
 [words.metr]
 gloss = "meter"

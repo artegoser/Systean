@@ -11,8 +11,8 @@
 		const needle = query.trim().toLowerCase();
 		return needle
 			? entries.filter((entry) =>
-					[entry.root, entry.pronounced_as, entry.gloss, entry.definition].some((value) =>
-						value?.toLowerCase().includes(needle)
+					[entry.root, entry.gloss, entry.definition].some((value) =>
+						value.toLowerCase().includes(needle)
 					)
 				)
 			: entries;
@@ -34,11 +34,11 @@
 
 <div class="page-heading">
 	<h1>Dictionary</h1>
-	<p>Look up a Systean root, a spoken form, or an English meaning.</p>
+	<p>Look up a Systean spelling or an English meaning.</p>
 </div>
 <div class="reference-panel">
 	<label for="lookup">Find a word</label>
-	<input id="lookup" type="search" bind:value={query} placeholder="Try aud or hear" />
+	<input id="lookup" type="search" bind:value={query} placeholder="Try audi or hear" />
 	{#if loading}<p class="help" role="status">Loading the Systean engine…</p>
 	{:else if error}<p class="feedback error" role="alert">{error}</p>
 	{:else}<p class="help" role="status">
@@ -51,10 +51,7 @@
 	<div class="dictionary-results">
 		{#each filtered as entry (entry.root)}
 			<article class="dictionary-entry">
-				<h2>
-					{entry.root}{#if entry.pronounced_as}
-						<span class="help">· {entry.pronounced_as}</span>{/if}
-				</h2>
+				<h2>{entry.root}</h2>
 				<p><strong>{entry.gloss}</strong></p>
 				<p class="help">{entry.definition}</p>
 				{#if entry.takes.length}<p class="help">{entry.takes.join(' · ')} → {entry.result}</p>{/if}

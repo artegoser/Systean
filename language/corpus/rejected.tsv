@@ -2,21 +2,21 @@
 missing target	mi amori
 wrong degree type	mi romat tu sol
 second degree	tu felis leto forte
-missing participant	mi vid
-unbound reference	mi vid ref
+missing participant	mi vedi
+unbound reference	mi vedi ref
 wrong role	mi gov tu
-wrong role	mi vid “hello”
-question without marker	mi vid tu?
-query without question	mi vid kesi
-multiple queried positions	ke kesi vid kesi
+wrong role	mi vedi “hello”
+question without marker	mi vedi tu?
+query without question	mi vedi kesi
+queried positions in separate predicates	ke kesi vedi mi va tu audi kesi
 invalid time	2026-02-29 temp
 invalid UTC instant	2026-12-08T24:00:00Z temp
-unclosed scope	ki mi vid tu va mi viv
+unclosed scope	ki mi vedi tu va mi viv
 unclosed quote	mi gov “hello
 unclosed spoken quote	mi gov sit hello
 structural marker after a complete sentence	mi viv du tu viv
 command in argument position	mi dum ki da tu mov ku
-wrong argument order	vid na artemi na mari
+wrong argument order	vedi na artemi na mari
 stray quotation closer	tis
 repeated number magnitude	kilo kilo uno
 probability above one	mi viv prob 1.1
@@ -33,5 +33,5 @@ entity in a message text slot	mi vestel na Nord na Vera-Petrova
 text in a recipient slot	mi vestel “Ready” “Vera”
 quoted name in a destination slot	tu parti “Severnaya-Stasion”
 missing destination	mi reserva dek uno dva
-two queried roles	ke kesi vestel “Ready” kesi aro 2028-02-29
+queried roles and an open time slot	ke kesi vestel “Ready” kesi aro kesi
 invalid leap-day appointment	na Vera-Petrova mit na Lev-Sokolov aro 2027-02-29

@@ -16,8 +16,8 @@ per	sol per
 anim	sol anim
 lok	sol lok
 obj	sol obj
-vid	sol vid sol
-aud	sol aud sol
+vedi	sol vedi sol
+audi	sol audi sol
 mov	sol mov
 ven	sol ven sol
 vad	sol vad sol
@@ -64,9 +64,9 @@ fin	fin ki sol mov ku
 rup	rup ki sol mov ku
 reg	reg ki sol mov ku
 rep	ki sol mov ku rep tri
-unk	sol vid unk na artemi
-vak	sol vid vak
-hid	sol vid hid
+unk	sol vedi unk na artemi
+vak	sol vedi vak
+hid	sol vedi hid
 rov	rov tri per viv
 mini	mini tri per viv
 maks	maks tri per viv

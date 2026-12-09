@@ -71,3 +71,18 @@ time scope	Ki mi mit tu va tu rabot ku aro 2028-02-29.	(I meet you and you work)
 transfer	Na Vera don hleb na Niko.	Vera gives bread to Niko.
 transfer	Na Niko don hleb na Vera.	Niko gives bread to Vera.
 appointment	Na Vera mit na Niko aro 2028-02-29T08:30:00Z. Tara vestel “privet” na Vera. Ela ne rabot.	Vera meets Niko at 08:30 UTC on February 29, 2028. Niko sends “privet” to Vera. Niko does not work.
+appointment	Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.	Vera meets Niko at 08:30 UTC on February 29, 2028.
+tense	Pre mi mit tu.	I met you.
+tense	Pos mi mit tu.	I will meet you.
+tense	Ne pos mi mit tu.	I will not meet you.
+tense	Ke pre tu mit kesi?	Who or what did you meet?
+tense	Mi bel ki pos tu rabot ku.	I believe that you will work.
+calendar	Mi mit tu aro yeri.	I met you yesterday.
+calendar	Mi mit tu aro doman at 8:30 utu+3.	I will meet you tomorrow at 8:30 UTC+3.
+calendar	Mi mit tu aro doman at 8:30.	I will meet you tomorrow at 8:30.
+calendar	Mi mit tu aro di -3.	I met you 3 days ago.
+calendar	Mi rabot aro doman at 8:30 til 9:15 utu+3.	I will work tomorrow from 8:30 to 9:15 UTC+3.
+calendar	Mi rabot aro doman at 8:30 til 9:15.	I will work tomorrow from 8:30 to 9:15.
+questions	Ke kesi vestel “privet” kesi?	Who or what sends “privet” to whom or what?
+questions	Pre mi asker ki ke tu audi mi ku.	I asked whether you hear me.
+conditions	Mi kupi hleb hip tu don voda mi.	If I bought bread, you would give water to me.

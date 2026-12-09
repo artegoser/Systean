@@ -12,7 +12,6 @@ export interface DictionaryEntry {
 	root: string;
 	gloss: string;
 	definition: string;
-	pronounced_as: string | null;
 	result: string;
 	takes: string[];
 }

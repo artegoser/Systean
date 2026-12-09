@@ -1,99 +1,63 @@
 # What Systean can express
 
-Systean can compose new predicates and terms within its existing grammar. Its Boolean operators can express every finite truth table in the abstract. The current grammar also has structural limits. Some sentences need two independently bound participants, two requested values, or a question embedded inside another sentence. Adding ordinary roots leaves those limits in place.
+Systean gives accepted text a typed tree. Both canonical forms must recover that tree. Speaker, addressee, utterance time, and explicit discourse references still use their stated context. The English renderer and real listeners are separate checks on how well the meaning comes through.
 
-## A proof for Boolean statements
+## Composing statements
 
-Take a finite list of statements `P₁` through `Pₙ`, each with a classical truth value. To express a given truth table, write one clause per row whose output is true. In that clause, use `Pᵢ` when its input is true and `ne ki Pᵢ ku` when its input is false. Join those literals with `va`, enclose the clause in `ki … ku`, then join the row clauses with `zo`. Exactly one row clause can hold for a given input, and that clause exists exactly when the requested output is true. For the all-false table, use `ne ki P zo ne ki P ku ku`. [Disjunctive normal form](https://plato.stanford.edu/entries/logic-propositional/)
+For a Boolean truth table, write a clause for each row whose output is true. Use the statement itself for each true input and `ne ki … ku` for each false input. Join the row's literals with `va`, group the row with `ki … ku`, and join the rows with `zo`. Exactly the row matching the input can hold. The always-false case can use `ne ki mi viv zo mi ne viv ku`. This construction gives every finite truth table in the abstract. The engine has a 1,024-token limit per sentence and a recursive parsing limit of 96 levels. It rejects a direct assertion such as `Mi viv va mi ne viv.` [Disjunctive normal form](https://plato.stanford.edu/entries/logic-propositional/)
 
-The test generates all 256 functions of three inputs. It reparses the canonical written and phoneme forms, then evaluates their common tree against all eight inputs per function. That is 2,048 truth-table comparisons. The proof uses the classical meanings of `ne`, `va`, and `zo`. The engine produces trees and leaves their real-world truth to the interpretation of the statements. [Truth-table test](../crates/systean-core/tests/stress/mod.rs)
+The test generates all 256 three-input truth functions, round-trips both canonical forms, and evaluates the resulting tree on all eight inputs. It checks 2,048 truth values. [Executable checks](../crates/systean-core/tests/stress/mod.rs)
 
-The construction grows with the number of rows. The current parser limits one sentence to 1,024 tokens and recursive parsing to 96 levels. It also rejects a direct assertion such as `Mi viv va mi ne viv.` The equivalent all-false construction `Ne ki mi viv zo mi ne viv ku.` is accepted, as is reporting the contradictory belief with `Mi bel ki mi viv va mi ne viv ku.`
+## Composing quantified relations
 
-## What adding words buys
+A relational first-order formula can be mapped to the grammar within the parser limits. Map constants to `na` names and relations to predicates with typed argument slots. Give each bound variable a distinct label. Map universal and existential binding to `ra na Label ki … ku` and `mu na Label ki … ku`, and use `ref na Label` at each variable occurrence. Compose the resulting clauses with the Boolean operators above. A reusable predicate for identity can supply equality if it is needed. This construction covers relational formulas with constant and variable terms. It makes no claim about all of natural language. [First-order syntax](https://plato.stanford.edu/entries/logic-classical/)
 
-The lexicon extension test loads `beki` (welcome), `sestra` (the contextually designated sister of someone), and `transa` (a five-argument transfer) into a temporary in-memory lexicon. All use the existing syntax. `Na Vera transa hleb na Lani ki na Mari sestra ku 2028-02-29T08:30:00Z.` supplies the coordinator, item, old holder, new holder, and UTC instant. The test checks the argument structure and both canonical forms. This demonstrates that a new relation can take a composed entity and a date-time as ordinary arguments. [Lexicon extension test](../crates/systean-core/tests/language.rs)
+For “each person meets at least one person,” a test uses the following expression:
 
-The following gaps need a grammatical mechanism for a direct, reusable expression:
+> Ra na Vero ki ref per imp mu na Niko ki ref per va ref na Vero mit ref na Niko ku ku.
 
-| Intended expression | What the current parser does |
+The meeting tree contains `ref na Vero` and `ref na Niko` as separate arguments. Without the labels, both occurrences of bare `ref` would refer to the innermost quantifier. Duplicate visible labels and references outside their scope are rejected. The labels serve as local variables, while `na Vero` without `ref` in a normal participant slot names a particular entity.
+
+The lexicon extension test loads a new five-argument transfer predicate and a new entity-valued term meaning “the sister of.” The new term fills the recipient slot and a UTC instant fills the fifth slot. The existing engine composes and round-trips both. [Lexicon extension test](../crates/systean-core/tests/language.rs)
+
+## Conversation
+
+| Systean | English |
 | --- | --- |
-| Each person meets at least one person. In the relation `meet(x, y)`, `x` is bound by the outer quantifier and `y` by the inner one. | `Ra ki ref per imp mu ki ref per va ref mit ref ku ku.` makes both argument occurrences of `ref` refer to the inner `y`. The tree expresses that every person satisfies the condition that some person meets themself. The same limitation applies if `mit` is replaced by a new binary root. The current English renderer makes `meets that entity` easy to misread here. |
-| Who sends “privet” to whom? | `Ke kesi vestel “privet” kesi?` is rejected. One question can ask for one typed slot. Two separate questions do not in general preserve the requested pairing between senders and recipients. |
-| I asked whether you hear me. | A frame such as `ask(Entity, Utterance)` still cannot consume `ki ke tu audi mi ku`. `ke` is available only in the outer expression. `Mi gov “ke tu audi mi”.` can report the wording as text. It has no question tree in the quoted slot. |
+| `Mi ne bel ki tu viv ku.` | I do not believe that you are alive. |
+| `Mi bel ki tu ne viv ku.` | I believe that you are not alive. |
+| `Ke kesi vestel “privet” kesi?` | Who or what sends “privet” to whom or what? |
+| `Pre mi asker ki ke tu audi mi ku.` | I asked whether you hear me. |
+| `Mi kupi hleb hip tu don voda mi.` | If I bought bread, you would give water to me. |
 
-Imagine two people who meet each other and never meet themselves. The intended statement holds, while the self-meeting reading fails. A direct first-order encoding needs to keep the two variables distinct under nesting. This counterexample concerns compositional translation using the existing variable syntax. It leaves open specialized encodings with richer data representations. A new root that abbreviates the entire quantified condition gives a way to state that one condition and moves its internal structure into the dictionary definition. [First-order syntax](https://plato.stanford.edu/entries/logic-classical/)
+The first pair fixes whether negation belongs to the belief or its content. A single predicate can request multiple typed slots together, preserving their pairing. A reported question has its own scope. Multiple requested slots spread across different predicates still require a fuller construction. The dialogue tests also cover roles across sentences, degrees of feeling, quantities, and corrections. [Dialogue corpus](corpus/dialogues.tsv)
 
-## Where the distinctions help a reader
+## Calendar and tense
 
-| Systean | What the words fix explicitly |
+`Pre mi mit tu.` means “I met you.” `Pos mi mit tu.` means “I will meet you.” These forms need one marker each. The bare verb leaves time open. Adding `aro` gives a time, and its syntactic scope determines which clauses share that time.
+
+| Systean | Meaning |
 | --- | --- |
-| `Mi ne bel ki tu viv ku.` / `Mi bel ki tu ne viv ku.` | The first denies the belief. The second asserts a belief with negative content. |
-| `Mi mit tu aro 2028-02-29 va tu rabot.` / `Ki mi mit tu va tu rabot ku aro 2028-02-29.` | In the first only the meeting has the date. In the second the date applies to both activities. |
-| `Na Vera don hleb na Niko.` / `Na Niko don hleb na Vera.` | The names keep their roles through word order, even when both participants are of the same type. |
-| `Mi amori tu forte.` / `Mi afek tu forte.` / `Mi romat tu forte.` | Lasting attachment, affection, and romantic attraction are separate claims. Omitting `forte` makes the claim moderate. `Mi ne romat tu.` denies moderate romantic attraction specifically. |
+| `Mi mit tu aro di -3.` | I met you three calendar days ago. |
+| `Mi mit tu aro di +4.` | I will meet you four calendar days from today. |
+| `Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.` | Vera meets Niko at 08:30 UTC on February 29, 2028. |
+| `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow from 8:30 to 9:15 UTC+3. |
 
-The first two distinctions also come through in carefully written English. An advantage of Systean is that its short scope markers require the speaker to choose. That can make a technical instruction or a report easier to check. It can also make informal conversation more deliberate, especially where politeness or affection relies on leaving details open.
+The five common relative days are `preyeri` (the day before yesterday), `yeri` (yesterday), `odi` (today), `doman` (tomorrow), and `posdoman` (the day after tomorrow). `di` uses an explicit sign for other offsets. Days and clock values default to the speaker’s local time. If an offset is supplied, the relative day is reckoned in that zone. Only fixed calendar times with explicit offsets normalize to UTC. The analyzer keeps speaker-local dates and times as values tied to the utterance, independently of the browser and server clocks. The calendar validates leap days, 24-hour times, offsets, and interval order.
 
-### Time and tense
+## Sound and legibility
 
-Systean verbs currently have no tense forms. `Mi mit tu.` leaves the time of the meeting open. `Mi mit tu aro nau.` places it at the moment of speaking. `Mi mit tu aro 2028-02-29.` places it on February 29, 2028. The calendar date alone carries no past or future relationship to the utterance. A clause such as `2028-02-29 aft nau` can state that relationship explicitly. Systean has no built-in clause operator for an unspecified past or future time.
+Every dictionary key is the word's spelling. The alphabet supplies a distinct phoneme for each of its 22 letters. First-syllable stress and word boundaries remain part of the phoneme convention. The seventeen consonants include the sounds in `hleb`, `jdi`, and `tekst`. Clusters alone give no evidence that these words need respelling.
 
-In `Mi mit tu aro 2028-02-29 va tu rabot.`, the meeting has a specified date. The time of the work remains open. The current English rendering uses “I meet you … and you work.” English needs finite verb forms for that rendering, and its simple present can make a tense-neutral Systean clause sound habitual or current. Assigning a date and requiring a tense choice are different guarantees. The grammar provides the first and lets the speaker leave the second open.
+A date-only example, `Mi mit tu aro 29 fevral 2028.`, has eight phoneme tokens. The earlier digit-by-digit rendering of the same statement had sixteen. `Mi skrib “Privet” va tu jdi mi.` has ten phoneme tokens instead of fifty-one. It uses `kapi` and reads the quoted word directly. For mixed Unicode, `liter` spells one Unicode character per group of consonant–vowel syllables. The phoneme form preserves case, spaces, and punctuation.
 
-Past and future can be expressed by new reusable prefix words with one `Proposition` argument. Their definitions can place the event or state before or after the utterance instant without demanding an exact date. Temporary lexicon entries `preter` and `futur` round-tripped under negation, questions, and belief. Generated English still needs work. For instance, the test template “previously, {0}” gives “Previously, I meet you.”
-
-A short connected example with a timed appointment, a message, and two references:
-
-> Na Vera mit na Niko aro 2028-02-29T08:30:00Z. Tara vestel “privet” na Vera. Ela ne rabot.
->
-> Vera meets Niko at 08:30 UTC on February 29, 2028. Niko sends “privet” to Vera. Niko does not work.
-
-Here `tara` refers to Niko as the named counterpart in the first sentence. `ela` then picks up Niko as the subject of the second. `Tara rabot.` alone is rejected. After an otherwise identical sentence naming Mari instead, the same words refer to Mari. The full interpretation needs the preceding sentence, and `mi`, `tu`, and `nau` need the utterance context.
-
-The dialogue corpus has 72 cases, with coverage for numbers, Unicode quotations, and malformed input elsewhere in the test suite. English is a separate quality check. `Mi kupi hleb hip tu don voda mi.` has an explicit counterfactual tree. Its current English output ends with “then you give water to me would follow.” The readable target is “If I were to buy bread, you would give me water.” [Dialogue corpus](corpus/dialogues.tsv)
-
-## How the written and spoken forms hold up
-
-The alphabet has 5 vowels and 17 consonants with distinct phonemes in the engine. Stress is initial on multisyllabic words. These examples show where the inventory feels light and where it asks more of the speaker:
-
-| Written | Engine phonemes | Feature to listen for |
-| --- | --- | --- |
-| `Mi amori tu forte.` | `/mi ˈamori tu ˈforte/` | Two short words alternating with vowel-rich words carrying initial stress. |
-| `Na Vera don hleb na Niko.` | `/na ˈvera don xleb na ˈniko/` | The names are easy to pick out on the page. `hleb` introduces the cluster `/xl/`. |
-| `Mi skrib “privet” va tu jdi mi.` | `/mi skrib sit ˈprivet tis va tu ʐdi mi/` | `/skr/` and `/ʐd/` are dense onsets, and the quote boundaries are pronounced. |
-| `Ne ra per viv.` / `Ke ra per viv?` | `/ne ra ki ref per imp ref viv ku/` / `/ke ra ki ref per imp ref viv ku/` | Changing one consonant turns “Not everyone is alive” into “Is everyone alive?” |
-
-Among the 220 dictionary headwords, 198 canonical spellings are at most five letters long. There are 213 with no run of more than two consonants. The seven with a three-consonant run are `anks`, `dispne`, `skrib`, `stres`, `surpri`, `tekst`, and `tirst`. There are 79 one-letter substitution pairs, including `ne`/`ke` and `va`/`ra`. These counts use `pronounced_as` when supplied and exclude structural markers defined outside `[words]`, proper names, and written unit symbols. For this inventory, the one-letter pairs are also one-phoneme pairs. The counts measure spelling and sound structure. They do not measure intelligibility at conversational speed.
-
-The speech engine assumes audible word boundaries. `nau` and `na U` yield `/ˈnau/` and `/na u/`, which have the same sequence of segmental phonemes when boundaries and stress are removed. A listener still has timing and stress cues. The software’s round trip verifies the spaced phoneme transcription. Actual listeners would need to distinguish those cues in continuous speech.
-
-Long literals are the biggest difference between the page and the phoneme line. `Mi mit tu aro 2028-02-29.` uses five written tokens and sixteen phoneme tokens. Changing lowercase `“privet”` to exact `“Privet”` in the quote example expands the line from nine to fifty-one phoneme tokens. The Workbench’s readable pronunciation guide keeps the literal visible, while the exact encoding remains available separately.
-
-These observations support short, readable everyday phrases, with clear costs for heavy grouping, exact literal spelling, and closely related short markers. Preference for the sound is a human judgment. A listening trial would need independent readers and listeners, both practiced and new to the language. The useful measures are word and marker identification, correct recovery of scope and participants, and naturalness ratings for recorded dialogue. An exact transcript round trip and a listening trial answer different questions.
+The audited dictionary has 228 headwords. Of those, 204 are five letters or shorter. `ne` and `ke` remain a minimal pair. `nau` and `na U` remain distinguishable in the phoneme transcription through stress and boundaries. Conversation requires listeners to pick up those cues. The software checks the transcription and the letter mapping, and a listening trial is needed to measure intelligibility at speed and sound preference.
 
 ## Reproduce the checks
 
 ```sh
-cargo test -p systean-core --test language
-cargo run --bin systean -- analyze 'Ra ki ref per imp mu ki ref per va ref mit ref ku ku.'
-cargo run --bin systean -- analyze 'Ke kesi vestel “privet” kesi?'
-cargo run --bin systean -- analyze 'Mi kupi hleb hip tu don voda mi.'
+cargo test --workspace
+cargo run --bin systean -- analyze 'Ra na Vero ki ref per imp mu na Niko ki ref per va ref na Vero mit ref na Niko ku ku.'
+cargo run --bin systean -- analyze 'Mi rabot aro doman at 8:30 til 9:15 utu+3.'
 cargo run --bin systean -- speak 'Mi skrib “Privet” va tu jdi mi.'
-```
-
-Phonotactic counts can be recomputed from the canonical spellings with Python 3.11 or later:
-
-```python
-from itertools import combinations
-from pathlib import Path
-import re
-import tomllib
-
-words = tomllib.loads(Path("language/lexicon.toml").read_text())["words"]
-forms = [word.get("pronounced_as", root) for root, word in words.items()]
-print(len(forms), sum(len(word) <= 5 for word in forms))
-print(sorted(word for word in forms if re.search(r"[^aeiou]{3}", word)))
-print(sum(len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
-          for a, b in combinations(forms, 2)))
 ```

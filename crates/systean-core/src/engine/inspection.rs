@@ -76,13 +76,11 @@ fn map_nodes<'a>(
     );
     if let Meaning::Word { root, arguments } = node {
         for (index, (arg, &kind)) in arguments.iter().zip(&language.word(root).takes).enumerate() {
-            map_nodes(
-                language,
-                arg,
-                Some((language.surface(root), index, kind)),
-                positions,
-            );
+            map_nodes(language, arg, Some((root, index, kind)), positions);
         }
+    }
+    if let Meaning::Binding { body, .. } = node {
+        map_nodes(language, body, argument, positions);
     }
     let end = positions.len();
     positions
@@ -134,7 +132,12 @@ pub(super) fn words(
             let lexical_root = match position.node {
                 Meaning::Word { root, .. } if scope.is_none() => Some(root.as_str()),
                 Meaning::Name { .. } if is_name_marker => Some(language.marker(Marker::Name)),
-                Meaning::BoundEntity => Some(language.marker(Marker::Reference)),
+                Meaning::BoundEntity | Meaning::BoundReference { .. } if scope.is_none() => {
+                    Some(language.marker(Marker::Reference))
+                }
+                Meaning::RelativeTime {
+                    days, clock: None, ..
+                } => language.relative_day(*days).map(|(root, _)| root),
                 _ => None,
             };
             let (gloss, definition, kind) = match (scope, lexical_root, position.node) {
@@ -166,19 +169,24 @@ pub(super) fn words(
                     "Gives the exact numeric value.".into(),
                     Some(Kind::Number),
                 ),
-                (_, _, Meaning::Temporal { interval, .. }) => (
-                    if *interval {
-                        "Time interval"
-                    } else {
-                        "Calendar value"
-                    }
-                    .into(),
-                    "Gives the stated date, time, or interval.".into(),
-                    Some(if *interval {
-                        Kind::Interval
-                    } else {
-                        Kind::Temporal
-                    }),
+                (
+                    _,
+                    _,
+                    Meaning::Temporal { interval: true, .. } | Meaning::RelativeInterval { .. },
+                ) => (
+                    "Time interval".into(),
+                    "Gives the starting instant and the exclusive ending instant.".into(),
+                    Some(Kind::Interval),
+                ),
+                (_, _, Meaning::Temporal { .. } | Meaning::RelativeTime { .. }) => (
+                    "Calendar value".into(),
+                    "Gives the stated calendar day or time.".into(),
+                    Some(Kind::Temporal),
+                ),
+                (_, _, Meaning::Binding { .. }) => (
+                    "Quantifier label".into(),
+                    "Names the variable introduced by this quantifier.".into(),
+                    None,
                 ),
                 (_, _, Meaning::QuestionValue { kind }) => (
                     "Question slot".into(),
@@ -198,7 +206,11 @@ pub(super) fn words(
             };
             let is_word = !matches!(
                 position.node,
-                Meaning::Text { .. } | Meaning::Number { .. } | Meaning::Temporal { .. }
+                Meaning::Text { .. }
+                    | Meaning::Number { .. }
+                    | Meaning::Temporal { .. }
+                    | Meaning::RelativeTime { clock: Some(_), .. }
+                    | Meaning::RelativeInterval { .. }
             );
             let morphology = if is_word {
                 surface.split('-').map(str::to_owned).collect()

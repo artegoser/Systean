@@ -174,6 +174,7 @@ enum Marker {
     Request,
     Expression,
     Implication,
+    Counterfactual,
     Conjunction,
     Disjunction,
     Universal,
@@ -181,6 +182,8 @@ enum Marker {
     Addressee,
     Now,
     TimeAnchor,
+    Past,
+    Future,
 }
 
 #[derive(Deserialize)]
@@ -193,7 +196,11 @@ struct Syntax {
     question_value: String,
     number: [String; 2],
     calendar: [String; 2],
+    #[serde(default)]
+    named_calendar: Option<NamedCalendar>,
     character_spelling: String,
+    #[serde(default)]
+    capitalized_quote: Option<String>,
     minus: String,
     plus: String,
     decimal: String,
@@ -202,6 +209,15 @@ struct Syntax {
     digits: [String; 10],
     magnitudes: BTreeMap<String, u32>,
     calendar_marks: BTreeMap<char, String>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NamedCalendar {
+    months: [String; 12],
+    clock: String,
+    until: String,
+    day_unit: String,
 }
 
 impl Syntax {
@@ -222,6 +238,13 @@ impl Syntax {
         .chain(&self.quotation)
         .chain(&self.number)
         .chain(&self.calendar)
+        .chain(self.named_calendar.iter().flat_map(|calendar| {
+            calendar
+                .months
+                .iter()
+                .chain([&calendar.clock, &calendar.until, &calendar.day_unit])
+        }))
+        .chain(&self.capitalized_quote)
         .chain(&self.digits)
         .chain(self.magnitudes.keys())
         .chain(self.calendar_marks.values())
@@ -233,6 +256,36 @@ impl Syntax {
             .iter()
             .position(|name| name == word)
             .map(|digit| digit as u8)
+    }
+
+    fn unpack_digits(&self, mut word: &str) -> Option<String> {
+        let mut digits = String::new();
+        while !word.is_empty() {
+            let mut candidates = self
+                .digits
+                .iter()
+                .enumerate()
+                .filter_map(|(digit, name)| word.strip_prefix(name).map(|rest| (digit, rest)));
+            let (digit, rest) = candidates.next()?;
+            if candidates.next().is_some() {
+                return None;
+            }
+            digits.push(char::from(b'0' + digit as u8));
+            word = rest;
+        }
+        Some(digits)
+    }
+
+    fn pack_digits(&self, digits: &str) -> Option<String> {
+        let word: String = digits
+            .bytes()
+            .map(|symbol| self.digits[usize::from(symbol - b'0')].as_str())
+            .collect();
+        (self.unpack_digits(&word).as_deref() == Some(digits)
+            && !self
+                .reserved()
+                .any(|marker| marker == word && self.digit(marker).is_none()))
+        .then_some(word)
     }
 }
 
@@ -260,12 +313,14 @@ pub struct Word {
     pub takes: Vec<Kind>,
     #[serde(default, skip_serializing)]
     precedence: u8,
-    #[serde(default)]
-    pub pronounced_as: Option<String>,
+    #[serde(default, skip_serializing)]
+    pub day_offset: Option<i16>,
     #[serde(skip_serializing)]
     english: String,
     #[serde(default, skip_serializing)]
     verb: Option<String>,
+    #[serde(default, skip_serializing)]
+    past: Option<String>,
     #[serde(default, skip_serializing)]
     strength: Option<String>,
     #[serde(default, skip_serializing)]
@@ -291,10 +346,28 @@ pub enum Meaning {
         exact: String,
     },
     Temporal {
+        // A date-time without Z is in the speaker's local calendar.
         value: String,
         interval: bool,
     },
+    RelativeTime {
+        days: i16,
+        clock: Option<String>,
+        // None uses the speaker's local calendar, including for day boundaries.
+        offset_minutes: Option<i16>,
+    },
+    RelativeInterval {
+        start: Box<Meaning>,
+        end: Box<Meaning>,
+    },
     BoundEntity,
+    BoundReference {
+        name: String,
+    },
+    Binding {
+        name: String,
+        body: Box<Meaning>,
+    },
     QuestionValue {
         kind: Kind,
     },
@@ -312,13 +385,16 @@ impl Meaning {
         matches!(self, Self::Word { root, .. } if root == expected)
     }
 
-    fn question_values(&self) -> impl Iterator<Item = Kind> {
+    fn question_values<'a>(&'a self, question: &'a str) -> impl Iterator<Item = Kind> + 'a {
         let mut stack = vec![self];
         std::iter::from_fn(move || {
             while let Some(node) = stack.pop() {
                 match node {
                     Self::QuestionValue { kind } => return Some(*kind),
-                    Self::Word { arguments, .. } => stack.extend(arguments.iter().rev()),
+                    Self::Word { root, arguments } if root != question => {
+                        stack.extend(arguments.iter().rev());
+                    }
+                    Self::Binding { body, .. } => stack.push(body),
                     _ => {}
                 }
             }
@@ -341,7 +417,7 @@ pub struct Language {
     alphabet: Alphabet,
     words: BTreeMap<String, Word>,
     default_intensity: Option<Meaning>,
-    aliases: BTreeMap<String, String>,
+    unit_symbols: BTreeMap<String, String>,
     syntax: Syntax,
     markers: BTreeMap<Marker, String>,
 }
@@ -385,8 +461,23 @@ impl Language {
         {
             return Err(Error::new("Invalid calendar or number notation.".into()));
         }
-        let mut aliases = BTreeMap::new();
+        spelling::validate_quotation_code(&alphabet, &syntax.quotation)?;
+        if syntax.named_calendar.is_some()
+            && (syntax
+                .digits
+                .iter()
+                .any(|name| syntax.unpack_digits(name).is_none())
+                || syntax.reserved().any(|word| {
+                    syntax.digit(word).is_none() && syntax.unpack_digits(word).is_some()
+                }))
+        {
+            return Err(Error::new(
+                "The named calendar needs distinguishable digit and marker words.".into(),
+            ));
+        }
+        let mut unit_symbols = BTreeMap::new();
         let mut markers = BTreeMap::new();
+        let mut day_offsets = BTreeSet::new();
         for (root, word) in &words {
             if !alphabet.valid_word(root) || reserved.contains(root.as_str()) {
                 return Err(Error::new(format!("Invalid or reserved word `{root}`.")));
@@ -403,6 +494,17 @@ impl Language {
             if !valid || word.english.trim().is_empty() || word.definition.trim().is_empty() {
                 return Err(Error::new(format!(
                     "Incomplete grammar or translation for `{root}`."
+                )));
+            }
+            if let Some(days) = word.day_offset
+                && (syntax.named_calendar.is_none()
+                    || word.form != Form::Value
+                    || word.result != Kind::Temporal
+                    || days.unsigned_abs() > 9999
+                    || !day_offsets.insert(days))
+            {
+                return Err(Error::new(format!(
+                    "Invalid or duplicate relative day `{root}`."
                 )));
             }
             if word.result == Kind::Intensity
@@ -437,26 +539,17 @@ impl Language {
                     "More than one root claims the {marker:?} marker."
                 )));
             }
-            for (alias, written_only) in word
-                .symbol
-                .iter()
-                .map(|symbol| (symbol, true))
-                .chain(word.pronounced_as.iter().map(|alias| (alias, false)))
+            if let Some(symbol) = &word.symbol
+                && (word.result != Kind::Measure
+                    || symbol.is_empty()
+                    || !symbol.bytes().all(|symbol| symbol.is_ascii_lowercase())
+                    || reserved.contains(symbol.as_str())
+                    || words.contains_key(symbol)
+                    || unit_symbols.insert(symbol.clone(), root.clone()).is_some())
             {
-                let valid = if written_only {
-                    word.result == Kind::Measure
-                        && !alias.is_empty()
-                        && alias.bytes().all(|symbol| symbol.is_ascii_lowercase())
-                } else {
-                    alphabet.valid_word(alias)
-                };
-                if !valid
-                    || reserved.contains(alias.as_str())
-                    || words.contains_key(alias)
-                    || aliases.insert(alias.clone(), root.clone()).is_some()
-                {
-                    return Err(Error::new(format!("Invalid or duplicate form `{alias}`.")));
-                }
+                return Err(Error::new(format!(
+                    "Invalid or duplicate unit symbol `{symbol}`."
+                )));
             }
         }
         use Kind::*;
@@ -543,6 +636,28 @@ impl Language {
                 return Err(Error::new(format!("Invalid topic marker `{root}`.")));
             }
         }
+        for marker in [Marker::Past, Marker::Future] {
+            if let Some(root) = markers.get(&marker) {
+                let word = &words[root];
+                if word.form != Form::Prefix
+                    || word.takes != [Proposition]
+                    || word.result != Proposition
+                {
+                    return Err(Error::new(format!("Invalid tense marker `{root}`.")));
+                }
+            }
+        }
+        if let Some(root) = markers.get(&Marker::Counterfactual) {
+            let word = &words[root];
+            if word.form != Form::Infix
+                || word.takes != [Proposition, Proposition]
+                || word.result != Proposition
+            {
+                return Err(Error::new(format!(
+                    "Invalid counterfactual marker `{root}`."
+                )));
+            }
+        }
         for (root, word) in &words {
             use discourse::RelativeTarget;
             let valid = match word.relative_to {
@@ -576,7 +691,7 @@ impl Language {
             alphabet,
             words,
             default_intensity,
-            aliases,
+            unit_symbols,
             syntax,
             markers,
         })
@@ -699,6 +814,9 @@ impl Language {
     }
 
     fn fill_default_intensities(&self, meaning: &mut Meaning) {
+        if let Meaning::Binding { body, .. } = meaning {
+            self.fill_default_intensities(body);
+        }
         if let Meaning::Word { root, arguments } = meaning {
             for argument in arguments.iter_mut() {
                 self.fill_default_intensities(argument);
@@ -716,7 +834,13 @@ impl Language {
             assertion = match word.form {
                 Form::UtteranceInfix if word.takes[0] == Kind::Utterance => &arguments[0],
                 Form::UtteranceInfix if word.takes[1] == Kind::Proposition => &arguments[1],
-                _ if word.marker == Some(Marker::TimeAnchor) => &arguments[0],
+                _ if matches!(
+                    word.marker,
+                    Some(Marker::TimeAnchor | Marker::Past | Marker::Future)
+                ) =>
+                {
+                    &arguments[0]
+                }
                 Form::Utterance
                     if matches!(word.relative_to, Some(discourse::RelativeTarget::Statement)) =>
                 {
@@ -776,7 +900,10 @@ impl Language {
     }
 
     fn lookup<'a>(&'a self, spelling: &str) -> Option<(&'a str, &'a Word)> {
-        let spelling = self.aliases.get(spelling).map_or(spelling, String::as_str);
+        let spelling = self
+            .unit_symbols
+            .get(spelling)
+            .map_or(spelling, String::as_str);
         self.words
             .get_key_value(spelling)
             .map(|(root, word)| (root.as_str(), word))
@@ -790,8 +917,11 @@ impl Language {
         &self.markers[&marker]
     }
 
-    fn surface<'a>(&'a self, root: &'a str) -> &'a str {
-        self.word(root).pronounced_as.as_deref().unwrap_or(root)
+    fn relative_day(&self, days: i16) -> Option<(&str, &Word)> {
+        self.words
+            .iter()
+            .find(|(_, word)| word.day_offset == Some(days))
+            .map(|(root, word)| (root.as_str(), word))
     }
 
     fn sentence_end(&self, meaning: &Meaning) -> Option<char> {

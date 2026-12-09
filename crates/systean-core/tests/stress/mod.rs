@@ -141,6 +141,131 @@ fn a_nested_quantifier_binds_both_ref_arguments_to_the_inner_entity() {
 }
 
 #[test]
+fn named_quantifiers_keep_two_participants_distinct() {
+    let language = Language::standard().unwrap();
+    let source =
+        "Ra na Vero ki ref per imp mu na Niko ki ref per va ref na Vero mit ref na Niko ku ku.";
+    let person = call("per", [Meaning::BoundEntity]);
+    let relation = call(
+        "mit",
+        [
+            Meaning::BoundReference {
+                name: "vero".into(),
+            },
+            Meaning::BoundReference {
+                name: "niko".into(),
+            },
+        ],
+    );
+    let inner = Meaning::Binding {
+        name: "niko".into(),
+        body: Box::new(call("va", [person.clone(), relation])),
+    };
+    let outer = Meaning::Binding {
+        name: "vero".into(),
+        body: Box::new(call("imp", [person, call("mu", [inner])])),
+    };
+    assert_eq!(assert_forms(&language, source), call("ra", [outer]));
+    let inspection = language.inspect(source, false).unwrap();
+    assert!(inspection.analysis.english.contains("Vero meets Niko"));
+    for rejected in [
+        "Mi mit ref na Niko.",
+        "Ra na Niko ki mu na Niko ki ref viv ku ku.",
+    ] {
+        assert!(language.analyze(rejected).is_err(), "{rejected}");
+    }
+}
+
+#[test]
+fn calendar_dates_and_clock_ranges_are_exact_in_both_forms() {
+    let language = Language::standard().unwrap();
+    for (number, month) in [
+        "ianu", "fevral", "marte", "april", "maio", "iuno", "iulio", "avgust", "septem", "oktober",
+        "novem", "dekabr",
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        assert_eq!(
+            assert_forms(&language, &format!("16 {month} 2028")),
+            Meaning::Temporal {
+                value: format!("2028-{:02}-16", number + 1),
+                interval: false,
+            }
+        );
+    }
+    assert_eq!(
+        assert_forms(&language, "1 marte 2028 at 0:30 utu+3"),
+        Meaning::Temporal {
+            value: "2028-02-29T21:30:00Z".into(),
+            interval: false
+        },
+    );
+    let local = assert_forms(&language, "29 fevral 2028 at 8:30");
+    assert_eq!(
+        local,
+        Meaning::Temporal {
+            value: "2028-02-29T08:30:00".into(),
+            interval: false
+        }
+    );
+    assert_ne!(local, assert_forms(&language, "29 fevral 2028 at 8:30 utu"));
+    assert_eq!(
+        assert_forms(&language, "doman at 8:30"),
+        Meaning::RelativeTime {
+            days: 1,
+            clock: Some("08:30:00".into()),
+            offset_minutes: None
+        }
+    );
+    assert_eq!(
+        assert_forms(&language, "odi at 8:30 til 8:45 utu-5:30"),
+        Meaning::RelativeInterval {
+            start: Box::new(Meaning::RelativeTime {
+                days: 0,
+                clock: Some("08:30:00".into()),
+                offset_minutes: Some(-330)
+            }),
+            end: Box::new(Meaning::RelativeTime {
+                days: 0,
+                clock: Some("08:45:00".into()),
+                offset_minutes: Some(-330)
+            }),
+        },
+    );
+    for (days, word) in [
+        (-4, "di -4"),
+        (-3, "di -3"),
+        (-2, "preyeri"),
+        (-1, "yeri"),
+        (0, "odi"),
+        (1, "doman"),
+        (2, "posdoman"),
+        (3, "di +3"),
+        (4, "di +4"),
+    ] {
+        assert_eq!(
+            assert_forms(&language, word),
+            Meaning::RelativeTime {
+                days,
+                clock: None,
+                offset_minutes: None
+            }
+        );
+    }
+    for rejected in [
+        "29 fevral 2027",
+        "odi at 8:30 utu til odi at 9:15",
+        "odi at 9:15 til 8:30 utu",
+        "odi at 24:00 utu",
+        "odi at 8:30 utu+14:30",
+        "di 3",
+    ] {
+        assert!(language.analyze(rejected).is_err(), "{rejected}");
+    }
+}
+
+#[test]
 fn a_time_anchor_marks_only_its_operand() {
     let language = Language::standard().unwrap();
     let meeting = call("mit", [call("mi", []), call("tu", [])]);
