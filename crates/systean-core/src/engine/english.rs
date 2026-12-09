@@ -506,7 +506,12 @@ impl Translator<'_> {
             },
             _ => 0,
         };
-        let context = if relative_direction != 0 && matches!(self.tense, Tense::Present) {
+        let infer_tense = match self.tense {
+            Tense::Present => relative_direction != 0,
+            Tense::FutureSubordinate => relative_direction < 0,
+            _ => false,
+        };
+        let context = if infer_tense {
             Translator {
                 tense: if relative_direction < 0 {
                     Tense::Past
