@@ -823,6 +823,59 @@ fn only_asserted_entity_introductions_export_a_discourse_label() {
 }
 
 #[test]
+fn withdrawing_a_claim_withdraws_its_witness_in_written_and_spoken_text() {
+    let language = Language::standard().unwrap();
+    let introduction = "Mu na Neri per ki ref vedi mi ku.";
+    for repair in ["Ret.", "Kor mi viv.", "Ret kare mi ne bel ki tu viv ku."] {
+        let passage = format!("{introduction} {repair}");
+        let (written, _) = document_round_trip(&language, &passage);
+        let phonemes = written
+            .iter()
+            .map(|part| part.analysis.pronunciation.as_str())
+            .collect::<Vec<_>>()
+            .join(" du ");
+        let reference = language.alphabet().pronounce("Ref na Neri rabot").unwrap();
+        for error in [
+            language
+                .inspect_text(&format!("{passage} Ref na Neri rabot."), false)
+                .unwrap_err(),
+            language
+                .inspect_text(&format!("{phonemes} du {reference}"), true)
+                .unwrap_err(),
+        ] {
+            assert!(
+                error.detail().contains("introducing `neri` was withdrawn"),
+                "{error}"
+            );
+        }
+    }
+
+    let mut discourse = language.discourse();
+    discourse.analyze(introduction).unwrap();
+    let failed_repair = discourse.analyze("Kor ref na Neri rabot.").unwrap_err();
+    assert!(failed_repair.detail().contains("This repair depends on"));
+    discourse.analyze("Klar ref na Neri rabot.").unwrap();
+    discourse.analyze("Ret.").unwrap();
+    assert_eq!(
+        discourse.analyze("Ref na Neri mov.").unwrap().english,
+        "Neri moves."
+    );
+
+    let mut discourse = language.discourse();
+    discourse.analyze(introduction).unwrap();
+    discourse
+        .analyze("Mu na Lira per ki ref audi mi ku.")
+        .unwrap();
+    discourse.analyze("Ret.").unwrap();
+    assert!(discourse.analyze("Ref na Lira mov.").is_err());
+    assert!(discourse.analyze("Mu na Lira per ki ref mov ku.").is_err());
+    assert_eq!(
+        discourse.analyze("Ref na Neri mov.").unwrap().english,
+        "Neri moves."
+    );
+}
+
+#[test]
 fn inspection_preserves_ranges_and_letter_details_across_corpus() {
     let language = Language::standard().unwrap();
     for row in rows(ROOTS).chain(rows(DIALOGUES)) {

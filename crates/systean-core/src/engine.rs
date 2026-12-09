@@ -703,6 +703,14 @@ impl Language {
                         && (word.form == Form::Value
                             || word.form == Form::Utterance && word.takes == [Proposition])
                 }
+                Some(RelativeTarget::Retraction) => {
+                    word.result == Utterance && word.form == Form::Value
+                }
+                Some(RelativeTarget::Replacement) => {
+                    word.result == Utterance
+                        && word.form == Form::Utterance
+                        && word.takes == [Proposition]
+                }
                 None => true,
             };
             if !valid {
@@ -901,7 +909,9 @@ impl Language {
                     &arguments[0]
                 }
                 Form::Utterance
-                    if matches!(word.relative_to, Some(discourse::RelativeTarget::Statement)) =>
+                    if word
+                        .relative_to
+                        .is_some_and(discourse::RelativeTarget::refers_to_statement) =>
                 {
                     &arguments[0]
                 }

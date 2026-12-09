@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 
@@ -11,6 +11,14 @@ pub(super) enum RelativeTarget {
     Topic,
     Other,
     Statement,
+    Retraction,
+    Replacement,
+}
+
+impl RelativeTarget {
+    pub(super) fn refers_to_statement(self) -> bool {
+        matches!(self, Self::Statement | Self::Retraction | Self::Replacement)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -38,6 +46,7 @@ pub struct Discourse<'a> {
     language: &'a Language,
     previous: Option<SentenceContext>,
     labels: HashMap<String, TextReference>,
+    withdrawn: HashSet<usize>,
     sentence: usize,
 }
 
@@ -47,6 +56,7 @@ impl<'a> Discourse<'a> {
             language,
             previous: None,
             labels: HashMap::new(),
+            withdrawn: HashSet::new(),
             sentence: 0,
         }
     }
@@ -66,7 +76,21 @@ impl<'a> Discourse<'a> {
     ) -> Result<HashMap<Owner, TextReference>, Error> {
         let meaning = &parsed.meaning;
         let mut references = HashMap::new();
-        self.visit(meaning, &mut references)?;
+        let withdrawn = match self.utterance_head(meaning) {
+            Meaning::Word { root, .. }
+                if matches!(
+                    self.language.word(root).relative_to,
+                    Some(RelativeTarget::Retraction | RelativeTarget::Replacement)
+                ) =>
+            {
+                self.previous
+                    .as_ref()
+                    .and_then(|context| context.statement.as_ref())
+                    .map(|statement| statement.sentence)
+            }
+            _ => None,
+        };
+        self.visit(meaning, withdrawn, &mut references)?;
         self.language.check_conflicting_claims(parsed)?;
         if self.language.has_marker(meaning, Marker::Existential)
             && let Meaning::Word { arguments, .. } = meaning
@@ -123,6 +147,7 @@ impl<'a> Discourse<'a> {
                 },
             }),
         });
+        self.withdrawn.extend(withdrawn);
         self.sentence += 1;
         Ok(references)
     }
@@ -138,18 +163,32 @@ impl<'a> Discourse<'a> {
                     self.is_statement(&arguments[0])
                 }
                 Form::UtteranceInfix => Kind::Proposition.accepts(word.takes[1]),
-                Form::Utterance => matches!(word.relative_to, Some(RelativeTarget::Statement)),
+                Form::Utterance => word
+                    .relative_to
+                    .is_some_and(RelativeTarget::refers_to_statement),
                 _ => false,
             }
+    }
+
+    fn utterance_head<'b>(&self, mut node: &'b Meaning) -> &'b Meaning {
+        while let Meaning::Word { root, arguments } = node {
+            let word = self.language.word(root);
+            if word.form != Form::UtteranceInfix || word.takes[0] != Kind::Utterance {
+                break;
+            }
+            node = &arguments[0];
+        }
+        node
     }
 
     fn visit(
         &self,
         node: &Meaning,
+        withdrawn: Option<usize>,
         references: &mut HashMap<Owner, TextReference>,
     ) -> Result<(), Error> {
         if let Meaning::Binding { body, .. } = node {
-            return self.visit(body, references);
+            return self.visit(body, withdrawn, references);
         }
         if let Meaning::DiscourseReference { name } = node {
             let reference = self.labels.get(name).ok_or_else(|| {
@@ -158,6 +197,21 @@ impl<'a> Discourse<'a> {
                         "Introduce the participant with a named existential statement earlier in the text, or check the label's spelling.",
                         [])
             })?;
+            if withdrawn == Some(reference.sentence) {
+                return Err(Error::new(format!("This repair depends on `{name}`, introduced by the statement it would withdraw."))
+                    .with_guidance("Reference depends on withdrawn claim",
+                        "State the replacement directly, or use a label introduced by another statement.", []));
+            }
+            if self.withdrawn.contains(&reference.sentence) {
+                return Err(Error::new(format!(
+                    "The statement introducing `{name}` was withdrawn."
+                ))
+                .with_guidance(
+                    "Reference was withdrawn",
+                    "Introduce the participant in an assertion with a fresh label.",
+                    [],
+                ));
+            }
             references.insert(node.into(), reference.clone());
             return Ok(());
         }
@@ -174,7 +228,7 @@ impl<'a> Discourse<'a> {
             })?;
             let participants = &previous.participants;
             let reference = match target {
-                RelativeTarget::Statement => previous.statement.clone().ok_or_else(|| {
+                RelativeTarget::Statement | RelativeTarget::Retraction | RelativeTarget::Replacement => previous.statement.clone().ok_or_else(|| {
                     Error::new(format!(
                         "`{root}` needs a statement in the preceding sentence."
                     ))
@@ -199,7 +253,7 @@ impl<'a> Discourse<'a> {
             references.insert(node.into(), reference);
         }
         for argument in arguments {
-            self.visit(argument, references)?;
+            self.visit(argument, withdrawn, references)?;
         }
         Ok(())
     }

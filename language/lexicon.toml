@@ -814,7 +814,7 @@ precedence = 2
 english = "as for {0}, {1}"
 
 [words.ret]
-relative_to = "statement"
+relative_to = "retraction"
 gloss = "retract"
 definition = "Withdraws the preceding statement."
 result = "Utterance"
@@ -822,7 +822,7 @@ form = "value"
 english = "I take that back"
 
 [words.kor]
-relative_to = "statement"
+relative_to = "replacement"
 gloss = "correct"
 definition = "Replaces the preceding statement with the supplied statement."
 result = "Utterance"

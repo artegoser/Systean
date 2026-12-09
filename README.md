@@ -61,7 +61,7 @@ Write absolute dates as day, month name, and four-digit year. Use 24-hour time a
 
 Use a discourse label for a participant you want to refer to throughout a text. `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` means “Someone sees me. That person works.” Only an entity introduced by a top-level named existential assertion gets a discourse label. Each label can be introduced once per text.
 
-The Workbench accepts full text separated by sentence punctuation or spoken `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` require a statement immediately before them.
+The Workbench accepts full text separated by sentence punctuation or spoken `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` require a statement immediately before them. If `ret` withdraws a statement or `kor` replaces it, any label introduced by that statement leaves scope.
 
 ## Writing and speech
 
