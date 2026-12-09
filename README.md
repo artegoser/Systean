@@ -49,17 +49,19 @@ cargo run --bin systean -- --help
 | `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow from 8:30 to 9:15 UTC+3. |
 | `Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.` | Vera meets Niko at 08:30 UTC on February 29, 2028. |
 
-Use `pre` or `pos` when the only time you want to give is past or future. `aro` attaches a stated time to the clause. `A dopo B` says A occurs after B. An unmarked clause leaves its time open.
+Use `pre` or `pos` when the only time you want to give is past or future. `aro` attaches one stated time to the clause. The tense and stated time must agree. `A dopo B` says the start of A is strictly later than the end of B. Give one affirmative occurrence on each side. A start or finish clause can name a boundary explicitly. A tense or time anchor on the whole comparison applies to A. B must finish before A starts. An unmarked clause leaves its time open.
 
 The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from two days ago through two days from now. `di` followed by a signed count extends the same calendar convention, as in `di -3` and `di +4`. Calendar days and clock times use the speaker’s local time unless the speaker specifies an offset. With an explicit offset, the relative day is reckoned in that zone.
 
-Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify a zone, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A shared-day window needs the date once. An explicit offset identifies the instant when a local clock reading recurs during a clock change.
+Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify an offset, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A shared-day window needs the date once. A clock reading without an offset denotes the matching local time or times, including both occurrences during a clock change. A slot that requires one instant takes `nau` or a clock reading with an explicit offset.
 
 ## References across sentences
 
 `Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” `tara` refers to the prior clause’s single named counterpart. `ela` refers to the prior clause’s named subject or the topic explicitly set with `top`. Bare interjections such as `Sal.` preserve these targets.
 
 Use a discourse label for a participant you want to refer to throughout a text. `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` means “Someone sees me. That person works.” Only an entity introduced by a top-level named existential assertion gets a discourse label. Each label can be introduced once per text.
+
+Each use of `vak`, `hid`, or `unk` leaves its value's identity open independently. Use a bound reference when two slots must share a value.
 
 The Workbench accepts full text separated by sentence punctuation or spoken `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` require a statement immediately before them. If `ret` withdraws a statement or `kor` replaces it, any label introduced by that statement leaves scope.
 
@@ -77,8 +79,11 @@ The key in `[words]` is the word's spelling. The alphabet supplies one sound for
 
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
+Set `occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
+
 ```toml
 [words.mit]
+occurrence = true
 gloss = "meet"
 definition = "The first person and the second person come together in person."
 result = "Proposition"

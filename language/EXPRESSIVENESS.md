@@ -90,7 +90,7 @@ The name marker carries information in speech. `Sol vedi mi.` says the sun sees 
 
 ### Relate events and quantify over values
 
-In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station after you arrived. `dopo` relates the times of the departure and arrival, and leaves each exact time open. With repeated arrivals, qualify the intended one in the right clause, for example `tu ven na Stasion aro yeri at 8:30`. A quantified time can also be reused in multiple clauses. `aft` compares the time values themselves. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
+In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station after you arrived. `dopo` places the start of the departure strictly after the end of the arrival and leaves each clock time open. With repeated arrivals, qualify the intended one in the right clause, for example `tu ven na Stasion aro yeri at 8:30 utu+3`. A quantified time can also be reused in multiple clauses. `aft` compares the time values themselves. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
 `Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.` says there is a time before now when I meet you. The two uses of `ref` bind to the same temporal value. `Mi ne romat tu.` denies the default moderate degree. `Ne mu na Grado grad ki mi romat tu ref na Grado ku.` denies romantic attraction at every degree. Class declarations determine which slots can take the bound value.
 

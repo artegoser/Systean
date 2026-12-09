@@ -194,6 +194,7 @@ verb = "be"
 english = "{0} {verb} a physical object"
 
 [words.vedi]
+occurrence = true
 gloss = "see"
 definition = "Perceive an entity by sight."
 result = "Proposition"
@@ -202,6 +203,7 @@ verb = "see"
 english = "{0} {verb} {1}"
 
 [words.audi]
+occurrence = true
 gloss = "hear"
 definition = "Perceive sound from the stated source."
 result = "Proposition"
@@ -210,6 +212,7 @@ verb = "hear"
 english = "{0} {verb} {1}"
 
 [words.mov]
+occurrence = true
 gloss = "move"
 definition = "Physical movement of one entity, without encoding a destination."
 result = "Proposition"
@@ -218,6 +221,7 @@ verb = "move"
 english = "{0} {verb}"
 
 [words.ven]
+occurrence = true
 gloss = "arrive at"
 definition = "Arrival of a moving entity at an explicitly stated target."
 result = "Proposition"
@@ -226,6 +230,7 @@ verb = "arrive"
 english = "{0} {verb} at {1}"
 
 [words.vad]
+occurrence = true
 gloss = "move toward"
 definition = "Directed movement of an entity toward an explicitly stated destination."
 result = "Proposition"
@@ -234,6 +239,7 @@ verb = "go"
 english = "{0} {verb} toward {1}"
 
 [words.don]
+occurrence = true
 gloss = "give"
 definition = "Intentional transfer of one item from an explicit giver to an explicit recipient."
 result = "Proposition"
@@ -242,6 +248,7 @@ verb = "give"
 english = "{0} {verb} {1} to {2}"
 
 [words.ten]
+occurrence = true
 gloss = "hold"
 definition = "Physical holding relation between a holder and the held entity."
 result = "Proposition"
@@ -258,6 +265,7 @@ verb = "have"
 english = "{0} {verb} {1}"
 
 [words.fak]
+occurrence = true
 gloss = "create"
 definition = "Intentional creation in which an explicit creator brings an explicit product into existence."
 result = "Proposition"
@@ -274,6 +282,7 @@ verb = "be"
 english = "{0} {verb} alive"
 
 [words.mor]
+occurrence = true
 gloss = "die"
 definition = "The entity ceases to live."
 result = "Proposition"
@@ -466,6 +475,7 @@ verb = "be"
 english = "{0} {verb} a language"
 
 [words.gov]
+occurrence = true
 gloss = "say"
 definition = "Speech or utterance by an explicit speaker of explicit textual content."
 result = "Proposition"
@@ -474,6 +484,7 @@ verb = "say"
 english = "{0} {verb} {1}"
 
 [words.skrib]
+occurrence = true
 gloss = "write"
 definition = "Writing or symbolic encoding by an explicit writer of explicit textual content."
 result = "Proposition"
@@ -482,6 +493,7 @@ verb = "write"
 english = "{0} {verb} {1}"
 
 [words.asker]
+occurrence = true
 gloss = "ask"
 definition = "Ask the question given in the second argument."
 result = "Proposition"
@@ -556,7 +568,7 @@ english = "{0} {verb} after {1}"
 [words.dopo]
 marker = "event_after"
 gloss = "after"
-definition = "The first occurrence takes place later than the second occurrence. Both occur, and their clock times may remain open."
+definition = "The first occurrence starts strictly after the second occurrence ends. Both operands describe one affirmative occurrence each."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
@@ -590,6 +602,7 @@ verb = "be"
 english = "{0} {verb} a time value"
 
 [words.sta]
+occurrence = true
 gloss = "start"
 definition = "Starts one explicit occurrence target; the parser does not infer whether that target exists or actually begins."
 result = "Proposition"
@@ -598,6 +611,7 @@ takes = ["Proposition"]
 english = "the following begins: {0}"
 
 [words.stop]
+occurrence = true
 gloss = "stop"
 definition = "Ceases one explicit occurrence or activity target without implying that it can never recur."
 result = "Proposition"
@@ -606,6 +620,7 @@ takes = ["Proposition"]
 english = "the following stops: {0}"
 
 [words.dur]
+occurrence = true
 gloss = "continue"
 definition = "Continues one explicit occurrence or activity target."
 result = "Proposition"
@@ -614,6 +629,7 @@ takes = ["Proposition"]
 english = "the following continues: {0}"
 
 [words.fin]
+occurrence = true
 gloss = "finish"
 definition = "Finishes one explicit occurrence target; completion is distinct from generic cessation."
 result = "Proposition"
@@ -622,6 +638,7 @@ takes = ["Proposition"]
 english = "the following finishes: {0}"
 
 [words.rup]
+occurrence = true
 gloss = "interrupt"
 definition = "Interrupts one explicit occurrence target without asserting completion."
 result = "Proposition"
@@ -645,23 +662,26 @@ takes = ["Proposition", "Count"]
 english = "{0}, repeated {1} times"
 
 [words.unk]
+unresolved = true
 gloss = "unknown to"
-definition = "A typed value explicitly unknown to the following stated or context-bound knower."
+definition = "A typed value explicitly unknown to the stated knower. Each use leaves its identity open independently."
 result = "Any"
 form = "prefix"
 takes = ["Entity"]
 english = "something unknown to {0}"
 
 [words.vak]
+unresolved = true
 gloss = "unspecified"
-definition = "A typed value deliberately left unspecified by the utterance."
+definition = "A typed value deliberately left unspecified. Each use leaves its identity open independently."
 result = "Any"
 form = "value"
 english = "something unspecified"
 
 [words.hid]
+unresolved = true
 gloss = "withheld"
-definition = "A typed value intentionally withheld rather than merely unknown or unspecified."
+definition = "A typed value intentionally withheld. Each use leaves its identity open independently."
 result = "Any"
 form = "value"
 english = "something deliberately withheld"
@@ -1560,6 +1580,7 @@ english = "intensely"
 strength = "an intense"
 
 [words.mit]
+occurrence = true
 gloss = "meet"
 definition = "The first person and the second person come together in person."
 result = "Proposition"
@@ -1778,6 +1799,7 @@ form = "value"
 english = "bread"
 
 [words.kupi]
+occurrence = true
 gloss = "buy"
 definition = "Acquire the stated item or goods in exchange for payment."
 result = "Proposition"
@@ -1786,6 +1808,7 @@ verb = "buy"
 english = "{0} {verb} {1}"
 
 [words.pagi]
+occurrence = true
 gloss = "pay for"
 definition = "Give the payment due for the stated item or service."
 result = "Proposition"
@@ -1794,6 +1817,7 @@ verb = "pay"
 english = "{0} {verb} for {1}"
 
 [words.reserva]
+occurrence = true
 gloss = "reserve seats"
 definition = "Make a reservation for the stated number of people on the specified service."
 result = "Proposition"
@@ -1810,6 +1834,7 @@ verb = "need"
 english = "{0} {verb} {1}"
 
 [words.bibe]
+occurrence = true
 gloss = "drink"
 definition = "Take some of the stated liquid into the body by swallowing."
 result = "Proposition"
@@ -1818,6 +1843,7 @@ verb = "drink"
 english = "{0} {verb} {1}"
 
 [words.edi]
+occurrence = true
 gloss = "eat"
 definition = "Take some of the stated food into the body by swallowing."
 result = "Proposition"
@@ -1826,6 +1852,7 @@ verb = "eat"
 english = "{0} {verb} {1}"
 
 [words.vestel]
+occurrence = true
 gloss = "send a message"
 definition = "Transmit the stated text to its recipient."
 result = "Proposition"
@@ -1834,6 +1861,7 @@ verb = "send"
 english = "{0} {verb} {1} to {2}"
 
 [words.zamen]
+occurrence = true
 gloss = "replace a word"
 definition = "Substitute a different word for the quoted text."
 result = "Proposition"
@@ -1866,6 +1894,7 @@ form = "value"
 english = "lol"
 
 [words.rabot]
+occurrence = true
 gloss = "work"
 definition = "Carry out one’s job or professional duties."
 result = "Proposition"
@@ -1874,6 +1903,7 @@ verb = "work"
 english = "{0} {verb}"
 
 [words.jdi]
+occurrence = true
 gloss = "wait for"
 definition = "Delay proceeding until the stated person or thing arrives."
 result = "Proposition"
@@ -1882,6 +1912,7 @@ verb = "wait"
 english = "{0} {verb} for {1}"
 
 [words.parti]
+occurrence = true
 gloss = "leave"
 definition = "Depart from the stated location."
 result = "Proposition"
@@ -1890,6 +1921,7 @@ verb = "leave"
 english = "{0} {verb} {1}"
 
 [words.ajuta]
+occurrence = true
 gloss = "help"
 definition = "Give someone practical assistance with something they are doing."
 result = "Proposition"

@@ -76,10 +76,98 @@ pub(super) fn parse(
         Kind::Any,
         &mut parser.numbers.into_iter(),
     )?;
+    check_time_scope(language, &meaning, ALL_TIMES, false)
+        .map_err(|error| error.at(tokens[0].span.start..tokens[tokens.len() - 1].span.end))?;
     Ok(Parsed {
         meaning,
         conjunctions: parser.conjunctions,
     })
+}
+
+const EARLIER: u8 = 1;
+const NOW: u8 = 2;
+const LATER: u8 = 4;
+const ALL_TIMES: u8 = EARLIER | NOW | LATER;
+
+fn time_directions(language: &Language, time: &Meaning) -> u8 {
+    match time {
+        Meaning::RelativeTime { days, .. } if *days < 0 => EARLIER,
+        Meaning::RelativeTime { days, .. } if *days > 0 => LATER,
+        Meaning::RelativeInterval { start, end } => {
+            let start = time_directions(language, start);
+            if start == time_directions(language, end) {
+                start
+            } else {
+                ALL_TIMES
+            }
+        }
+        _ if language.has_marker(time, Marker::Now) => NOW,
+        _ => ALL_TIMES,
+    }
+}
+
+fn check_time_scope(
+    language: &Language,
+    node: &Meaning,
+    allowed: u8,
+    anchored: bool,
+) -> Result<(), Error> {
+    if allowed == 0 {
+        return Err(
+            Error::new("This clause has conflicting time constraints.".into()).with_guidance(
+                "Conflicting times",
+                "Choose a tense compatible with the stated time, or give the time on its own.",
+                [],
+            ),
+        );
+    }
+    let (root, arguments) = match node {
+        Meaning::Word { root, arguments } => (root, arguments),
+        Meaning::Binding { body, .. } => return check_time_scope(language, body, ALL_TIMES, false),
+        _ => return Ok(()),
+    };
+    match language.word(root).marker {
+        Some(Marker::TimeAnchor) => {
+            if anchored {
+                return Err(Error::new("Give this clause a single time anchor.".into())
+                    .with_guidance(
+                        "Repeated time anchor",
+                        "Combine the date and clock time in one anchor, or use one time window.",
+                        [],
+                    ));
+            }
+            let time = time_directions(language, &arguments[1]);
+            check_time_scope(language, &arguments[0], allowed & time, true)?;
+            check_time_scope(language, &arguments[1], ALL_TIMES, false)
+        }
+        Some(Marker::Past) => {
+            check_time_scope(language, &arguments[0], allowed & EARLIER, anchored)
+        }
+        Some(Marker::Future) => {
+            check_time_scope(language, &arguments[0], allowed & LATER, anchored)
+        }
+        Some(Marker::Conjunction) => {
+            for argument in arguments {
+                check_time_scope(language, argument, allowed, anchored)?;
+            }
+            Ok(())
+        }
+        Some(Marker::EventAfter) => {
+            check_time_scope(language, &arguments[0], allowed, anchored)?;
+            let earlier = if allowed & LATER == 0 {
+                EARLIER
+            } else {
+                ALL_TIMES
+            };
+            check_time_scope(language, &arguments[1], earlier, false)
+        }
+        _ => {
+            for argument in arguments {
+                check_time_scope(language, argument, ALL_TIMES, false)?;
+            }
+            Ok(())
+        }
+    }
 }
 
 fn check_arguments(
@@ -222,9 +310,13 @@ impl Parser<'_> {
                 "Use a word for the degree, or a number between 0 and 1.",
                 Some("0.5".into()),
             ),
-            Kind::Temporal | Kind::Instant => (
+            Kind::Temporal => (
                 "Use a date or time for this slot.",
                 Some("2028-02-29".into()),
+            ),
+            Kind::Instant => (
+                "Use the utterance instant or give a date, clock time, and explicit UTC offset.",
+                Some("29 fevral 2028 at 8:30 utu".into()),
             ),
             Kind::Interval => (
                 "Give the start and end dates of the interval.",
@@ -340,6 +432,14 @@ impl Parser<'_> {
             let right = self
                 .expression_with_subject(rule.takes[1], rule.precedence + 1, false, carried)?
                 .0;
+            if rule.marker == Some(Marker::EventAfter)
+                && !(self.is_occurrence(&value) && self.is_occurrence(&right))
+            {
+                return Err(self.error_at(connector, format!("`{root}` needs two affirmative clauses that each describe one occurrence."))
+                    .with_guidance("Event order needs two occurrences",
+                        "Give one occurrence on each side. Use a start or finish clause to name an explicit boundary.",
+                        []));
+            }
             let arguments = vec![value, right];
             if conjunction {
                 self.conjunctions.insert(
@@ -361,6 +461,21 @@ impl Parser<'_> {
             return Err(self.expected_error(error, expected, Some(kind), start));
         }
         Ok((value, kind))
+    }
+
+    fn is_occurrence(&self, mut node: &Meaning) -> bool {
+        while let Meaning::Word { root, arguments } = node {
+            let word = self.language.word(root);
+            if matches!(
+                word.marker,
+                Some(Marker::TimeAnchor | Marker::Past | Marker::Future)
+            ) {
+                node = &arguments[0];
+            } else {
+                return word.occurrence || word.result == Kind::SubjectiveEvent;
+            }
+        }
+        false
     }
 
     fn frame(&mut self, root: &str, rule: &Word, first: Meaning) -> Result<Meaning, Error> {
@@ -897,8 +1012,12 @@ impl Parser<'_> {
                 Meaning::Temporal { interval: true, .. } | Meaning::RelativeInterval { .. } => {
                     Kind::Interval
                 }
-                Meaning::Temporal { value, .. } if value.contains('T') => Kind::Instant,
-                Meaning::RelativeTime { clock: Some(_), .. } => Kind::Instant,
+                Meaning::Temporal { value, .. } if value.ends_with('Z') => Kind::Instant,
+                Meaning::RelativeTime {
+                    clock: Some(_),
+                    offset_minutes: Some(_),
+                    ..
+                } => Kind::Instant,
                 _ => Kind::Temporal,
             };
             return Ok((start, kind));

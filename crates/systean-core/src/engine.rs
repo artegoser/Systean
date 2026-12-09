@@ -329,6 +329,10 @@ pub struct Word {
     plural: Option<String>,
     #[serde(default, skip_serializing)]
     symbol: Option<String>,
+    #[serde(default, skip_serializing)]
+    occurrence: bool,
+    #[serde(default, skip_serializing)]
+    unresolved: bool,
 }
 
 impl Word {
@@ -528,6 +532,12 @@ impl Language {
             }
             if word.result == Kind::Intensity
                 && (word.form != Form::Value || word.strength.as_deref().is_none_or(str::is_empty))
+                || word.occurrence
+                    && (!matches!(word.form, Form::Frame | Form::Prefix)
+                        || word.result != Kind::Proposition)
+                || word.unresolved
+                    && (!matches!(word.form, Form::Value | Form::Prefix)
+                        || word.result != Kind::Any)
                 || word.plural.is_some()
                     && word.result != Kind::Measure
                     && (word.form != Form::Frame
@@ -948,6 +958,9 @@ impl Language {
                 );
                 continue;
             }
+            if self.has_unresolved_value(fact) {
+                continue;
+            }
             let mut key = fact.clone();
             self.fill_default_intensities(&mut key);
             let key = self.claim_without_labels(key, &mut Vec::new());
@@ -967,6 +980,19 @@ impl Language {
             claims.insert(key, (positive, location));
         }
         Ok(())
+    }
+
+    fn has_unresolved_value(&self, node: &Meaning) -> bool {
+        match node {
+            Meaning::Word { root, arguments } => {
+                self.word(root).unresolved
+                    || arguments
+                        .iter()
+                        .any(|child| self.has_unresolved_value(child))
+            }
+            Meaning::Binding { body, .. } => self.has_unresolved_value(body),
+            _ => false,
+        }
     }
 
     // This comparison key uses lexical depth for references. The public tree keeps its labels.

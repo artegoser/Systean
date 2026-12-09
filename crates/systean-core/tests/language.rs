@@ -326,6 +326,86 @@ english = "{0} {verb} {1} from {2} to {3} at {4}"
     assert!(
         matches!(&arguments[4], Meaning::Temporal { value, interval: false } if value == "2028-02-29T08:30:00Z")
     );
+    let appointment = "Na Vera transa hleb na Lani ki na Mari sestra ku 25 oktober 2026 at 2:30";
+    let error = language.analyze(appointment).unwrap_err();
+    assert!(error.detail().contains("Expected Instant"));
+    let early = round_trip(&language, &format!("{appointment} utu+2."));
+    let late = round_trip(&language, &format!("{appointment} utu+1."));
+    assert_ne!(early, late);
+}
+
+#[test]
+fn occurrence_order_rejects_propositions_without_event_boundaries() {
+    let language = Language::standard().unwrap();
+    round_trip(&language, "Mi rabot dopo tu rabot.");
+    round_trip(&language, "Mi rabot dopo fin ki tu rabot ku.");
+    for source in [
+        "Mi rabot dopo tu ne ven na Stasion",
+        "Mi rabot dopo ki tu viv zo tu rabot ku",
+        "Mi rabot dopo tu rabot dopo na Vera rabot",
+    ] {
+        let phonemes = language
+            .alphabet()
+            .pronounce(&source.to_ascii_lowercase())
+            .unwrap();
+        for error in [
+            language.analyze(source).unwrap_err(),
+            language.analyze_spoken(&phonemes).unwrap_err(),
+        ] {
+            assert!(
+                error.detail().contains("each describe one occurrence"),
+                "{error}"
+            );
+        }
+    }
+}
+
+#[test]
+fn time_scopes_reject_conflicting_tenses_and_repeated_anchors() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Pre mi mit tu aro doman",
+        "Pre ki mi mit tu aro doman ku",
+        "Pos mi mit tu aro nau",
+        "Pre ki mi parti na Stasion dopo tu ven na Stasion aro doman ku",
+        "Mi rabot aro yeri aro doman",
+    ] {
+        let phonemes = language
+            .alphabet()
+            .pronounce(&source.to_ascii_lowercase())
+            .unwrap();
+        for error in [
+            language.analyze(source).unwrap_err(),
+            language.analyze_spoken(&phonemes).unwrap_err(),
+        ] {
+            assert!(
+                error.detail().contains("conflicting time constraints")
+                    || error.detail().contains("single time anchor"),
+                "{error}"
+            );
+        }
+    }
+    round_trip(&language, "Pre mi mit tu aro yeri.");
+    round_trip(
+        &language,
+        "Pos ki mi parti na Stasion dopo tu ven na Stasion aro yeri ku.",
+    );
+    round_trip(&language, "Mi rabot aro 25 oktober 2026 at 2:30.");
+}
+
+#[test]
+fn unresolved_values_do_not_imply_identity() {
+    let language = Language::standard().unwrap();
+    for target in ["vak", "hid", "unk tu"] {
+        round_trip(
+            &language,
+            &format!("Mi vedi {target} va mi ne vedi {target}."),
+        );
+    }
+    let error = language
+        .analyze("Mi vedi na Niko va mi ne vedi na Niko.")
+        .unwrap_err();
+    assert!(error.detail().contains("asserts a claim and its negation"));
 }
 
 #[test]
