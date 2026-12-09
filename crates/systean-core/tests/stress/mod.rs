@@ -58,6 +58,116 @@ fn operator_matrix_checks_each_tree_against_precedence() {
 }
 
 #[test]
+fn every_three_input_truth_function_round_trips() {
+    let language = Language::standard().unwrap();
+    let atoms = ["mi viv", "tu mov", "mi vedi tu"];
+    let meanings = atoms.map(|source| assert_forms(&language, source));
+
+    fn evaluate(formula: &Meaning, atoms: &[Meaning; 3], input: usize) -> bool {
+        if let Some(position) = atoms.iter().position(|atom| atom == formula) {
+            return input & (1 << position) != 0;
+        }
+        match formula {
+            Meaning::Word { root, arguments } => match (root.as_str(), arguments.as_slice()) {
+                ("ne", [value]) => !evaluate(value, atoms, input),
+                ("va", [left, right]) => {
+                    evaluate(left, atoms, input) & evaluate(right, atoms, input)
+                }
+                ("zo", [left, right]) => {
+                    evaluate(left, atoms, input) | evaluate(right, atoms, input)
+                }
+                _ => panic!("Unexpected formula {formula:?}"),
+            },
+            _ => panic!("Unexpected formula {formula:?}"),
+        }
+    }
+
+    let rows = (0..8)
+        .map(|input| {
+            let literals = atoms
+                .iter()
+                .enumerate()
+                .map(|(position, atom)| {
+                    if input & (1 << position) != 0 {
+                        (*atom).to_owned()
+                    } else {
+                        format!("ne ki {atom} ku")
+                    }
+                })
+                .collect::<Vec<_>>();
+            format!("ki {} ku", literals.join(" va "))
+        })
+        .collect::<Vec<_>>();
+
+    // The style check rejects a direct assertion of P and not P.
+    let always_false = "ne ki mi viv zo mi ne viv ku";
+    for truth_table in 0..=u8::MAX {
+        let clauses = rows
+            .iter()
+            .enumerate()
+            .filter_map(|(input, clause)| {
+                (truth_table & (1 << input) != 0).then_some(clause.as_str())
+            })
+            .collect::<Vec<_>>();
+        let source = if clauses.is_empty() {
+            always_false.to_owned()
+        } else {
+            clauses.join(" zo ")
+        };
+        let formula = assert_forms(&language, &source);
+        for input in 0..8 {
+            assert_eq!(
+                evaluate(&formula, &meanings, input),
+                truth_table & (1 << input) != 0,
+                "table {truth_table:08b}, input {input:03b}: {source}"
+            );
+        }
+    }
+}
+
+#[test]
+fn a_nested_quantifier_binds_both_ref_arguments_to_the_inner_entity() {
+    let language = Language::standard().unwrap();
+    let person = call("per", [Meaning::BoundEntity]);
+    let self_meeting = call("mit", [Meaning::BoundEntity, Meaning::BoundEntity]);
+    let inner = call("mu", [call("va", [person.clone(), self_meeting])]);
+    assert_eq!(
+        assert_forms(
+            &language,
+            "Ra ki ref per imp mu ki ref per va ref mit ref ku ku."
+        ),
+        call("ra", [call("imp", [person, inner])])
+    );
+}
+
+#[test]
+fn a_time_anchor_marks_only_its_operand() {
+    let language = Language::standard().unwrap();
+    let meeting = call("mit", [call("mi", []), call("tu", [])]);
+    let work = call("rabot", [call("tu", [])]);
+    let date = Meaning::Temporal {
+        value: "2028-02-29".into(),
+        interval: false,
+    };
+    assert_eq!(assert_forms(&language, "Mi mit tu."), meeting);
+    assert_eq!(
+        assert_forms(&language, "Mi mit tu aro nau."),
+        call("aro", [meeting.clone(), call("nau", [])])
+    );
+    assert_eq!(
+        assert_forms(&language, "Mi mit tu aro 2028-02-29 va tu rabot."),
+        call(
+            "va",
+            [call("aro", [meeting.clone(), date.clone()]), work.clone()]
+        )
+    );
+    assert_eq!(
+        assert_forms(&language, "Ki mi mit tu va tu rabot ku aro 2028-02-29."),
+        call("aro", [call("va", [meeting, work]), date])
+    );
+}
+
+#[test]
 fn exact_numbers_and_unicode_quotes_round_trip() {
     let language = Language::standard().unwrap();
     for n in -512_i32..=512 {

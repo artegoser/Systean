@@ -64,3 +64,10 @@ editing	Lol.	Lol.
 editing	Ki mi skrib “manda” ku ridikul.	The fact that I write “manda” is ridiculous.
 references	Na Vera vedi na Niko. Tara rabot.	Vera sees Niko. Niko works.
 references	Na Vera vedi na Niko. Ela viv.	Vera sees Niko. Vera is alive.
+belief	Mi ne bel ki tu viv ku.	I do not believe that you are alive.
+belief	Mi bel ki tu ne viv ku.	I believe that you are not alive.
+time scope	Mi mit tu aro 2028-02-29 va tu rabot.	(I meet you on February 29, 2028) and you work.
+time scope	Ki mi mit tu va tu rabot ku aro 2028-02-29.	(I meet you and you work) on February 29, 2028.
+transfer	Na Vera don hleb na Niko.	Vera gives bread to Niko.
+transfer	Na Niko don hleb na Vera.	Niko gives bread to Vera.
+appointment	Na Vera mit na Niko aro 2028-02-29T08:30:00Z. Tara vestel “privet” na Vera. Ela ne rabot.	Vera meets Niko at 08:30 UTC on February 29, 2028. Niko sends “privet” to Vera. Niko does not work.

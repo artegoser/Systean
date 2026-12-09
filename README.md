@@ -33,7 +33,7 @@ cargo run --bin systean -- --help
 - `ke` introduces a question. `kesi` asks for the value of one typed slot. `unk` describes something unknown to an explicit person. A question may contain an unknown value without requesting it.
 - `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
 - `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. `ref` denotes the entity bound by the innermost quantifier. A proper name or another explicit expression is required outside that scope. A name is a designation in the conversation. Distinct people who share a name need distinct designations, such as `na Mari-Ivanov` and `na Mari-Petrov`.
-- `aro` anchors a clause to a stated date, UTC instant, or interval. An unanchored clause conveys the predicate and its arguments without asserting a specific calendar date or clock time.
+- `aro` anchors a clause to a stated date, instant, or interval. `aro nau` places it at the moment of speaking. An unanchored clause leaves its time open. The verb itself carries no past, present, or future form.
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
 
 ## References across sentences
@@ -47,6 +47,8 @@ The Workbench accepts full text separated by sentence punctuation. In phoneme in
 Capitalization and commas help readers. The grammar takes its question, scope, and reference cues from words. Written quotation marks correspond to spoken `sit … tis`. Plain quoted words can be pronounced directly. Exact foreign characters, punctuation, and spaces can be spelled with the `liter` construction. Written name parts use hyphens, and spoken name parts use `noma`. The older spellings `vid` and `aud` are accepted and normalize to `vedi` and `audi`.
 
 Pronunciation is defined over sequences of phonemes with audible word boundaries. Spaces in the phoneme transcription represent those boundaries. A token can be pronounced as one continuous word, and speakers keep a boundary audible wherever two words would otherwise merge. Lexical stress falls on the first syllable, marked with `ˈ` on words of more than one syllable. The engine requires both canonical forms of an accepted expression to recover its original tree. Whether near-sounding forms remain easy to distinguish at conversational speed is a separate listening question.
+
+The [expressiveness audit](language/EXPRESSIVENESS.md) gives the Boolean proof, examines structural limits, and compares real examples in writing, speech, and English.
 
 ## Add a word
 
