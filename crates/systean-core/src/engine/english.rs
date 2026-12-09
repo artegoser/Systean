@@ -195,6 +195,20 @@ impl Translator<'_> {
                         self.qualify(self.render(meaning, Mode::Statement), mode)
                     }
                     Some(Marker::TimeAnchor) => self.anchored(&arguments[0], &arguments[1], mode),
+                    Some(Marker::Reason)
+                        if self.language.has_marker(
+                            self.language.utterance_head(&arguments[0]),
+                            Marker::Question,
+                        ) =>
+                    {
+                        phrase!(
+                            Phrase::from("I ask because").tag(meaning),
+                            " ",
+                            self.grouped_clause(&arguments[1], Mode::Statement),
+                            ". ",
+                            self.render(&arguments[0], Mode::Statement).capitalize()
+                        )
+                    }
                     Some(Marker::EventAfter) => {
                         let earlier = Translator {
                             tense: match self.tense {
@@ -482,8 +496,17 @@ impl Translator<'_> {
         if matches!(time, Meaning::QuestionValue { .. })
             && matches!(mode, Mode::Question | Mode::IndirectQuestion)
         {
+            let when = Phrase::from("when").tag(time);
+            if self.has_direct_question_slot(statement) {
+                let join = if matches!(mode, Mode::Question) {
+                    ", and "
+                } else {
+                    " and "
+                };
+                return phrase!(self.render(statement, mode), join, when);
+            }
             return phrase!(
-                Phrase::from("when").tag(time),
+                when,
                 " ",
                 self.render(
                     statement,
@@ -612,6 +635,14 @@ impl Translator<'_> {
         if word.takes_degree() {
             let stated_intensity = args.get(word.takes.len() - 1);
             match stated_intensity.or(omitted_intensity).expect("intensity") {
+                value if self.language.has_marker(value, Marker::AnyIntensity) => {
+                    let intensity = if matches!(mode, Mode::Statement | Mode::Command) {
+                        "at some intensity"
+                    } else {
+                        "at any intensity"
+                    };
+                    degree_tail = phrase!(" ", Phrase::from(intensity).tag(value));
+                }
                 value @ Meaning::Number { .. } => {
                     degree_tail = phrase!(" (intensity ", self.render(value, Mode::Statement), ")")
                 }
@@ -766,7 +797,9 @@ impl Translator<'_> {
     fn coordination(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let left = self.grouped_clause(&args[0], Mode::Statement);
         let mut right = self.grouped_clause(&args[1], Mode::Statement);
-        if word.marker == Some(Marker::Conjunction)
+        let clause_boundary = self.language.embeds_clause(&args[0]);
+        if !clause_boundary
+            && word.marker == Some(Marker::Conjunction)
             && let Meaning::Word {
                 root: left_root, ..
             } = &args[0]
@@ -787,7 +820,8 @@ impl Translator<'_> {
             }
         }
         let coordinator = &word.gloss;
-        let coordinated = phrase!(left, " ", coordinator, " ", right);
+        let separator = if clause_boundary { ", " } else { " " };
+        let coordinated = phrase!(left, separator, coordinator, " ", right);
         if matches!(mode, Mode::Statement) {
             coordinated
         } else {

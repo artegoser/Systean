@@ -186,6 +186,8 @@ enum Marker {
     EventAfter,
     Past,
     Future,
+    AnyIntensity,
+    Reason,
 }
 
 #[derive(Deserialize)]
@@ -665,6 +667,22 @@ impl Language {
                 return Err(Error::new(format!("Invalid topic marker `{root}`.")));
             }
         }
+        for (marker, form, takes, result) in [
+            (Marker::AnyIntensity, Form::Value, &[][..], Intensity),
+            (
+                Marker::Reason,
+                Form::UtteranceInfix,
+                &[Utterance, Proposition][..],
+                Utterance,
+            ),
+        ] {
+            if let Some(root) = markers.get(&marker) {
+                let word = &words[root];
+                if word.form != form || word.takes != takes || word.result != result {
+                    return Err(Error::new(format!("Invalid grammatical marker `{root}`.")));
+                }
+            }
+        }
         for marker in [Marker::Past, Marker::Future] {
             if let Some(root) = markers.get(&marker) {
                 let word = &words[root];
@@ -729,10 +747,9 @@ impl Language {
         }
         let default_intensity = default_intensity
             .map(|root| {
-                if words
-                    .get(&root)
-                    .is_some_and(|word| word.result == Intensity)
-                {
+                if words.get(&root).is_some_and(|word| {
+                    word.result == Intensity && word.marker != Some(Marker::AnyIntensity)
+                }) {
                     Ok(Meaning::word(root, vec![]))
                 } else {
                     Err(Error::new(format!("Invalid default intensity `{root}`.")))
@@ -1087,7 +1104,7 @@ impl Language {
     }
 
     fn sentence_end(&self, meaning: &Meaning) -> Option<char> {
-        let Meaning::Word { root, .. } = meaning else {
+        let Meaning::Word { root, .. } = self.utterance_head(meaning) else {
             return None;
         };
         let word = self.word(root);
@@ -1101,6 +1118,36 @@ impl Language {
             }
             _ => None,
         }
+    }
+
+    fn utterance_head<'a>(&self, mut meaning: &'a Meaning) -> &'a Meaning {
+        while let Meaning::Word { root, arguments } = meaning {
+            let word = self.word(root);
+            if word.form != Form::UtteranceInfix || word.takes[0] != Kind::Utterance {
+                break;
+            }
+            meaning = &arguments[0];
+        }
+        meaning
+    }
+
+    fn embeds_clause(&self, mut meaning: &Meaning) -> bool {
+        while let Meaning::Word { root, arguments } = meaning {
+            let word = self.word(root);
+            if matches!(
+                word.marker,
+                Some(Marker::Negation | Marker::Past | Marker::Future)
+            ) {
+                meaning = &arguments[0];
+            } else {
+                return word.form == Form::Frame
+                    && word
+                        .takes
+                        .iter()
+                        .any(|kind| matches!(kind, Kind::Proposition | Kind::Utterance));
+            }
+        }
+        false
     }
 
     fn has_marker(&self, meaning: &Meaning, marker: Marker) -> bool {

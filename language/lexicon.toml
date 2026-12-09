@@ -1579,6 +1579,15 @@ form = "value"
 english = "intensely"
 strength = "an intense"
 
+[words.eni]
+marker = "any_intensity"
+gloss = "some intensity"
+definition = "Asserts that some degree satisfies the predicate that takes this intensity. Negating that predicate denies it at every degree."
+result = "Intensity"
+form = "value"
+english = "some intensity"
+strength = "a"
+
 [words.mit]
 occurrence = true
 gloss = "meet"
@@ -1878,6 +1887,7 @@ verb = "be"
 english = "{0} {verb} ridiculous"
 
 [words.kare]
+marker = "reason"
 gloss = "because"
 definition = "Gives the speaker's reason for making the preceding utterance."
 result = "Utterance"

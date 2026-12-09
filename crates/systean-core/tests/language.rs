@@ -409,6 +409,110 @@ fn unresolved_values_do_not_imply_identity() {
 }
 
 #[test]
+fn coordination_keeps_scope_and_subject_visible() {
+    let language = Language::standard().unwrap();
+    let outside = language.analyze("Mi bel tu viv va rabot.").unwrap();
+    let inside = language.analyze("Mi bel ki tu viv va rabot ku.").unwrap();
+    assert_eq!(outside.written, "Mi bel ki tu viv ku va mi rabot.");
+    assert_eq!(outside.english, "I believe that you are alive, and I work.");
+    assert_eq!(inside.english, "I believe that you are alive and work.");
+    assert_ne!(
+        round_trip(&language, &outside.written),
+        round_trip(&language, &inside.written)
+    );
+}
+
+#[test]
+fn questions_keep_the_participant_and_time_slots_together() {
+    let language = Language::standard().unwrap();
+    let source = "Ke kesi mit tu aro kesi?";
+    let query = |kind| Meaning::QuestionValue { kind };
+    use systean_core::Kind;
+    let Meaning::Word { arguments, .. } = round_trip(&language, source) else {
+        panic!("Expected a question");
+    };
+    let [Meaning::Word { root, arguments }] = arguments.as_slice() else {
+        panic!("Expected the time anchor inside the question");
+    };
+    assert_eq!(root, "aro");
+    assert_eq!(arguments[1], query(Kind::Temporal));
+    let Meaning::Word { arguments, .. } = &arguments[0] else {
+        panic!("Expected the meeting predicate");
+    };
+    assert_eq!(arguments[0], query(Kind::Entity));
+    assert_eq!(
+        language.analyze(source).unwrap().english,
+        "Who or what meets you, and when?"
+    );
+    assert_eq!(
+        language
+            .analyze("Mi asker ki ke kesi mit tu aro kesi ku.")
+            .unwrap()
+            .english,
+        "I ask who or what meets you and when."
+    );
+}
+
+#[test]
+fn reason_modifiers_preserve_the_utterance_ending() {
+    let language = Language::standard().unwrap();
+    for (with_ending, without_ending) in [
+        (
+            "Ke tu audi mi kare mi gov “pruve”?",
+            "Ke tu audi mi kare mi gov “pruve”",
+        ),
+        (
+            "Da tu audi mi kare mi gov “pruve”!",
+            "Da tu audi mi kare mi gov “pruve”",
+        ),
+    ] {
+        let analysis = language.analyze(without_ending).unwrap();
+        assert_eq!(analysis.written, with_ending);
+        assert_eq!(round_trip(&language, with_ending), analysis.meaning);
+    }
+}
+
+#[test]
+fn any_intensity_stays_inside_predicate_scope() {
+    let language = Language::standard().unwrap();
+    let source = "Mi ne amori tu eni.";
+    let Meaning::Word { root, arguments } = round_trip(&language, source) else {
+        panic!("Expected predicate negation");
+    };
+    assert_eq!(root, "ne");
+    let [Meaning::Word { root, arguments }] = arguments.as_slice() else {
+        panic!("Expected an attachment predicate");
+    };
+    assert_eq!(root, "amori");
+    assert!(matches!(&arguments[2], Meaning::Word { root, .. } if root == "eni"));
+    assert_ne!(
+        language.analyze(source).unwrap().meaning,
+        round_trip(&language, "Mi ne amori tu.")
+    );
+    assert_eq!(
+        language.analyze("Ke tu romat mi eni?").unwrap().english,
+        "Do you feel a romantic attraction to me at any intensity?"
+    );
+}
+
+#[test]
+fn high_impact_minimal_pairs_remain_distinct_in_phonemes() {
+    let language = Language::standard().unwrap();
+    for (first, second) in [("Ke tu audi mi?", "Me tu audi mi."), ("Tu mov.", "Tu mor.")] {
+        let first = language.analyze(first).unwrap();
+        let second = language.analyze(second).unwrap();
+        assert_ne!(first.pronunciation, second.pronunciation);
+        assert_ne!(first.meaning, second.meaning);
+        for analysis in [first, second] {
+            assert_eq!(
+                language.analyze_spoken(&analysis.pronunciation).unwrap(),
+                analysis
+            );
+        }
+    }
+}
+
+#[test]
 fn adjacent_numbers_keep_the_boundary_when_the_short_forms_would_merge() {
     let lexicon = format!(
         "{LEXICON}\n{}",

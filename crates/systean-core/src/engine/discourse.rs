@@ -76,7 +76,7 @@ impl<'a> Discourse<'a> {
     ) -> Result<HashMap<Owner, TextReference>, Error> {
         let meaning = &parsed.meaning;
         let mut references = HashMap::new();
-        let withdrawn = match self.utterance_head(meaning) {
+        let withdrawn = match self.language.utterance_head(meaning) {
             Meaning::Word { root, .. }
                 if matches!(
                     self.language.word(root).relative_to,
@@ -168,17 +168,6 @@ impl<'a> Discourse<'a> {
                     .is_some_and(RelativeTarget::refers_to_statement),
                 _ => false,
             }
-    }
-
-    fn utterance_head<'b>(&self, mut node: &'b Meaning) -> &'b Meaning {
-        while let Meaning::Word { root, arguments } = node {
-            let word = self.language.word(root);
-            if word.form != Form::UtteranceInfix || word.takes[0] != Kind::Utterance {
-                break;
-            }
-            node = &arguments[0];
-        }
-        node
     }
 
     fn visit(

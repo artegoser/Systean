@@ -40,7 +40,8 @@ pub(super) fn parse(
         return Err(parser.error("A standalone expression needs a definite type."));
     }
     if let Some(Token::End(mark)) = parser.tokens.get(parser.pos).map(|entry| &entry.token) {
-        if *mark == '?' && !language.has_marker(&meaning, Marker::Question) {
+        let head = language.utterance_head(&meaning);
+        if *mark == '?' && !language.has_marker(head, Marker::Question) {
             let question = language.marker(Marker::Question);
             return Err(parser.error(format!("A question must start with `{question}`.")).with_guidance(
                 "Missing question marker",
@@ -51,7 +52,7 @@ pub(super) fn parse(
         if *mark == '!'
             && ![Marker::Command, Marker::Request, Marker::Expression]
                 .into_iter()
-                .any(|marker| language.has_marker(&meaning, marker))
+                .any(|marker| language.has_marker(head, marker))
         {
             return Err(
                 parser.error("Only a command, request, or expressed emotion can end in `!`.")
@@ -179,6 +180,9 @@ fn check_arguments(
     match meaning {
         Meaning::Word { root, arguments } => {
             let word = language.word(root);
+            if word.marker == Some(Marker::AnyIntensity) && expected != Kind::Intensity {
+                return Err(Error::new(format!("`{root}` needs an intensity slot.")));
+            }
             if word.result == Kind::Any && expected == Kind::Any {
                 return Err(Error::new(format!(
                     "`{root}` needs a position that determines its type."
@@ -681,7 +685,7 @@ impl Parser<'_> {
                     let queries = body.question_values(root).count();
                     if queries > 1 && self.direct_question_slots(body) != queries {
                         return Err(self.error_at(start,
-                            "A question with more than one requested value needs all of them in one predicate."));
+                            "A question with more than one requested value needs one predicate and its optional time slot."));
                     }
                 }
                 arguments
@@ -702,18 +706,17 @@ impl Parser<'_> {
             return 0;
         };
         let word = self.language.word(root);
-        if matches!(
-            word.marker,
-            Some(Marker::Past | Marker::Future | Marker::TimeAnchor)
-        ) {
-            self.direct_question_slots(&arguments[0])
-        } else if word.verb.is_some() {
-            arguments
+        match word.marker {
+            Some(Marker::Past | Marker::Future) => self.direct_question_slots(&arguments[0]),
+            Some(Marker::TimeAnchor) => {
+                self.direct_question_slots(&arguments[0])
+                    + usize::from(matches!(arguments[1], Meaning::QuestionValue { .. }))
+            }
+            _ if word.verb.is_some() => arguments
                 .iter()
                 .filter(|value| matches!(value, Meaning::QuestionValue { .. }))
-                .count()
-        } else {
-            0
+                .count(),
+            _ => 0,
         }
     }
 

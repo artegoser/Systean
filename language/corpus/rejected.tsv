@@ -33,5 +33,5 @@ entity in a message text slot	mi vestel na Nord na Vera-Petrova
 text in a recipient slot	mi vestel “Ready” “Vera”
 quoted name in a destination slot	tu parti “Severnaya-Stasion”
 missing destination	mi reserva dek uno dva
-queried roles and an open time slot	ke kesi vestel “Ready” kesi aro kesi
+standalone intensity selector	eni
 invalid leap-day appointment	na Vera-Petrova mit na Lev-Sokolov aro 2027-02-29

@@ -30,11 +30,12 @@ cargo run --bin systean -- --help
 ## Grammar
 
 - A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Every required slot must be filled.
-- Within a `va` chain, a verb with an omitted subject inherits the preceding clause’s subject. `Na Vera vedi na Niko va rabot.` means “Vera sees Niko and works.” Start a new group with its own subject.
-- `ke` introduces a question. Each `kesi` asks for the value of its typed slot. Several slots in the same predicate can be requested together. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
+- Within a `va` chain, a verb with an omitted subject inherits the preceding clause’s subject. `Na Vera vedi na Niko va rabot.` means “Vera sees Niko and works.” Start a new group with its own subject. In `Mi bel ki tu viv ku va mi rabot.`, the `ku` closes the belief before the speaker says they work. In `Mi bel ki tu viv va rabot ku.`, both claims are part of the belief.
+- `ke` introduces a question. Each `kesi` asks for the value of its typed slot. Ask for several slots of a predicate together with its time, as in `Ke kesi mit tu aro kesi?` (“Who or what meets you, and when?”). A reason introduced by `kare` leaves the question ending in `?`. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
 - `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
 - `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. Bare `ref` denotes the value bound by the innermost quantifier. `ra na Vero ki … ku` names the binding, and `ref na Vero` can still refer to it inside an inner quantifier. Use a class after the label to choose the value’s type, such as `per` for people, `temp` for times, or `grad` for degrees.
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
+- Use `eni` when some degree must satisfy the predicate and its exact value can stay open. `Mi ne amori tu eni.` denies lasting attachment at every degree. `Ke tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
 
 ## Time
 
@@ -61,7 +62,7 @@ Write absolute dates as day, month name, and four-digit year. Use 24-hour time a
 
 Use a discourse label for a participant you want to refer to throughout a text. `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` means “Someone sees me. That person works.” Only an entity introduced by a top-level named existential assertion gets a discourse label. Each label can be introduced once per text.
 
-Each use of `vak`, `hid`, or `unk` leaves its value's identity open independently. Use a bound reference when two slots must share a value.
+Each use of `vak`, `hid`, or `unk` leaves its argument's identity open independently, including under negation. Use a bound reference when two slots must share a value.
 
 The Workbench accepts full text separated by sentence punctuation or spoken `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` require a statement immediately before them. If `ret` withdraws a statement or `kor` replaces it, any label introduced by that statement leaves scope.
 

@@ -30,7 +30,7 @@ The lexicon extension test loads a new five-argument transfer predicate and a ne
 | `Pre mi asker ki ke tu audi mi ku.` | I asked whether you hear me. |
 | `Mi kupi hleb hip tu don voda mi.` | If I bought bread, you would give water to me. |
 
-The first pair fixes whether negation belongs to the belief or its content. A single predicate can request multiple typed slots together, preserving their pairing. A reported question has its own scope. Multiple requested slots spread across different predicates still require a fuller construction. The dialogue tests also cover roles across sentences, degrees of feeling, quantities, and corrections. [Dialogue corpus](corpus/dialogues.tsv)
+The first pair fixes whether negation belongs to the belief or its content. A single predicate can request multiple typed slots together and include an open time, as in `Ke kesi mit tu aro kesi?` A reported question has its own scope. Multiple requested slots spread across different predicates require a fuller construction. The dialogue tests also cover roles across sentences, degrees of feeling, quantities, and corrections. [Dialogue corpus](corpus/dialogues.tsv)
 
 ## Calendar and tense
 
@@ -92,7 +92,7 @@ The name marker carries information in speech. `Sol vedi mi.` says the sun sees 
 
 In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station after you arrived. `dopo` places the start of the departure strictly after the end of the arrival and leaves each clock time open. With repeated arrivals, qualify the intended one in the right clause, for example `tu ven na Stasion aro yeri at 8:30 utu+3`. A quantified time can also be reused in multiple clauses. `aft` compares the time values themselves. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
-`Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.` says there is a time before now when I meet you. The two uses of `ref` bind to the same temporal value. `Mi ne romat tu.` denies the default moderate degree. `Ne mu na Grado grad ki mi romat tu ref na Grado ku.` denies romantic attraction at every degree. Class declarations determine which slots can take the bound value.
+`Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.` says there is a time before now when I meet you. The two uses of `ref` bind to the same temporal value. `Mi ne romat tu.` denies the default moderate degree. `Mi ne romat tu eni.` denies romantic attraction at every degree. Use a named degree when the same degree must be available to other predicates. Class declarations determine which slots can take the bound value.
 
 ### Measure what a listener recovers
 

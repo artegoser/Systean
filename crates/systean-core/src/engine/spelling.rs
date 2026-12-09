@@ -1115,6 +1115,9 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                     Phrase::join(parts, " ")
                 }
                 Form::Infix | Form::UtteranceInfix => {
+                    let clause_boundary =
+                        matches!(rule.marker, Some(Marker::Conjunction | Marker::Disjunction))
+                            && language.embeds_clause(&arguments[0]);
                     let left_group = match &arguments[0] {
                         Meaning::Word { root, .. } => {
                             (1..rule.precedence).contains(&language.word(root).precedence)
@@ -1128,6 +1131,7 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                         _ => false,
                     };
                     let right = if style.compact
+                        && !clause_boundary
                         && rule.marker == Some(Marker::Conjunction)
                         && let Meaning::Word {
                             root,
@@ -1141,7 +1145,17 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                     } else {
                         argument(1, right_group)
                     };
-                    phrase!(argument(0, left_group), " ", word, " ", right)
+                    let left_style = RenderStyle {
+                        compact: style.compact && !clause_boundary,
+                        ..style
+                    };
+                    phrase!(
+                        self::argument(language, &arguments[0], left_style, left_group),
+                        " ",
+                        word,
+                        " ",
+                        right
+                    )
                 }
                 Form::Quantifier => {
                     let body = arguments.last().expect("binder body");
