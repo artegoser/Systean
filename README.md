@@ -30,9 +30,10 @@ cargo run --bin systean -- --help
 ## Grammar
 
 - A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Every required slot must be filled.
+- Within a `va` chain, a verb with an omitted subject inherits the preceding clause’s subject. `Na Vera vedi na Niko va rabot.` means “Vera sees Niko and works.” Start a new group with its own subject.
 - `ke` introduces a question. Each `kesi` asks for the value of its typed slot. Several slots in the same predicate can be requested together. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
 - `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
-- `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. Bare `ref` denotes the innermost bound entity. `ra na Vero ki … ku` names the binding, and `ref na Vero` can still refer to it inside an inner quantifier. Distinct people who share a proper name need distinct designations, such as `na Mari-Ivanov` and `na Mari-Petrov`.
+- `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. Bare `ref` denotes the value bound by the innermost quantifier. `ra na Vero ki … ku` names the binding, and `ref na Vero` can still refer to it inside an inner quantifier. Use a class after the label to choose the value’s type, such as `per` for people, `temp` for times, or `grad` for degrees.
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
 
 ## Time
@@ -41,13 +42,14 @@ cargo run --bin systean -- --help
 | --- | --- |
 | `Pre mi mit tu.` | I met you. |
 | `Pos mi mit tu.` | I will meet you. |
+| `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.` | I left Stasion after you arrived at Stasion. |
 | `Mi mit tu aro nau.` | I meet you now. |
 | `Mi mit tu aro doman at 8:30.` | I will meet you tomorrow at 8:30. |
 | `Mi mit tu aro doman at 8:30 utu+3.` | I will meet you tomorrow at 8:30 UTC+3. |
 | `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow from 8:30 to 9:15 UTC+3. |
 | `Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.` | Vera meets Niko at 08:30 UTC on February 29, 2028. |
 
-Use `pre` or `pos` when the only time you want to give is past or future. `aro` attaches a stated time to the clause. An unmarked clause leaves its time open.
+Use `pre` or `pos` when the only time you want to give is past or future. `aro` attaches a stated time to the clause. `A dopo B` says A occurs after B. An unmarked clause leaves its time open.
 
 The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from two days ago through two days from now. `di` followed by a signed count extends the same calendar convention, as in `di -3` and `di +4`. Calendar days and clock times use the speaker’s local time unless the speaker specifies an offset. With an explicit offset, the relative day is reckoned in that zone.
 
@@ -55,9 +57,11 @@ Write absolute dates as day, month name, and four-digit year. Use 24-hour time a
 
 ## References across sentences
 
-`Na Vera vedi na Niko. Tara rabot.` means “Vera sees Niko. Niko works.” `tara` refers to the previous clause’s single named counterpart. `ela` refers to the previous sentence’s named subject or the topic explicitly set with `top`. A resolved reference can serve as a participant in the next sentence. When the preceding sentence leaves the target unclear, use its name.
+`Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” `tara` refers to the prior clause’s single named counterpart. `ela` refers to the prior clause’s named subject or the topic explicitly set with `top`. Bare interjections such as `Sal.` preserve these targets.
 
-The Workbench accepts full text separated by sentence punctuation. In phoneme input you can separate sentences with `du`. The `discourse` CLI reads one expression per line. Every relative reference requires the preceding sentence. `ret`, `kor`, and `klar` require that sentence to make a statement, and entity references require a single clear target.
+Use a discourse label for a participant you want to refer to throughout a text. `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` means “Someone sees me. That person works.” Only an entity introduced by a top-level named existential assertion gets a discourse label. Each label can be introduced once per text.
+
+The Workbench accepts full text separated by sentence punctuation or spoken `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` require a statement immediately before them.
 
 ## Writing and speech
 

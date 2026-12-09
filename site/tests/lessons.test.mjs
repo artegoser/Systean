@@ -19,6 +19,7 @@ test('Workbench inspection reports text links and errors using document coordina
 	assert.equal(parts[1].analysis.english, 'Niko works.');
 	const counterpart = parts[1].words.find((word) => word.root === 'tara');
 	assert.equal(counterpart.reference.name, 'Niko');
+	assert.equal(counterpart.reference.sentence, 0);
 	const { start, end } = counterpart.reference.target;
 	assert.equal(parts[0].analysis.written.slice(start, end), 'Niko');
 	const repeated = JSON.parse(inspect_text_json('Na Niko vestel “🙂” na Niko. Tara rabot.', false));
@@ -29,6 +30,24 @@ test('Workbench inspection reports text links and errors using document coordina
 		'Niko'
 	);
 	assert.throws(() => inspect_text_json('Tara rabot.', false), /needs a preceding sentence/);
+
+	const passage =
+		'Mu na Neri per ki ref skrib “📍” ku. Na Vera vedi na Niko. Sal. Ref na Neri vedi tara.';
+	const earlier = JSON.parse(inspect_text_json(passage, false));
+	for (const [root, sentence, target] of [
+		['ref', 0, 'Neri'],
+		['tara', 1, 'Niko']
+	]) {
+		const { reference } = earlier[3].words.find((word) => word.root === root);
+		assert.equal(reference.sentence, sentence);
+		assert.equal(
+			earlier[reference.sentence].analysis.written.slice(
+				reference.target.start,
+				reference.target.end
+			),
+			target
+		);
+	}
 
 	const quoted = '  Mi gov “Hi! 🙂”.\n  Mi viv.  ';
 	const sentences = JSON.parse(inspect_text_json(quoted, false));

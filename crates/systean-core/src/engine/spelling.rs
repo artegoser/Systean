@@ -1067,20 +1067,27 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
         Meaning::RelativeTime { .. } | Meaning::RelativeInterval { .. } => {
             relative_time(language, meaning, spoken)
         }
-        Meaning::BoundEntity => language.marker(Marker::Reference).into(),
-        Meaning::BoundReference { name } => {
+        Meaning::BoundEntity | Meaning::BoundValue { .. } => {
+            language.marker(Marker::Reference).into()
+        }
+        Meaning::BoundReference { name, .. } | Meaning::DiscourseReference { name } => {
             return phrase!(
                 Phrase::from(language.marker(Marker::Reference)).tag(meaning),
                 " ",
                 name_phrase(language, meaning, name, spoken)
             );
         }
-        Meaning::Binding { name, body } => {
-            return phrase!(
-                name_phrase(language, meaning, name, spoken),
-                " ",
-                grouped(language, body, render(language, body, style))
-            );
+        Meaning::Binding {
+            name,
+            restriction,
+            body,
+        } => {
+            let mut parts = vec![name_phrase(language, meaning, name, spoken)];
+            if let Some(class) = restriction {
+                parts.push(Phrase::from(class.as_str()).tag(meaning));
+            }
+            parts.push(grouped(language, body, render(language, body, style)));
+            return Phrase::join(parts, " ");
         }
         Meaning::QuestionValue { .. } => language.syntax.question_value.clone(),
         Meaning::Word { root, arguments } => {
@@ -1120,13 +1127,21 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                         }
                         _ => false,
                     };
-                    phrase!(
-                        argument(0, left_group),
-                        " ",
-                        word,
-                        " ",
+                    let right = if style.compact
+                        && rule.marker == Some(Marker::Conjunction)
+                        && let Meaning::Word {
+                            root,
+                            arguments: right_args,
+                        } = &arguments[1]
+                        && language.word(root).form == Form::Frame
+                        && language.word(root).takes[0] == super::Kind::Entity
+                        && language.coordinated_subject(&arguments[0]) == right_args.first()
+                    {
+                        frame_predicate(language, &arguments[1], root, right_args, style)
+                    } else {
                         argument(1, right_group)
-                    )
+                    };
+                    phrase!(argument(0, left_group), " ", word, " ", right)
                 }
                 Form::Quantifier => {
                     let body = arguments.last().expect("binder body");

@@ -1,5 +1,5 @@
 use super::round_trip as assert_forms;
-use systean_core::{Language, Meaning};
+use systean_core::{Kind, Language, Meaning};
 
 fn call(root: &str, arguments: impl Into<Vec<Meaning>>) -> Meaning {
     Meaning::Word {
@@ -182,18 +182,22 @@ fn named_quantifiers_keep_two_participants_distinct() {
         [
             Meaning::BoundReference {
                 name: "vero".into(),
+                kind: Kind::Entity,
             },
             Meaning::BoundReference {
                 name: "niko".into(),
+                kind: Kind::Entity,
             },
         ],
     );
     let inner = Meaning::Binding {
         name: "niko".into(),
+        restriction: None,
         body: Box::new(call("va", [person.clone(), relation])),
     };
     let outer = Meaning::Binding {
         name: "vero".into(),
+        restriction: None,
         body: Box::new(call("imp", [person, call("mu", [inner])])),
     };
     assert_eq!(assert_forms(&language, source), call("ra", [outer]));
@@ -202,6 +206,119 @@ fn named_quantifiers_keep_two_participants_distinct() {
     for rejected in [
         "Mi mit ref na Niko.",
         "Ra na Niko ki mu na Niko ki ref viv ku ku.",
+    ] {
+        assert!(language.analyze(rejected).is_err(), "{rejected}");
+    }
+}
+
+#[test]
+fn coordination_recovers_the_last_subject_without_crossing_a_group() {
+    let language = Language::standard().unwrap();
+    for (short, full) in [
+        ("Mi vedi tu va rabot.", "Mi vedi tu va mi rabot."),
+        (
+            "Na Vera vedi na Niko va na Niko rabot va bibe voda.",
+            "Na Vera vedi na Niko va na Niko rabot va na Niko bibe voda.",
+        ),
+        (
+            "Mi rabot aro yeri va bibe voda.",
+            "Mi rabot aro yeri va mi bibe voda.",
+        ),
+        (
+            "Ra na Neri per ki ref rabot va bibe voda ku.",
+            "Ra na Neri per ki ref rabot va ref bibe voda ku.",
+        ),
+    ] {
+        assert_eq!(
+            assert_forms(&language, short),
+            assert_forms(&language, full)
+        );
+        assert_eq!(language.analyze(full).unwrap().written, short);
+    }
+    for rejected in [
+        "Mi vedi tu zo rabot.",
+        "Ki mi rabot ku va bibe voda.",
+        "Mi rabot va ki bibe voda ku.",
+        "Mi rabot va ki tu viv ku va bibe voda.",
+        "Ke kesi vedi tu va rabot?",
+    ] {
+        assert!(language.analyze(rejected).is_err(), "{rejected}");
+    }
+}
+
+#[test]
+fn event_order_keeps_two_occurrences_distinct_from_an_anchored_claim() {
+    let language = Language::standard().unwrap();
+    let departure = assert_forms(&language, "Mi parti na Stasion.");
+    let arrival = assert_forms(&language, "Tu ven na Stasion aro yeri.");
+    let alive = assert_forms(&language, "Mi viv.");
+    let order = call("dopo", [departure, arrival]);
+    assert_eq!(
+        assert_forms(
+            &language,
+            "Mi parti na Stasion dopo tu ven na Stasion aro yeri va mi viv."
+        ),
+        call("va", [order.clone(), alive])
+    );
+    assert_eq!(
+        assert_forms(
+            &language,
+            "Pre ki mi parti na Stasion dopo tu ven na Stasion aro yeri ku."
+        ),
+        call("pre", [order])
+    );
+    assert!(language.analyze("Mi parti na Stasion dopo yeri.").is_err());
+}
+
+#[test]
+fn quantifiers_type_time_and_degree_references() {
+    let language = Language::standard().unwrap();
+    let time = call(
+        "mu",
+        [Meaning::Binding {
+            name: "temo".into(),
+            restriction: Some("temp".into()),
+            body: Box::new(call(
+                "aro",
+                [
+                    assert_forms(&language, "Mi mit tu."),
+                    Meaning::BoundValue {
+                        kind: Kind::Temporal,
+                    },
+                ],
+            )),
+        }],
+    );
+    assert_eq!(
+        assert_forms(&language, "Mu na Temo temp ki mi mit tu aro ref ku."),
+        time
+    );
+    let degree = Meaning::BoundReference {
+        name: "grado".into(),
+        kind: Kind::Intensity,
+    };
+    assert_eq!(
+        assert_forms(
+            &language,
+            "Ne mu na Grado grad ki mi romat tu ref na Grado ku."
+        ),
+        call(
+            "ne",
+            [call(
+                "mu",
+                [Meaning::Binding {
+                    name: "grado".into(),
+                    restriction: Some("grad".into()),
+                    body: Box::new(call("romat", [call("mi", []), call("tu", []), degree,])),
+                }]
+            )]
+        )
+    );
+    for rejected in [
+        "Mu na Temo temp ki ref rabot ku.",
+        "Mu na Temo temp ki mi romat tu ref na Temo ku.",
+        "Mu na Grado grad ki mi rabot aro ref ku.",
+        "Mu na Neri rabot ki ref vedi mi ku.",
     ] {
         assert!(language.analyze(rejected).is_err(), "{rejected}");
     }

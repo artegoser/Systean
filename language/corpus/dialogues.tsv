@@ -86,3 +86,10 @@ calendar	Mi rabot aro doman at 8:30 til 9:15.	I will work tomorrow from 8:30 to 
 questions	Ke kesi vestel “privet” kesi?	Who or what sends “privet” to whom or what?
 questions	Pre mi asker ki ke tu audi mi ku.	I asked whether you hear me.
 conditions	Mi kupi hleb hip tu don voda mi.	If I bought bread, you would give water to me.
+coordination	Na Vera vedi na Niko va rabot.	Vera sees Niko and works.
+references	Mu na Neri per ki ref vedi mi ku. Sal. Ref na Neri rabot.	There is a person labeled Neri such that Neri sees me. Hello. Neri works.
+references	Na Vera vedi na Niko. Sal. Tara rabot.	Vera sees Niko. Hello. Niko works.
+event order	Pre ki mi parti na Stasion dopo tu ven na Stasion ku.	I left Stasion after you arrived at Stasion.
+event order	Pos ki mi parti na Stasion dopo tu ven na Stasion aro doman ku.	I will leave Stasion after you arrive at Stasion tomorrow.
+time binding	Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.	There is a temporal value labeled Temo such that Temo is before now and (I meet you at Temo).
+degree binding	Ne mu na Grado grad ki mi romat tu ref na Grado ku.	There is no degree labeled Grado such that I feel a romantic attraction to you at an intensity of Grado.

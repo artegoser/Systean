@@ -95,7 +95,13 @@ fn contains_root(meaning: &Meaning, expected: &str) -> bool {
             root == expected || arguments.iter().any(|term| contains_root(term, expected))
         }
         Meaning::Name { .. } => expected == "na",
-        Meaning::BoundEntity => expected == "ref",
+        Meaning::BoundEntity
+        | Meaning::BoundReference { .. }
+        | Meaning::BoundValue { .. }
+        | Meaning::DiscourseReference { .. } => expected == "ref",
+        Meaning::Binding {
+            restriction, body, ..
+        } => restriction.as_deref() == Some(expected) || contains_root(body, expected),
         _ => false,
     }
 }
@@ -164,7 +170,7 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
     let mut covered = BTreeSet::new();
     for row in rows(ROOTS) {
         let (root, source) = row.split_once('\t').unwrap();
-        if language.words()[root].takes.last() == Some(&systean_core::Kind::Intensity) {
+        if language.words()[root].takes_degree() {
             let bare = source.strip_suffix(" forte").unwrap();
             let explicit = round_trip(&language, &format!("{bare} moder"));
             assert_eq!(round_trip(&language, bare), explicit, "{root}");
@@ -173,7 +179,7 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
         }
     }
     for (root, word) in language.words() {
-        if word.takes.last() == Some(&systean_core::Kind::Intensity) {
+        if word.takes_degree() {
             assert!(
                 covered.contains(root.as_str()),
                 "missing degree fixture for {root}"
@@ -535,8 +541,14 @@ fn text_resolves_previous_roles_and_repairs() {
         prefixed[2]
             .words
             .iter()
-            .map(|word| &word.reference)
-            .eq(results[1].words.iter().map(|word| &word.reference))
+            .map(|word| word.reference.clone())
+            .eq(results[1]
+                .words
+                .iter()
+                .map(|word| word.reference.clone().map(|mut reference| {
+                    reference.sentence += 1;
+                    reference
+                })))
     );
 
     let phonemes = results
@@ -738,6 +750,75 @@ fn relative_references_require_a_clear_previous_target() {
     assert_eq!(
         discourse.analyze("Ela mov.").unwrap().english,
         "Vera moves."
+    );
+}
+
+#[test]
+fn discourse_references_preserve_the_exact_target_in_both_forms() {
+    let language = Language::standard().unwrap();
+    let source =
+        "Mu na Neri per ki ref skrib “📍” ku. Na Vera vedi na Niko. Sal. Ref na Neri vedi tara.";
+    let (written, spoken) = document_round_trip(&language, source);
+    for text in [written, spoken] {
+        assert_eq!(text[3].analysis.english, "Neri sees Niko.");
+        for (root, sentence, target) in [("ref", 0, "Neri"), ("tara", 1, "Niko")] {
+            let reference = text[3]
+                .words
+                .iter()
+                .find(|word| word.root.as_deref() == Some(root))
+                .and_then(|word| word.reference.as_ref())
+                .unwrap();
+            assert_eq!(reference.sentence, sentence);
+            assert_eq!(reference.name.as_deref(), Some(target));
+            let units = text[sentence]
+                .analysis
+                .written
+                .encode_utf16()
+                .collect::<Vec<_>>();
+            assert_eq!(
+                String::from_utf16(&units[reference.target.start..reference.target.end]).unwrap(),
+                target
+            );
+        }
+    }
+}
+
+#[test]
+fn only_asserted_entity_introductions_export_a_discourse_label() {
+    let language = Language::standard().unwrap();
+    for input in [
+        "Ne mu na Neri per ki ref vedi mi ku.",
+        "Ke mu na Neri per ki ref vedi mi ku?",
+        "Mu na Neri per ki ref vedi mi ku zo mi rabot.",
+        "Ra na Neri per ki ref vedi mi ku.",
+        "Mu na Neri temp ki mi rabot aro ref ku.",
+    ] {
+        let error = language
+            .inspect_text(&format!("{input} Ref na Neri rabot."), false)
+            .unwrap_err();
+        assert!(
+            error.to_string().contains("No visible quantifier"),
+            "{input}: {error}"
+        );
+    }
+    let mut discourse = language.discourse();
+    discourse
+        .analyze("Mu na Neri per ki ref vedi mi ku.")
+        .unwrap();
+    discourse.analyze("Na Vera vedi na Niko.").unwrap();
+    assert!(
+        discourse
+            .analyze("Mu na Neri per ki ref rabot ku.")
+            .is_err()
+    );
+    assert_eq!(
+        discourse.analyze("Ref na Neri vedi tara.").unwrap().english,
+        "Neri sees Niko."
+    );
+    assert!(
+        language
+            .inspect_text("Na Vera vedi na Niko. Sal. Ret.", false)
+            .is_err()
     );
 }
 

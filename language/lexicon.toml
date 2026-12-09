@@ -131,6 +131,7 @@ takes = ["Proposition"]
 english = "everyone who {0}"
 
 [words.mu]
+marker = "existential"
 gloss = "some"
 definition = "The claim holds for one or more members of the stated class."
 result = "Proposition"
@@ -552,6 +553,25 @@ takes = ["Temporal", "Temporal"]
 verb = "be"
 english = "{0} {verb} after {1}"
 
+[words.dopo]
+marker = "event_after"
+gloss = "after"
+definition = "The first occurrence takes place later than the second occurrence. Both occur, and their clock times may remain open."
+result = "Proposition"
+form = "infix"
+takes = ["Proposition", "Proposition"]
+precedence = 22
+english = "{0} after {1}"
+
+[words.grad]
+gloss = "degree"
+plural = "degrees"
+definition = "A point on an intensity scale."
+result = "Proposition"
+takes = ["Intensity"]
+verb = "be"
+english = "{0} {verb} a degree"
+
 [words.pot]
 gloss = "during"
 definition = "The first time falls within the stated interval."
@@ -562,6 +582,7 @@ english = "{0} {verb} within {1}"
 
 [words.temp]
 gloss = "temporal value"
+plural = "temporal values"
 definition = "An explicit temporal value: an instant, interval, calendar date, or time of day."
 result = "Proposition"
 takes = ["Temporal"]

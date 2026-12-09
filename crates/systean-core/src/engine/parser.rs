@@ -135,7 +135,7 @@ struct Parser<'a> {
     tokens: &'a [LocatedToken],
     pos: usize,
     depth: usize,
-    binders: Vec<Option<String>>,
+    binders: Vec<(Option<String>, Kind)>,
     question: bool,
     spoken: bool,
     numbers: Vec<Range<usize>>,
@@ -246,11 +246,21 @@ impl Parser<'_> {
         min: u8,
         outer: bool,
     ) -> Result<(Meaning, Kind), Error> {
+        self.expression_with_subject(expected, min, outer, None)
+    }
+
+    fn expression_with_subject(
+        &mut self,
+        expected: Kind,
+        min: u8,
+        outer: bool,
+        subject: Option<&Meaning>,
+    ) -> Result<(Meaning, Kind), Error> {
         if self.depth == MAX_NESTING {
             return Err(self.error("This expression is nested too deeply."));
         }
         self.depth += 1;
-        let result = self.expression_inner(expected, min, outer);
+        let result = self.expression_inner(expected, min, outer, subject);
         self.depth -= 1;
         result
     }
@@ -260,9 +270,21 @@ impl Parser<'_> {
         expected: Kind,
         min: u8,
         outer: bool,
+        subject: Option<&Meaning>,
     ) -> Result<(Meaning, Kind), Error> {
         let start = self.pos;
-        let (mut value, mut kind) = self.atom(expected, outer)?;
+        let mut shares_subject = self.word() != Some(&self.language.syntax.group[0]);
+        let seed = subject.filter(|_| {
+            self.word()
+                .and_then(|word| self.language.lookup(word))
+                .is_some_and(|(_, word)| {
+                    word.form == Form::Frame && word.takes.first() == Some(&Kind::Entity)
+                })
+        });
+        let (mut value, mut kind) = match seed {
+            Some(subject) => (subject.clone(), Kind::Entity),
+            None => self.atom(expected, outer)?,
+        };
         let mut frame_used = false;
         while let Some((root, rule)) = self.word().and_then(|token| self.language.lookup(token)) {
             if rule.form == Form::Frame
@@ -280,6 +302,7 @@ impl Parser<'_> {
                 value = self.frame(root, rule, value)?;
                 kind = rule.result;
                 frame_used = true;
+                shares_subject = true;
                 continue;
             }
             if rule.marker == Some(Marker::Negation) && !frame_used && min <= FRAME_POWER {
@@ -294,6 +317,7 @@ impl Parser<'_> {
                     value = Meaning::word(negation, vec![self.frame(root, rule, value)?]);
                     kind = Kind::Proposition;
                     frame_used = true;
+                    shares_subject = true;
                     continue;
                 }
             }
@@ -306,11 +330,18 @@ impl Parser<'_> {
             }
             let connector = self.pos;
             self.pos += 1;
+            let conjunction = rule.marker == Some(Marker::Conjunction);
+            let carried = if conjunction && shares_subject {
+                self.language.coordinated_subject(&value)
+            } else {
+                None
+            };
+            let right_in_group = self.word() == Some(&self.language.syntax.group[0]);
             let right = self
-                .expression(rule.takes[1], rule.precedence + 1, false)?
+                .expression_with_subject(rule.takes[1], rule.precedence + 1, false, carried)?
                 .0;
             let arguments = vec![value, right];
-            if rule.marker == Some(Marker::Conjunction) {
+            if conjunction {
                 self.conjunctions.insert(
                     arguments.as_ptr(),
                     [
@@ -322,6 +353,8 @@ impl Parser<'_> {
             value = Meaning::word(root, arguments);
             kind = rule.result;
             frame_used = true;
+            shares_subject = conjunction && !right_in_group
+                || rule.marker == Some(Marker::TimeAnchor) && shares_subject;
         }
         if !expected.accepts(kind) {
             let error = self.error_at(start, format!("Expected {expected:?}; found {kind:?}."));
@@ -431,16 +464,34 @@ impl Parser<'_> {
             {
                 if let Some(Token::Name(name)) = self.tokens.get(self.pos).map(|entry| &entry.token)
                 {
-                    if self.binders.iter().flatten().any(|label| label == name) {
-                        self.pos += 1;
-                        return Ok((Meaning::BoundReference { name: name.clone() }, Kind::Entity));
-                    }
-                    return Err(
-                        self.error(format!("No visible quantifier binds the label `{name}`."))
+                    self.pos += 1;
+                    return Ok(
+                        match self
+                            .binders
+                            .iter()
+                            .find(|(label, _)| label.as_ref() == Some(name))
+                        {
+                            Some((_, kind)) => (
+                                Meaning::BoundReference {
+                                    name: name.clone(),
+                                    kind: *kind,
+                                },
+                                *kind,
+                            ),
+                            None => (
+                                Meaning::DiscourseReference { name: name.clone() },
+                                Kind::Entity,
+                            ),
+                        },
                     );
                 }
-                if !self.binders.is_empty() {
-                    return Ok((Meaning::BoundEntity, Kind::Entity));
+                if let Some((_, kind)) = self.binders.last() {
+                    let value = if *kind == Kind::Entity {
+                        Meaning::BoundEntity
+                    } else {
+                        Meaning::BoundValue { kind: *kind }
+                    };
+                    return Ok((value, *kind));
                 }
                 return Err(
                     self.error("A reference needs an explicit binder. Name the referent directly.")
@@ -558,7 +609,11 @@ impl Parser<'_> {
         }
         let label =
             if let Some(Token::Name(name)) = self.tokens.get(self.pos).map(|entry| &entry.token) {
-                if self.binders.iter().flatten().any(|label| label == name) {
+                if self
+                    .binders
+                    .iter()
+                    .any(|(label, _)| label.as_ref() == Some(name))
+                {
                     return Err(self.error(format!(
                         "The label `{name}` is already bound in this scope."
                     )));
@@ -568,7 +623,31 @@ impl Parser<'_> {
             } else {
                 None
             };
-        self.binders.push(label.clone());
+        let (restriction, kind) = if label.is_some()
+            && self.word() != Some(&self.language.syntax.group[0])
+        {
+            let Some((root, word)) = self.word().and_then(|token| self.language.lookup(token))
+            else {
+                return Err(
+                    self.error("A named quantifier needs a class predicate or a grouped body.")
+                );
+            };
+            let [kind] = word.takes.as_slice() else {
+                return Err(self.error("A quantifier class must describe one value."));
+            };
+            if word.form != Form::Frame
+                || word.result != Kind::Proposition
+                || word.plural.is_none()
+                || matches!(kind, Kind::Any | Kind::Utterance)
+            {
+                return Err(self.error("Use a class predicate such as `per`, `temp`, or `grad`."));
+            }
+            self.pos += 1;
+            (Some(root.to_owned()), *kind)
+        } else {
+            (None, Kind::Entity)
+        };
+        self.binders.push((label.clone(), kind));
         if self.word() == Some(&self.language.syntax.group[0]) {
             let body = self
                 .expression(Kind::Proposition, FRAME_POWER + 1, false)?
@@ -576,6 +655,7 @@ impl Parser<'_> {
             arguments.push(match label {
                 Some(name) => Meaning::Binding {
                     name,
+                    restriction,
                     body: Box::new(body),
                 },
                 None => body,

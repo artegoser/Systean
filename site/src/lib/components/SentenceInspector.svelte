@@ -20,13 +20,13 @@
 
 	let {
 		result,
-		previousSentence,
-		preceding,
+		sentences,
+		sentenceIndex,
 		onReference
 	}: {
 		result: Inspection;
-		previousSentence: number;
-		preceding: string | undefined;
+		sentences: readonly Inspection[];
+		sentenceIndex: number;
 		onReference: (sentence: number) => void;
 	} = $props();
 
@@ -105,9 +105,16 @@
 	const hasOperands = $derived(result.words.some((piece) => piece.operands));
 	const operandAnchor = $derived(inspected && word?.operands ? word.written.start : null);
 	const reference = $derived(word?.reference);
+	const preview = $derived(reference ?? result.words[firstReference]?.reference);
+	const targetSentence = $derived(
+		preview ? sentences[preview.sentence]?.analysis.written : undefined
+	);
+	const targetLabel = $derived(
+		preview?.sentence === sentenceIndex - 1 ? 'Previous sentence' : 'Earlier sentence'
+	);
 	const sourceAnchor = $derived(
 		reference
-			? `${word.written.start}:${reference.target.start}:${reference.target.end}:${preceding}`
+			? `${word.written.start}:${reference.sentence}:${reference.target.start}:${reference.target.end}:${targetSentence}`
 			: operandAnchor
 	);
 	const englishAnchor = $derived(
@@ -176,7 +183,7 @@
 </script>
 
 {#snippet words(parts: Piece[], text: string, line: Line)}
-	<span role="group" onpointerleave={() => (hovered = null)}>
+	<span role="group">
 		{#each parts as piece, index (piece.start)}
 			{@const previous = parts[index - 1]}
 			{@const next = parts[index + 1]}
@@ -222,25 +229,29 @@
 {/snippet}
 
 <div class="analysis-grid">
-	<section class="analysis-main" aria-label="Sentence and translation">
+	<section
+		class="analysis-main"
+		aria-label="Sentence and translation"
+		onpointerleave={() => (hovered = null)}
+	>
 		<div class="analysis-line">
 			<h2 class="field-label">Systean</h2>
 			<div class={['aligned-line', { 'with-operands': hasOperands }]} bind:this={sourceLine}>
-				{#if preceding && firstReference >= 0}
+				{#if targetSentence && preview}
 					<div class="reference-preview">
 						<a
 							class="subtle-link"
-							href={`#sentence-${previousSentence}`}
-							aria-label={reference?.name ? `Previous sentence · ${reference.name}` : undefined}
-							onclick={() => onReference(previousSentence)}>Previous sentence</a
+							href={`#sentence-${preview.sentence + 1}`}
+							aria-label={preview.name ? `${targetLabel} · ${preview.name}` : undefined}
+							onclick={() => onReference(preview.sentence)}>{targetLabel}</a
 						>
 						<p>
 							{#if reference}
-								{preceding.slice(0, reference.target.start)}<mark
-									>{preceding.slice(reference.target.start, reference.target.end)}</mark
-								>{preceding.slice(reference.target.end)}
+								{targetSentence.slice(0, reference.target.start)}<mark
+									>{targetSentence.slice(reference.target.start, reference.target.end)}</mark
+								>{targetSentence.slice(reference.target.end)}
 							{:else}
-								{preceding}
+								{targetSentence}
 							{/if}
 						</p>
 					</div>

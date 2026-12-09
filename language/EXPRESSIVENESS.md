@@ -16,7 +16,7 @@ For “each person meets at least one person,” a test uses the following expre
 
 > Ra na Vero ki ref per imp mu na Niko ki ref per va ref na Vero mit ref na Niko ku ku.
 
-The meeting tree contains `ref na Vero` and `ref na Niko` as separate arguments. Without the labels, both occurrences of bare `ref` would refer to the innermost quantifier. Duplicate visible labels and references outside their scope are rejected. The labels serve as local variables, while `na Vero` without `ref` in a normal participant slot names a particular entity.
+The meeting tree contains `ref na Vero` and `ref na Niko` as separate arguments. With bare `ref`, both arguments would refer to the innermost quantifier. The nested label `Niko` is available only within its body. A plain name such as `na Vero` in a participant slot names an entity directly.
 
 The lexicon extension test loads a new five-argument transfer predicate and a new entity-valued term meaning “the sister of.” The new term fills the recipient slot and a UTC instant fills the fifth slot. The existing engine composes and round-trips both. [Lexicon extension test](../crates/systean-core/tests/language.rs)
 
@@ -78,23 +78,21 @@ For a given utterance context, a sentence should give the listener one clear com
 
 ### Share a role within a coordination
 
-`Na Vera-Petrova rabot va na Vera-Petrova bibe voda.` uses eight written words and twelve spoken words. A shared-subject construction could allow `Na Vera-Petrova rabot va bibe voda.` with six written words and eight spoken words. An omitted first argument would inherit the last explicit first argument in the same coordination. A clause can supply a new subject when the person changes, and a nested group would start a separate scope. This shortening would apply to ordinary verbs throughout the dictionary.
-
-The shorter example is currently rejected. A rule for it has to specify the boundary of the coordination and the role it copies. In `Na Vera vedi na Niko va rabot`, the proposed rule would make Vera the one who works. Niko is the object of `vedi`. An expression with unclear coordination or no eligible preceding subject should require a full second clause.
+`Na Vera-Petrova rabot va bibe voda.` uses six written words and eight spoken words. Giving the subject twice takes eight written words and twelve spoken words. Both forms parse to the same tree. A clause that begins with an ordinary verb after `va` inherits the eligible entity in the preceding clause’s subject slot, so `Na Vera vedi na Niko va rabot.` says Vera works. A new explicit subject takes over for the rest of that chain. A new group starts its own chain. A clause after `zo` or with a queried subject in the preceding clause requires an explicit subject.
 
 ### Keep a referent accessible through a passage
 
-`Na Vera vedi na Niko. Tara rabot.` resolves `tara` to Niko. Inserting `Sal.` between those sentences makes the reference fail. `Tara rabot.` also fails after `Na Vera don na Bilet na Niko.` because the preceding frame has two non-subject entities. The resolver can distinguish a single named counterpart, and a longer passage needs a way to retain or select a specific referent.
+`Na Vera vedi na Niko. Sal. Tara rabot.` resolves `tara` to Niko across the greeting. `Tara rabot.` after `Na Vera don na Bilet na Niko.` is rejected because the preceding frame has two non-subject entities.
 
-A rule that explicitly establishes a referent once and lets the speaker reuse its label within a declared scope would reduce repeated names. The same mechanism could introduce an unnamed participant, as in “Someone saw me. They were working.” At present `Mu per vedi mi. Tara rabot.` cannot refer back to the person introduced by `mu`. A discourse label needs a clear lifetime and rules for introductions under negation, questions, or hypotheticals. For instance, “I did not see a person” supplies no person for the next statement to pick up. [Discourse referents and scope](https://plato.stanford.edu/entries/discourse-representation-theory/)
+`Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` introduces an unnamed person under the label `Neri`. Later statements with `ref na Neri` constrain that same participant. The label lasts through the text. A direct, positive, named existential assertion of an entity introduces the label. Introductions under negation, questions, and conditionals keep their labels inside the quantified clause. [Discourse referents and scope](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
 The name marker carries information in speech. `Sol vedi mi.` says the sun sees me, and `Na Sol vedi mi.` says a person or entity named Sol sees me. A shorter way to refer back can preserve that distinction at the introduction.
 
 ### Relate events and quantify over values
 
-Two accounts can agree that an arrival and a departure took place while disagreeing about their order. A conjunction or material implication of those bare claims cannot distinguish the accounts. `aft` compares two time values. `Mi parti na Stasion aft tu ven na Stasion.` cannot compare the departure and arrival directly. A construction that relates the occurrences would express the order without requiring the speaker to know either timestamp. It also needs to distinguish “after that arrival” from “after any arrival” when the same person arrives more than once. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
+In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station after you arrived. `dopo` relates the times of the departure and arrival, and leaves each exact time open. With repeated arrivals, qualify the intended one in the right clause, for example `tu ven na Stasion aro yeri at 8:30`. A quantified time can also be reused in multiple clauses. `aft` compares the time values themselves. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
-The present quantifiers bind entities. `Mu na Temo ki mi mit tu aro ref na Temo ku.` cannot put its bound reference in a time slot. `Mu na Grado ki mi romat tu ref na Grado ku.` has the same problem in an intensity slot. `Mi ne romat tu.` denies the default moderate degree. To say “I feel no romantic attraction at any degree” compositionally, the language needs a way to quantify over degrees. Typed binding would let the same quantifier mechanics apply to those values while preserving the existing default degree.
+`Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.` says there is a time before now when I meet you. The two uses of `ref` bind to the same temporal value. `Mi ne romat tu.` denies the default moderate degree. `Ne mu na Grado grad ki mi romat tu ref na Grado ku.` denies romantic attraction at every degree. Class declarations determine which slots can take the bound value.
 
 ### Measure what a listener recovers
 
@@ -110,6 +108,6 @@ cargo run --bin systean -- analyze 'Ra na Vero ki ref per imp mu na Niko ki ref 
 cargo run --bin systean -- analyze 'Mi rabot aro doman at 8:30 til 9:15 utu+3.'
 cargo run --bin systean -- speak 'Mi skrib “Privet” va tu jdi mi.'
 cargo run --bin systean -- analyze 'Na Vera-Petrova rabot va bibe voda.'
-cargo run --bin systean -- analyze 'Mu na Temo ki mi mit tu aro ref na Temo ku.'
+cargo run --bin systean -- analyze 'Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.'
 printf '%s\n' 'Na Vera vedi na Niko.' 'Sal.' 'Tara rabot.' | cargo run --bin systean -- discourse
 ```

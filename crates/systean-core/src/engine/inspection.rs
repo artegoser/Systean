@@ -120,9 +120,12 @@ pub(super) fn words(
             let surface = &written.text[span.clone()];
             let position = &positions[owner];
             let is_name = matches!(position.node, Meaning::Name { .. });
-            let scope = if !is_name && surface.eq_ignore_ascii_case(open) {
+            let is_named_mark = is_name || matches!(position.node,
+                Meaning::Binding { .. } | Meaning::BoundReference { .. } | Meaning::DiscourseReference { .. }
+                if surface.starts_with(char::is_uppercase) && span.start > 0);
+            let scope = if !is_named_mark && surface.eq_ignore_ascii_case(open) {
                 Some(true)
-            } else if !is_name && surface.eq_ignore_ascii_case(close) {
+            } else if !is_named_mark && surface.eq_ignore_ascii_case(close) {
                 Some(false)
             } else {
                 None
@@ -132,9 +135,13 @@ pub(super) fn words(
             let lexical_root = match position.node {
                 Meaning::Word { root, .. } if scope.is_none() => Some(root.as_str()),
                 Meaning::Name { .. } if is_name_marker => Some(language.marker(Marker::Name)),
-                Meaning::BoundEntity | Meaning::BoundReference { .. } if scope.is_none() => {
+                Meaning::BoundEntity
+                | Meaning::BoundValue { .. }
+                | Meaning::BoundReference { .. }
+                | Meaning::DiscourseReference { .. } if scope.is_none() => {
                     Some(language.marker(Marker::Reference))
                 }
+                Meaning::Binding { restriction: Some(root), .. } if root == surface => Some(root.as_str()),
                 Meaning::RelativeTime {
                     days, clock: None, ..
                 } => language.relative_day(*days).map(|(root, _)| root),
@@ -148,10 +155,15 @@ pub(super) fn words(
                 ),
                 (_, Some(root), _) => {
                     let word = language.word(root);
+                    let result = match position.node {
+                        Meaning::BoundReference { kind, .. } | Meaning::BoundValue { kind } => *kind,
+                        Meaning::BoundEntity | Meaning::DiscourseReference { .. } => Kind::Entity,
+                        _ => word.result,
+                    };
                     (
                         word.gloss.clone(),
                         word.definition.clone(),
-                        Some(word.result),
+                        Some(result),
                     )
                 }
                 (_, _, Meaning::Name { .. }) => (

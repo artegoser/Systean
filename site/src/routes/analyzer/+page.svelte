@@ -263,9 +263,9 @@
 			{#key `${selected}:${active.analysis.written}`}
 				<SentenceInspector
 					result={active}
-					previousSentence={selected}
-					preceding={sentences[selected - 1]?.analysis.written}
-					onReference={(sentence) => navigate(sentence - 1, true)}
+					{sentences}
+					sentenceIndex={selected}
+					onReference={(sentence) => navigate(sentence, true)}
 				/>
 			{/key}
 		</div>

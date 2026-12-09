@@ -178,10 +178,12 @@ enum Marker {
     Conjunction,
     Disjunction,
     Universal,
+    Existential,
     Speaker,
     Addressee,
     Now,
     TimeAnchor,
+    EventAfter,
     Past,
     Future,
 }
@@ -329,6 +331,14 @@ pub struct Word {
     symbol: Option<String>,
 }
 
+impl Word {
+    pub fn takes_degree(&self) -> bool {
+        self.form == Form::Frame
+            && self.takes.len() > 1
+            && self.takes.last() == Some(&Kind::Intensity)
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Meaning {
@@ -361,11 +371,20 @@ pub enum Meaning {
         end: Box<Meaning>,
     },
     BoundEntity,
+    BoundValue {
+        kind: Kind,
+    },
     BoundReference {
+        name: String,
+        kind: Kind,
+    },
+    DiscourseReference {
         name: String,
     },
     Binding {
         name: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        restriction: Option<String>,
         body: Box<Meaning>,
     },
     QuestionValue {
@@ -512,7 +531,7 @@ impl Language {
                 || word.plural.is_some()
                     && word.result != Kind::Measure
                     && (word.form != Form::Frame
-                        || word.takes != [Kind::Entity]
+                        || !matches!(word.takes.as_slice(), [kind] if !matches!(kind, Any | Utterance))
                         || word.result != Kind::Proposition)
                 || word.form == Form::Quantifier
                     && !(word.takes == [Kind::Proposition]
@@ -644,6 +663,21 @@ impl Language {
                     || word.result != Proposition
                 {
                     return Err(Error::new(format!("Invalid tense marker `{root}`.")));
+                }
+            }
+        }
+        for (marker, form, takes) in [
+            (Marker::Existential, Form::Quantifier, &[Proposition][..]),
+            (
+                Marker::EventAfter,
+                Form::Infix,
+                &[Proposition, Proposition][..],
+            ),
+        ] {
+            if let Some(root) = markers.get(&marker) {
+                let word = &words[root];
+                if word.form != form || word.takes != takes || word.result != Proposition {
+                    return Err(Error::new(format!("Invalid grammatical marker `{root}`.")));
                 }
             }
         }
@@ -833,12 +867,9 @@ impl Language {
     }
 
     fn omitted_intensity(&self, word: &Word, supplied: usize) -> Option<&Meaning> {
-        self.default_intensity.as_ref().filter(|_| {
-            word.form == Form::Frame
-                && supplied > 0
-                && word.takes.len() == supplied + 1
-                && word.takes.last() == Some(&Kind::Intensity)
-        })
+        self.default_intensity
+            .as_ref()
+            .filter(|_| word.takes_degree() && word.takes.len() == supplied + 1)
     }
 
     fn fill_default_intensities(&self, meaning: &mut Meaning) {
@@ -970,6 +1001,43 @@ impl Language {
     }
 
     fn has_marker(&self, meaning: &Meaning, marker: Marker) -> bool {
-        meaning.is(self.marker(marker))
+        self.markers
+            .get(&marker)
+            .is_some_and(|root| meaning.is(root))
+    }
+
+    fn coordinated_subject<'a>(&self, meaning: &'a Meaning) -> Option<&'a Meaning> {
+        let Meaning::Word { root, arguments } = meaning else {
+            return None;
+        };
+        let word = self.word(root);
+        match word.marker {
+            Some(Marker::Conjunction) => return self.coordinated_subject(&arguments[1]),
+            Some(Marker::Negation | Marker::TimeAnchor | Marker::Past | Marker::Future) => {
+                return self.coordinated_subject(&arguments[0]);
+            }
+            _ => {}
+        }
+        if word.form != Form::Frame
+            || word.takes.first() != Some(&Kind::Entity)
+            || !Kind::Proposition.accepts(word.result)
+        {
+            return None;
+        }
+        let subject = &arguments[0];
+        match subject {
+            Meaning::Name { .. }
+            | Meaning::BoundEntity
+            | Meaning::DiscourseReference { .. }
+            | Meaning::BoundReference {
+                kind: Kind::Entity, ..
+            } => Some(subject),
+            Meaning::Word { root, arguments }
+                if arguments.is_empty() && self.word(root).result == Kind::Entity =>
+            {
+                Some(subject)
+            }
+            _ => None,
+        }
     }
 }

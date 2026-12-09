@@ -16,11 +16,13 @@ pub(super) enum RelativeTarget {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct TextReference {
     pub name: Option<String>,
-    /// UTF-16 range in the canonical spelling of the preceding sentence.
+    /// Zero-based index of the sentence containing the target.
+    pub sentence: usize,
+    /// UTF-16 range in the canonical spelling of the target sentence.
     pub target: TextRange,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct Participants {
     topic: Option<TextReference>,
     other: Option<TextReference>,
@@ -35,6 +37,8 @@ struct SentenceContext {
 pub struct Discourse<'a> {
     language: &'a Language,
     previous: Option<SentenceContext>,
+    labels: HashMap<String, TextReference>,
+    sentence: usize,
 }
 
 impl<'a> Discourse<'a> {
@@ -42,6 +46,8 @@ impl<'a> Discourse<'a> {
         Self {
             language,
             previous: None,
+            labels: HashMap::new(),
+            sentence: 0,
         }
     }
 
@@ -62,16 +68,62 @@ impl<'a> Discourse<'a> {
         let mut references = HashMap::new();
         self.visit(meaning, &mut references)?;
         self.language.check_conflicting_claims(parsed)?;
+        if self.language.has_marker(meaning, Marker::Existential)
+            && let Meaning::Word { arguments, .. } = meaning
+            && let Some(
+                binding @ Meaning::Binding {
+                    name, restriction, ..
+                },
+            ) = arguments.last()
+            && restriction
+                .as_ref()
+                .is_none_or(|class| self.language.word(class).takes[0] == Kind::Entity)
+        {
+            if self.labels.contains_key(name) {
+                return Err(Error::new(format!("The discourse label `{name}` already identifies a participant."))
+                    .with_guidance("Label already in use", "Choose a fresh label for the new participant, or use the existing label with ref.", []));
+            }
+            let (label, _) = written
+                .marks
+                .iter()
+                .filter(|(_, owner)| *owner == binding.into())
+                .nth(1)
+                .expect("a named quantifier renders its name marker and label");
+            let target = TextRange::from_bytes(&written.text, label.clone())
+                .expect("renderer produces character boundaries");
+            self.labels.insert(
+                name.clone(),
+                TextReference {
+                    name: Some(spelling::format_name(name, " ")),
+                    sentence: self.sentence,
+                    target,
+                },
+            );
+        }
+        let participants = if matches!(meaning, Meaning::Word { root, arguments }
+            if arguments.is_empty()
+            && self.language.word(root).result == Kind::Utterance
+            && self.language.word(root).relative_to.is_none())
+        {
+            self.previous
+                .as_ref()
+                .map(|context| context.participants.clone())
+                .unwrap_or_default()
+        } else {
+            self.participants(meaning, &references, written)
+        };
         self.previous = Some(SentenceContext {
-            participants: self.participants(meaning, &references, written),
+            participants,
             statement: self.is_statement(meaning).then(|| TextReference {
                 name: None,
+                sentence: self.sentence,
                 target: TextRange {
                     start: 0,
                     end: written.text.encode_utf16().count(),
                 },
             }),
         });
+        self.sentence += 1;
         Ok(references)
     }
 
@@ -99,6 +151,16 @@ impl<'a> Discourse<'a> {
         if let Meaning::Binding { body, .. } = node {
             return self.visit(body, references);
         }
+        if let Meaning::DiscourseReference { name } = node {
+            let reference = self.labels.get(name).ok_or_else(|| {
+                Error::new(format!("No visible quantifier binds the label `{name}`."))
+                    .with_guidance("Unknown reference label",
+                        "Introduce the participant with a named existential statement earlier in the text, or check the label's spelling.",
+                        [])
+            })?;
+            references.insert(node.into(), reference.clone());
+            return Ok(());
+        }
         let Meaning::Word { root, arguments } = node else {
             return Ok(());
         };
@@ -106,7 +168,7 @@ impl<'a> Discourse<'a> {
             let previous = self.previous.as_ref().ok_or_else(|| {
                 Error::new(format!("`{root}` needs a preceding sentence.")).with_guidance(
                     "Reference needs context",
-                    format!("Put the sentence that {root} refers to immediately before this one."),
+                    format!("Add a sentence that establishes what {root} refers to."),
                     [],
                 )
             })?;
@@ -118,7 +180,7 @@ impl<'a> Discourse<'a> {
                     ))
                 })?,
                 RelativeTarget::Topic => participants.topic.clone().ok_or_else(|| {
-                    Error::new(format!("`{root}` needs a named topic in the preceding sentence. Use a name or set the topic with `top`."))
+                    Error::new(format!("`{root}` needs a named topic. Use a name or set the topic with `top`."))
                         .with_guidance(
                             "No named topic to refer to",
                             "Name the subject in the preceding sentence, or use the person's name here.",
@@ -126,7 +188,7 @@ impl<'a> Discourse<'a> {
                         )
                 })?,
                 RelativeTarget::Other => participants.other.clone().ok_or_else(|| {
-                    Error::new(format!("`{root}` needs a single named counterpart in the preceding sentence. Use a name here."))
+                    Error::new(format!("`{root}` needs a single named counterpart. Use a name here."))
                         .with_guidance(
                             "No single counterpart to refer to",
                             format!("The preceding clause must have one named participant besides its subject for {root} to work. Use the person's name here if you mean a particular participant."),
@@ -154,7 +216,7 @@ impl<'a> Discourse<'a> {
         let word = self.language.word(root);
         if word.marker == Some(Marker::Topic) {
             return Participants {
-                topic: named_entity(&arguments[0], references, written),
+                topic: named_entity(&arguments[0], references, written, self.sentence),
                 other: None,
             };
         }
@@ -169,7 +231,7 @@ impl<'a> Discourse<'a> {
             return Participants::default();
         }
 
-        let topic = named_entity(&arguments[0], references, written);
+        let topic = named_entity(&arguments[0], references, written, self.sentence);
         let mut counterparts = arguments[1..]
             .iter()
             .zip(&word.takes[1..])
@@ -177,7 +239,7 @@ impl<'a> Discourse<'a> {
         let other = counterparts
             .next()
             .filter(|_| counterparts.next().is_none())
-            .and_then(|argument| named_entity(argument, references, written));
+            .and_then(|argument| named_entity(argument, references, written, self.sentence));
 
         Participants { topic, other }
     }
@@ -187,6 +249,7 @@ fn named_entity(
     node: &Meaning,
     references: &HashMap<Owner, TextReference>,
     written: &Phrase,
+    sentence: usize,
 ) -> Option<TextReference> {
     let owner = node.into();
     let name = if let Meaning::Name { name } = node {
@@ -202,6 +265,7 @@ fn named_entity(
         .expect("renderer produces character boundaries");
     Some(TextReference {
         name: Some(name),
+        sentence,
         target,
     })
 }
