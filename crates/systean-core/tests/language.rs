@@ -323,6 +323,28 @@ english = "{0} {verb} {1} from {2} to {3} at {4}"
 }
 
 #[test]
+fn adjacent_numbers_keep_the_boundary_when_the_short_forms_would_merge() {
+    let lexicon = format!(
+        "{LEXICON}\n{}",
+        r#"
+[words.fer]
+gloss = "multiply"
+definition = "Multiply the first stated number by the second."
+result = "Proposition"
+takes = ["Entity", "Number", "Number"]
+verb = "multiply"
+english = "{0} {verb} {1} by {2}"
+"#
+    );
+    let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
+    let source = "Mi fer 0.2 3.";
+    let analysis = language.analyze(source).unwrap();
+    assert_eq!(analysis.english, "I multiply 0.2 by 3.");
+    assert_eq!(analysis.pronunciation, "mi fer num nul dot dva ˈfinum tri");
+    assert_eq!(round_trip(&language, source), analysis.meaning);
+}
+
+#[test]
 fn inspection_tracks_reordering_repetition_and_split_translations() {
     let language = Language::standard().unwrap();
     let select = |text: &str, span: systean_core::TextRange| {

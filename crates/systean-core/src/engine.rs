@@ -766,17 +766,18 @@ impl Language {
         discourse: Option<&mut Discourse<'a>>,
     ) -> Result<Inspection, Error> {
         let mut parsed = parser::parse(self, tokens, spoken)?;
-        let written = spelling::written(self, &parsed.meaning);
-        let (pronunciation, reading) = spelling::speech(self, &parsed.meaning);
-        for (surface, spoken) in [(&written.text, false), (&pronunciation, true)] {
-            let recovered =
-                parser::parse(self, &spelling::tokenize(self, surface, spoken)?, spoken)?;
-            if recovered.meaning != parsed.meaning {
-                return Err(Error::new(
-                    "This expression changes meaning between written and spoken forms.".into(),
-                ));
-            }
-        }
+        let written = self.validated_surface(
+            &parsed.meaning,
+            false,
+            |compact| spelling::written(self, &parsed.meaning, compact),
+            |surface| &surface.text,
+        )?;
+        let (pronunciation, reading) = self.validated_surface(
+            &parsed.meaning,
+            true,
+            |compact| spelling::speech(self, &parsed.meaning, compact),
+            |surface| &surface.0,
+        )?;
         let references = discourse
             .unwrap_or(&mut self.discourse())
             .resolve(&parsed, &written)
@@ -802,6 +803,33 @@ impl Language {
             words,
             source_range: None,
         })
+    }
+
+    fn validated_surface<T>(
+        &self,
+        meaning: &Meaning,
+        spoken: bool,
+        render: impl Fn(bool) -> T,
+        text: impl Fn(&T) -> &str,
+    ) -> Result<T, Error> {
+        let validate = |surface: &T| {
+            let tokens = spelling::tokenize(self, text(surface), spoken)?;
+            let recovered = parser::parse(self, &tokens, spoken)?;
+            if &recovered.meaning == meaning {
+                Ok(())
+            } else {
+                Err(Error::new(
+                    "This expression changes meaning between written and spoken forms.".into(),
+                ))
+            }
+        };
+        let compact = render(true);
+        if validate(&compact).is_ok() {
+            return Ok(compact);
+        }
+        let explicit = render(false);
+        validate(&explicit)?;
+        Ok(explicit)
     }
 
     fn omitted_intensity(&self, word: &Word, supplied: usize) -> Option<&Meaning> {

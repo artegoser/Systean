@@ -7,7 +7,13 @@ use chumsky::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use super::phrase::{Owner, Phrase, phrase};
-use super::{Error, Form, Language, Marker, Meaning, Syntax};
+use super::{Error, Form, Kind, Language, Marker, Meaning, Syntax};
+
+#[derive(Clone, Copy)]
+struct RenderStyle {
+    spoken: bool,
+    compact: bool,
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Alphabet {
@@ -518,8 +524,19 @@ pub(super) fn quote(text: &str) -> String {
     format!("“{}”", text.replace('\\', "\\\\").replace('”', "\\”"))
 }
 
-pub(super) fn speech(language: &Language, meaning: &Meaning) -> (String, Option<String>) {
-    let spoken = render(language, meaning, true);
+pub(super) fn speech(
+    language: &Language,
+    meaning: &Meaning,
+    compact: bool,
+) -> (String, Option<String>) {
+    let spoken = render(
+        language,
+        meaning,
+        RenderStyle {
+            spoken: true,
+            compact,
+        },
+    );
     let transcribe = |text: &str| {
         language
             .alphabet
@@ -792,8 +809,15 @@ fn relative_time(language: &Language, meaning: &Meaning, spoken: bool) -> String
     }
 }
 
-pub(super) fn written(language: &Language, meaning: &Meaning) -> Phrase {
-    let surface = render(language, meaning, false);
+pub(super) fn written(language: &Language, meaning: &Meaning, compact: bool) -> Phrase {
+    let surface = render(
+        language,
+        meaning,
+        RenderStyle {
+            spoken: false,
+            compact,
+        },
+    );
     if let Some(terminal) = language.sentence_end(meaning) {
         phrase!(surface.capitalize(), terminal.to_string())
     } else {
@@ -840,8 +864,8 @@ fn grouped(language: &Language, node: &Meaning, text: Phrase) -> Phrase {
     )
 }
 
-fn argument(language: &Language, node: &Meaning, spoken: bool, group: bool) -> Phrase {
-    let text = render(language, node, spoken);
+fn argument(language: &Language, node: &Meaning, style: RenderStyle, group: bool) -> Phrase {
+    let text = render(language, node, style);
     if group && matches!(node, Meaning::Word { arguments, .. } if !arguments.is_empty()) {
         grouped(language, node, text)
     } else {
@@ -849,46 +873,188 @@ fn argument(language: &Language, node: &Meaning, spoken: bool, group: bool) -> P
     }
 }
 
-fn frame(language: &Language, node: &Meaning, spoken: bool, negation: Option<Phrase>) -> Phrase {
+fn frame(
+    language: &Language,
+    node: &Meaning,
+    style: RenderStyle,
+    negation: Option<Phrase>,
+) -> Phrase {
     let Meaning::Word { root, arguments } = node else {
         unreachable!("frame node")
     };
-    let mut parts = vec![argument(language, &arguments[0], spoken, true)];
+    let mut parts = vec![argument(language, &arguments[0], style, true)];
     parts.extend(negation);
-    parts.push(Phrase::from(root).tag(node));
-    parts.extend(
-        arguments[1..]
-            .iter()
-            .map(|operand| argument(language, operand, spoken, true)),
-    );
+    parts.push(frame_predicate(language, node, root, arguments, style));
     Phrase::join(parts, " ")
 }
 
-fn render(language: &Language, meaning: &Meaning, spoken: bool) -> Phrase {
+fn frame_predicate(
+    language: &Language,
+    node: &Meaning,
+    root: &str,
+    arguments: &[Meaning],
+    style: RenderStyle,
+) -> Phrase {
+    let takes = &language.word(root).takes;
+    Phrase::join(
+        std::iter::once(Phrase::from(root).tag(node)).chain(
+            arguments.iter().enumerate().skip(1).map(|(index, operand)| {
+                let trailing_clause = style.compact && index + 1 == takes.len() && takes[index] == Kind::Proposition
+                    && matches!(operand, Meaning::Word { root, .. } if matches!(language.word(root).form, Form::Frame | Form::Prefix | Form::Quantifier));
+                argument(language, operand, style, !trailing_clause)
+            }),
+        ),
+        " ",
+    )
+}
+
+fn quantifier_shorthand(
+    language: &Language,
+    marker: Option<Marker>,
+    body: &Meaning,
+    style: RenderStyle,
+) -> Option<Phrase> {
+    let combiner = if marker == Some(Marker::Universal) {
+        Marker::Implication
+    } else {
+        Marker::Conjunction
+    };
+    let Meaning::Word { root, arguments } = body else {
+        return None;
+    };
+    if root != language.marker(combiner) {
+        return None;
+    }
+    let [restriction, predicate] = arguments.as_slice() else {
+        return None;
+    };
+    let Meaning::Word {
+        root: class,
+        arguments,
+    } = restriction
+    else {
+        return None;
+    };
+    let rule = language.word(class);
+    if arguments != &[Meaning::BoundEntity]
+        || rule.form != Form::Frame
+        || rule.takes != [Kind::Entity]
+        || rule.result != Kind::Proposition
+    {
+        return None;
+    }
+    let Meaning::Word { root, arguments } = predicate else {
+        return None;
+    };
+    let rule = language.word(root);
+    if arguments.first() != Some(&Meaning::BoundEntity)
+        || rule.form != Form::Frame
+        || rule.takes.first() != Some(&Kind::Entity)
+        || !Kind::Proposition.accepts(rule.result)
+    {
+        return None;
+    }
+    Some(phrase!(
+        Phrase::from(class).tag(restriction),
+        " ",
+        frame_predicate(language, predicate, root, arguments, style)
+    ))
+}
+
+fn number_speech(language: &Language, exact: &str, compact: bool) -> String {
+    let syntax = &language.syntax;
+    if let [digit @ b'0'..=b'9'] = exact.as_bytes() {
+        return syntax.digits[usize::from(digit - b'0')].clone();
+    }
+    let explicit = std::iter::once(syntax.number[0].as_str())
+        .chain(exact.bytes().map(|symbol| match symbol {
+            b'-' => syntax.minus.as_str(),
+            b'.' => syntax.decimal.as_str(),
+            digit => syntax.digits[usize::from(digit - b'0')].as_str(),
+        }))
+        .chain(std::iter::once(syntax.number[1].as_str()))
+        .collect::<Vec<_>>();
+    if compact && let Some(short) = number_words(syntax, exact) {
+        let vowels = |form: &[&str]| {
+            form.iter()
+                .flat_map(|word| word.chars())
+                .filter(|symbol| {
+                    language
+                        .alphabet
+                        .letters
+                        .iter()
+                        .any(|letter| letter.kind == "vowel" && letter.symbol == *symbol)
+                })
+                .count()
+        };
+        let (short_vowels, explicit_vowels) = (vowels(&short), vowels(&explicit));
+        if short.len() <= explicit.len()
+            && short_vowels <= explicit_vowels
+            && (short.len(), short_vowels) != (explicit.len(), explicit_vowels)
+        {
+            return short.join(" ");
+        }
+    }
+    explicit.join(" ")
+}
+
+fn number_words<'a>(syntax: &'a Syntax, exact: &str) -> Option<Vec<&'a str>> {
+    let (negative, unsigned) = exact
+        .strip_prefix('-')
+        .map_or((false, exact), |rest| (true, rest));
+    let (integer, fraction) = unsigned
+        .split_once('.')
+        .map_or((unsigned, None), |(whole, part)| (whole, Some(part)));
+    let mut words = Vec::new();
+    if negative {
+        words.push(syntax.minus.as_str());
+    }
+    if integer == "0" {
+        words.push(syntax.digits[0].as_str());
+    }
+    for (group, bytes) in integer.as_bytes().rchunks(3).enumerate().rev() {
+        let value: usize = std::str::from_utf8(bytes).ok()?.parse().ok()?;
+        if value == 0 {
+            continue;
+        }
+        if group > 0 {
+            let magnitude = syntax
+                .magnitudes
+                .iter()
+                .find(|(_, exponent)| **exponent as usize == group * 3)?
+                .0;
+            words.push(magnitude);
+        }
+        for (marker, digit) in [
+            (&syntax.hundreds, value / 100),
+            (&syntax.tens, (value / 10) % 10),
+        ] {
+            if digit != 0 {
+                words.extend([marker.as_str(), syntax.digits[digit].as_str()]);
+            }
+        }
+        if !value.is_multiple_of(10) {
+            words.push(&syntax.digits[value % 10]);
+        }
+    }
+    if let Some(fraction) = fraction {
+        words.push(&syntax.decimal);
+        words.extend(
+            fraction
+                .bytes()
+                .map(|digit| syntax.digits[usize::from(digit - b'0')].as_str()),
+        );
+    }
+    Some(words)
+}
+
+fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase {
+    let spoken = style.spoken;
     let literal = match meaning {
         Meaning::Name { name } => return name_phrase(language, meaning, name, spoken),
         Meaning::Text { text } if spoken => encode_quoted_speech(language, text),
         Meaning::Text { text } => quote(text),
-        Meaning::Number { exact } if spoken => {
-            let syntax = &language.syntax;
-            if exact.len() == 1 {
-                syntax.digits[usize::from(exact.as_bytes()[0] - b'0')].clone()
-            } else {
-                let sounds = exact
-                    .chars()
-                    .map(|ch| match ch {
-                        '-' => &syntax.minus,
-                        '.' => &syntax.decimal,
-                        other => {
-                            &syntax.digits[other.to_digit(10).expect("validated number") as usize]
-                        }
-                    })
-                    .map(String::as_str)
-                    .collect::<Vec<_>>()
-                    .join(" ");
-                format!("{} {sounds} {}", syntax.number[0], syntax.number[1])
-            }
-        }
+        Meaning::Number { exact } if spoken => number_speech(language, exact, style.compact),
         Meaning::Number { exact } => exact.clone(),
         Meaning::Temporal { value, .. } => named_calendar(&language.syntax, value, spoken)
             .unwrap_or_else(|| {
@@ -913,7 +1079,7 @@ fn render(language: &Language, meaning: &Meaning, spoken: bool) -> Phrase {
             return phrase!(
                 name_phrase(language, meaning, name, spoken),
                 " ",
-                grouped(language, body, render(language, body, spoken))
+                grouped(language, body, render(language, body, style))
             );
         }
         Meaning::QuestionValue { .. } => language.syntax.question_value.clone(),
@@ -921,11 +1087,11 @@ fn render(language: &Language, meaning: &Meaning, spoken: bool) -> Phrase {
             let rule = language.word(root);
             let word = Phrase::from(root).tag(meaning);
             let argument = |index: usize, needs_group: bool| {
-                argument(language, &arguments[index], spoken, needs_group)
+                argument(language, &arguments[index], style, needs_group)
             };
             return match rule.form {
                 Form::Value => word,
-                Form::Frame => frame(language, meaning, spoken, None),
+                Form::Frame => frame(language, meaning, style, None),
                 Form::Prefix | Form::Utterance => {
                     if rule.marker == Some(Marker::Negation)
                         && let child @ Meaning::Word {
@@ -935,7 +1101,7 @@ fn render(language: &Language, meaning: &Meaning, spoken: bool) -> Phrase {
                         && language.word(root).form == Form::Frame
                         && !matches!(&child_args[0], Meaning::Word { arguments, .. } if !arguments.is_empty())
                     {
-                        return frame(language, child, spoken, Some(word));
+                        return frame(language, child, style, Some(word));
                     }
                     let mut parts = vec![word];
                     parts.extend((0..arguments.len()).map(|index| argument(index, rule.form == Form::Prefix && matches!(&arguments[index], Meaning::Word { root, .. } if language.word(root).precedence > 0))));
@@ -968,12 +1134,19 @@ fn render(language: &Language, meaning: &Meaning, spoken: bool) -> Phrase {
                     if arguments.len() == 2 {
                         parts.push(argument(0, true));
                     }
-                    let rendered = render(language, body, spoken);
-                    parts.push(if matches!(body, Meaning::Binding { .. }) {
-                        rendered
+                    if style.compact
+                        && let Some(short) =
+                            quantifier_shorthand(language, rule.marker, body, style)
+                    {
+                        parts.push(short);
                     } else {
-                        grouped(language, body, rendered)
-                    });
+                        let rendered = render(language, body, style);
+                        parts.push(if matches!(body, Meaning::Binding { .. }) {
+                            rendered
+                        } else {
+                            grouped(language, body, rendered)
+                        });
+                    }
                     Phrase::join(parts, " ")
                 }
             };

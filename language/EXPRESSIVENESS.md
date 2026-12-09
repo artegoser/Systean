@@ -53,6 +53,25 @@ A date-only example, `Mi mit tu aro 29 fevral 2028.`, has eight phoneme tokens. 
 
 The audited dictionary has 228 headwords. Of those, 204 are five letters or shorter. `ne` and `ke` remain a minimal pair. `nau` and `na U` remain distinguishable in the phoneme transcription through stress and boundaries. Conversation requires listeners to pick up those cues. The software checks the transcription and the letter mapping, and a listening trial is needed to measure intelligibility at speed and sound preference.
 
+## Expressiveness index
+
+For two batches with the same meanings, divide the old token total by the new total and multiply by 100. A score of 100 means the lengths match. Measure written words and phoneme tokens separately. Vowel counts give an additional estimate of syllable load. The baseline uses the canonical output at `f43779b`. These scores describe the sampled constructions and do not measure perceived naturalness.
+
+| Expression | Written words | Phoneme tokens | Vowels in phoneme form |
+| --- | ---: | ---: | ---: |
+| `Ra per viv.` | 8 → 3 | 8 → 3 | 8 → 3 |
+| `Rov 12 per viv.` | 9 → 4 | 12 → 6 | 14 → 7 |
+| `Mi bel tu viv.` | 6 → 4 | 6 → 4 | 6 → 4 |
+| `Mi satis ki tu felis ku forte.` | 7 → 7 | 7 → 7 | 10 → 10 |
+| `Na Vera reserva 12 na Aero-Ekspres.` | 6 → 6 | 11 → 10 | 20 → 18 |
+| `1000005` | 1 → 1 | 9 → 3 | 11 → 5 |
+| `0.7` | 1 → 1 | 5 → 3 | 6 → 3 |
+| **Total** | **38 → 26** | **58 → 36** | **75 → 50** |
+
+Against baseline 100, this sample scores **146 in writing** and **161 in speech**. It targets constructions where the old renderer added length. `Ra per viv` already had one grammar rule for the class and its shared subject. The serializer now uses that rule in both forms. A final clause in a verb frame can also keep its existing scope with fewer group markers. `mega uno pent` reads the exact number `1000005` through the existing numeral grammar.
+
+The engine reparses each shorter candidate and checks that every argument and operator matches the original tree. `Mi satis ki tu felis ku forte` keeps its brackets because `forte` belongs to the outer feeling. Adjacent numbers retain explicit boundaries when a decimal reading would absorb the next value. The benchmark counts use canonical output from the CLI. [Compact-form checks](../crates/systean-core/tests/stress/mod.rs) · [Numeric boundary check](../crates/systean-core/tests/language.rs)
+
 ## Reproduce the checks
 
 ```sh

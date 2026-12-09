@@ -58,6 +58,37 @@ fn operator_matrix_checks_each_tree_against_precedence() {
 }
 
 #[test]
+fn compact_forms_preserve_roles_scope_and_exact_numbers() {
+    let language = Language::standard().unwrap();
+    for (source, written, phonemes) in [
+        ("Ra ki ref per imp ref viv ku.", "Ra per viv.", "ra per viv"),
+        (
+            "Rov 12 ki ref per va ref viv ku.",
+            "Rov 12 per viv.",
+            "rov dek ˈuno dva per viv",
+        ),
+        ("Mi bel ki tu viv ku.", "Mi bel tu viv.", "mi bel tu viv"),
+        (
+            "Mi bel ki tu viv zo tu mov ku.",
+            "Mi bel ki tu viv zo tu mov ku.",
+            "mi bel ki tu viv zo tu mov ku",
+        ),
+        (
+            "Mi satis ki tu felis ku forte.",
+            "Mi satis ki tu felis ku forte.",
+            "mi ˈsatis ki tu ˈfelis ku ˈforte",
+        ),
+        ("1000005", "1000005", "ˈmega ˈuno pent"),
+        ("0.7", "0.7", "nul dot sev"),
+    ] {
+        let analysis = language.analyze(source).unwrap();
+        assert_eq!(analysis.written, written, "{source}");
+        assert_eq!(analysis.pronunciation, phonemes, "{source}");
+        assert_eq!(assert_forms(&language, source), analysis.meaning);
+    }
+}
+
+#[test]
 fn every_three_input_truth_function_round_trips() {
     let language = Language::standard().unwrap();
     let atoms = ["mi viv", "tu mov", "mi vedi tu"];
