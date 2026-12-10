@@ -22,6 +22,12 @@ For an entity class, `ra` with that class quantifies over each member, so it mat
 
 The scope of a count can change the truth value. Suppose two people are alive and the speaker is off work. `Maks 1 per viv va mi rabot.` is false because it asserts both a limit on the number of people alive and that the speaker works. `Maks 1 ki ref per va ki ref viv va mi rabot ku ku.` is true because zero people satisfy the whole condition. The English preview marks that condition as a unit. The independent model check evaluated ten quantified expressions, including these two, over 66,064 interpretations with one to three entities. It checked the parsed trees against direct truth conditions for class restriction, counting, nesting, and argument order. [First-order semantics](https://plato.stanford.edu/entries/logic-classical/#Sem)
 
+### Probability and truth
+
+`prob` uses one probability model supplied by the utterance context. `Mi viv prob 0.6 va mi viv prob 0.4.` therefore gives two different probabilities to the same proposition, and the analyzer rejects the two direct assignments. A later utterance can use a revised model. Comparing distinct models in one sentence would require an explicit way to select the model for each assignment.
+
+Probability one still leaves logical possibilities. In a two-world model with all the mass on the first world, an event that holds only in the first world has probability one. If the second world is actual, the event is false there. The engine keeps a claim about a model's probability distinct from an assertion of the proposition itself.
+
 The lexicon extension test loads a new five-argument transfer predicate and a new entity-valued term meaning “the sister of.” The new term fills the recipient slot and a UTC instant fills the fifth slot. The existing engine composes and round-trips both. [Lexicon extension test](../crates/systean-core/tests/language.rs)
 
 ## Conversation

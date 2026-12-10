@@ -193,6 +193,7 @@ enum Marker {
     Past,
     Future,
     AnyIntensity,
+    Probability,
     Reason,
 }
 
@@ -687,6 +688,12 @@ impl Language {
             (Marker::AnyIntensity, Form::Value, &[][..], Intensity),
             (Marker::Set, Form::Frame, &[Entity, Entity][..], Entity),
             (
+                Marker::Probability,
+                Form::Infix,
+                &[Proposition, Probability][..],
+                Proposition,
+            ),
+            (
                 Marker::Topic,
                 Form::UtteranceInfix,
                 &[Any, Proposition][..],
@@ -992,6 +999,7 @@ impl Language {
 
         let mut pending = vec![(assertion, None)];
         let mut claims = HashMap::new();
+        let mut probabilities = HashMap::new();
         while let Some((clause, location)) = pending.pop() {
             let (fact, mut positive) = self.claim_polarity(clause);
             if positive
@@ -1038,6 +1046,25 @@ impl Language {
                             "One clause asserts what the other denies. Revise one of them.",
                             [],
                         );
+                error.related_spans = [earlier, location].into_iter().flatten().cloned().collect();
+                return Err(error);
+            }
+            if positive
+                && let Meaning::Word { root, arguments } = &key
+                && self.word(root).marker == Some(Marker::Probability)
+                && let [proposition, Meaning::Number { exact }] = arguments.as_slice()
+                && let Some((previous, earlier)) =
+                    probabilities.insert(proposition.clone(), (exact.clone(), location))
+                && previous != *exact
+            {
+                let mut error = Error::new(
+                    "This sentence gives different probabilities to the same claim.".into(),
+                )
+                .with_guidance(
+                    "Conflicting probabilities",
+                    "Use one probability for this claim in the current model.",
+                    [],
+                );
                 error.related_spans = [earlier, location].into_iter().flatten().cloned().collect();
                 return Err(error);
             }

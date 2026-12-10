@@ -1044,6 +1044,40 @@ fn opposite_claims_at_one_instant_are_contradictory() {
 }
 
 #[test]
+fn direct_probability_assignments_share_the_utterance_model() {
+    let language = Language::standard().unwrap();
+    let source = "Mi viv prob 0.6 va mi viv prob 0.4.";
+    let error = language.analyze(source).unwrap_err();
+    assert!(
+        error
+            .detail()
+            .contains("gives different probabilities to the same claim")
+    );
+    assert_eq!(error.related_spans().len(), 2);
+
+    let spoken = "mi viv prob nul dot siks va mi viv prob nul dot kvar";
+    let error = language.analyze_spoken(spoken).unwrap_err();
+    assert!(
+        error
+            .detail()
+            .contains("gives different probabilities to the same claim")
+    );
+
+    for source in [
+        "Mi viv prob 0.6 va mi viv prob 0.60.",
+        "Mi viv prob 0.6 va tu viv prob 0.4.",
+        "Mi viv prob 0.6 va ne ki mi viv prob 0.4 ku.",
+        "Mi viv prob 0.6 zo mi viv prob 0.4.",
+        "Mi viv prob 1 va mi ne viv.",
+    ] {
+        round_trip(&language, source);
+    }
+
+    let (written, _) = document_round_trip(&language, "Mi viv prob 0.6. Mi viv prob 0.4.");
+    assert_eq!(written.len(), 2);
+}
+
+#[test]
 fn contradiction_checks_which_quantifier_binds_a_reference() {
     let language = Language::standard().unwrap();
     for (assertion, denial) in [

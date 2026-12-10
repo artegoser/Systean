@@ -795,8 +795,9 @@ takes = ["Entity", "Entity", "Number"]
 english = "for {0}, the statistic {1} has the value {2}"
 
 [words.prob]
+marker = "probability"
 gloss = "probability"
-definition = "Explicit probability assigned to an explicit proposition."
+definition = "The utterance's probability model gives the first proposition the stated probability. All uses in the utterance share that model."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Probability"]
