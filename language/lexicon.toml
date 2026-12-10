@@ -1960,35 +1960,35 @@ english = "{0} {unit}"
 # Everyday vocabulary
 
 [words.rebion]
-gloss = "child"
-definition = "A human being who has not yet reached adulthood."
+gloss = "child (under 18)"
+definition = "A person younger than 18 years."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a child"
-plural = "children"
+english = "{0} {verb} a child under 18"
+plural = "children under 18"
 
 [words.mladen]
-gloss = "baby"
-definition = "A human child in the earliest stage of life, before the toddler stage."
+gloss = "infant (under one year)"
+definition = "A person from birth until their first birthday."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a baby"
-plural = "babies"
+english = "{0} {verb} an infant under one year old"
+plural = "infants under one year old"
 
 [words.adulto]
-gloss = "adult"
-definition = "A human being who has reached adulthood."
+gloss = "adult (18 or older)"
+definition = "A person at least 18 years old."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} an adult"
-plural = "adults"
+english = "{0} {verb} an adult aged 18 or older"
+plural = "adults aged 18 or older"
 
 [words.mujin]
 gloss = "man"
-definition = "An adult human being of male gender."
+definition = "A person of male gender who is at least 18 years old."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -1997,7 +1997,7 @@ plural = "men"
 
 [words.jensina]
 gloss = "woman"
-definition = "An adult human being of female gender."
+definition = "A person of female gender who is at least 18 years old."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2410,7 +2410,7 @@ plural = "letters of an alphabet"
 
 [words.slovo]
 gloss = "word (language unit)"
-definition = "A conventional unit of a language's vocabulary that can occupy a word position in an utterance."
+definition = "A form with a conventional meaning or grammatical function that acts as one unit in a sentence."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2536,7 +2536,7 @@ plural = "magazines"
 
 [words.banka]
 gloss = "bank (financial institution)"
-definition = "A financial institution authorized to accept deposits and provide banking services."
+definition = "A financial institution authorized to hold people's or organizations' money in accounts and return or transfer those funds at their instruction."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2707,7 +2707,7 @@ plural = "flowers"
 
 [words.sabaka]
 gloss = "dog (domestic)"
-definition = "A member of the domesticated dog lineage of canids."
+definition = "An animal of the domestic lineage descended from gray wolves, known as Canis familiaris."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2734,7 +2734,7 @@ plural = "birds"
 
 [words.riba]
 gloss = "fish (animal)"
-definition = "An aquatic vertebrate of one of the groups commonly called fishes, including jawless, cartilaginous, and ray- or lobe-finned fishes other than tetrapods."
+definition = "An aquatic vertebrate with gills that belongs to a lineage outside the four-limbed vertebrates and their descendants."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3007,7 +3007,7 @@ english = "fire"
 
 [words.pesok]
 gloss = "sand"
-definition = "Loose mineral particles of the size ordinarily found in sand deposits."
+definition = "Loose rock or mineral grains at least 0.0625 mm and less than 2 mm in diameter."
 result = "Entity"
 form = "value"
 english = "sand"
@@ -3028,7 +3028,7 @@ english = "ice"
 
 [words.sangva]
 gloss = "blood (circulating fluid)"
-definition = "The fluid circulated by an animal's blood vascular system."
+definition = "The fluid that moves through an animal's circulatory vessels and carries substances such as nutrients, dissolved gases, and waste."
 result = "Entity"
 form = "value"
 english = "blood"
@@ -3381,7 +3381,7 @@ english = "{0} {verb} music on {1}"
 [words.tansa]
 occurrence = true
 gloss = "dance"
-definition = "The first moves their body rhythmically as a form of dance."
+definition = "The first deliberately moves their body in a rhythmic pattern for expression or performance."
 result = "Proposition"
 takes = ["Entity"]
 verb = "dance"
