@@ -959,3 +959,134 @@ trekora	Pre mi trekora na Tropa.
 kampara	Pre mi kampara na Gora.
 piknika	Pre mi piknika na Parkov.
 skita	Pre na Vera skita.
+
+# Everyday states, properties, and time
+prezesa	Na Mila prezesa na Lesona.
+absena	Na Mila absena na Lesona.
+libera	Mi libera doman at 9:00.
+okupat	Mi okupat doman at 10:00.
+prigota	Na Mila prigota na Eksamen.
+presto	Na Motora presto na Proyeta.
+neseva	Na Paspor neseva ki mi intrai na Nasiona ku.
+rezava	Na Sito rezava mi.
+fidela	Na Kompania fidela na Servisa.
+opozda	Doman at 9:00 utu opozda odi at 17:00 utu.
+temprana	Doman at 8:00 utu temprana doman at 9:00 utu.
+puntila	Doman at 9:00 utu puntila doman at 9:00 utu.
+soltara	Na Mila soltara na Komnata.
+silenta	Na Motora silenta.
+naplena	Na Butel naplena.
+pustola	Na Korob pustola.
+tembra	Na Komnata tembra na Kuhina.
+brilara	Na Kuhina brilara na Komnata.
+moldaia	Na Klina moldaia na Matresa.
+duriva	Na Stona duriva na Lignum.
+flebila	Na Korda flebila.
+fragila	Na Tarelo fragila na Butel.
+fortisa	Na Vera fortisa na Niko na Ekserisa.
+varia	Na Tempera varia.
+reala	Na Gora reala.
+posiba	Na Regula posiba ki mi intrai na Ofis ku.
+salvata	Na Mila salvata na Dojda.
+riskara	Na Ognia riskara na Derevo ki na Ognia in na Leza ku.
+brava	Na Mila brava ki tu viv ku.
+kostosa	Na Jaket kostosa na Botin.
+barata	Na Meni barata na Bilet.
+gratisa	Na Bilet gratisa.
+fasilo	Na Lesona fasilo na Eksamen na Vera.
+ardivo	Na Eksamen ardivo na Lesona na Vera.
+osmotra	Mi osmotra ki mi intrai na Komnata ku na Vulna.
+matina	Odi at 6:00 til 12:00 matina.
+tardesa	Odi at 12:00 til 18:00 tardesa.
+vespera	Odi at 18:00 til 22:00 vespera.
+noktara	Odi at 22:00 til doman at 6:00 noktara.
+albara	Odi at 6:00 albara na Riva.
+sumerza	Odi at 18:00 sumerza na Riva.
+durata	Na Konserta durata ki 2 hor ku.
+minuta	15 minuta
+peryoda	Odi at 10:00 til 12:00 peryoda.
+vesnara	30 april 2026 vesnara na Moskva.
+verano	30 iulio 2026 verano na Moskva.
+osenia	30 oktober 2026 osenia na Moskva.
+zimara	30 ianu 2026 zimara na Moskva.
+holida	Doman holida na Skola.
+vakansa	Na Talo vakansa.
+retarda	Na Talo retarda.
+rutina	Na Talo rutina.
+habitua	Na Talo habitua.
+hobiara	Na Talo hobiara.
+aktiva	Na Talo aktiva.
+abilita	Na Talo abilita.
+navika	Na Talo navika.
+tenora	Na Talo tenora.
+dialoga	Na Talo dialoga.
+razgova	Na Talo razgova.
+opinara	Na Talo opinara.
+sujesta	Na Talo sujesta.
+konseya	Na Talo konseya.
+kriter	Na Talo kriter.
+desida	Na Talo desida.
+razona	Na Talo razona.
+kauza	Na Talo kauza.
+efekta	Na Talo efekta.
+kondisa	Na Talo kondisa.
+golara	Na Talo golara.
+planoza	Na Talo planoza.
+opsona	Na Talo opsona.
+diferensa	Na Talo diferensa.
+similara	Na Talo similara.
+signifo	Na Talo signifo.
+detsiza	Na Talo detsiza.
+suporta	Na Talo suporta.
+notisa	Na Talo notisa.
+anonsa	Na Talo anonsa.
+postela	Na Talo postela.
+bloga	Na Talo bloga.
+intervia	Na Talo intervia.
+anketa	Na Talo anketa.
+inferensa	Na Talo inferensa.
+sporiya	Na Talo sporiya.
+temafo	Na Talo temafo.
+klasona	Na Talo klasona.
+aktivita	Na Talo aktivita.
+novela	Na Talo novela.
+rakonto	Na Talo rakonto.
+titula	Na Talo titula.
+kapitro	Na Talo kapitro.
+parsona	Na Talo parsona.
+humora	Na Talo humora.
+audensa	Na Talo audensa.
+konserta	Na Talo konserta.
+prezentio	Na Talo prezentio.
+partida	Na Talo partida.
+festega	Na Talo festega.
+donora	Na Talo donora.
+premia	Na Talo premia.
+sujeri	Pre mi sujeri tu ki tu mit na Mila ku.
+merita	Na Vera merita na Premia.
+gratare	Pre mi gratare tu ki pre tu ajuta mi ku.
+salutaio	Pre mi salutaio tu.
+selabra	Pre mi selabra na Natali.
+kolabora	Pre mi kolabora tu na Proyeta.
+asana	Pre mi asana na Konferensa.
+aplikar	Pre mi aplikar na Kompania na Joba.
+admeta	Pre mi admeta ki pre mi ostavi na Fail na Ofis ku.
+deklera	Pre mi deklera na Timo ki tu ven na Ofis ku.
+plenda	Pre mi plenda na Medika ki mi fati ku.
+argura	Pre mi argura tu ki na Vera viv ku.
+disputa	Pre mi disputa tu na Tarifa.
+afirma	Pre mi afirma ki tu rabot ku.
+deniya	Pre mi deniya ki mi admeta ki tu rabot ku ku.
+semna	Mi semna ki na Motora funkta ku.
+imajina	Mi imajina ki tu vad na Isola ku.
+guessa	Pre mi guessa ki tu viv ku.
+realiza	Pre mi realiza ki na Klaver in na Suma ku.
+predira	Pre mi predira ki pos tu ven na Ofis ku.
+espara	Mi espara ki pos tu ven na Ofis ku.
+okura	Na Konserta okura.
+stopaia	Pre na Lokat stopaia ki tu intrai na Komnata ku.
+evitara	Pre mi evitara na Stona.
+deferra	Pre mi deferra na Konferensa doman.
+segira	Pre mi segira tu.
+merkara	Pre mi merkara na Bordo.
+rekona	Pre mi rekona na Mira.

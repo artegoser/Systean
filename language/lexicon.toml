@@ -8805,3 +8805,1127 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "ski"
 english = "{0} {verb}"
+
+# Everyday states, properties, and time
+
+[words.prezesa]
+gloss = "present (attending an event)"
+definition = "The first is physically at the site of the event in the second slot while it is taking place and is counted among its participants or observers."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} in attendance at {1}"
+
+[words.absena]
+gloss = "absent (missing expected attendance)"
+definition = "The first is expected to attend the event in the second slot and is outside its site during the recorded attendance check."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} absent from {1}"
+
+[words.libera]
+gloss = "free (available for a new commitment)"
+definition = "The first has time available to accept a new commitment at the instant or for the whole interval in the second slot."
+result = "Proposition"
+takes = ["Entity", "Temporal"]
+verb = "be"
+english = "{0} {verb} available for a new commitment in the time slot {1}"
+
+[words.okupat]
+gloss = "busy (occupied with commitments)"
+definition = "The first is occupied by one or more commitments at the indicated instant or throughout the indicated interval."
+result = "Proposition"
+takes = ["Entity", "Temporal"]
+verb = "be"
+english = "{0} {verb} busy with commitments in the time slot {1}"
+
+[words.prigota]
+gloss = "ready (prepared for an activity)"
+definition = "The first has made the preparations required of them to begin or take part in the activity in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} ready for {1}"
+
+[words.presto]
+gloss = "ready (prepared for use)"
+definition = "The first is in a condition that allows it to be used for the stated purpose at once, with its setup complete."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} ready for use in {1}"
+
+[words.neseva]
+gloss = "crucial (required for a result)"
+definition = "The first is a prerequisite for the state of affairs in the second slot to occur or hold."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "be"
+english = "{0} {verb} required for the outcome that {1}"
+
+[words.rezava]
+gloss = "available (can be reserved)"
+definition = "The first is an offered place, item, or service that the second can reserve, with a slot or unit open for that reservation."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} available for {1} to reserve"
+
+[words.fidela]
+gloss = "reliable (meets a service commitment)"
+definition = "On repeated occasions the first delivers the service in the second slot at the time and to the standard promised to the recipients."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "deliver"
+english = "{0} {verb} {1} as promised on repeated occasions"
+
+[words.opozda]
+gloss = "late (relative to a deadline)"
+definition = "The first instant falls strictly after the deadline instant in the second slot."
+result = "Proposition"
+takes = ["Instant", "Instant"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} after the deadline of {1}"
+
+[words.temprana]
+gloss = "early (before an appointed time)"
+definition = "The first instant falls strictly before the scheduled instant in the second slot."
+result = "Proposition"
+takes = ["Instant", "Instant"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} before the scheduled time of {1}"
+
+[words.puntila]
+gloss = "on time (at the appointed instant)"
+definition = "The first instant is equal to the scheduled instant in the second slot."
+result = "Proposition"
+takes = ["Instant", "Instant"]
+verb = "match"
+english = "{0} {verb} the scheduled time of {1}"
+
+[words.soltara]
+gloss = "alone (no companions present)"
+definition = "The first is at the place in the second slot with no person present as their companion."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} at {1} without companions"
+
+[words.silenta]
+gloss = "silent (emitting no audible sound)"
+definition = "The first emits no sound within the range of human hearing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} silent"
+
+[words.naplena]
+gloss = "full (container at capacity)"
+definition = "The container in the first slot has contents occupying all of its usable internal capacity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} filled to capacity"
+
+[words.pustola]
+gloss = "empty (container has no contents)"
+definition = "The container in the first slot holds none of the material, items, or living occupants that it is designed or being used to contain."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} empty of contents"
+
+[words.tembra]
+gloss = "dark (less illumination)"
+definition = "The first place or surface receives less incoming visible light per unit area than the second over the same observation period."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "receive"
+english = "{0} {verb} less visible light per unit area than {1}"
+
+[words.brilara]
+gloss = "bright (greater illumination)"
+definition = "The first place or surface receives more incoming visible light per unit area than the second over the same observation period."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "receive"
+english = "{0} {verb} more visible light per unit area than {1}"
+
+[words.moldaia]
+gloss = "soft (easier to indent)"
+definition = "The first forms an indentation under less force than the second when the same tool makes the same depth of indentation under otherwise identical conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "indent"
+english = "{0} {verb} more easily than {1}"
+
+[words.duriva]
+gloss = "hard (more resistant to indentation)"
+definition = "The first requires more force than the second to form an indentation of the same depth with the same tool under otherwise identical conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "resist"
+english = "{0} {verb} indentation more than {1}"
+
+[words.flebila]
+gloss = "flexible (bends without damage)"
+definition = "The first can bend under applied force so that the angle between two of its parts changes without breaking or permanently deforming."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} flexible without damage"
+
+[words.fragila]
+gloss = "fragile (breaks under less impact)"
+definition = "The first fractures under less impact energy than the second when they are struck under the same test conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "break"
+past = "broke"
+english = "{0} {verb} under a smaller impact than {1}"
+
+[words.fortisa]
+gloss = "strong (exerts more physical force)"
+definition = "In the physical task in the third slot, the first can exert a greater maximum force than the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} able to exert more force than {1} in {2}"
+
+[words.varia]
+gloss = "vary (differ across observations)"
+definition = "The measured quantity in the first slot has different readings in two or more observations made in the stated situation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "vary"
+english = "{0} {verb} across observations"
+
+[words.reala]
+gloss = "real (actually exists)"
+definition = "The first exists in the actual world of the utterance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "exist"
+english = "{0} {verb} in reality"
+
+[words.posiba]
+gloss = "allow as possible (under specified constraints)"
+definition = "At least one situation satisfying all the constraints in the first slot is a situation in which the proposition in the second slot holds."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "allow"
+english = "{0} {verb} for the possibility that {1}"
+
+[words.salvata]
+gloss = "safe (protected from specified hazard)"
+definition = "The first is in circumstances that prevent the hazard specified by the second from causing it physical harm."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} protected against the hazard posed by {1}"
+
+[words.riskara]
+gloss = "dangerous (poses physical danger)"
+definition = "The first can cause physical harm to the second under the circumstances stated in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "pose"
+english = "{0} {verb} a danger of physical harm to {1} if {2}"
+
+[words.brava]
+gloss = "brave (acts despite fear of harm)"
+definition = "The first knowingly takes action despite fearing harm to themselves, with the intention of bringing about the state of affairs in the second slot."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "act"
+english = "{0} {verb} despite fear of harm, aiming for the outcome that {1}"
+
+[words.kostosa]
+gloss = "expensive (costs more than a reference)"
+definition = "The price of the first is greater than the price of the second when both are expressed in the same currency."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cost"
+past = "cost"
+english = "{0} {verb} more than {1}"
+
+[words.barata]
+gloss = "cheap (costs less than a reference)"
+definition = "The price of the first is lower than the price of the second when both are expressed in the same currency."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cost"
+past = "cost"
+english = "{0} {verb} less than {1}"
+
+[words.gratisa]
+gloss = "free (offered without charge)"
+definition = "The item or service in the first slot is offered for acquisition or use at a monetary price of zero."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} offered free of charge"
+
+[words.fasilo]
+gloss = "easy (requires less effort)"
+definition = "The first task requires less effort from the performer in the third slot than the second task does under comparable conditions."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "require"
+english = "{0} {verb} less effort from {2} than {1} does"
+
+[words.ardivo]
+gloss = "difficult (requires more effort)"
+definition = "The first task requires more effort from the performer in the third slot than the second task does under comparable conditions."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "require"
+english = "{0} {verb} more effort from {2} than {1} does"
+
+[words.osmotra]
+gloss = "careful (takes precautions)"
+definition = "The first carries out the action described in the second slot while taking precautions intended to prevent the unwanted outcome in the third slot."
+result = "Proposition"
+takes = ["Entity", "Proposition", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} precautions against {2} while carrying out this action ({1})"
+
+[words.matina]
+gloss = "morning (civil time period)"
+definition = "The portion of a local calendar day from 06:00 inclusive until 12:00 exclusive."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a morning period"
+plural = "morning periods"
+
+[words.tardesa]
+gloss = "afternoon (civil time period)"
+definition = "The portion of a local calendar day from 12:00 inclusive until 18:00 exclusive."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} an afternoon period"
+plural = "afternoon periods"
+
+[words.vespera]
+gloss = "evening (civil time period)"
+definition = "The portion of a local calendar day from 18:00 inclusive until 22:00 exclusive."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} an evening period"
+plural = "evening periods"
+
+[words.noktara]
+gloss = "night (civil time period)"
+definition = "The period from 22:00 inclusive on one local calendar day until 06:00 exclusive on the next local calendar day."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a night period"
+plural = "night periods"
+
+[words.albara]
+gloss = "dawn (morning civil twilight)"
+definition = "The first is within the morning interval at the place in the second slot that begins when the center of the Sun rises to six degrees below the geometric horizon and ends at sunrise."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} in morning civil twilight at {1}"
+
+[words.sumerza]
+gloss = "dusk (evening civil twilight)"
+definition = "The first is within the evening interval at the place in the second slot that begins at sunset and ends when the center of the Sun descends to six degrees below the geometric horizon."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} in evening civil twilight at {1}"
+
+[words.durata]
+gloss = "last (have a stated duration)"
+definition = "The elapsed time from the start to the end of the occurrence in the first slot equals the time measurement in the second slot."
+result = "Proposition"
+takes = ["Entity", "Measure"]
+verb = "last"
+english = "{0} {verb} for {1}"
+
+[words.minuta]
+gloss = "minute (unit of time)"
+definition = "A unit of elapsed time equal to sixty seconds."
+result = "Measure"
+takes = ["Number"]
+plural = "minutes"
+english = "{0} {unit}"
+
+[words.peryoda]
+gloss = "period (continuous span of time)"
+definition = "A continuous span of time with a specified beginning instant and end instant."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a time period"
+plural = "time periods"
+
+[words.vesnara]
+gloss = "spring (astronomical season)"
+definition = "The first falls within the season from the spring equinox inclusive to the summer solstice exclusive in the hemisphere of the place in the second slot."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} in astronomical spring at {1}"
+
+[words.verano]
+gloss = "summer (astronomical season)"
+definition = "The first falls within the season from the summer solstice inclusive to the autumn equinox exclusive in the hemisphere of the place in the second slot."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} in astronomical summer at {1}"
+
+[words.osenia]
+gloss = "autumn (astronomical season)"
+definition = "The first falls within the season from the autumn equinox inclusive to the winter solstice exclusive in the hemisphere of the place in the second slot."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} in astronomical autumn at {1}"
+
+[words.zimara]
+gloss = "winter (astronomical season)"
+definition = "The first falls within the season from the winter solstice inclusive to the spring equinox exclusive in the hemisphere of the place in the second slot."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} in astronomical winter at {1}"
+
+[words.holida]
+gloss = "holiday (day designated off)"
+definition = "The first is a local calendar day that the authority or organization in the second slot designates as exempt from its ordinary work or school duties."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} a scheduled holiday for {1}"
+
+[words.vakansa]
+gloss = "vacation (time away from duties)"
+definition = "A period that a person takes away from their regular work or school duties for rest or recreation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vacation"
+plural = "vacations"
+
+[words.retarda]
+gloss = "delay (lateness against a schedule)"
+definition = "The positive amount of time by which the actual or revised time of an event is later than its scheduled reference time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a schedule delay"
+plural = "schedule delays"
+
+[words.rutina]
+gloss = "routine (recurring sequence)"
+definition = "An ordered set of actions performed repeatedly in the same order as part of a person's or group's recurring activities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a routine"
+plural = "routines"
+
+[words.habitua]
+gloss = "habit (learned automatic response)"
+definition = "A behavior acquired by repetition that a person tends to perform automatically when its learned cue is present."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a habit"
+plural = "habits"
+
+[words.hobiara]
+gloss = "hobby (regular leisure pursuit)"
+definition = "An activity a person chooses to pursue repeatedly in their free time for its own enjoyment or interest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hobby"
+plural = "hobbies"
+
+# Exchange, conversation, and judgement
+
+[words.aktiva]
+gloss = "activity (organized action)"
+definition = "One action or set of actions treated as a unit because its participants carry them out for a shared immediate purpose."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an organized activity"
+plural = "organized activities"
+
+[words.abilita]
+gloss = "ability (capacity to act)"
+definition = "The practical capacity of an identified agent to perform a specified action under stated conditions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ability"
+plural = "abilities"
+
+[words.navika]
+gloss = "skill (learned ability)"
+definition = "A capacity acquired through instruction or experience that enables someone to perform a specified task to a reproducible standard."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a learned skill"
+plural = "learned skills"
+
+[words.tenora]
+gloss = "subject (matter discussed)"
+definition = "The matter about which a particular conversation, text, or expression gives information or asks questions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a subject under discussion"
+plural = "subjects under discussion"
+
+[words.dialoga]
+gloss = "dialogue (exchange of utterances)"
+definition = "An exchange between at least two participants who take turns contributing spoken or written utterances to one interaction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dialogue"
+plural = "dialogues"
+
+[words.razgova]
+gloss = "conversation (informal exchange)"
+definition = "An informal exchange of utterances among people responding to one another in the same interaction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an informal conversation"
+plural = "informal conversations"
+
+[words.opinara]
+gloss = "opinion (judgment held)"
+definition = "A judgment about a specified matter that an identified person holds on the basis of their interpretation or evaluation of it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an opinion"
+plural = "opinions"
+
+[words.sujesta]
+gloss = "suggestion (proposed action)"
+definition = "A proposal made to another participant for their consideration that identifies an action they could take."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a suggestion"
+plural = "suggestions"
+
+[words.konseya]
+gloss = "advice (recommendation to a recipient)"
+definition = "A recommendation addressed to a recipient about what to do to advance that recipient's objective or interests."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a piece of advice"
+plural = "pieces of advice"
+
+[words.kriter]
+gloss = "criterion (test for a judgment)"
+definition = "A stated condition used to determine whether something satisfies a requirement or qualifies for a judgment."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a criterion"
+plural = "criteria"
+
+[words.desida]
+gloss = "decision (choice made)"
+definition = "The outcome of a deliberation in which an agent commits to one of the considered alternatives."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a decision"
+plural = "decisions"
+
+[words.razona]
+gloss = "reason (consideration for a choice)"
+definition = "A consideration that an agent uses to justify selecting one option or course of action."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reason for a choice"
+plural = "reasons for a choice"
+
+[words.kauza]
+gloss = "cause (producing event)"
+definition = "A condition or event whose operation brings about a specified change or outcome."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cause"
+plural = "causes"
+
+[words.efekta]
+gloss = "effect (produced change)"
+definition = "A change or outcome produced through the operation of a specified condition or event."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an effect"
+plural = "effects"
+
+[words.kondisa]
+gloss = "condition (restriction on an arrangement)"
+definition = "A stated requirement that must be met for an arrangement to apply or remain in force."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a condition of an arrangement"
+plural = "conditions of an arrangement"
+
+[words.golara]
+gloss = "goal (intended outcome)"
+definition = "A state of affairs that an agent intends to reach and directs their actions toward achieving."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a goal"
+plural = "goals"
+
+[words.planoza]
+gloss = "purpose (intended use)"
+definition = "The outcome that an action or artifact is chosen, carried out, or designed to bring about."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an intended purpose"
+plural = "intended purposes"
+
+[words.opsona]
+gloss = "option (selectable alternative)"
+definition = "A course of action or item that a chooser can select from the alternatives available in a particular decision."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an option"
+plural = "options"
+
+[words.diferensa]
+gloss = "difference (distinguishing feature)"
+definition = "A specified respect in which two identified things have unequal values or different properties."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a distinguishing difference"
+plural = "distinguishing differences"
+
+[words.similara]
+gloss = "similarity (shared feature)"
+definition = "A property or value that two identified things share in a specified respect."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a similarity"
+plural = "similarities"
+
+[words.signifo]
+gloss = "meaning (linguistic interpretation)"
+definition = "The interpretation that a specified linguistic expression conveys under a particular convention and assignment of its contextual references."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a linguistic meaning"
+plural = "linguistic meanings"
+
+[words.detsiza]
+gloss = "definition (statement of a sense)"
+definition = "A statement specifying the sense assigned to an expression and the conditions under which it applies."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a definition"
+plural = "definitions"
+
+[words.suporta]
+gloss = "support (aid provided)"
+definition = "An act that supplies a specified recipient with resources, labor, or information so they can perform a task."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an instance of assistance"
+plural = "instances of assistance"
+
+[words.notisa]
+gloss = "notice (posted information)"
+definition = "A statement placed where its intended recipients can read it and learn a specific announcement, instruction, or warning."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a posted notice"
+plural = "posted notices"
+
+[words.anonsa]
+gloss = "announcement (addressed to a group)"
+definition = "A message issued to a group to give its members information about a specified event, decision, or change."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an announcement"
+plural = "announcements"
+
+[words.postela]
+gloss = "post (online publication unit)"
+definition = "One entry that a user publishes in the feed, thread, or timeline of an online service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an online post"
+plural = "online posts"
+
+[words.bloga]
+gloss = "blog (series of public entries)"
+definition = "A public website or section of a website that presents a recurring series of dated posts under one title."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a blog"
+plural = "blogs"
+
+[words.intervia]
+gloss = "interview (planned questioning)"
+definition = "A planned exchange in which a questioner asks a selected respondent questions to obtain statements for an identified purpose."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an interview"
+plural = "interviews"
+
+[words.anketa]
+gloss = "survey (questionnaire study)"
+definition = "A collection of answers obtained by asking members of a defined group the same questions in order to describe that group."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a questionnaire survey"
+plural = "questionnaire surveys"
+
+[words.inferensa]
+gloss = "argument (reasoning from premises)"
+definition = "A piece of reasoning in which stated premises are offered as grounds for accepting a specified conclusion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an argument from premises"
+plural = "arguments from premises"
+
+[words.sporiya]
+gloss = "argument (verbal dispute)"
+definition = "An exchange in which participants explicitly oppose one another's claims or demands."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a verbal dispute"
+plural = "verbal disputes"
+
+[words.temafo]
+gloss = "course (series of lessons)"
+definition = "A planned series of lessons that teaches a defined subject or set of skills under one program of instruction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a course of instruction"
+plural = "courses of instruction"
+
+[words.klasona]
+gloss = "class (group of learners)"
+definition = "A group of learners assigned to receive the same instruction together under one course, teacher, or school schedule."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a class of learners"
+plural = "classes of learners"
+
+[words.aktivita]
+gloss = "action (deliberate act)"
+definition = "A single occurrence brought about by an agent who intends to perform it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a deliberate action"
+plural = "deliberate actions"
+
+[words.novela]
+gloss = "novel (fictional book-length narrative)"
+definition = "An extended fictional story written in prose and organized as one complete work for reading."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a novel"
+plural = "novels"
+
+[words.rakonto]
+gloss = "story (account of connected events)"
+definition = "An account presenting a connected sequence of events involving participants in a setting, whether those events are factual or fictional."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a story"
+plural = "stories"
+
+[words.titula]
+gloss = "title (name of a work)"
+definition = "A name assigned to a creative, scholarly, or published work to identify that work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a title of a work"
+plural = "titles of works"
+
+[words.kapitro]
+gloss = "chapter (division of a work)"
+definition = "One of the named or numbered main divisions of a book-length work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chapter"
+plural = "chapters"
+
+[words.parsona]
+gloss = "character (fictional participant)"
+definition = "A being represented as a participant in the events of a fictional work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fictional character"
+plural = "fictional characters"
+
+[words.humora]
+gloss = "joke (attempt at humor)"
+definition = "A brief utterance, story, or performance shaped to amuse its audience through a humorous interpretation or outcome."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a joke"
+plural = "jokes"
+
+[words.audensa]
+gloss = "audience (people attending a presentation)"
+definition = "The people who receive the same performance, presentation, or publication as its observers, listeners, or readers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an audience"
+plural = "audiences"
+
+[words.konserta]
+gloss = "concert (live musical performance)"
+definition = "An event arranged so that an audience can attend a live presentation of music."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a concert"
+plural = "concerts"
+
+[words.prezentio]
+gloss = "presentation (prepared communication)"
+definition = "A spoken or visual communication prepared to explain a subject to a particular audience at a planned occasion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prepared presentation"
+plural = "prepared presentations"
+
+[words.partida]
+gloss = "party (social gathering)"
+definition = "A gathering arranged so that guests can socialize or share a celebration on one occasion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a social party"
+plural = "social parties"
+
+[words.festega]
+gloss = "festival (scheduled public celebration)"
+definition = "A public celebration organized as a program of related activities over a defined period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a festival"
+plural = "festivals"
+
+[words.donora]
+gloss = "gift (voluntary transfer)"
+definition = "An item or service given to a recipient without requiring payment or an equivalent return."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gift"
+plural = "gifts"
+
+[words.premia]
+gloss = "award (recognition of merit)"
+definition = "A distinction conferred by an identified person or institution to recognize a specified achievement or contribution."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an award"
+plural = "awards"
+
+[words.sujeri]
+occurrence = true
+gloss = "suggest (propose a stated action)"
+definition = "The first proposes that the action in the third slot be carried out and addresses that proposal to the second for consideration."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "suggest"
+english = "{0} {verb} to {1} that {2}"
+
+[words.merita]
+gloss = "deserve (qualify by merit)"
+definition = "The first qualifies for the recognition, benefit, or consequence in the second slot under a judgment based on what they did."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "deserve"
+english = "{0} {verb} {1} on merit"
+
+[words.gratare]
+occurrence = true
+gloss = "thank (acknowledge a benefit)"
+definition = "The first addresses gratitude to the second for the action or benefit described in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "thank"
+english = "{0} {verb} {1} because {2}"
+
+[words.salutaio]
+occurrence = true
+gloss = "greet (acknowledge on meeting)"
+definition = "The first acknowledges the second at the beginning of their encounter using an utterance or gesture of recognition."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "greet"
+english = "{0} {verb} {1}"
+
+[words.selabra]
+occurrence = true
+gloss = "celebrate (mark an occasion)"
+definition = "The first marks the occasion in the second slot with an activity expressing shared or personal enjoyment or appreciation."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "celebrate"
+english = "{0} {verb} {1}"
+
+[words.kolabora]
+occurrence = true
+gloss = "collaborate (work jointly)"
+definition = "The first and second contribute work jointly to the same undertaking named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "collaborate"
+english = "{0} {verb} with {1} on {2}"
+
+[words.asana]
+occurrence = true
+gloss = "attend (be at an organized event)"
+definition = "The first goes in person to the site of the event in the second slot and takes part as a participant or observer."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "attend"
+english = "{0} {verb} {1} in person"
+
+[words.aplikar]
+occurrence = true
+gloss = "apply (request consideration)"
+definition = "The first submits to the decision maker in the second slot a request to be considered for the position or benefit in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "apply"
+english = "{0} {verb} to {1} for {2}"
+
+[words.admeta]
+occurrence = true
+gloss = "admit (acknowledge a claim)"
+definition = "The first openly acknowledges the stated proposition as true after having withheld that acknowledgment."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "admit"
+past = "admitted"
+english = "{0} {verb} that {1}"
+
+[words.deklera]
+occurrence = true
+gloss = "announce (issue news to a group)"
+definition = "The first issues a communication to the group in the second slot to inform its members of the proposition in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "announce"
+english = "{0} {verb} to {1} that {2}"
+
+[words.plenda]
+occurrence = true
+gloss = "complain (express dissatisfaction)"
+definition = "The first communicates dissatisfaction to the second about the situation described in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "complain"
+english = "{0} {verb} to {1} that {2}"
+
+[words.argura]
+occurrence = true
+gloss = "argue (give reasons for a claim)"
+definition = "The first presents reasons to the second in support of the conclusion stated in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "present"
+english = "{0} {verb} a case to {1} for the claim that {2}"
+
+[words.disputa]
+occurrence = true
+gloss = "argue (exchange conflicting positions)"
+definition = "The first and second state incompatible views or demands to one another about the matter in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "argue"
+english = "{0} {verb} with {1} about {2}"
+
+[words.afirma]
+occurrence = true
+gloss = "affirm (state that a proposition is true)"
+definition = "The first makes a statement that presents the proposition in the second slot as true."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "assert"
+english = "{0} {verb} that {1}"
+
+[words.deniya]
+occurrence = true
+gloss = "deny (state that a proposition is false)"
+definition = "The first makes a statement that rejects the proposition in the second slot as false."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "deny"
+english = "{0} {verb} that {1}"
+
+[words.semna]
+gloss = "have the impression (from observations)"
+definition = "What the first observes gives them the impression that the proposition in the second slot holds."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "have"
+english = "{0} {verb} the impression that {1}"
+
+[words.imajina]
+gloss = "imagine (form a mental scenario)"
+definition = "The first forms a mental scenario in which the proposition in the second slot holds."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "imagine"
+english = "{0} {verb} that {1}"
+
+[words.guessa]
+occurrence = true
+gloss = "guess (answer with insufficient information)"
+definition = "The first offers the proposition in the second slot as an answer while judging their information insufficient to establish it."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "guess"
+english = "{0} {verb} that {1}"
+
+[words.realiza]
+occurrence = true
+gloss = "realize (come to understand a fact)"
+definition = "The first comes to understand that the proposition in the second slot holds."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "realize"
+english = "{0} {verb} that {1}"
+
+[words.predira]
+occurrence = true
+gloss = "predict (state an expected future)"
+definition = "The first states an expectation that the future situation described in the second slot will occur."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "predict"
+english = "{0} {verb} that {1}"
+
+[words.espara]
+gloss = "expect (anticipate an outcome as likely)"
+definition = "The first judges the outcome stated in the second slot likely to occur in the future."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "expect"
+english = "{0} {verb} that {1}"
+
+[words.okura]
+occurrence = true
+gloss = "happen (event takes place)"
+definition = "The event in the first slot takes place."
+result = "Proposition"
+takes = ["Entity"]
+verb = "occur"
+english = "{0} {verb}"
+
+[words.stopaia]
+occurrence = true
+gloss = "prevent (keep an event from occurring)"
+definition = "The operation or presence of the first causes the event expressed in the second slot to remain unrealized."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "prevent"
+english = "{0} {verb} the situation where {1}"
+
+[words.evitara]
+occurrence = true
+gloss = "avoid (stay clear of physical contact)"
+definition = "The first acts so that they make no physical contact with the object in the second slot during the relevant encounter."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "avoid"
+english = "{0} {verb} physical contact with {1}"
+
+[words.deferra]
+occurrence = true
+gloss = "postpone (move an event later)"
+definition = "The first reschedules the event in the second slot to a time in the third slot that is later than its previously scheduled time."
+result = "Proposition"
+takes = ["Entity", "Entity", "Temporal"]
+verb = "postpone"
+english = "{0} {verb} {1} until {2}"
+
+[words.segira]
+occurrence = true
+gloss = "follow (move behind to stay with)"
+definition = "The first moves behind the moving second along its route in order to stay with it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "follow"
+english = "{0} {verb} behind {1}"
+
+[words.merkara]
+occurrence = true
+gloss = "notice (become aware of a detail)"
+definition = "The first becomes consciously aware of the object or feature in the second slot after perceiving it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "notice"
+english = "{0} {verb} {1}"
+
+[words.rekona]
+occurrence = true
+gloss = "recognize (identify from prior familiarity)"
+definition = "The first identifies the perceived person, object, or pattern in the second slot using information retained from an earlier encounter."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "recognize"
+english = "{0} {verb} {1} from prior familiarity"
