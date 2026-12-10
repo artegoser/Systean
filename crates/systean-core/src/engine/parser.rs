@@ -4,6 +4,7 @@ use super::spelling::{LocatedToken, Token};
 use super::{Error, FRAME_POWER, Form, Kind, Language, Marker, Meaning, Word};
 
 const MAX_NESTING: usize = 96;
+const MAX_TOKENS: usize = 1024;
 
 pub(super) struct Parsed {
     pub meaning: Meaning,
@@ -30,10 +31,13 @@ pub(super) fn parse(
     if tokens.is_empty() {
         return Err(Error::new("Enter a Systean expression.".into()));
     }
-    if tokens.len() > 1024 {
-        return Err(Error::new(
-            "A sentence may contain at most 1024 words.".into(),
-        ));
+    let has_terminator = tokens
+        .last()
+        .is_some_and(|entry| matches!(entry.token, Token::End(_)));
+    if tokens.len() - usize::from(has_terminator) > MAX_TOKENS {
+        return Err(Error::new(format!(
+            "A sentence may contain at most {MAX_TOKENS} grammar tokens."
+        )));
     }
     let (mut meaning, kind) = parser.expression(Kind::Any, 0, true)?;
     if kind == Kind::Any {

@@ -41,6 +41,32 @@ fn commands_accept_quoted_or_separate_words_and_keep_aliases() {
 }
 
 #[test]
+fn sentence_endings_preserve_the_grammar_token_limit() {
+    let body = format!("Mi viv{}", " va viv".repeat(511));
+    let bare = systean(&["analyze", &body]);
+    assert!(
+        bare.status.success(),
+        "{}",
+        String::from_utf8_lossy(&bare.stderr)
+    );
+
+    let written = systean(&["analyze", &format!("{body}.")]);
+    assert!(written.status.success());
+    assert_eq!(bare.stdout, written.stdout);
+
+    let speech = systean(&["speak", &body]);
+    assert!(speech.status.success());
+    let phonemes = String::from_utf8(speech.stdout).unwrap();
+    let heard = systean(&["hear", &format!("{} du", phonemes.trim())]);
+    assert!(heard.status.success());
+    assert_eq!(bare.stdout, heard.stdout);
+
+    let too_long = systean(&["analyze", &format!("Ver {body}.")]);
+    assert_eq!(too_long.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&too_long.stderr).contains("at most 1024 grammar tokens"));
+}
+
+#[test]
 fn ariadne_marks_the_input_and_explains_the_error() {
     for (command, input, location, message) in [
         (
