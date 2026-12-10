@@ -168,6 +168,7 @@ enum Marker {
     Name,
     Reference,
     Topic,
+    Focus,
     Negation,
     Question,
     Command,
@@ -658,17 +659,20 @@ impl Language {
                 return Err(Error::new(format!("Missing or invalid {marker:?} marker.")));
             }
         }
-        if let Some(root) = markers.get(&Marker::Topic) {
-            let word = &words[root];
-            if word.form != Form::UtteranceInfix
-                || word.takes != [Any, Proposition]
-                || word.result != Utterance
-            {
-                return Err(Error::new(format!("Invalid topic marker `{root}`.")));
-            }
-        }
         for (marker, form, takes, result) in [
             (Marker::AnyIntensity, Form::Value, &[][..], Intensity),
+            (
+                Marker::Topic,
+                Form::UtteranceInfix,
+                &[Any, Proposition][..],
+                Utterance,
+            ),
+            (
+                Marker::Focus,
+                Form::UtteranceInfix,
+                &[Any, Proposition][..],
+                Utterance,
+            ),
             (
                 Marker::Reason,
                 Form::UtteranceInfix,

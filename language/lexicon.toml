@@ -45,7 +45,7 @@ english = "the referent"
 [words.ela]
 relative_to = "topic"
 gloss = "the previous topic"
-definition = "Refers to the named topic of the preceding sentence, or its named subject when the topic is implicit."
+definition = "Refers to the preceding sentence's explicit named topic or its shared named subject."
 result = "Entity"
 form = "value"
 english = "the previous topic"
@@ -815,6 +815,7 @@ takes = ["SubjectiveExperience"]
 english = "I express this feeling: {0}"
 
 [words.fok]
+marker = "focus"
 gloss = "focus"
 definition = "Marks an explicit semantic value already present in propositional content as focus without reordering or changing its semantic role."
 result = "Utterance"

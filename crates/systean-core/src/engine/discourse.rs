@@ -30,10 +30,22 @@ pub struct TextReference {
     pub target: TextRange,
 }
 
+#[derive(Clone, PartialEq, Eq)]
+enum NamedEntity {
+    Name(String),
+    Label(String),
+}
+
+#[derive(Clone)]
+pub(super) struct ResolvedReference {
+    pub target: TextReference,
+    entity: Option<NamedEntity>,
+}
+
 #[derive(Clone, Default)]
 struct Participants {
-    topic: Option<TextReference>,
-    other: Option<TextReference>,
+    topic: Option<ResolvedReference>,
+    other: Option<ResolvedReference>,
 }
 
 struct SentenceContext {
@@ -73,10 +85,11 @@ impl<'a> Discourse<'a> {
         &mut self,
         parsed: &super::parser::Parsed,
         written: &Phrase,
-    ) -> Result<HashMap<Owner, TextReference>, Error> {
+    ) -> Result<HashMap<Owner, ResolvedReference>, Error> {
         let meaning = &parsed.meaning;
         let mut references = HashMap::new();
-        let withdrawn = match self.language.utterance_head(meaning) {
+        let head = self.language.utterance_head(meaning);
+        let withdrawn = match head {
             Meaning::Word { root, .. }
                 if matches!(
                     self.language.word(root).relative_to,
@@ -91,6 +104,7 @@ impl<'a> Discourse<'a> {
             _ => None,
         };
         self.visit(meaning, withdrawn, &mut references)?;
+        self.check_marked_value(head, &references)?;
         self.language.check_conflicting_claims(parsed)?;
         if self.language.has_marker(meaning, Marker::Existential)
             && let Meaning::Word { arguments, .. } = meaning
@@ -134,7 +148,7 @@ impl<'a> Discourse<'a> {
                 .map(|context| context.participants.clone())
                 .unwrap_or_default()
         } else {
-            self.participants(meaning, &references, written)
+            self.participants(head, &references, written)
         };
         self.previous = Some(SentenceContext {
             participants,
@@ -174,7 +188,7 @@ impl<'a> Discourse<'a> {
         &self,
         node: &Meaning,
         withdrawn: Option<usize>,
-        references: &mut HashMap<Owner, TextReference>,
+        references: &mut HashMap<Owner, ResolvedReference>,
     ) -> Result<(), Error> {
         if let Meaning::Binding { body, .. } = node {
             return self.visit(body, withdrawn, references);
@@ -201,7 +215,13 @@ impl<'a> Discourse<'a> {
                     [],
                 ));
             }
-            references.insert(node.into(), reference.clone());
+            references.insert(
+                node.into(),
+                ResolvedReference {
+                    target: reference.clone(),
+                    entity: Some(NamedEntity::Label(name.clone())),
+                },
+            );
             return Ok(());
         }
         let Meaning::Word { root, arguments } = node else {
@@ -217,11 +237,12 @@ impl<'a> Discourse<'a> {
             })?;
             let participants = &previous.participants;
             let reference = match target {
-                RelativeTarget::Statement | RelativeTarget::Retraction | RelativeTarget::Replacement => previous.statement.clone().ok_or_else(|| {
-                    Error::new(format!(
-                        "`{root}` needs a statement in the preceding sentence."
-                    ))
-                })?,
+                RelativeTarget::Statement | RelativeTarget::Retraction | RelativeTarget::Replacement => {
+                    let target = previous.statement.clone().ok_or_else(|| {
+                        Error::new(format!("`{root}` needs a statement in the preceding sentence."))
+                    })?;
+                    ResolvedReference { target, entity: None }
+                }
                 RelativeTarget::Topic => participants.topic.clone().ok_or_else(|| {
                     Error::new(format!("`{root}` needs a named topic. Use a name or set the topic with `top`."))
                         .with_guidance(
@@ -247,10 +268,78 @@ impl<'a> Discourse<'a> {
         Ok(())
     }
 
+    fn check_marked_value(
+        &self,
+        node: &Meaning,
+        references: &HashMap<Owner, ResolvedReference>,
+    ) -> Result<(), Error> {
+        if let Meaning::Word { root, arguments } = node
+            && matches!(
+                self.language.word(root).marker,
+                Some(Marker::Topic | Marker::Focus)
+            )
+            && (self.language.has_unresolved_value(&arguments[0])
+                || !Self::contains_value(&arguments[1], &arguments[0], references))
+        {
+            return Err(Error::new(format!("`{root}` needs a value that also appears in its clause."))
+                .with_guidance("Value missing from clause",
+                    "Choose an argument or expression already present in the clause, or add it in its intended role.",
+                    []));
+        }
+        Ok(())
+    }
+
+    fn contains_value(
+        node: &Meaning,
+        value: &Meaning,
+        references: &HashMap<Owner, ResolvedReference>,
+    ) -> bool {
+        if Self::same_value(node, value, references) {
+            return true;
+        }
+        match node {
+            Meaning::Word { arguments, .. } => arguments
+                .iter()
+                .any(|child| Self::contains_value(child, value, references)),
+            Meaning::Binding { body, .. } => Self::contains_value(body, value, references),
+            _ => false,
+        }
+    }
+
+    fn same_value(
+        left: &Meaning,
+        right: &Meaning,
+        references: &HashMap<Owner, ResolvedReference>,
+    ) -> bool {
+        if let Some(identity) = entity_identity(left, references) {
+            return entity_identity(right, references).as_ref() == Some(&identity);
+        }
+        match (left, right) {
+            (
+                Meaning::Word {
+                    root: left_root,
+                    arguments: left,
+                },
+                Meaning::Word {
+                    root: right_root,
+                    arguments: right,
+                },
+            ) => {
+                left_root == right_root
+                    && left.len() == right.len()
+                    && left
+                        .iter()
+                        .zip(right)
+                        .all(|(left, right)| Self::same_value(left, right, references))
+            }
+            _ => left == right,
+        }
+    }
+
     fn participants(
         &self,
         node: &Meaning,
-        references: &HashMap<Owner, TextReference>,
+        references: &HashMap<Owner, ResolvedReference>,
         written: &Phrase,
     ) -> Participants {
         let Meaning::Word { root, arguments } = node else {
@@ -260,6 +349,17 @@ impl<'a> Discourse<'a> {
         if word.marker == Some(Marker::Topic) {
             return Participants {
                 topic: named_entity(&arguments[0], references, written, self.sentence),
+                other: None,
+            };
+        }
+        if word.marker == Some(Marker::Focus) {
+            return self.participants(&arguments[1], references, written);
+        }
+        if word.marker == Some(Marker::Conjunction) {
+            return Participants {
+                topic: self
+                    .shared_subject(node, references)
+                    .and_then(|subject| named_entity(subject, references, written, self.sentence)),
                 other: None,
             };
         }
@@ -286,29 +386,63 @@ impl<'a> Discourse<'a> {
 
         Participants { topic, other }
     }
+
+    fn shared_subject<'m>(
+        &self,
+        node: &'m Meaning,
+        references: &HashMap<Owner, ResolvedReference>,
+    ) -> Option<&'m Meaning> {
+        let Meaning::Word { root, arguments } = node else {
+            return None;
+        };
+        let word = self.language.word(root);
+        match word.marker {
+            Some(Marker::Conjunction) => {
+                let first = self.shared_subject(&arguments[0], references)?;
+                let second = self.shared_subject(&arguments[1], references)?;
+                Self::same_value(first, second, references).then_some(first)
+            }
+            Some(Marker::Negation | Marker::TimeAnchor | Marker::Past | Marker::Future) => {
+                self.shared_subject(&arguments[0], references)
+            }
+            _ if word.form == Form::Frame && Kind::Proposition.accepts(word.result) => {
+                entity_identity(&arguments[0], references)?;
+                Some(&arguments[0])
+            }
+            _ => None,
+        }
+    }
+}
+
+fn entity_identity(
+    node: &Meaning,
+    references: &HashMap<Owner, ResolvedReference>,
+) -> Option<NamedEntity> {
+    match node {
+        Meaning::Name { name } => Some(NamedEntity::Name(name.clone())),
+        _ => references.get(&node.into())?.entity.clone(),
+    }
 }
 
 fn named_entity(
     node: &Meaning,
-    references: &HashMap<Owner, TextReference>,
+    references: &HashMap<Owner, ResolvedReference>,
     written: &Phrase,
     sentence: usize,
-) -> Option<TextReference> {
+) -> Option<ResolvedReference> {
     let owner = node.into();
-    let name = if let Meaning::Name { name } = node {
-        Some(spelling::format_name(name, " "))
-    } else {
-        references
-            .get(&owner)
-            .and_then(|reference| reference.name.clone())
-    }?;
+    let entity = entity_identity(node, references)?;
+    let (NamedEntity::Name(name) | NamedEntity::Label(name)) = &entity;
     // The final mark on a named entity is the name itself, after its introducer.
     let (range, _) = written.marks.iter().rfind(|(_, mark)| *mark == owner)?;
     let target = TextRange::from_bytes(&written.text, range.clone())
         .expect("renderer produces character boundaries");
-    Some(TextReference {
-        name: Some(name),
-        sentence,
-        target,
+    Some(ResolvedReference {
+        target: TextReference {
+            name: Some(spelling::format_name(name, " ")),
+            sentence,
+            target,
+        },
+        entity: Some(entity),
     })
 }

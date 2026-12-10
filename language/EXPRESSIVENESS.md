@@ -84,6 +84,8 @@ For a given utterance context, a sentence should give the listener one clear com
 
 `Na Vera vedi na Niko. Sal. Tara rabot.` resolves `tara` to Niko across the greeting. `Tara rabot.` after `Na Vera don na Bilet na Niko.` is rejected because the preceding frame has two non-subject entities.
 
+`Na Vera vedi na Niko va rabot. Ela mov.` resolves `ela` to the shared subject Vera. If the clauses have different subjects, use `top` to select an explicit value from the clause or give the name again.
+
 `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` introduces an unnamed person under the label `Neri`. Later statements with `ref na Neri` constrain that same participant. A direct, positive, named existential assertion of an entity introduces the label. Introductions under negation, questions, and conditionals keep their labels inside the quantified clause. Withdrawing the introducing statement with `ret` or `kor` makes its label inaccessible in the rest of the text. [Discourse referents and scope](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
 The name marker carries information in speech. `Sol vedi mi.` says the sun sees me, and `Na Sol vedi mi.` says a person or entity named Sol sees me. A shorter way to refer back can preserve that distinction at the introduction.

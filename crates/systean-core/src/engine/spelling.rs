@@ -1120,7 +1120,11 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                             && language.embeds_clause(&arguments[0]);
                     let left_group = match &arguments[0] {
                         Meaning::Word { root, .. } => {
-                            (1..rule.precedence).contains(&language.word(root).precedence)
+                            let left = language.word(root);
+                            (1..rule.precedence).contains(&left.precedence)
+                                && !(rule.form == Form::UtteranceInfix
+                                    && rule.takes[0] == Kind::Utterance
+                                    && left.result == Kind::Utterance)
                         }
                         _ => false,
                     };

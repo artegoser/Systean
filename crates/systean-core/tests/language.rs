@@ -909,6 +909,106 @@ fn an_explicit_topic_can_choose_a_name_from_a_compound_sentence() {
 }
 
 #[test]
+fn topic_and_focus_require_a_matching_value_in_the_clause() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        (
+            "Na Vera vedi na Niko. Na Vera top ela rabot. Ela mov.",
+            "Vera moves.",
+        ),
+        (
+            "Na Vera vedi na Niko. Tara top na Niko rabot. Ela mov.",
+            "Niko moves.",
+        ),
+        ("Na Niko fok na Vera vedi na Niko. Ela mov.", "Vera moves."),
+        (
+            "Na Niko top na Vera vedi na Niko kare mi viv. Ela mov.",
+            "Niko moves.",
+        ),
+        (
+            "Mu na Vera per ki ref vedi mi ku. Ref na Vera rabot. Ela top ref na Vera mov. Ela rabot.",
+            "Vera works.",
+        ),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written.last().unwrap().analysis.english, expected);
+    }
+
+    for sentence in [
+        "Na Vera top mi viv",
+        "Na Vera fok mi viv",
+        "Na Vera top mu na Vera per ki ref viv ku",
+        "Na Vera top mi viv kare mi rabot",
+        "Ki mi vedi vak ku top mi vedi vak",
+    ] {
+        let phonemes = language
+            .alphabet()
+            .pronounce(&sentence.to_ascii_lowercase())
+            .unwrap();
+        for error in [
+            language.analyze(sentence).unwrap_err(),
+            language.analyze_spoken(&phonemes).unwrap_err(),
+        ] {
+            assert!(
+                error.detail().contains("needs a value that also appears"),
+                "{sentence}: {error}"
+            );
+        }
+    }
+    let error = language
+        .inspect_text(
+            "Mu na Vera per ki ref vedi mi ku. Ref na Vera rabot. Ela top na Vera mov.",
+            false,
+        )
+        .unwrap_err();
+    assert!(error.detail().contains("needs a value that also appears"));
+}
+
+#[test]
+fn a_conjunction_keeps_a_shared_named_subject_as_its_topic() {
+    let language = Language::standard().unwrap();
+    for (source, index) in [
+        ("Na Vera vedi na Niko va rabot. Ela mov.", 0),
+        (
+            "Na Vera rabot va ki na Vera bibe voda va vedi na Niko ku. Ela mov.",
+            0,
+        ),
+        (
+            "Na Vera rabot. Ela vedi na Niko va na Vera rabot. Ela mov.",
+            1,
+        ),
+    ] {
+        let (written, spoken) = document_round_trip(&language, source);
+        for text in [written, spoken] {
+            let result = text.last().unwrap();
+            assert_eq!(result.analysis.english, "Vera moves.");
+            let reference = result.words[0].reference.as_ref().unwrap();
+            assert_eq!(reference.sentence, index);
+            assert_eq!(reference.name.as_deref(), Some("Vera"));
+            let target = text[index]
+                .analysis
+                .written
+                .encode_utf16()
+                .collect::<Vec<_>>();
+            let selected =
+                String::from_utf16(&target[reference.target.start..reference.target.end]).unwrap();
+            assert!(selected == "Vera" || selected == "Ela", "{selected}");
+        }
+    }
+    for source in [
+        "Na Vera vedi na Niko va mi rabot. Ela mov.",
+        "Na Vera vedi na Niko zo na Vera rabot. Ela mov.",
+        "Mu na Vera per ki ref vedi mi ku. Ref na Vera rabot va na Vera mov. Ela mov.",
+    ] {
+        let error = language.inspect_text(source, false).unwrap_err();
+        assert!(
+            error.detail().contains("needs a named topic"),
+            "{source}: {error}"
+        );
+    }
+}
+
+#[test]
 fn relative_references_require_a_clear_previous_target() {
     let language = Language::standard().unwrap();
     for standalone in [

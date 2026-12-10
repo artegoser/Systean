@@ -1,8 +1,9 @@
 use std::collections::HashMap;
 
+use super::discourse::ResolvedReference;
 use super::phrase::{Owner, Phrase, phrase};
 use super::spelling::{clock_label, format_name, zone_label};
-use super::{Error, Form, Kind, Language, Marker, Meaning, TextReference, Word};
+use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     if word.verb.is_some() && (word.form != Form::Frame || !word.english.starts_with("{0} {verb}"))
@@ -89,7 +90,7 @@ enum Tense {
 pub(super) fn translate(
     language: &Language,
     meaning: &Meaning,
-    references: &HashMap<Owner, TextReference>,
+    references: &HashMap<Owner, ResolvedReference>,
 ) -> Phrase {
     let result = Translator {
         language,
@@ -116,7 +117,7 @@ pub(super) fn translate(
 
 struct Translator<'a> {
     language: &'a Language,
-    references: &'a HashMap<Owner, TextReference>,
+    references: &'a HashMap<Owner, ResolvedReference>,
     bound: &'a str,
     query_label: Option<&'a str>,
     operator: Option<Owner>,
@@ -267,7 +268,7 @@ impl Translator<'_> {
                     _ if let Some(name) = self
                         .references
                         .get(&meaning.into())
-                        .and_then(|reference| reference.name.as_ref()) =>
+                        .and_then(|reference| reference.target.name.as_ref()) =>
                     {
                         name.into()
                     }

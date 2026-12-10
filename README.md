@@ -58,7 +58,9 @@ Write absolute dates as day, month name, and four-digit year. Use 24-hour time a
 
 ## References across sentences
 
-`Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” `tara` refers to the prior clause’s single named counterpart. `ela` refers to the prior clause’s named subject or the topic explicitly set with `top`. Bare interjections such as `Sal.` preserve these targets.
+`Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” `tara` refers to the prior clause’s single named counterpart. `ela` refers to the preceding sentence’s named subject, including a subject shared by every clause in a `va` chain. In `Na Vera vedi na Niko va rabot. Ela mov.`, Vera moves. Bare interjections such as `Sal.` preserve these targets.
+
+Use `top` to choose an explicit topic and `fok` to mark focus. The selected value must also appear in the clause. `Na Niko top na Vera vedi na Niko. Ela rabot.` sets Niko as the topic, so the second sentence means “Niko works.”
 
 Use a discourse label for a participant you want to refer to throughout a text. `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` means “Someone sees me. That person works.” Only an entity introduced by a top-level named existential assertion gets a discourse label. Each label can be introduced once per text.
 

@@ -3,6 +3,7 @@ use std::ops::Range;
 
 use serde::Serialize;
 
+use super::discourse::ResolvedReference;
 use super::phrase::{Owner, Phrase};
 use super::{Analysis, Kind, Language, Letter, Marker, Meaning, TextReference};
 
@@ -95,7 +96,7 @@ pub(super) fn words(
     meaning: &Meaning,
     written: &Phrase,
     english: &Phrase,
-    references: &HashMap<Owner, TextReference>,
+    references: &HashMap<Owner, ResolvedReference>,
 ) -> Vec<InspectedWord> {
     let mut positions = HashMap::new();
     map_nodes(language, meaning, None, &mut positions);
@@ -299,7 +300,7 @@ pub(super) fn words(
                 syllables,
                 pronunciation,
                 reference: if scope.is_none() {
-                    references.get(owner).cloned()
+                    references.get(owner).map(|reference| reference.target.clone())
                 } else {
                     None
                 },
