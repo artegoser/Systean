@@ -1,1 +1,3 @@
 /target/
+/language/.lexicon-review.json
+/language/.lexicon-review.lock

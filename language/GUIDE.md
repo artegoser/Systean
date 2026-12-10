@@ -75,6 +75,21 @@ english = "{0} {verb} {1}"
 
 Add an example for each word to [`language/corpus/roots.tsv`](corpus/roots.tsv) or [`language/corpus/dialogues.tsv`](corpus/dialogues.tsv). The tests reparse the written and spoken forms. Dialogue examples also check the expected English sentence. [`language/corpus/rejected.tsv`](corpus/rejected.tsv) covers incomplete expressions and invalid constructions.
 
+## Review the dictionary
+
+Run the interactive reviewer from the repository root with Python 3.11 or later on Linux or macOS.
+
+```sh
+python3 scripts/review-lexicon.py
+python3 scripts/review-lexicon.py --from sol
+```
+
+The reviewer shows one entry at a time in lexicon order. Press Enter to approve and advance, `v` to see the example’s pronunciation and English, or `e` to edit the entry in `$VISUAL` or `$EDITOR`. You can also type `v` followed by your own Systean expression. The engine validates edits before they are saved to the lexicon. If you rename a word, update any examples or documentation that use its old spelling.
+
+Use `n` to skip, `p` to go back, `g ROOT` to jump, and `q` to quit. Review progress is local. When reopened, the reviewer starts at the first new, changed, or unapproved entry.
+
+## Verify changes
+
 ```sh
 cargo fmt --all -- --check
 cargo test --workspace
