@@ -107,13 +107,8 @@ fn time_directions(language: &Language, time: &Meaning) -> u8 {
     }
 }
 
-fn check_time_scope(
-    language: &Language,
-    node: &Meaning,
-    allowed: u8,
-    anchored: bool,
-) -> Result<(), Error> {
-    if allowed == 0 {
+fn viable_time_directions(directions: u8) -> Result<u8, Error> {
+    if directions == 0 {
         return Err(
             Error::new("This clause has conflicting time constraints.".into()).with_guidance(
                 "Conflicting times",
@@ -122,10 +117,23 @@ fn check_time_scope(
             ),
         );
     }
+    Ok(directions)
+}
+
+fn check_time_scope(
+    language: &Language,
+    node: &Meaning,
+    allowed: u8,
+    anchored: bool,
+) -> Result<u8, Error> {
+    let allowed = viable_time_directions(allowed)?;
     let (root, arguments) = match node {
         Meaning::Word { root, arguments } => (root, arguments),
-        Meaning::Binding { body, .. } => return check_time_scope(language, body, ALL_TIMES, false),
-        _ => return Ok(()),
+        Meaning::Binding { body, .. } => {
+            check_time_scope(language, body, ALL_TIMES, false)?;
+            return Ok(allowed);
+        }
+        _ => return Ok(allowed),
     };
     match language.word(root).marker {
         Some(Marker::TimeAnchor) => {
@@ -138,8 +146,9 @@ fn check_time_scope(
                     ));
             }
             let time = time_directions(language, &arguments[1]);
-            check_time_scope(language, &arguments[0], allowed & time, true)?;
-            check_time_scope(language, &arguments[1], ALL_TIMES, false)
+            let possible = check_time_scope(language, &arguments[0], allowed & time, true)?;
+            check_time_scope(language, &arguments[1], ALL_TIMES, false)?;
+            Ok(possible)
         }
         Some(Marker::Past) => {
             check_time_scope(language, &arguments[0], allowed & EARLIER, anchored)
@@ -147,26 +156,33 @@ fn check_time_scope(
         Some(Marker::Future) => {
             check_time_scope(language, &arguments[0], allowed & LATER, anchored)
         }
+        Some(Marker::Truth) => check_time_scope(language, &arguments[0], allowed, anchored),
         Some(Marker::Conjunction) => {
+            let mut possible = allowed;
             for argument in arguments {
-                check_time_scope(language, argument, allowed, anchored)?;
+                possible &= check_time_scope(language, argument, allowed, anchored)?;
             }
-            Ok(())
+            if anchored || allowed != ALL_TIMES {
+                viable_time_directions(possible)
+            } else {
+                Ok(allowed)
+            }
         }
         Some(Marker::EventAfter) => {
-            check_time_scope(language, &arguments[0], allowed, anchored)?;
-            let earlier = if allowed & LATER == 0 {
+            let first = check_time_scope(language, &arguments[0], allowed, anchored)?;
+            let earlier = if first & LATER == 0 {
                 EARLIER
             } else {
                 ALL_TIMES
             };
-            check_time_scope(language, &arguments[1], earlier, false)
+            check_time_scope(language, &arguments[1], earlier, false)?;
+            Ok(first)
         }
         _ => {
             for argument in arguments {
                 check_time_scope(language, argument, ALL_TIMES, false)?;
             }
-            Ok(())
+            Ok(allowed)
         }
     }
 }

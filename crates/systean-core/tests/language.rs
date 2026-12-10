@@ -371,6 +371,9 @@ fn time_scopes_reject_conflicting_tenses_and_repeated_anchors() {
         "Pre ki mi mit tu aro doman ku",
         "Pos mi mit tu aro nau",
         "Pre ki mi parti na Stasion dopo tu ven na Stasion aro doman ku",
+        "Pre mi rabot dopo tu rabot aro doman",
+        "Mi rabot aro nau dopo tu rabot aro doman",
+        "Ki pre mi rabot va pos tu rabot ku aro odi",
         "Mi rabot aro yeri aro doman",
     ] {
         let phonemes = language
@@ -394,6 +397,9 @@ fn time_scopes_reject_conflicting_tenses_and_repeated_anchors() {
         "Pos ki mi parti na Stasion dopo tu ven na Stasion aro yeri ku.",
     );
     round_trip(&language, "Mi rabot aro 25 oktober 2026 at 2:30.");
+    round_trip(&language, "Pre mi rabot va pos tu rabot.");
+    round_trip(&language, "Ki pre mi rabot va pre tu rabot ku aro odi.");
+    round_trip(&language, "Pos mi rabot dopo tu rabot aro nau.");
 }
 
 #[test]

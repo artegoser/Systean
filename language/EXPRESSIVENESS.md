@@ -83,6 +83,8 @@ For example, the Berlin civil window from 02:10 to 02:20 contains no instants on
 
 The scope of negation matters. Suppose a window contains two instants and the speaker works at only the first. Both `Mi rabot aro T` and `Mi ne rabot aro T` are true, since each has a different instant as a witness. `Ne ki mi rabot aro T ku` is false in that model. When `T` gives one exact instant, the two positions of negation have the same truth conditions. This explains why the contradiction check can compare opposite claims anchored to `nau` or the same offset instant.
 
+A time anchor over a conjunction requires a shared instant. `Pre mi rabot va pos tu rabot.` makes two claims with separate times. Wrapping that conjunction in `ki … ku` and attaching `aro odi` would require one instant both before and after the utterance. The same temporal reasoning rejects an event asserted to occur tomorrow as the earlier operand of `dopo` when the later occurrence is already past or active now.
+
 ## Sound and legibility
 
 Every dictionary key is the word's spelling. The alphabet supplies a distinct phoneme for each of its 22 letters. First-syllable stress and word boundaries remain part of the phoneme convention. The seventeen consonants include the sounds in `hleb`, `jdi`, and `tekst`. Clusters alone give no evidence that these words need respelling.
