@@ -937,6 +937,38 @@ fn contradiction_checks_use_resolved_discourse_referents() {
 }
 
 #[test]
+fn opposite_claims_at_one_instant_are_contradictory() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Mi rabot aro nau va mi ne rabot aro nau.",
+        "Mi rabot aro nau va ne ki mi rabot aro nau ku.",
+        "Mi rabot aro 29 fevral 2028 at 8:30 utu va mi ne rabot aro 29 fevral 2028 at 9:30 utu+1.",
+        "Mi rabot aro doman at 8:30 utu va mi ne rabot aro doman at 8:30 utu.",
+    ] {
+        let error = language.analyze(source).unwrap_err();
+        assert!(
+            error.detail().contains("asserts a claim and its negation"),
+            "{source}: {error}"
+        );
+        assert_eq!(error.related_spans().len(), 2);
+    }
+    let error = language
+        .analyze_spoken("mi ˈrabot ˈaro nau va mi ne ˈrabot ˈaro nau")
+        .unwrap_err();
+    assert!(error.detail().contains("asserts a claim and its negation"));
+
+    for source in [
+        "Mi rabot aro doman va mi ne rabot aro doman.",
+        "Mi rabot aro doman at 8:30 til 9:15 utu va mi ne rabot aro doman at 8:30 til 9:15 utu.",
+        "Mi rabot aro doman at 8:30 va mi ne rabot aro doman at 8:30.",
+        "Mi rabot aro nau va mi ne rabot aro doman.",
+        "Mi rabot aro nau va ne ki mi ne rabot aro nau ku.",
+    ] {
+        round_trip(&language, source);
+    }
+}
+
+#[test]
 fn contradiction_checks_which_quantifier_binds_a_reference() {
     let language = Language::standard().unwrap();
     for (assertion, denial) in [

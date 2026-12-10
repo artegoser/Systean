@@ -980,15 +980,7 @@ impl Language {
         let mut pending = vec![(assertion, None)];
         let mut claims = HashMap::new();
         while let Some((clause, location)) = pending.pop() {
-            let mut fact = clause;
-            let mut positive = true;
-            while let Meaning::Word { root, arguments } = fact {
-                if self.word(root).marker != Some(Marker::Negation) {
-                    break;
-                }
-                positive = !positive;
-                fact = &arguments[0];
-            }
+            let (fact, mut positive) = self.claim_polarity(clause);
             if positive
                 && let Meaning::Word { root, arguments } = fact
                 && self.word(root).marker == Some(Marker::Conjunction)
@@ -1006,7 +998,22 @@ impl Language {
             if self.has_unresolved_value(fact) {
                 continue;
             }
-            let mut key = self.claim_key(fact, &mut Vec::new(), references);
+            let mut key = if let Meaning::Word { root, arguments } = fact
+                && self.word(root).marker == Some(Marker::TimeAnchor)
+                && self.is_instant(&arguments[1])
+            {
+                let (anchored, anchored_positive) = self.claim_polarity(&arguments[0]);
+                positive = positive == anchored_positive;
+                Meaning::word(
+                    root,
+                    vec![
+                        self.claim_key(anchored, &mut Vec::new(), references),
+                        self.claim_key(&arguments[1], &mut Vec::new(), references),
+                    ],
+                )
+            } else {
+                self.claim_key(fact, &mut Vec::new(), references)
+            };
             self.fill_default_intensities(&mut key);
             if let Some(&(sign, earlier)) = claims.get(&key)
                 && sign != positive
@@ -1024,6 +1031,34 @@ impl Language {
             claims.insert(key, (positive, location));
         }
         Ok(())
+    }
+
+    fn claim_polarity<'m>(&self, mut claim: &'m Meaning) -> (&'m Meaning, bool) {
+        let mut positive = true;
+        while let Meaning::Word { root, arguments } = claim {
+            if self.word(root).marker != Some(Marker::Negation) {
+                break;
+            }
+            positive = !positive;
+            claim = &arguments[0];
+        }
+        (claim, positive)
+    }
+
+    fn is_instant(&self, time: &Meaning) -> bool {
+        match time {
+            Meaning::Temporal { value, interval } => !interval && value.ends_with('Z'),
+            Meaning::RelativeTime {
+                clock,
+                offset_minutes,
+                ..
+            } => clock.is_some() && offset_minutes.is_some(),
+            Meaning::BoundValue { kind } | Meaning::BoundReference { kind, .. } => {
+                *kind == Kind::Instant
+            }
+            Meaning::Word { root, .. } => self.word(root).result == Kind::Instant,
+            _ => false,
+        }
     }
 
     fn has_unresolved_value(&self, node: &Meaning) -> bool {

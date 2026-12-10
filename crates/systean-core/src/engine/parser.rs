@@ -1015,12 +1015,7 @@ impl Parser<'_> {
                 Meaning::Temporal { interval: true, .. } | Meaning::RelativeInterval { .. } => {
                     Kind::Interval
                 }
-                Meaning::Temporal { value, .. } if value.ends_with('Z') => Kind::Instant,
-                Meaning::RelativeTime {
-                    clock: Some(_),
-                    offset_minutes: Some(_),
-                    ..
-                } => Kind::Instant,
+                _ if self.language.is_instant(&start) => Kind::Instant,
                 _ => Kind::Temporal,
             };
             return Ok((start, kind));
