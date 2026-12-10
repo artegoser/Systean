@@ -6757,3 +6757,1062 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "make"
 english = "{0} {verb} an audible sound"
+
+# Places, fixtures, and personal objects
+
+[words.bedrum]
+gloss = "bedroom"
+definition = "A room set aside for people to sleep in, with a place to put a bed or another sleeping surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bedroom"
+plural = "bedrooms"
+
+[words.baniora]
+gloss = "bathroom (bathing room)"
+definition = "A room fitted with a shower or bath for people to wash their bodies."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bathroom"
+plural = "bathrooms"
+
+[words.lavabo]
+gloss = "sink (washing fixture)"
+definition = "A basin fixed in place with a drain and a supply of water for washing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sink"
+plural = "sinks"
+
+[words.duseta]
+gloss = "shower (washing fixture)"
+definition = "A fixture designed to spray a person with liquid water for washing while they stand or sit beneath it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shower fixture"
+plural = "shower fixtures"
+
+[words.espegla]
+gloss = "cabinet (storage furniture)"
+definition = "A rigid piece of furniture with an enclosed storage space that a person can reach through one or more doors."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a storage cabinet"
+plural = "storage cabinets"
+
+[words.drora]
+gloss = "drawer (sliding compartment)"
+definition = "An open-topped container fitted into furniture so that it slides out for access to its contents."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drawer"
+plural = "drawers"
+
+[words.busta]
+gloss = "envelope (paper cover)"
+definition = "A thin container folded and joined around its edges, with an opening that can be sealed after a document is put inside."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an envelope"
+plural = "envelopes"
+
+[words.etika]
+gloss = "label (identification on an object)"
+definition = "A piece of writing attached to or printed on an object to identify it or give information about it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an identifying label"
+plural = "identifying labels"
+
+[words.lampita]
+gloss = "light bulb"
+definition = "A replaceable electric light source shaped to be fitted into a compatible lamp socket."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a light bulb"
+plural = "light bulbs"
+
+[words.sokla]
+gloss = "socket (electrical outlet)"
+definition = "A fixed contact assembly shaped to receive a matching plug and supply it with electricity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an electrical outlet"
+plural = "electrical outlets"
+
+[words.plugga]
+gloss = "plug (electrical connector)"
+definition = "A connector with contacts shaped to enter a matching outlet and make an electrical connection to it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an electrical plug"
+plural = "electrical plugs"
+
+[words.kabla]
+gloss = "cable (electrical)"
+definition = "A length of one or more insulated conductors used to carry electrical power or signals."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an electrical cable"
+plural = "electrical cables"
+
+[words.korda]
+gloss = "rope (braided or twisted cord)"
+definition = "A flexible line made by braiding or twisting strands together so they can transmit pulling force."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rope"
+plural = "ropes"
+
+[words.bateria]
+gloss = "battery (electrical energy source)"
+definition = "A device that converts stored chemical energy into electricity between its terminals."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a battery"
+plural = "batteries"
+
+[words.litsa]
+gloss = "switch (electrical control)"
+definition = "A device that changes an electrical circuit between states that permit and interrupt the passage of current."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an electrical switch"
+plural = "electrical switches"
+
+[words.buton]
+gloss = "button (control)"
+definition = "A control that issues a command or changes a device's state when pressed and returns to its former position when released."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a push button"
+plural = "push buttons"
+
+[words.klaviera]
+gloss = "keyboard (typing device)"
+definition = "An array of keys arranged for entering characters or editing commands into a machine."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a typing keyboard"
+plural = "typing keyboards"
+
+[words.mausa]
+gloss = "mouse (computer input device)"
+definition = "A hand-operated device that moves a pointer in a graphical interface when moved across a supporting surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a computer mouse"
+plural = "computer mice"
+
+[words.audiporta]
+gloss = "speaker (sound device)"
+definition = "A device that converts an electrical audio signal into vibrations that can be heard as sound."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a loudspeaker"
+plural = "loudspeakers"
+
+[words.mikrofo]
+gloss = "microphone"
+definition = "A device that converts sound vibrations into an electrical signal for recording, transmission, or amplification."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a microphone"
+plural = "microphones"
+
+[words.radion]
+gloss = "radio receiver"
+definition = "A device that receives a radio signal and extracts information from it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a radio receiver"
+plural = "radio receivers"
+
+[words.televiso]
+gloss = "television set"
+definition = "A device designed to display programs transmitted for public or subscription viewing, as moving images with accompanying sound."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a television set"
+plural = "television sets"
+
+[words.jantal]
+gloss = "electric fan"
+definition = "A device that moves air by using electricity to rotate blades."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an electric fan"
+plural = "electric fans"
+
+[words.aspira]
+gloss = "vacuum cleaner"
+definition = "A device that takes dust and loose material from a surface by drawing air through an intake."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vacuum cleaner"
+plural = "vacuum cleaners"
+
+[words.furnita]
+gloss = "furniture item"
+definition = "A movable furnishing made to support people, hold objects, or provide a surface for activities inside a building."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a piece of furniture"
+plural = "pieces of furniture"
+
+[words.klina]
+gloss = "cushion (padded support)"
+definition = "A fabric-covered pad filled with soft material and placed under or against the body for support or comfort."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cushion"
+plural = "cushions"
+
+[words.blanket]
+gloss = "blanket"
+definition = "A flexible textile covering designed to retain a person's body heat while they rest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a blanket"
+plural = "blankets"
+
+[words.matresa]
+gloss = "mattress"
+definition = "A padded support placed on a bed or the floor to lie on while sleeping."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mattress"
+plural = "mattresses"
+
+[words.linena]
+gloss = "sheet (bed linen)"
+definition = "A rectangular length of fabric used as a washable layer between a sleeper and the mattress or other bed covering."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bed sheet"
+plural = "bed sheets"
+
+[words.kapa]
+gloss = "hat (headwear)"
+definition = "A shaped head covering with a crown supported by its own construction, worn as clothing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hat"
+plural = "hats"
+
+[words.glova]
+gloss = "glove"
+definition = "A garment fitted over one hand with separate covering for the thumb and each finger."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a glove"
+plural = "gloves"
+
+[words.mitena]
+gloss = "mitten"
+definition = "A garment fitted over one hand with one compartment for the thumb and a shared compartment for the other four fingers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mitten"
+plural = "mittens"
+
+[words.beltar]
+gloss = "belt (garment accessory)"
+definition = "A strip of flexible material worn around the waist and fastened to itself to hold a garment or carry something at the waist."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a clothing belt"
+plural = "clothing belts"
+
+[words.breleta]
+gloss = "strap (fastening strip)"
+definition = "A narrow flexible strip designed to hold, suspend, or fasten an object by tension."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a strap"
+plural = "straps"
+
+[words.klipsa]
+gloss = "clip (fastener)"
+definition = "A removable fastener that grips material between two surfaces held together by the fastener's shape or spring force."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fastening clip"
+plural = "fastening clips"
+
+[words.lokat]
+gloss = "lock (fastening device)"
+definition = "A device fitted to an opening or a movable object to prevent movement until released by a matching key or authorized control."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lock mechanism"
+plural = "lock mechanisms"
+
+[words.skrin]
+gloss = "chest (storage box)"
+definition = "A rigid box with a lid, designed to store personal articles and rest on its base."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a storage chest"
+plural = "storage chests"
+
+[words.trasha]
+gloss = "trash (discarded material)"
+definition = "Physical material discarded by its holder for collection, disposal, or recycling."
+result = "Entity"
+form = "value"
+english = "discarded waste"
+
+[words.vendera]
+gloss = "vending machine"
+definition = "A machine that releases a chosen item to a customer after receiving payment or a payment authorization."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vending machine"
+plural = "vending machines"
+
+[words.trolia]
+gloss = "shopping cart"
+definition = "A wheeled basket made for a shopper to push while collecting purchases."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shopping cart"
+plural = "shopping carts"
+
+[words.baseta]
+gloss = "basket (woven container)"
+definition = "An open-topped container made by interweaving strips or fibers to create a base and sides."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a basket"
+plural = "baskets"
+
+[words.pakeva]
+gloss = "parcel (wrapped for delivery)"
+definition = "An item or group of items wrapped or boxed as one unit for transport to a recipient."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a parcel"
+plural = "parcels"
+
+[words.paspor]
+gloss = "passport"
+definition = "A document issued by a national authority to identify a holder and establish a nationality for international travel."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a passport"
+plural = "passports"
+
+[words.karta]
+gloss = "card (flat identification token)"
+definition = "A flat portable token issued to an identified holder and marked so the holder or their authorization can be checked."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an identification card"
+plural = "identification cards"
+
+[words.bilana]
+gloss = "billboard"
+definition = "An outdoor display surface set up to show advertisements to people passing on a road or public path."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a billboard"
+plural = "billboards"
+
+[words.signala]
+gloss = "signal (deliberate indication)"
+definition = "A detectable change made according to a shared convention to convey information to a receiver."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a deliberate signal"
+plural = "deliberate signals"
+
+[words.estampa]
+gloss = "stamp (proof of postage)"
+definition = "An issued mark that can be affixed to an article of mail to show that a postal charge has been prepaid."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a postage stamp"
+plural = "postage stamps"
+
+[words.postas]
+gloss = "post office"
+definition = "A service location where the public can hand in, collect, or pay for sending items through a postal system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a post office"
+plural = "post offices"
+
+[words.palestra]
+gloss = "gym (exercise facility)"
+definition = "An indoor facility set up for physical exercise with equipment or floor space designated for training."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gym"
+plural = "gyms"
+
+[words.piskina]
+gloss = "swimming pool"
+definition = "A constructed basin filled with water and set aside for people to swim in."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a swimming pool"
+plural = "swimming pools"
+
+[words.igrada]
+gloss = "playground"
+definition = "An area set aside and equipped for children to play and move around in."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a playground"
+plural = "playgrounds"
+
+[words.stadia]
+gloss = "stadium"
+definition = "A venue with a central area for sporting events and tiers of spectator seating around all or part of it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stadium"
+plural = "stadiums"
+
+[words.rotil]
+gloss = "wheel"
+definition = "A circular part mounted to turn about a central axle and designed to support or move an assembly."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wheel"
+plural = "wheels"
+
+[words.aksela]
+gloss = "axle"
+definition = "A shaft that carries one or more wheels or other rotating parts along a shared line of rotation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an axle"
+plural = "axles"
+
+[words.motora]
+gloss = "motor"
+definition = "A machine that converts supplied energy into mechanical motion delivered through an output part."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a motor"
+plural = "motors"
+
+[words.remorka]
+gloss = "trailer (towed vehicle)"
+definition = "A wheeled vehicle designed to be pulled by another road vehicle through a coupling."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a road trailer"
+plural = "road trailers"
+
+[words.kamion]
+gloss = "truck (road cargo vehicle)"
+definition = "A motor vehicle designed to carry freight on roads in a load space or on a load platform."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a truck"
+plural = "trucks"
+
+[words.vagona]
+gloss = "railcar"
+definition = "A rail vehicle designed to carry passengers or freight as one car of a train."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a railcar"
+plural = "railcars"
+
+[words.bensa]
+gloss = "petrol station"
+definition = "A roadside facility set up to dispense fuel into road vehicles from pumps."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fuel station"
+plural = "fuel stations"
+
+# Land, water, and built boundaries
+
+[words.zema]
+gloss = "ground (outside surface)"
+definition = "The exposed solid surface of land on which people or objects can rest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ground surface"
+plural = "ground surfaces"
+
+[words.kontinenta]
+gloss = "continent"
+definition = "A landmass recognized as one of the major geographic divisions of Earth's land."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a continent"
+plural = "continents"
+
+[words.lago]
+gloss = "lake"
+definition = "A body of water occupying an inland basin and having land around its edges."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lake"
+plural = "lakes"
+
+[words.prudo]
+gloss = "pond"
+definition = "A standing body of water contained in a basin built or maintained for a local purpose, such as a farm or garden."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pond"
+plural = "ponds"
+
+[words.vodopad]
+gloss = "waterfall"
+definition = "A drop in a watercourse where water falls through air before reaching a lower surface or pool."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a waterfall"
+plural = "waterfalls"
+
+[words.dolina]
+gloss = "valley"
+definition = "A strip of lower terrain lying between higher slopes on opposite sides and extending downhill along its length."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a valley"
+plural = "valleys"
+
+[words.kavera]
+gloss = "cave"
+definition = "A naturally formed empty space in rock with an opening to the surface and room for a person to enter."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cave"
+plural = "caves"
+
+[words.pustena]
+gloss = "desert (dry region)"
+definition = "A land region with a climate dry enough that precipitation cannot sustain continuous plant cover away from bodies of water or irrigation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a desert"
+plural = "deserts"
+
+[words.medova]
+gloss = "meadow"
+definition = "An open area whose continuous plant cover consists of grasses and other low-growing plants."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a meadow"
+plural = "meadows"
+
+[words.feldar]
+gloss = "field (cultivated plot)"
+definition = "An open plot of land managed for planting or raising an agricultural crop."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cultivated field"
+plural = "cultivated fields"
+
+[words.tropa]
+gloss = "trail (path on land)"
+definition = "A marked or worn path across land intended for passage on foot, on a bicycle, or on an animal."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trail"
+plural = "trails"
+
+[words.kantira]
+gloss = "corner (surface junction)"
+definition = "A point at which the edges of an object or figure meet at an angle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a geometric corner"
+plural = "geometric corners"
+
+[words.bordo]
+gloss = "edge (physical limit)"
+definition = "The line marking where a particular surface ends or meets another surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a physical edge"
+plural = "physical edges"
+
+[words.elinta]
+gloss = "entrance (access opening)"
+definition = "An opening or passage designated for entering a place from outside it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an entrance"
+plural = "entrances"
+
+[words.eksita]
+gloss = "exit (access opening)"
+definition = "An opening or passage designated for leaving a place from inside it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an exit"
+plural = "exits"
+
+[words.koridora]
+gloss = "corridor"
+definition = "A passage inside a building linking the entrances to separate rooms or areas."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a corridor"
+plural = "corridors"
+
+[words.teras]
+gloss = "terrace (outdoor platform)"
+definition = "A level outdoor platform attached to or immediately adjoining a building."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an outdoor terrace"
+plural = "outdoor terraces"
+
+[words.balkon]
+gloss = "balcony"
+definition = "A raised platform projecting from the outside wall of a building, accessible from an upper floor and edged with a protective barrier."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a balcony"
+plural = "balconies"
+
+[words.arhiva]
+gloss = "archive (preserved records)"
+definition = "A collection of records kept together for long-term preservation and later consultation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an archive"
+plural = "archives"
+
+[words.portila]
+gloss = "gate (movable access barrier)"
+definition = "A movable barrier fitted across an access opening in a fence or boundary."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gate"
+plural = "gates"
+
+[words.granitsa]
+gloss = "border (jurisdiction boundary)"
+definition = "A line that marks the boundary between the areas governed by two jurisdictions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a jurisdictional border"
+plural = "jurisdictional borders"
+
+[words.sinistra]
+gloss = "to the left of (observer's view)"
+definition = "In an upright view from the third toward the second, the first appears on the nine o'clock side of the vertical line through the center of the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} to the left of {1} as seen from {2}"
+
+[words.destra]
+gloss = "to the right of (observer's view)"
+definition = "In an upright view from the third toward the second, the first appears on the three o'clock side of the vertical line through the center of the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} to the right of {1} as seen from {2}"
+
+[words.avante]
+gloss = "in front of (intrinsic front)"
+definition = "The first lies beyond the front end of the second, in the direction the second faces."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} in front of {1}"
+
+[words.dareto]
+gloss = "behind (intrinsic rear)"
+definition = "The first lies beyond the rear end of the second, opposite the direction the second faces."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} behind {1}"
+
+[words.nadata]
+gloss = "on top of (contact with upper surface)"
+definition = "The first lies above the second and is in contact with an upward-facing surface of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} on top of {1}"
+
+[words.entre]
+gloss = "between (position relative to two objects)"
+definition = "The geometric center of the first lies on the open line segment joining the geometric centers of the second and third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} directly between {1} and {2}"
+
+[words.transvia]
+gloss = "across (on the far side of a barrier)"
+definition = "The first and third lie on opposite sides of the second, with the second crossing the direct route from the third to the first."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} across {1} from {2}"
+
+[words.paralelo]
+gloss = "parallel to (geometric)"
+definition = "The first and second are distinct straight lines in one plane that never intersect when extended."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} parallel to {1}"
+
+# Choices, obligations, and routine actions
+
+[words.aetata]
+gloss = "be aged (completed years)"
+definition = "The first has the stated number of completed calendar years of age. For a birth on February 29, a completed year is counted on February 28 in years lacking February 29."
+result = "Proposition"
+takes = ["Entity", "Count"]
+verb = "be"
+english = "{0} {verb} aged {1}"
+
+[words.desea]
+gloss = "want (desire a state of affairs)"
+definition = "The first desires the stated proposition to be true."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "want"
+english = "{0} {verb} it to be the case that {1}"
+
+[words.intenda]
+gloss = "intend (plan to bring about a result)"
+definition = "The first has committed to taking action aimed at making the stated proposition true."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "intend"
+english = "{0} {verb} to bring it about that {1}"
+
+[words.preferi]
+gloss = "prefer one thing over another"
+definition = "The first ranks the second above the third when choosing between them."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "prefer"
+english = "{0} {verb} {1} over {2}"
+
+[words.esita]
+occurrence = true
+gloss = "hesitate (delay a decision)"
+definition = "The first delays deciding whether to act toward making the stated proposition true because they are undecided or reluctant."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "hesitate"
+english = "{0} {verb} over whether to bring it about that {1}"
+
+[words.akseta]
+occurrence = true
+gloss = "accept (agree to receive an offered item)"
+definition = "The first agrees to receive the second in response to its being offered by the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "accept"
+english = "{0} {verb} {1} from {2}"
+
+[words.rifusa]
+occurrence = true
+gloss = "refuse (decline an offered item)"
+definition = "The first rejects the offer by the third to transfer the second to them."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "refuse"
+english = "{0} {verb} {1} offered by {2}"
+
+[words.perdona]
+occurrence = true
+gloss = "forgive (release resentment for an act)"
+definition = "The first deliberately relinquishes resentment toward the second for the wrong described by the stated proposition."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "forgive"
+past = "forgave"
+english = "{0} {verb} {1} for the fact that {2}"
+
+[words.avisa]
+occurrence = true
+gloss = "warn (alert to possible harm)"
+definition = "The first tells the second about the danger described by the proposition so that the second can take it into account."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "warn"
+english = "{0} {verb} {1} that {2}"
+
+[words.obeya]
+occurrence = true
+gloss = "obey (carry out a quoted instruction)"
+definition = "The first carries out the action described in the quoted instruction in the second slot in response to receiving that instruction."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "carry"
+english = "{0} {verb} out the instruction {1}"
+
+[words.signa]
+occurrence = true
+gloss = "sign (authenticate with a signature)"
+definition = "The first adds their identifying mark to the specified document to certify its origin or record their assent."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sign"
+english = "{0} {verb} {1}"
+
+[words.registra]
+occurrence = true
+gloss = "register (enter on a list)"
+definition = "The first makes a record identifying the second in the register or list specified by the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "enter"
+english = "{0} {verb} {1} in {2}"
+
+[words.kompleta]
+occurrence = true
+gloss = "complete (supply missing parts)"
+definition = "The first supplies the parts needed to make the specified document or assembly whole."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "complete"
+english = "{0} {verb} {1}"
+
+[words.mutara]
+occurrence = true
+gloss = "change (alter a physical object)"
+definition = "The first makes a physical alteration to the second that makes the stated proposition true."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "change"
+english = "{0} {verb} {1} so that {2}"
+
+[words.divida]
+occurrence = true
+gloss = "divide (separate into a number of parts)"
+definition = "The first separates the second into the stated number of distinct parts."
+result = "Proposition"
+takes = ["Entity", "Entity", "Count"]
+verb = "divide"
+english = "{0} {verb} {1} into {2} parts"
+
+[words.kolekta]
+occurrence = true
+gloss = "collect (bring items together)"
+definition = "The first gathers the separated members of the collection named in the second slot into one place."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "collect"
+english = "{0} {verb} {1}"
+
+[words.paketa]
+occurrence = true
+gloss = "pack (put in a container)"
+definition = "The first puts the second inside the container named in the third slot for storage or transport."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "pack"
+english = "{0} {verb} {1} into {2}"
+
+[words.vakua]
+occurrence = true
+gloss = "empty (remove contents)"
+definition = "The first removes all stored contents from the container named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "empty"
+english = "{0} {verb} {1}"
+
+[words.transporta]
+occurrence = true
+gloss = "transport (move a load by vehicle)"
+definition = "The first conveys the load named in the second slot on or in a vehicle to the location named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "transport"
+english = "{0} {verb} {1} to {2} by vehicle"
+
+[words.molda]
+occurrence = true
+gloss = "shape (form material)"
+definition = "The first changes the spatial form of the second so that it takes the shape identified by the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "shape"
+english = "{0} {verb} {1} into {2}"
+
+[words.presa]
+occurrence = true
+gloss = "press (apply force to a surface)"
+definition = "The first applies force toward the surface of the second while maintaining contact with it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "press"
+english = "{0} {verb} on {1}"
+
+[words.pulva]
+occurrence = true
+gloss = "pull (apply tension)"
+definition = "The first applies a force through contact or a connection that would draw the second toward the source of the force if it moved."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pull"
+english = "{0} {verb} on {1}"
+
+[words.pusha]
+occurrence = true
+gloss = "push (apply outward force)"
+definition = "The first applies a force through contact that would move the second away from the contact if it moved."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "push"
+english = "{0} {verb} on {1}"
+
+[words.tsona]
+occurrence = true
+gloss = "tie (fasten with a knot)"
+definition = "The first attaches the flexible second item to the third by making a knot that secures it there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "tie"
+english = "{0} {verb} {1} to {2} with a knot"
+
+[words.refria]
+occurrence = true
+gloss = "chill (cool for use)"
+definition = "The first lowers the temperature of the second for storage or consumption while it remains above its freezing point."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "chill"
+english = "{0} {verb} {1}"
+
+[words.sakta]
+occurrence = true
+gloss = "shake (move back and forth)"
+definition = "The first makes the second move repeatedly in alternating directions in quick succession."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "shake"
+past = "shook"
+english = "{0} {verb} {1}"
+
+[words.kikat]
+occurrence = true
+gloss = "kick (strike with the foot)"
+definition = "The first strikes the second by swinging or thrusting a foot into contact with it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "kick"
+english = "{0} {verb} {1}"
+
+[words.katsa]
+occurrence = true
+gloss = "catch (take hold of a moving object)"
+definition = "The first takes physical hold of the moving second object so that its independent motion stops."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "catch"
+past = "caught"
+english = "{0} {verb} {1}"
+
+[words.trona]
+occurrence = true
+gloss = "throw (release a propelled object)"
+definition = "The first gives the second momentum with a bodily movement and releases it into flight."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "throw"
+past = "threw"
+english = "{0} {verb} {1}"
+
+[words.seta]
+occurrence = true
+gloss = "set up (make ready to use)"
+definition = "The first positions and adjusts the second so it is ready for its intended use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "set"
+past = "set"
+english = "{0} {verb} {1} up for use"
