@@ -11475,7 +11475,7 @@ definition = "The first writes the current data named in the second slot to pers
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "save"
-english = "{0} {verb} {1} in {2}"
+english = "{0} {verb} {1} to {2}"
 
 [words.savia]
 occurrence = true

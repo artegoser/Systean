@@ -141,7 +141,7 @@ arguments	Pre mi argura tu ki na Vera viv ku. Pre mi disputa tu na Tarifa.	I pre
 seasons by hemisphere	30 april 2026 vesnara na Moskva. 30 april 2026 osenia na Sidnei.	April 30, 2026 is in astronomical spring at Moskva. April 30, 2026 is in astronomical autumn at Sidnei.
 duration	Na Konserta durata ki 2 hor ku. Na Pauza durata ki 15 minuta ku.	Konserta lasts for 2 hours. Pauza lasts for 15 minutes.
 possibility and impression	Na Regula posiba ki mi intrai na Ofis ku. Mi semna ki na Motora funkta ku.	Regula allows for the possibility that I enter Ofis. I have the impression that Motora is running.
-past with embedded time	Pre mi admeta ki pre mi ostavi na Fail na Ofis ku. Pre mi gratare tu ki pre tu ajuta mi ku.	I admitted that I left Fail behind at Ofis. I thanked you because you helped me.
+past with embedded time	Pre mi admeta ki mu na Buk kniga ki pre mi ostavi ref na Buk na Riga ku ku. Pre mi gratare tu ki pre tu ajuta mi ku.	I admitted that there is a book (bound volume) labeled Buk such that I left Buk behind at Riga. I thanked you because you helped me.
 age bounds	Na Mila minora 18. Na Vera senesa 18.	Mila is younger than 18. Vera is at least 18 years old.
 joint travel and boarding	Pre mi konvia tu na Stasion. Pre mi embarka na Tren. Pre mi disbarka na Tren.	I went with you to Stasion. I boarded Tren as a passenger. I got off Tren.
 east and west	Na Moskva orentava na Londra. Na Londra oksidava na Moskva.	Moskva lies east of Londra. Londra lies west of Moskva.
@@ -149,7 +149,7 @@ building floors	Na Mila supreta na Vera na Domo. Na Vera nizeta na Mila na Domo.
 Earth and Moon	Telura planeta. Selena lunara.	Earth is a Solar System planet. The Moon is a natural moon.
 speaking and conversation	Pre mi fabela na Systean. Pre mi parlare tu.	I spoke in Systean. I talked with you.
 two kinds of request	Pre mi prosita tu na Bilet. Pre mi rogata tu ki tu ajuta na Mila ku.	I asked you for Bilet. I asked you to act so that you help Mila.
-three senses of save	Pre mi sahrani na Fail na Diskof. Pre mi savia na Mila na Ognia. Pre mi erseta dengi na Viyaja.	I saved Fail in Diskof. I rescued Mila from Ognia. I set money aside for Viyaja.
+three senses of save	Mu na Fi fail ki mu na Di diskof ki pre mi sahrani ref na Fi ref na Di ku ku. Pre mi savia na Mila ognia. Mu ki ref viyaja va ki pre mi erseta dengi ref ku ku.	There is a file (stored data) labeled Fi such that there is a disk (storage medium) labeled Di such that I saved Fi to Di. I rescued Mila from fire. At least one trip (bounded journey) satisfies this condition: I set money aside for that entity.
 drawing and painting	Pre mi risova na Derevo na Bumaga. Pre mi depina na Domo na Planka. Pre mi pintura na Pintara na Dvera.	I drew Derevo on Bumaga. I painted an image of Domo on Planka. I applied a coat of Pintara to Dvera.
 change of state and its cause	Pre voda friza. Pre mi frizara voda.	Water froze solid. I froze water solid.
 past forms of physical actions	Pre mi zamota na Pakeva buma. Pre mi slipara na Leda. Pre mi strega na Mila.	I wrapped Pakeva in paper. I slipped on Leda. I trimmed the hair of Mila.
