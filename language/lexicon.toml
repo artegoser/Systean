@@ -33,7 +33,7 @@ day_unit = "di"
 
 [words.sol]
 gloss = "Sun"
-definition = "The star of Earth's Solar System."
+definition = "The primary star of a planetary system: the self-luminous stellar body around which that system's planets orbit."
 result = "Entity"
 form = "value"
 english = "the sun"

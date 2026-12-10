@@ -52,7 +52,7 @@ The first pair fixes whether negation belongs to the belief or its content. A si
 
 ### Lexical distinctions
 
-`sol` denotes the star of Earth's Solar System. `na Sol` is a name introduced by the speaker. The dictionary distinguishes `aft`, which orders temporal values, from `dopo`, which orders the boundaries of occurrences.
+`sol` denotes the primary star of a planetary system. The system can be established in context. `na Sol` is a name introduced by the speaker. The dictionary distinguishes `aft`, which orders temporal values, from `dopo`, which orders the boundaries of occurrences.
 
 Feeling roots specify what the person experiences. Degrees express strength within that kind. A mild degree of one feeling and a strong degree of another can coexist. Numeric zero is the lower endpoint of the named feeling's scale. An `eni` clause asks for or asserts the presence of some degree, so negating it denies the feeling at every degree. A conversion between numeric and qualitative scales would need a shared calibration. A baseline trait and a current state remain separate, as in `libid` and `eruz`.
 
@@ -128,7 +128,7 @@ For a given utterance context, a sentence should give the listener one clear com
 
 An assertion followed by `kare` keeps its discourse effects. A positive named existential still introduces its label. The reason explains why the assertion was made, so the English preview presents the reason separately from the assertion's content.
 
-The name marker carries information in speech. `Sol vedi mi.` says the sun sees me, and `Na Sol vedi mi.` says a person or entity named Sol sees me. A shorter way to refer back can preserve that distinction at the introduction.
+The name marker carries information in speech. `Sol vedi mi.` says the contextually relevant system's primary star sees me, and `Na Sol vedi mi.` says a person or entity named Sol sees me. A shorter way to refer back can preserve that distinction at the introduction.
 
 ### Relate events and quantify over values
 
