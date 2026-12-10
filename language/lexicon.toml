@@ -5569,3 +5569,1191 @@ takes = ["Entity", "Entity"]
 verb = "reset"
 past = "reset"
 english = "{0} {verb} {1} to its starting settings"
+
+# Time and dates
+
+[words.instante]
+gloss = "instant"
+definition = "A single point in time with no elapsed time between a beginning and an end."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a single instant"
+plural = "single instants"
+
+[words.diala]
+gloss = "calendar day"
+definition = "The period beginning at one local midnight and ending at the following local midnight in the selected time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a calendar day"
+plural = "calendar days"
+
+[words.septa]
+gloss = "calendar week"
+definition = "Seven consecutive local calendar days beginning on weekday number one under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a calendar week"
+plural = "calendar weeks"
+
+[words.mensis]
+gloss = "calendar month"
+definition = "The period from local midnight at the start of a Gregorian date numbered 1 up to the start of the next date numbered 1."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a calendar month"
+plural = "calendar months"
+
+[words.annuma]
+gloss = "calendar year"
+definition = "The period beginning at the start of January 1 and ending at the start of January 1 of the following Gregorian year in the selected time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a calendar year"
+plural = "calendar years"
+
+[words.vikend]
+gloss = "weekend (Saturday and Sunday)"
+definition = "The period of two local calendar days beginning at the start of Saturday and ending at the start of Monday."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Saturday–Sunday weekend"
+plural = "Saturday–Sunday weekends"
+
+[words.lunedi]
+gloss = "Monday (calendar day)"
+definition = "A local calendar day carrying weekday number one under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Monday"
+plural = "Mondays"
+
+[words.martis]
+gloss = "Tuesday (calendar day)"
+definition = "A local calendar day carrying weekday number two under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Tuesday"
+plural = "Tuesdays"
+
+[words.merkur]
+gloss = "Wednesday (calendar day)"
+definition = "A local calendar day carrying weekday number three under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Wednesday"
+plural = "Wednesdays"
+
+[words.jovida]
+gloss = "Thursday (calendar day)"
+definition = "A local calendar day carrying weekday number four under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Thursday"
+plural = "Thursdays"
+
+[words.frida]
+gloss = "Friday (calendar day)"
+definition = "A local calendar day carrying weekday number five under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Friday"
+plural = "Fridays"
+
+[words.sabad]
+gloss = "Saturday (calendar day)"
+definition = "A local calendar day carrying weekday number six under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Saturday"
+plural = "Saturdays"
+
+[words.domingo]
+gloss = "Sunday (calendar day)"
+definition = "A local calendar day carrying weekday number seven under the ISO calendar convention."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} a Sunday"
+plural = "Sundays"
+
+[words.midnok]
+gloss = "midnight (time of day)"
+definition = "The stated temporal value corresponds to 00:00 on the clock at the start of the local calendar day."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} midnight"
+
+[words.meridia]
+gloss = "noon (civil time)"
+definition = "The stated temporal value corresponds to 12:00 on the clock in the selected time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} noon"
+
+[words.solalta]
+gloss = "sunrise (event boundary)"
+definition = "The time marks when the upper edge of the local planetary system's primary star first appears above the apparent horizon at the place named in the second slot."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} sunrise at {1}"
+
+[words.solbasa]
+gloss = "sunset (event boundary)"
+definition = "The time marks when the upper edge of the local planetary system's primary star passes below the apparent horizon at the place named in the second slot."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} sunset at {1}"
+
+[words.obligo]
+gloss = "be due by (deadline)"
+definition = "The task or delivery named in the first slot must be completed at or before the instant specified in the second slot."
+result = "Proposition"
+takes = ["Entity", "Instant"]
+verb = "be"
+english = "{0} {verb} due by {1}"
+
+[words.apoint]
+gloss = "appointment (arranged meeting)"
+definition = "An arrangement to meet a specified person or provider at a time agreed or assigned in advance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scheduled appointment"
+plural = "scheduled appointments"
+
+[words.anniver]
+gloss = "anniversary of (recurring date)"
+definition = "The local calendar day named first has the same Gregorian month and day as the start date of the event named second, in a later year."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} the anniversary of {1}"
+
+[words.natali]
+gloss = "birthday of (calendar anniversary)"
+definition = "The local calendar day named first has the same Gregorian month and day as the second person's date of birth, in a later year."
+result = "Proposition"
+takes = ["Temporal", "Entity"]
+verb = "be"
+english = "{0} {verb} the birthday of {1}"
+
+[words.operan]
+gloss = "operation (ordered task)"
+definition = "A sequence of coordinated actions undertaken as one task to achieve a specified outcome."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an organized operation"
+plural = "organized operations"
+
+[words.evento]
+gloss = "event (occurrence)"
+definition = "An occurrence that takes place over a period with a beginning and an end and can be identified as one unit."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an event"
+plural = "events"
+
+[words.rezulta]
+gloss = "result (outcome of a process)"
+definition = "A state or item brought about by a specified action or process."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an outcome"
+plural = "outcomes"
+
+[words.problema]
+gloss = "problem (obstacle to an outcome)"
+definition = "An obstacle or unsatisfied requirement that must be addressed for a stated outcome to be achieved."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a problem"
+plural = "problems"
+
+[words.solutio]
+gloss = "solution (answer to a problem)"
+definition = "An answer, method, or course of action that removes the obstacle or meets the requirement posed by a specified problem."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a solution to a problem"
+plural = "solutions to problems"
+
+[words.ideya]
+gloss = "idea (proposed thought)"
+definition = "A thought that someone puts forward as a possibility for consideration."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a proposed idea"
+plural = "proposed ideas"
+
+[words.fakta]
+gloss = "fact (true claim)"
+definition = "A statement whose content is true when compared with the state of affairs it describes."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fact"
+plural = "facts"
+
+[words.evidensa]
+gloss = "evidence"
+definition = "An observation or recorded item used to assess whether a particular claim is true."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a piece of evidence"
+plural = "pieces of evidence"
+
+[words.ezempla]
+gloss = "example (instance illustrating a type)"
+definition = "An instance presented to show a feature, category, or rule by showing one case of it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an example"
+plural = "examples"
+
+[words.detalya]
+gloss = "detail (part of a description)"
+definition = "One piece of information included in a description to specify a feature of its subject."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a detail"
+plural = "details"
+
+[words.metodo]
+gloss = "method (way of doing a task)"
+definition = "An organized procedure for carrying out a task, with actions or decision criteria that can be followed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a method"
+plural = "methods"
+
+[words.okaiza]
+gloss = "occasion (opportunity)"
+definition = "A situation in which someone has a feasible chance to carry out an action they could choose to take."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an opportunity"
+plural = "opportunities"
+
+[words.viktori]
+gloss = "victory (result of a contest)"
+definition = "A result in which one competitor or team is declared the winner under the rules of a contest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a victory"
+plural = "victories"
+
+[words.mishap]
+gloss = "mishap (unintended harmful event)"
+definition = "An unintended event that causes harm, damage, or loss to a person or their property."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mishap"
+plural = "mishaps"
+
+[words.erora]
+gloss = "mistake (mistaken action)"
+definition = "An action taken under a mistaken belief about what is true or what procedure applies."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mistake"
+plural = "mistakes"
+
+# Body and physical life
+
+[words.bodi]
+gloss = "body (organism)"
+definition = "The physical whole of a living organism, including its tissues and organs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a body"
+plural = "bodies"
+
+[words.skina]
+gloss = "skin (body covering)"
+definition = "The outer living tissue that forms a continuous protective covering on the body of a vertebrate."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a skin covering"
+plural = "skin coverings"
+
+[words.dorso]
+gloss = "back (body surface)"
+definition = "The rear surface of the human torso extending from the base of the neck to the buttocks."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a back"
+plural = "backs"
+
+[words.skelo]
+gloss = "skeleton (body framework)"
+definition = "The framework of hard body structures that supports an animal and gives attachment points to its muscles."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a skeleton"
+plural = "skeletons"
+
+[words.ossum]
+gloss = "bone (skeletal part)"
+definition = "An individual rigid organ made of mineralized tissue and forming part of a vertebrate skeleton."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bone"
+plural = "bones"
+
+[words.muskul]
+gloss = "muscle (contractile organ)"
+definition = "A distinct body structure that can contract to produce movement or hold a position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a muscle"
+plural = "muscles"
+
+[words.nervus]
+gloss = "nerve (fiber bundle)"
+definition = "A bundle of fibers that conducts signals between parts of an animal's body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nerve"
+plural = "nerves"
+
+[words.brena]
+gloss = "brain"
+definition = "The central mass of nerve tissue in an animal's head that integrates sensory signals and coordinates behavior."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a brain"
+plural = "brains"
+
+[words.munda]
+gloss = "mouth (oral opening)"
+definition = "The opening and adjoining cavity through which an animal takes in food."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mouth"
+plural = "mouths"
+
+[words.lingva]
+gloss = "tongue (oral organ)"
+definition = "A movable muscular organ inside a vertebrate's mouth that helps move food or form sounds."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tongue"
+plural = "tongues"
+
+[words.lipa]
+gloss = "lip (mouth border)"
+definition = "One of the soft folds that forms the upper or lower outer border of a human mouth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lip"
+plural = "lips"
+
+[words.gutura]
+gloss = "throat (body passage)"
+definition = "The passage behind the mouth that leads toward the esophagus and the airway."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a throat"
+plural = "throats"
+
+[words.nekta]
+gloss = "neck (body part)"
+definition = "The part of the body connecting the head to the torso."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a neck"
+plural = "necks"
+
+[words.umera]
+gloss = "shoulder (body part)"
+definition = "The part of the upper body where an arm joins the torso."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shoulder"
+plural = "shoulders"
+
+[words.elbo]
+gloss = "elbow"
+definition = "The joint where the upper arm meets the forearm."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an elbow"
+plural = "elbows"
+
+[words.zapesta]
+gloss = "wrist"
+definition = "The joint region where the hand joins the forearm."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wrist"
+plural = "wrists"
+
+[words.tamba]
+gloss = "thumb"
+definition = "The digit of a human hand positioned opposite the others so it can press against them to grasp an object."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a thumb"
+plural = "thumbs"
+
+[words.genu]
+gloss = "knee"
+definition = "The joint where the thigh meets the lower leg."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a knee"
+plural = "knees"
+
+[words.ankla]
+gloss = "ankle"
+definition = "The joint region where the foot joins the lower leg."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ankle"
+plural = "ankles"
+
+[words.toeta]
+gloss = "toe (foot digit)"
+definition = "One of the digits that projects from the front of a human foot."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a toe"
+plural = "toes"
+
+[words.stomak]
+gloss = "stomach (digestive organ)"
+definition = "The expandable organ that receives swallowed food from the esophagus and begins to break it down."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stomach"
+plural = "stomachs"
+
+[words.pulmo]
+gloss = "lung"
+definition = "An organ that exchanges gases between the air brought into it and the circulatory system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lung"
+plural = "lungs"
+
+[words.ventra]
+gloss = "abdomen"
+definition = "The region of the human torso below the diaphragm and above the pelvis, containing most of the digestive tract."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an abdomen"
+plural = "abdomens"
+
+[words.vulna]
+gloss = "wound (tissue break)"
+definition = "A break or tear in living tissue caused by physical injury."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wound"
+plural = "wounds"
+
+[words.bledma]
+gloss = "bruise"
+definition = "An area discolored by blood that has leaked from damaged small vessels into tissue beneath the skin."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bruise"
+plural = "bruises"
+
+[words.medisin]
+gloss = "medicine (therapeutic substance)"
+definition = "A substance prepared to prevent, relieve, or treat a disease or symptom when administered to a patient."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a medicinal substance"
+plural = "medicinal substances"
+
+[words.pilula]
+gloss = "pill (solid dose)"
+definition = "A solid dose of medicine prepared as a small unit to be swallowed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pill"
+plural = "pills"
+
+[words.fasmaska]
+gloss = "mask (face covering)"
+definition = "A covering designed to be worn over part or all of a person's face."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a face mask"
+plural = "face masks"
+
+[words.galina]
+gloss = "chicken (domestic bird)"
+definition = "A bird of the domesticated lineage descended from red junglefowl, identified as Gallus gallus domesticus."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a domestic chicken"
+plural = "domestic chickens"
+
+[words.bovina]
+gloss = "cow (adult female cattle)"
+definition = "An adult female of domesticated cattle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cow"
+plural = "cows"
+
+[words.taura]
+gloss = "bull (adult male cattle)"
+definition = "An adult male of domesticated cattle whose testes remain in place."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bull"
+plural = "bulls"
+
+[words.suina]
+gloss = "pig (domestic animal)"
+definition = "An animal of the domesticated lineage descended from Eurasian wild boars."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a domestic pig"
+plural = "domestic pigs"
+
+[words.ovesa]
+gloss = "sheep (domestic animal)"
+definition = "A member of the domesticated hoofed species Ovis aries, raised for wool, meat, or milk."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a domestic sheep"
+plural = "domestic sheep"
+
+[words.ekvino]
+gloss = "horse (domestic animal)"
+definition = "An animal of the domesticated lineage named Equus caballus, a hoofed mammal with one weight-bearing toe on each foot."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a horse"
+plural = "horses"
+
+[words.konil]
+gloss = "rabbit (European species)"
+definition = "A member of the species Oryctolagus cuniculus, a burrowing mammal with long ears and long hind legs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a European rabbit"
+plural = "European rabbits"
+
+[words.ratino]
+gloss = "mouse (animal)"
+definition = "A rodent of the genus Mus, with a pointed snout and a tail covered in sparse hair."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mouse"
+plural = "mice"
+
+[words.leona]
+gloss = "lion"
+definition = "A member of Panthera leo, the large social cat whose mature males can grow a mane."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lion"
+plural = "lions"
+
+[words.serpenta]
+gloss = "snake"
+definition = "A reptile of the group Serpentes with an elongated body lacking externally functional limbs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a snake"
+plural = "snakes"
+
+[words.elefanta]
+gloss = "elephant"
+definition = "An animal of a living species in the family Elephantidae, with a muscular trunk formed from its nose and upper lip."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an elephant"
+plural = "elephants"
+
+[words.insekta]
+gloss = "insect"
+definition = "An arthropod of the class Insecta, with a head, thorax, and abdomen and three pairs of legs in its adult body plan."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an insect"
+plural = "insects"
+
+[words.apis]
+gloss = "bee"
+definition = "An insect of the group Anthophila, a branch of the wasp lineage that evolved the use of flower pollen as food for its young."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bee"
+plural = "bees"
+
+[words.mariposa]
+gloss = "butterfly"
+definition = "An insect of the group Papilionoidea, with an adult stage that has two pairs of scaled wings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a butterfly"
+plural = "butterflies"
+
+[words.aranea]
+gloss = "spider"
+definition = "An arachnid of the order Araneae, whose members have silk-producing organs at the rear of the body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spider"
+plural = "spiders"
+
+[words.planto]
+gloss = "plant (land-plant lineage)"
+definition = "A member of the group Embryophyta, which includes mosses, ferns, conifers, and flowering plants."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a land plant"
+plural = "land plants"
+
+[words.folia]
+gloss = "leaf (plant organ)"
+definition = "A plant organ borne on a stem and shaped to expose tissue that can take in light and exchange gases."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a leaf"
+plural = "leaves"
+
+[words.raiz]
+gloss = "root (plant organ)"
+definition = "A plant organ that anchors the plant or takes up water and dissolved minerals from its surroundings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a plant root"
+plural = "plant roots"
+
+[words.sementa]
+gloss = "seed (plant embryo and coat)"
+definition = "A plant reproductive structure developed from an ovule, with an embryo enclosed in a protective coat."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a seed"
+plural = "seeds"
+
+[words.kernela]
+gloss = "nut (botanical fruit)"
+definition = "A dry fruit with a hard wall that encloses one seed at maturity and stays closed when ripe."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a botanical nut"
+plural = "botanical nuts"
+
+[words.frukta]
+gloss = "fruit (botanical structure)"
+definition = "A structure that develops from a flowering plant's ovary and encloses or bears its seeds or the places where its seeds would develop."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fruit"
+plural = "fruits"
+
+[words.poyla]
+gloss = "chicken (food)"
+definition = "Muscle tissue from a domestic chicken considered as food."
+result = "Entity"
+form = "value"
+english = "chicken meat"
+
+[words.bif]
+gloss = "beef"
+definition = "Muscle tissue from cattle considered as food."
+result = "Entity"
+form = "value"
+english = "beef"
+
+[words.porka]
+gloss = "pork"
+definition = "Muscle tissue from a domestic pig considered as food."
+result = "Entity"
+form = "value"
+english = "pork"
+
+[words.vula]
+gloss = "wool (sheep fiber)"
+definition = "The fibers grown in the fleece of domestic sheep."
+result = "Entity"
+form = "value"
+english = "sheep's wool"
+
+[words.seda]
+gloss = "silk (fiber)"
+definition = "Fiber obtained from the thread spun into cocoons by silkworm larvae."
+result = "Entity"
+form = "value"
+english = "silk"
+
+[words.kotona]
+gloss = "cotton (plant fiber)"
+definition = "The plant fibers that grow around the seeds of plants in the genus Gossypium."
+result = "Entity"
+form = "value"
+english = "cotton fiber"
+
+# Comparisons, perception, and change
+
+[words.altera]
+occurrence = true
+gloss = "become (enter a condition)"
+definition = "The stated proposition describes a condition of the first. A change in the first makes that condition true after it was false."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "enter"
+english = "{0} {verb} a state in which {1}"
+
+[words.augmeta]
+occurrence = true
+gloss = "increase (raise a numerical amount)"
+definition = "The first changes the measurable quantity named in the second slot to a value greater than its previous value."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "increase"
+english = "{0} {verb} the quantity {1}"
+
+[words.redusa]
+occurrence = true
+gloss = "decrease (lower a numerical amount)"
+definition = "The first changes the measurable quantity named in the second slot to a value less than its previous value."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reduce"
+english = "{0} {verb} the quantity {1}"
+
+[words.landar]
+occurrence = true
+gloss = "land (aircraft comes down)"
+definition = "The first, an aircraft in flight, descends to contact the land or water surface at the location named in the second slot and ends its flight there."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "land"
+english = "{0} {verb} at {1}"
+
+[words.liftof]
+occurrence = true
+gloss = "take off (aircraft becomes airborne)"
+definition = "The first, an aircraft supported by a surface at the stated location, leaves that surface and enters flight."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} off from {1}"
+
+[words.glida]
+occurrence = true
+gloss = "slide (move along a surface)"
+definition = "The first travels along the surface of the second through contact that moves across the supporting surface."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "slide"
+past = "slid"
+english = "{0} {verb} along {1}"
+
+[words.rolla]
+occurrence = true
+gloss = "roll (move while turning over)"
+definition = "The first advances over the second by rotating so that successive parts of its exterior contact that supporting surface."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "roll"
+english = "{0} {verb} along {1}"
+
+[words.blasa]
+occurrence = true
+gloss = "blow (expel air)"
+definition = "The first expels air through their mouth in the direction of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "blow"
+past = "blew"
+english = "{0} {verb} air toward {1}"
+
+[words.respira]
+gloss = "breathe"
+definition = "The first moves air or water into and out of a gas-exchanging organ in successive cycles."
+result = "Proposition"
+takes = ["Entity"]
+verb = "breathe"
+english = "{0} {verb}"
+
+[words.kashela]
+occurrence = true
+gloss = "cough (expel air reflexively)"
+definition = "The first expels air abruptly from the lungs through the voice passage as an airway-clearing action."
+result = "Proposition"
+takes = ["Entity"]
+verb = "cough"
+english = "{0} {verb}"
+
+[words.sniza]
+occurrence = true
+gloss = "sneeze"
+definition = "The first expels air in a sudden involuntary burst through the nose or through the nose and mouth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "sneeze"
+english = "{0} {verb}"
+
+[words.olfaka]
+gloss = "smell (perceive an odor)"
+definition = "The first perceives an odor given off by the second through the sense of smell."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "detect"
+english = "{0} {verb} the smell of {1}"
+
+[words.gustato]
+gloss = "taste (perceive a flavor)"
+definition = "The first perceives flavor from the second through contact with receptors in their mouth."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "taste"
+english = "{0} {verb} the flavor of {1}"
+
+[words.tarpsa]
+occurrence = true
+gloss = "touch (make physical contact)"
+definition = "The first brings part of their body into direct physical contact with the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "touch"
+english = "{0} {verb} {1}"
+
+[words.kensa]
+occurrence = true
+gloss = "kiss (touch with lips)"
+definition = "The first presses their lips against the second as a social or affectionate gesture."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "kiss"
+english = "{0} {verb} {1}"
+
+[words.hugga]
+occurrence = true
+gloss = "hug"
+definition = "The first puts their arms around the second and draws the second against their body."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hug"
+past = "hugged"
+english = "{0} {verb} {1}"
+
+[words.sliata]
+occurrence = true
+gloss = "cry (shed tears)"
+definition = "The first releases tears from their eyes as an expression of emotion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "shed"
+past = "shed"
+english = "{0} {verb} tears"
+
+[words.radisa]
+occurrence = true
+gloss = "hurt (cause physical pain)"
+definition = "The first causes the second to experience physical pain."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cause"
+english = "{0} {verb} {1} physical pain"
+
+[words.vulnar]
+occurrence = true
+gloss = "injure (damage living tissue)"
+definition = "The first causes physical damage to the living tissue of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "injure"
+english = "{0} {verb} {1}"
+
+[words.rekupera]
+occurrence = true
+gloss = "recover (regain health)"
+definition = "The first returns to a state of health after a period of illness or physical injury."
+result = "Proposition"
+takes = ["Entity"]
+verb = "recover"
+english = "{0} {verb} from illness or injury"
+
+[words.febrila]
+gloss = "have a fever"
+definition = "The first has an elevated internal body temperature because their body has raised the temperature it acts to maintain."
+result = "Proposition"
+takes = ["Entity"]
+verb = "have"
+english = "{0} {verb} a fever"
+
+[words.genera]
+occurrence = true
+gloss = "give birth to live offspring"
+definition = "The first delivers the second alive from their body at the end of pregnancy."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "give"
+english = "{0} {verb} birth to {1} alive"
+
+[words.krese]
+occurrence = true
+gloss = "grow (increase bodily dimensions)"
+definition = "The first, a living organism, increases its bodily dimensions through its own development."
+result = "Proposition"
+takes = ["Entity"]
+verb = "grow"
+past = "grew"
+english = "{0} {verb} in size"
+
+[words.matura]
+occurrence = true
+gloss = "ripen (fruit becomes mature)"
+definition = "The first, a fruit, develops the properties associated with maturity in its variety, such as a change in texture, flavor, or color."
+result = "Proposition"
+takes = ["Entity"]
+verb = "ripen"
+english = "{0} {verb}"
+
+[words.florira]
+occurrence = true
+gloss = "bloom (flowers open)"
+definition = "One or more flowers on the first open to expose their reproductive structures."
+result = "Proposition"
+takes = ["Entity"]
+verb = "come"
+past = "came"
+english = "{0} {verb} into bloom"
+
+[words.medira]
+occurrence = true
+gloss = "measure (obtain a reading)"
+definition = "The first uses a reference unit or graduated instrument to obtain a numerical value for a property of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "measure"
+english = "{0} {verb} {1}"
+
+[words.masaalt]
+gloss = "heavier than (mass)"
+definition = "The first has greater mass than the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} heavier by mass than {1}"
+
+[words.masamin]
+gloss = "lighter than (mass)"
+definition = "The first has less mass than the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} lighter by mass than {1}"
+
+[words.altora]
+gloss = "taller than (upright height)"
+definition = "The first has a greater vertical distance from its top to its base while upright than the second has while upright."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} taller than {1}"
+
+[words.largera]
+gloss = "wider than (side-to-side extent)"
+definition = "The first has a greater side-to-side extent than the second when each is in its specified orientation."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} wider than {1}"
+
+[words.longer]
+gloss = "longer than (linear length)"
+definition = "The first has a greater extent along its principal length than the second has along its principal length."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} longer in length than {1}"
+
+[words.velosa]
+gloss = "faster than (speed)"
+definition = "The first has a greater speed of movement than the second in the reference frame and time interval under discussion."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "move"
+english = "{0} {verb} faster than {1}"
+
+[words.junora]
+gloss = "younger than (age since birth)"
+definition = "Less time has elapsed since the first was born than since the second was born."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} younger than {1}"
+
+[words.belvisa]
+gloss = "look beautiful to"
+definition = "The second judges the first to be visually beautiful on the basis of how it looks."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "look"
+english = "{0} {verb} beautiful to {1}"
+
+[words.ustala]
+occurrence = true
+gloss = "tire (become fatigued)"
+definition = "The first enters a state of reduced ability to continue exerting effort after activity or insufficient rest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "grow"
+past = "grew"
+english = "{0} {verb} fatigued"
+
+[words.lumina]
+gloss = "shine (emit visible light)"
+definition = "Visible light generated by a process in the first travels outward from it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "emit"
+english = "{0} {verb} visible light"
+
+[words.luma]
+gloss = "illuminate (cast light on)"
+definition = "Light from the first reaches and lights the surface of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cast"
+past = "cast"
+english = "{0} {verb} light on {1}"
+
+[words.reflekta]
+gloss = "reflect (send light back)"
+definition = "The surface of the first redirects into the surrounding space some of the light that reaches it from the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reflect"
+english = "{0} {verb} light from {1}"
+
+[words.friza]
+occurrence = true
+gloss = "freeze (become solid through cooling)"
+definition = "The first changes from a liquid to a solid because its temperature falls."
+result = "Proposition"
+takes = ["Entity"]
+verb = "freeze"
+past = "froze"
+english = "{0} {verb} solid"
+
+[words.melti]
+occurrence = true
+gloss = "melt (become liquid through heating)"
+definition = "The first changes from a solid to a liquid because its temperature rises."
+result = "Proposition"
+takes = ["Entity"]
+verb = "melt"
+english = "{0} {verb}"
+
+[words.disolva]
+occurrence = true
+gloss = "dissolve in (form a solution)"
+definition = "The first disperses at the molecular or ionic level into the second and forms a uniform mixture with it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "dissolve"
+english = "{0} {verb} in {1}"
+
+[words.mikstar]
+occurrence = true
+gloss = "mix (combine materials)"
+definition = "The first brings the second and third into contact and redistributes them through a common mixture."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "mix"
+english = "{0} {verb} {1} with {2}"
+
+[words.sonara]
+occurrence = true
+gloss = "make a sound (emit audible vibration)"
+definition = "The first produces vibrations that travel through a medium and are audible to a person within hearing range."
+result = "Proposition"
+takes = ["Entity"]
+verb = "make"
+english = "{0} {verb} an audible sound"
