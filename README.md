@@ -1,6 +1,6 @@
 # Systean
 
-**Unambiguity in every aspect.**
+**A language with explicit scope and typed roles.**
 
 Systean uses the same grammar for writing and speech. The Rust engine gives an accepted expression one typed meaning, a canonical written form, a phoneme transcription, and a readable English translation. The terminal and website use the same engine.
 
@@ -36,7 +36,7 @@ cargo run --bin systean -- --help
 - `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
 - `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. Bare `ref` denotes the value bound by the innermost quantifier. `ra na Vero ki … ku` names the binding, and `ref na Vero` can still refer to it inside an inner quantifier. Use a class after the label to choose the value’s type, such as `per` for people, `temp` for times, or `grad` for degrees.
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
-- Use `eni` when some degree must satisfy the predicate and its exact value can stay open. `Mi ne amori tu eni.` denies lasting attachment at every degree. `Kes tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
+- Use `eni` when some degree must satisfy the predicate and its exact value can stay open. Zero is the lower endpoint of the numeric degree scale. `Mi ne amori tu eni.` denies lasting attachment at every degree. `Kes tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
 
 ## Time
 

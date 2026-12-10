@@ -33,7 +33,7 @@ day_unit = "di"
 
 [words.sol]
 gloss = "Sun"
-definition = "The primary star of a planetary system: the self-luminous stellar body around which that system's planets orbit."
+definition = "The star of Earth's Solar System."
 result = "Entity"
 form = "value"
 english = "the sun"
@@ -564,7 +564,7 @@ verb = "be"
 english = "{0} {verb} before {1}"
 
 [words.aft]
-gloss = "after"
+gloss = "after in time"
 definition = "Both time values identify instants, and every instant in the first is later than every instant in the second."
 result = "Proposition"
 takes = ["Temporal", "Temporal"]
@@ -573,7 +573,7 @@ english = "{0} {verb} after {1}"
 
 [words.dopo]
 marker = "event_after"
-gloss = "after"
+gloss = "after an occurrence"
 definition = "The first occurrence starts strictly after the second occurrence ends. Both operands describe one affirmative occurrence each."
 result = "Proposition"
 form = "infix"
@@ -1369,16 +1369,16 @@ gloss = "Current sexual arousal state"
 definition = "The physical or mental state of being sexually stimulated at the time in question."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} current sexual arousal state"
+verb = "feel"
+english = "{0} {verb} {strength} level of sexual arousal"
 
 [words.libid]
 gloss = "Baseline/persistent level of sexual drive"
 definition = "A person’s usual level of desire for sexual activity over time."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} baseline"
+verb = "have"
+english = "{0} {verb} {strength} baseline sexual drive"
 
 [words.orgaz]
 gloss = "Orgasm as a distinct physiological event"

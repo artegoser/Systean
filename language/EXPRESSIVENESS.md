@@ -2,6 +2,8 @@
 
 Systean gives accepted text a typed tree. Both canonical forms must recover that tree. Speaker, addressee, utterance time, and explicit discourse references still use their stated context. The English renderer and real listeners are separate checks on how well the meaning comes through.
 
+The round-trip guarantee is a property of the specified tokenization, parser, and checked renderers. It assumes the same lexicon and the same discourse context. A tree can identify a proposition while leaving its truth dependent on the world. Different trees can have the same truth conditions, as with renamed bound variables or a set written in the opposite order. The contradiction diagnostic recognizes selected equivalences when comparing direct assertions. The finite-model results below test truth conditions independently of the parser's acceptance decisions. [Syntax and model-theoretic semantics](https://plato.stanford.edu/entries/logic-classical/)
+
 ## Composing statements
 
 For a Boolean truth table, write a clause for each row whose output is true. Use the statement itself for each true input and `ne ki … ku` for each false input. Join the row's literals with `va`, group the row with `ki … ku`, and join the rows with `zo`. Exactly the row matching the input can hold. The always-false case can use `ne ki mi viv zo mi ne viv ku`. When a direct conjunction would trigger the contradiction check, express it as the negation of the disjunction of its negated operands. This is equivalent by De Morgan's law. The construction gives every finite truth table in the abstract. The engine accepts encodings that fit its 1,024-token and 96-level parsing limits. [Disjunctive normal form](https://plato.stanford.edu/entries/logic-propositional/)
@@ -47,6 +49,12 @@ The first pair fixes whether negation belongs to the belief or its content. A si
 ### Collection identity
 
 `Na Vera set na Niko` and `Na Niko set na Vera` name the same set. A duplicated member contributes once. A nested set contributes as a member in its own right, so `ki na Vera set na Niko ku set na Kasa` and `na Vera set ki na Niko set na Kasa ku` can denote different sets. The comparison used for focus and contradictions follows membership while the written and spoken forms retain the order of the original mentions.
+
+### Lexical distinctions
+
+`sol` denotes the star of Earth's Solar System. `na Sol` is a name introduced by the speaker. The dictionary distinguishes `aft`, which orders temporal values, from `dopo`, which orders the boundaries of occurrences.
+
+Feeling roots specify what the person experiences. Degrees express strength within that kind. A mild degree of one feeling and a strong degree of another can coexist. Numeric zero is the lower endpoint of the named feeling's scale. An `eni` clause asks for or asserts the presence of some degree, so negating it denies the feeling at every degree. A conversion between numeric and qualitative scales would need a shared calibration. A baseline trait and a current state remain separate, as in `libid` and `eruz`.
 
 ## Calendar and tense
 
@@ -131,6 +139,8 @@ In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station a
 ### Measure what a listener recovers
 
 The earlier `ke` question marker differed by one consonant from both `ne` and `me`. The current `kes` requires two phoneme edits to reach either root. In `Tu mov.` and `Tu morta.`, the predicate forms differ by three edits. The regression test checks `kes` and `morta` against the dictionary for single-phoneme insertions, deletions, and substitutions. Listener error rates require a listening trial.
+
+A separate scan held word boundaries fixed and changed one phoneme at a time between dictionary roots, with at least one root in each pair being a grammar or discourse marker. Across 281 distinct fixtures at `516645e`, 22 of 659 candidates were accepted with a different tree. The five observed pairs were `da`/`na`, `da`/`ra`, `na`/`ne`, `na`/`ra`, and `me`/`ne`. For example, `Na Sol viv.` (“Sol is alive”) and `Ne sol viv.` (“The sun is not alive”) have different meanings and differ by one vowel. These counts describe the selected words and fixtures. Listener error rates depend on the recording, surrounding words, and listener.
 
 Use the same scenarios to compare competing designs, including cases with unnamed participants, repeated events, and unknown times. Record which scenarios can preserve every intended distinction, how many syllables a speaker uses, and how often an independent listener recovers the complete meaning. Keep coverage and listener accuracy beside the length index. A design that shortens easy sentences while losing a participant, scope distinction, or event order has lost coverage.
 
