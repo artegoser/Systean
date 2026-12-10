@@ -289,7 +289,7 @@ impl<'a> Discourse<'a> {
                 Some(Marker::Topic | Marker::Focus)
             )
             && (self.language.has_unresolved_value(&arguments[0])
-                || !Self::contains_value(&arguments[1], &arguments[0], references))
+                || !self.contains_value(&arguments[1], &arguments[0], references))
         {
             return Err(Error::new(format!("`{root}` needs a value that also appears in its clause."))
                 .with_guidance("Value missing from clause",
@@ -300,23 +300,25 @@ impl<'a> Discourse<'a> {
     }
 
     fn contains_value(
+        &self,
         node: &Meaning,
         value: &Meaning,
         references: &HashMap<Owner, ResolvedReference>,
     ) -> bool {
-        if Self::same_value(node, value, references) {
+        if self.same_value(node, value, references) {
             return true;
         }
         match node {
             Meaning::Word { arguments, .. } => arguments
                 .iter()
-                .any(|child| Self::contains_value(child, value, references)),
-            Meaning::Binding { body, .. } => Self::contains_value(body, value, references),
+                .any(|child| self.contains_value(child, value, references)),
+            Meaning::Binding { body, .. } => self.contains_value(body, value, references),
             _ => false,
         }
     }
 
     fn same_value(
+        &self,
         left: &Meaning,
         right: &Meaning,
         references: &HashMap<Owner, ResolvedReference>,
@@ -337,10 +339,13 @@ impl<'a> Discourse<'a> {
             ) => {
                 left_root == right_root
                     && left.len() == right.len()
-                    && left
+                    && (left
                         .iter()
                         .zip(right)
-                        .all(|(left, right)| Self::same_value(left, right, references))
+                        .all(|(left, right)| self.same_value(left, right, references))
+                        || self.language.word(left_root).marker == Some(Marker::Set)
+                            && self.same_value(&left[0], &right[1], references)
+                            && self.same_value(&left[1], &right[0], references))
             }
             _ => left == right,
         }
@@ -410,7 +415,7 @@ impl<'a> Discourse<'a> {
             Some(Marker::Conjunction) => {
                 let first = self.shared_subject(&arguments[0], references)?;
                 let second = self.shared_subject(&arguments[1], references)?;
-                Self::same_value(first, second, references).then_some(first)
+                self.same_value(first, second, references).then_some(first)
             }
             Some(Marker::Negation | Marker::TimeAnchor | Marker::Past | Marker::Future) => {
                 self.shared_subject(&arguments[0], references)

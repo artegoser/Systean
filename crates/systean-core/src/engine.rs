@@ -103,7 +103,7 @@ impl fmt::Display for Error {
 
 impl std::error::Error for Error {}
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, PartialEq, Serialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]
 pub enum Kind {
     Any,
     Entity,
@@ -169,6 +169,7 @@ enum Marker {
     Reference,
     Topic,
     Focus,
+    Set,
     Negation,
     Question,
     Command,
@@ -348,7 +349,7 @@ impl Word {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize)]
+#[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Meaning {
     Word {
@@ -680,6 +681,7 @@ impl Language {
         }
         for (marker, form, takes, result) in [
             (Marker::AnyIntensity, Form::Value, &[][..], Intensity),
+            (Marker::Set, Form::Frame, &[Entity, Entity][..], Entity),
             (
                 Marker::Topic,
                 Form::UtteranceInfix,
@@ -1130,6 +1132,10 @@ impl Language {
                         other => other,
                     };
                     arguments.push(body);
+                }
+                if self.word(root).marker == Some(Marker::Set) {
+                    arguments.sort_unstable();
+                    arguments.dedup();
                 }
                 Meaning::word(root, arguments)
             }

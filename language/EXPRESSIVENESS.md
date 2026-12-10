@@ -36,6 +36,10 @@ The lexicon extension test loads a new five-argument transfer predicate and a ne
 
 The first pair fixes whether negation belongs to the belief or its content. A single predicate can request multiple typed slots together and include an open time, as in `Kes kesi mit tu aro kesi?` A reported question has its own scope. Multiple requested slots spread across different predicates require a fuller construction. The dialogue tests also cover roles across sentences, degrees of feeling, quantities, and corrections. [Dialogue corpus](corpus/dialogues.tsv)
 
+### Collection identity
+
+`Na Vera set na Niko` and `Na Niko set na Vera` name the same set. A duplicated member contributes once. A nested set contributes as a member in its own right, so `ki na Vera set na Niko ku set na Kasa` and `na Vera set ki na Niko set na Kasa ku` can denote different sets. The comparison used for focus and contradictions follows membership while the written and spoken forms retain the order of the original mentions.
+
 ## Calendar and tense
 
 `Pre mi mit tu.` means “I met you.” `Pos mi mit tu.` means “I will meet you.” These forms need one marker each. The bare verb leaves time open. Adding `aro` gives a time, and its syntactic scope determines which clauses share that time.

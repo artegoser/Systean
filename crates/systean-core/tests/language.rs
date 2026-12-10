@@ -1133,6 +1133,46 @@ fn topic_and_focus_require_a_matching_value_in_the_clause() {
 }
 
 #[test]
+fn set_identity_is_independent_of_member_order() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Ki na Vera set na Niko ku fok mi vedi ki na Niko set na Vera ku.",
+        "Ki ki na Vera set na Niko ku set na Kasa ku fok mi vedi ki na Kasa set ki na Niko set na Vera ku ku.",
+    ] {
+        round_trip(&language, source);
+    }
+
+    let source = "Mi vedi ki na Vera set na Niko ku va mi ne vedi ki na Niko set na Vera ku";
+    let phonemes = language
+        .alphabet()
+        .pronounce(&source.to_ascii_lowercase())
+        .unwrap();
+    for error in [
+        language.analyze(source).unwrap_err(),
+        language.analyze_spoken(&phonemes).unwrap_err(),
+    ] {
+        assert!(
+            error.detail().contains("asserts a claim and its negation"),
+            "{error}"
+        );
+    }
+
+    let error = language
+        .inspect_text(
+            "Na Vera rabot. Mi vedi ki ela set na Niko ku va mi ne vedi ki na Niko set na Vera ku.",
+            false,
+        )
+        .unwrap_err();
+    assert!(
+        error.detail().contains("asserts a claim and its negation"),
+        "{error}"
+    );
+
+    let different = "Mi vedi ki ki na Vera set na Niko ku set na Kasa ku va mi ne vedi ki na Vera set ki na Niko set na Kasa ku ku.";
+    round_trip(&language, different);
+}
+
+#[test]
 fn a_conjunction_keeps_a_shared_named_subject_as_its_topic() {
     let language = Language::standard().unwrap();
     for (source, index) in [

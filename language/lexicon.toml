@@ -715,8 +715,9 @@ takes = ["Count", "Proposition"]
 english = "at most {0} entities for which {1}"
 
 [words.set]
+marker = "set"
 gloss = "set"
-definition = "An unordered collection identity constructed from two explicit entity members; larger sets are nested compositionally."
+definition = "The set whose members are the two stated entities. Order and repetition do not affect membership. A nested set is one member."
 result = "Entity"
 takes = ["Entity", "Entity"]
 english = "the set containing {0} and {1}"
