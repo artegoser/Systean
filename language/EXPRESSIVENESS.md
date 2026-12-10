@@ -8,6 +8,8 @@ For a Boolean truth table, write a clause for each row whose output is true. Use
 
 The test generates all 256 three-input truth functions, round-trips both canonical forms, and evaluates the resulting tree on all eight inputs. It checks 2,048 truth values. [Executable checks](../crates/systean-core/tests/stress/mod.rs)
 
+`ver P` and `P` are true in the same interpretations. `fal P` and `ne P` are true exactly where `P` is false. The forms retain their lexical identity for emphasis. The check for direct contradictory assertions uses their shared truth conditions, including when both claims are anchored to the same instant.
+
 ## Composing quantified relations
 
 A relational first-order formula can be mapped to the grammar within the parser limits. Map constants to `na` names and relations to predicates with typed argument slots. Give each bound variable a distinct label. Map universal and existential binding to `ra na Label ki … ku` and `mu na Label ki … ku`, and use `ref na Label` at each variable occurrence. Compose the resulting clauses with the Boolean operators above. A reusable predicate for identity can supply equality if it is needed. This construction covers relational formulas with constant and variable terms. It makes no claim about all of natural language. [First-order syntax](https://plato.stanford.edu/entries/logic-classical/)

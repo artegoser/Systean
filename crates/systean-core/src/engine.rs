@@ -175,6 +175,8 @@ enum Marker {
     Focus,
     Set,
     Negation,
+    Truth,
+    Falsity,
     Question,
     Command,
     Request,
@@ -687,6 +689,13 @@ impl Language {
         for (marker, form, takes, result) in [
             (Marker::AnyIntensity, Form::Value, &[][..], Intensity),
             (Marker::Set, Form::Frame, &[Entity, Entity][..], Entity),
+            (Marker::Truth, Form::Prefix, &[Proposition][..], Proposition),
+            (
+                Marker::Falsity,
+                Form::Prefix,
+                &[Proposition][..],
+                Proposition,
+            ),
             (
                 Marker::Probability,
                 Form::Infix,
@@ -978,7 +987,7 @@ impl Language {
                 Form::UtteranceInfix if word.takes[1] == Kind::Proposition => &arguments[1],
                 _ if matches!(
                     word.marker,
-                    Some(Marker::TimeAnchor | Marker::Past | Marker::Future)
+                    Some(Marker::TimeAnchor | Marker::Past | Marker::Future | Marker::Truth)
                 ) =>
                 {
                     &arguments[0]
@@ -1076,10 +1085,11 @@ impl Language {
     fn claim_polarity<'m>(&self, mut claim: &'m Meaning) -> (&'m Meaning, bool) {
         let mut positive = true;
         while let Meaning::Word { root, arguments } = claim {
-            if self.word(root).marker != Some(Marker::Negation) {
-                break;
+            match self.word(root).marker {
+                Some(Marker::Truth) => {}
+                Some(Marker::Negation | Marker::Falsity) => positive = !positive,
+                _ => break,
             }
-            positive = !positive;
             claim = &arguments[0];
         }
         (claim, positive)

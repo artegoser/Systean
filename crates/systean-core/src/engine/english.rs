@@ -195,6 +195,14 @@ impl Translator<'_> {
                     Some(Marker::Negation) => {
                         self.qualify(self.render(meaning, Mode::Statement), mode)
                     }
+                    Some(Marker::Truth | Marker::Falsity) => self.qualify(
+                        expand(
+                            &word.english,
+                            |index| self.grouped_clause(&arguments[index], Mode::Statement),
+                            "a".into(),
+                        ),
+                        mode,
+                    ),
                     Some(Marker::TimeAnchor) => self.anchored(&arguments[0], &arguments[1], mode),
                     Some(Marker::Reason) => self.reason(meaning, word, arguments, mode),
                     Some(Marker::EventAfter) => {
@@ -831,7 +839,8 @@ impl Translator<'_> {
         let mut right = self.grouped_clause(&args[1], Mode::Statement);
         let clause_boundary = self.language.embeds_clause(&args[0])
             || matches!(&args[0], Meaning::Word { root, .. }
-                if self.language.word(root).form == Form::Quantifier);
+                if self.language.word(root).form == Form::Quantifier
+                    || matches!(self.language.word(root).marker, Some(Marker::Truth | Marker::Falsity)));
         if !clause_boundary
             && word.marker == Some(Marker::Conjunction)
             && let Meaning::Word {

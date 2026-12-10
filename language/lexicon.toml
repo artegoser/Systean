@@ -327,16 +327,18 @@ verb = "be"
 english = "{0} {verb} bad by {1}"
 
 [words.ver]
+marker = "truth"
 gloss = "true"
-definition = "Explicitly presents propositional content as true without adding world-state inference to parsing."
+definition = "Explicitly affirms the proposition. This has the same truth conditions as asserting the proposition itself."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
 english = "it is true that {0}"
 
 [words.fal]
+marker = "falsity"
 gloss = "false"
-definition = "Explicitly presents propositional content as false; it is a distinct lexical identity from logical negation."
+definition = "Explicitly declares the proposition false. This has the same truth conditions as logical negation."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]

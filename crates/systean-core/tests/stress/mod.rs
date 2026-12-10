@@ -634,6 +634,41 @@ fn shorthand_quantifier_binds_all_arguments_of_its_predicate() {
 }
 
 #[test]
+fn truth_and_falsity_preserve_truth_conditions_and_scope() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Mi viv va fal ki mi viv ku.",
+        "Ver ki mi viv va mi ne viv ku.",
+        "Ver mi viv va mi ne viv.",
+        "Mi viv aro nau va fal mi viv aro nau.",
+    ] {
+        let error = language.analyze(source).unwrap_err();
+        assert!(
+            error.detail().contains("asserts a claim and its negation"),
+            "{source}: {error}"
+        );
+    }
+
+    for (source, english) in [
+        (
+            "Mi viv va fal tu viv.",
+            "I am alive and it is false that you are alive.",
+        ),
+        (
+            "Fal mi viv zo mi rabot.",
+            "It is false that I am alive, or I work.",
+        ),
+        (
+            "Fal ki mi viv zo mi rabot ku.",
+            "It is false that (I am alive or I work).",
+        ),
+    ] {
+        assert_forms(&language, source);
+        assert_eq!(language.analyze(source).unwrap().english, english);
+    }
+}
+
+#[test]
 fn english_preserves_what_a_counted_quantifier_ranges_over() {
     let language = Language::standard().unwrap();
     let outer = "Maks 1 per viv va mi rabot.";
