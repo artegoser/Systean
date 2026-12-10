@@ -527,6 +527,35 @@ fn reason_modifiers_preserve_the_utterance_ending() {
 }
 
 #[test]
+fn reasons_attach_to_assertions_and_preserve_their_references() {
+    let language = Language::standard().unwrap();
+    let source = "Na Vera viv kare tu rabot. Ela mov.";
+    let (written, _) = document_round_trip(&language, source);
+    assert_eq!(
+        written[0].analysis.english,
+        "I say this because you work. Vera is alive."
+    );
+    assert_eq!(written[1].analysis.english, "Vera moves.");
+
+    let introduction = "Mu na Neri per ki ref viv ku kare mi viv.";
+    let (written, _) =
+        document_round_trip(&language, &format!("{introduction} Ref na Neri rabot."));
+    assert_eq!(written[1].analysis.english, "Neri works.");
+    let error = language
+        .inspect_text(&format!("{introduction} Ret. Ref na Neri rabot."), false)
+        .unwrap_err();
+    assert!(error.detail().contains("was withdrawn"), "{error}");
+
+    for rejected in [
+        "Na Vera kare mi viv.",
+        "Vak kare mi viv.",
+        "Mi bel ki tu viv kare mi rabot ku.",
+    ] {
+        assert!(language.analyze(rejected).is_err(), "{rejected}");
+    }
+}
+
+#[test]
 fn any_intensity_stays_inside_predicate_scope() {
     let language = Language::standard().unwrap();
     let source = "Mi ne amori tu eni.";

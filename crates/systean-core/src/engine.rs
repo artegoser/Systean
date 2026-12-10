@@ -126,6 +126,10 @@ pub enum Kind {
 }
 
 impl Kind {
+    fn is_proposition(self) -> bool {
+        self != Self::Any && Self::Proposition.accepts(self)
+    }
+
     fn accepts(self, actual: Self) -> bool {
         self == actual
             || self == Self::Any
@@ -1231,6 +1235,21 @@ impl Language {
             meaning = &arguments[0];
         }
         meaning
+    }
+
+    fn is_statement(&self, node: &Meaning) -> bool {
+        let Meaning::Word { root, .. } = self.utterance_head(node) else {
+            return false;
+        };
+        let word = self.word(root);
+        word.result.is_proposition()
+            || match word.form {
+                Form::UtteranceInfix => word.takes[1].is_proposition(),
+                Form::Utterance => word
+                    .relative_to
+                    .is_some_and(discourse::RelativeTarget::refers_to_statement),
+                _ => false,
+            }
     }
 
     fn embeds_clause(&self, mut meaning: &Meaning) -> bool {

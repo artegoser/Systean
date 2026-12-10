@@ -196,20 +196,7 @@ impl Translator<'_> {
                         self.qualify(self.render(meaning, Mode::Statement), mode)
                     }
                     Some(Marker::TimeAnchor) => self.anchored(&arguments[0], &arguments[1], mode),
-                    Some(Marker::Reason)
-                        if self.language.has_marker(
-                            self.language.utterance_head(&arguments[0]),
-                            Marker::Question,
-                        ) =>
-                    {
-                        phrase!(
-                            Phrase::from("I ask because").tag(meaning),
-                            " ",
-                            self.grouped_clause(&arguments[1], Mode::Statement),
-                            ". ",
-                            self.render(&arguments[0], Mode::Statement).capitalize()
-                        )
-                    }
+                    Some(Marker::Reason) => self.reason(meaning, word, arguments, mode),
                     Some(Marker::EventAfter) => {
                         let earlier = Translator {
                             tense: match self.tense {
@@ -323,6 +310,32 @@ impl Translator<'_> {
             }
         };
         rendered.tag(meaning)
+    }
+
+    fn reason(&self, node: &Meaning, word: &Word, arguments: &[Meaning], mode: Mode) -> Phrase {
+        let utterance = &arguments[0];
+        let head = self.language.utterance_head(utterance);
+        let introduction = if self.language.has_marker(head, Marker::Question) {
+            "I ask because"
+        } else if self.language.is_statement(head) {
+            "I say this because"
+        } else {
+            return self.qualify(
+                expand(
+                    &word.english,
+                    |index| self.object(&arguments[index]),
+                    "a".into(),
+                ),
+                mode,
+            );
+        };
+        phrase!(
+            Phrase::from(introduction).tag(node),
+            " ",
+            self.grouped_clause(&arguments[1], Mode::Statement),
+            ". ",
+            self.render(utterance, Mode::Statement).capitalize()
+        )
     }
 
     fn for_operator(&self, node: &Meaning) -> Self {

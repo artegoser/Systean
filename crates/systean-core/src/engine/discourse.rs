@@ -116,8 +116,8 @@ impl<'a> Discourse<'a> {
         self.check_marked_value(head, &references)?;
         self.language
             .check_conflicting_claims(parsed, &references)?;
-        if self.language.has_marker(meaning, Marker::Existential)
-            && let Meaning::Word { arguments, .. } = meaning
+        if self.language.has_marker(head, Marker::Existential)
+            && let Meaning::Word { arguments, .. } = head
             && let Some(
                 binding @ Meaning::Binding {
                     name, restriction, ..
@@ -162,7 +162,7 @@ impl<'a> Discourse<'a> {
         };
         self.previous = Some(SentenceContext {
             participants,
-            statement: self.is_statement(meaning).then(|| TextReference {
+            statement: self.language.is_statement(meaning).then(|| TextReference {
                 name: None,
                 sentence: self.sentence,
                 target: TextRange {
@@ -174,24 +174,6 @@ impl<'a> Discourse<'a> {
         self.withdrawn.extend(withdrawn);
         self.sentence += 1;
         Ok(references)
-    }
-
-    fn is_statement(&self, node: &Meaning) -> bool {
-        let Meaning::Word { root, arguments } = node else {
-            return false;
-        };
-        let word = self.language.word(root);
-        Kind::Proposition.accepts(word.result)
-            || match word.form {
-                Form::UtteranceInfix if word.takes[0] == Kind::Utterance => {
-                    self.is_statement(&arguments[0])
-                }
-                Form::UtteranceInfix => Kind::Proposition.accepts(word.takes[1]),
-                Form::Utterance => word
-                    .relative_to
-                    .is_some_and(RelativeTarget::refers_to_statement),
-                _ => false,
-            }
     }
 
     fn visit(

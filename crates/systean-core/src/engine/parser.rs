@@ -419,9 +419,16 @@ impl Parser<'_> {
             }
             if !matches!(rule.form, Form::Infix | Form::UtteranceInfix)
                 || rule.precedence < min
-                || !rule.takes[0].accepts(kind)
                 || (rule.form == Form::UtteranceInfix && !outer)
             {
+                break;
+            }
+            let accepts_left = if rule.marker == Some(Marker::Reason) {
+                kind == Kind::Utterance || kind.is_proposition()
+            } else {
+                rule.takes[0].accepts(kind)
+            };
+            if !accepts_left {
                 break;
             }
             let connector = self.pos;

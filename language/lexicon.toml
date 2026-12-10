@@ -1895,7 +1895,7 @@ english = "{0} {verb} ridiculous"
 [words.kare]
 marker = "reason"
 gloss = "because"
-definition = "Gives the speaker's reason for making the preceding utterance."
+definition = "Gives the speaker's reason for making the preceding utterance. A standalone proposition on the left counts as an assertion."
 result = "Utterance"
 form = "utterance_infix"
 takes = ["Utterance", "Proposition"]
