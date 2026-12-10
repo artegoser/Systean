@@ -24,7 +24,7 @@ The meeting tree contains `ref na Vero` and `ref na Niko` as separate arguments.
 
 For an entity class, `ra` with that class quantifies over each member, so it matches quantification over all entities with the class as the antecedent of `imp`. A named class under `mu`, `rov`, `mini`, or `maks` limits the candidates counted. This matches placing the class test in a conjunction with the body. The contradiction check compares those equivalent forms while keeping track of which quantifier binds each reference.
 
-The scope of a count can change the truth value. Suppose two people are alive and the speaker is off work. `Maks 1 per viv va mi rabot.` is false because it asserts both a limit on the number of people alive and that the speaker works. `Maks 1 ki ref per va ki ref viv va mi rabot ku ku.` is true because zero people satisfy the whole condition. The English preview marks that condition as a unit. The independent model check evaluated ten quantified expressions, including these two, over 66,064 interpretations with one to three entities. It checked the parsed trees against direct truth conditions for class restriction, counting, nesting, and argument order. [First-order semantics](https://plato.stanford.edu/entries/logic-classical/#Sem)
+The scope of a count can change the truth value. Suppose two people are alive and the speaker is off work. `Maks 1 per viv va mi rabot.` is false because it asserts both a limit on the number of people alive and that the speaker works. `Maks 1 ki ref per va ki ref viv va mi rabot ku ku.` is true because zero people satisfy the whole condition. The English preview marks that condition as a unit. The independent model check evaluates thirteen expressions over 66,064 interpretations with one to three entities. It compares the parsed trees with separately written truth conditions for Boolean scope, class restriction, counting, nesting, and argument order. [Executable model check](../scripts/audit-logic.py) · [First-order semantics](https://plato.stanford.edu/entries/logic-classical/)
 
 ### Probability and truth
 
@@ -136,6 +136,8 @@ The name marker carries information in speech. `Sol vedi mi.` says the contextua
 
 In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station after you arrived. `dopo` places the start of the departure strictly after the end of the arrival and leaves each clock time open. With repeated arrivals, qualify the intended one in the right clause, for example `tu ven na Stasion aro yeri at 8:30 utu+3`. A quantified time can also be reused in multiple clauses. `aft` compares the time values themselves. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
+Ordering is transitive for the same occurrences. In `Mi rabot dopo tu rabot va tu rabot dopo na Vera rabot.`, the two clauses can select different occurrences of your work. For example, you worked first and fourth, I worked second, and Vera worked third. Both clauses hold while `Mi rabot dopo na Vera rabot.` is false. A time anchor can distinguish occurrences at different times. [Executable countermodel](../scripts/audit-logic.py)
+
 `Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.` says there is a time before now when I meet you. The two uses of `ref` bind to the same temporal value. `Mi ne romat tu.` denies the default moderate degree. `Mi ne romat tu eni.` denies romantic attraction at every degree. Use a named degree when the same degree must be available to other predicates. Class declarations determine which slots can take the bound value.
 
 ### Measure what a listener recovers
@@ -150,6 +152,7 @@ Use the same scenarios to compare competing designs, including cases with unname
 
 ```sh
 cargo test --workspace
+python3 scripts/audit-logic.py
 cargo run --bin systean -- analyze 'Ra na Vero ki ref per imp mu na Niko ki ref per va ref na Vero mit ref na Niko ku ku.'
 cargo run --bin systean -- analyze 'Mi rabot aro doman at 8:30 til 9:15 utu+3.'
 cargo run --bin systean -- speak 'Mi skrib “Privet” va tu jdi mi.'
