@@ -56,6 +56,8 @@ The expressiveness audit gives the Boolean proof and the first-order constructio
 
 The key in `[words]` is the word's spelling. The alphabet supplies one sound for each letter. The lexicon records the word's definition, argument types, and English template. [Lexicon](lexicon.toml) · [Alphabet](alphabet.toml)
 
+Prioritize concepts used in ordinary conversation. Use English and Russian frequency lists to identify candidates, then compare how other languages divide their senses. For example, English *letter* can mean a written message (`pismo`) or a member of an alphabet (`bukva`). Give each sense its own root, definition, and English rendering. [Oxford 3000](https://www.oxfordlearnersdictionaries.com/about/oxford3000) · [Russian corpus frequencies](https://ssharoff.github.io/frqc/) · [Intercontinental Dictionary Series](https://concepticon.clld.org/contributions/Key-2016-1310)
+
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
 Set `occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
@@ -71,7 +73,7 @@ verb = "meet"
 english = "{0} {verb} {1}"
 ```
 
-Add a real sentence and its English rendering to [`language/corpus/dialogues.tsv`](corpus/dialogues.tsv). The tests reparse both generated forms and compare the resulting tree and English to the original. [`language/corpus/roots.tsv`](corpus/roots.tsv) exercises the original vocabulary. [`language/corpus/rejected.tsv`](corpus/rejected.tsv) covers incomplete expressions and invalid constructions.
+Add an example for each word to [`language/corpus/roots.tsv`](corpus/roots.tsv) or [`language/corpus/dialogues.tsv`](corpus/dialogues.tsv). The tests reparse the written and spoken forms. Dialogue examples also check the expected English sentence. [`language/corpus/rejected.tsv`](corpus/rejected.tsv) covers incomplete expressions and invalid constructions.
 
 ```sh
 cargo fmt --all -- --check

@@ -99,3 +99,15 @@ event order	Pos ki mi parti na Stasion dopo tu ven na Stasion aro doman ku.	I wi
 event order	Pos ki mi parti na Stasion dopo tu ven na Stasion aro yeri ku.	I will leave Stasion after you arrived at Stasion yesterday.
 time binding	Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.	There is a temporal value labeled Temo such that (Temo is before now and (I meet you at Temo)).
 degree binding	Ne mu na Grado grad ki mi romat tu ref na Grado ku.	There is no degree labeled Grado such that I feel a romantic attraction to you at an intensity of Grado.
+everyday senses	Na Kira pismo.	Kira is a letter of correspondence.
+everyday senses	Na A bukva.	A is a letter of an alphabet.
+everyday senses	Na Riva banka.	Riva is a deposit-taking bank.
+everyday senses	Na Riva bereg.	Riva is a riverbank.
+everyday senses	Pre mi begi. Na Masina funkta.	I ran on foot. Masina is running.
+everyday senses	Pre mi parti na Stasion.	I left Stasion.
+everyday senses	Pre mi ostavi na Klara na Stasion.	I left Klara behind at Stasion.
+everyday senses	Pre mi ostan na Dvera.	I left Dvera unchanged.
+everyday senses	Pre mi prinesi na Paketa na Ofis.	I brought Paketa to Ofis.
+everyday senses	Pre mi privedi na Vera na Ofis.	I brought Vera along to Ofis.
+everyday senses	Pre mi lomit na Doska. Pre tu pauzat.	I broke Doska apart. You took a break.
+everyday senses	Pre mi vozvrat na Stasion. Pre mi vernuti na Klara tu.	I returned to Stasion. I gave Klara back to you.

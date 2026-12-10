@@ -1956,3 +1956,1542 @@ takes = ["Number"]
 symbol = "l"
 plural = "liters"
 english = "{0} {unit}"
+
+# Everyday vocabulary
+
+[words.rebion]
+gloss = "child"
+definition = "A human being who has not yet reached adulthood."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a child"
+plural = "children"
+
+[words.mladen]
+gloss = "baby"
+definition = "A human child in the earliest stage of life, before the toddler stage."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a baby"
+plural = "babies"
+
+[words.adulto]
+gloss = "adult"
+definition = "A human being who has reached adulthood."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an adult"
+plural = "adults"
+
+[words.mujin]
+gloss = "man"
+definition = "An adult human being of male gender."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a man"
+plural = "men"
+
+[words.jensina]
+gloss = "woman"
+definition = "An adult human being of female gender."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a woman"
+plural = "women"
+
+[words.famila]
+gloss = "family"
+definition = "A group of people related by kinship, adoption, or partnership."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a family"
+plural = "families"
+
+[words.roditel]
+gloss = "parent of"
+definition = "The first is a biological or legally recognized parent of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a parent of {1}"
+
+[words.mama]
+gloss = "mother of"
+definition = "The first is a woman who has a biological or legally recognized parental relationship to the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a mother of {1}"
+
+[words.otets]
+gloss = "father of"
+definition = "The first is a man who has a biological or legally recognized parental relationship to the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a father of {1}"
+
+[words.filio]
+gloss = "son of"
+definition = "The first is male and the second is a biological or legally recognized parent of the first."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a son of {1}"
+
+[words.dotsa]
+gloss = "daughter of"
+definition = "The first is female and the second is a biological or legally recognized parent of the first."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a daughter of {1}"
+
+[words.brato]
+gloss = "brother of"
+definition = "The first is male, is a different individual from the second, and shares at least one biological or legally recognized parent with the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a brother of {1}"
+
+[words.sestra]
+gloss = "sister of"
+definition = "The first is female, is a different individual from the second, and shares at least one biological or legally recognized parent with the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a sister of {1}"
+
+[words.kompan]
+gloss = "friend of"
+definition = "The first and second are in a reciprocal personal relationship based on liking and companionship."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a friend of {1}"
+
+[words.sosed]
+gloss = "neighbor of (residence)"
+definition = "The first and second live near one another."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a neighbor of {1}"
+
+[words.gosti]
+gloss = "guest of (visitor)"
+definition = "The first is a visitor received by the second as host."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a guest of {1}"
+
+[words.votsitel]
+gloss = "driver (person)"
+definition = "A person who is controlling the movement of a road vehicle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a driver"
+plural = "drivers"
+
+[words.pasajer]
+gloss = "passenger"
+definition = "A person traveling in a vehicle without operating it or serving as its crew."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a passenger"
+plural = "passengers"
+
+[words.medik]
+gloss = "physician"
+definition = "A person professionally qualified to diagnose and treat human illness."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a physician"
+plural = "physicians"
+
+[words.utsenik]
+gloss = "pupil (school)"
+definition = "A person receiving instruction as a learner enrolled in a primary or secondary school."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a school pupil"
+plural = "school pupils"
+
+[words.nastav]
+gloss = "teacher"
+definition = "A person whose role is to provide organized instruction to learners."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a teacher"
+plural = "teachers"
+
+[words.domo]
+gloss = "house (dwelling)"
+definition = "A building designed for one household to live in."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a house"
+plural = "houses"
+
+[words.kvartira]
+gloss = "apartment"
+definition = "A set of rooms forming a self-contained dwelling within a larger building."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an apartment"
+plural = "apartments"
+
+[words.komnata]
+gloss = "room (interior)"
+definition = "An indoor part of a building set off from adjacent spaces by walls or partitions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a room"
+plural = "rooms"
+
+[words.dvera]
+gloss = "door"
+definition = "A movable panel that opens or closes an entrance through a wall or the side of a vehicle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a door"
+plural = "doors"
+
+[words.okno]
+gloss = "window (opening)"
+definition = "An opening fitted into a building or vehicle to admit light or allow a view, typically covered with glass."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a window"
+plural = "windows"
+
+[words.stenka]
+gloss = "wall"
+definition = "A fixed upright structure that encloses, divides, or supports a built space."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wall"
+plural = "walls"
+
+[words.potolok]
+gloss = "ceiling"
+definition = "The upper interior surface of a room."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ceiling"
+plural = "ceilings"
+
+[words.polat]
+gloss = "floor (walking surface)"
+definition = "The lower interior surface on which occupants can stand or walk."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a floor"
+plural = "floors"
+
+[words.krisha]
+gloss = "roof"
+definition = "The outer upper covering that shelters a building."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a roof"
+plural = "roofs"
+
+[words.lesteva]
+gloss = "stairway"
+definition = "A fixed series of steps used to pass between levels of a built space."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stairway"
+plural = "stairways"
+
+[words.stolik]
+gloss = "table (furniture)"
+definition = "A piece of furniture with a raised flat surface for supporting items during use."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a table"
+plural = "tables"
+
+[words.stula]
+gloss = "chair"
+definition = "A piece of furniture for one seated person, with a seat and a backrest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chair"
+plural = "chairs"
+
+[words.krovat]
+gloss = "bed (furniture)"
+definition = "A piece of furniture designed to support a person while they lie down to sleep."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bed"
+plural = "beds"
+
+[words.divan]
+gloss = "sofa"
+definition = "A padded seat with a backrest designed for more than one person."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sofa"
+plural = "sofas"
+
+[words.kuhina]
+gloss = "kitchen"
+definition = "An indoor space fitted for preparing and cooking food."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a kitchen"
+plural = "kitchens"
+
+[words.vanna]
+gloss = "bathtub"
+definition = "A large basin made for a person to bathe in."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bathtub"
+plural = "bathtubs"
+
+[words.tualet]
+gloss = "toilet (fixture)"
+definition = "A fixture designed to receive and dispose of human bodily waste."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a toilet"
+plural = "toilets"
+
+[words.lampa]
+gloss = "lamp"
+definition = "A device whose primary purpose is to provide illumination using electricity or fuel."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lamp"
+plural = "lamps"
+
+[words.suma]
+gloss = "bag (container)"
+definition = "A flexible container used to hold or carry things."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bag"
+plural = "bags"
+
+[words.butel]
+gloss = "bottle"
+definition = "A container with an opening narrower than its body, designed primarily for holding liquid."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bottle"
+plural = "bottles"
+
+[words.korob]
+gloss = "box (container)"
+definition = "A rigid container with a base and sides, typically closed with a lid."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a box"
+plural = "boxes"
+
+[words.tarelo]
+gloss = "plate (dish)"
+definition = "A broad, shallow dish used to serve or eat food."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a plate"
+plural = "plates"
+
+[words.vilka]
+gloss = "fork (utensil)"
+definition = "An eating or cooking utensil with a handle and several projecting prongs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fork"
+plural = "forks"
+
+[words.loska]
+gloss = "spoon"
+definition = "A utensil with a handle and a small concave bowl for lifting or stirring material."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spoon"
+plural = "spoons"
+
+[words.nojik]
+gloss = "knife (tool)"
+definition = "A handheld tool with a blade and a handle, used for cutting."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a knife"
+plural = "knives"
+
+[words.klaver]
+gloss = "key (for a lock)"
+definition = "A removable physical implement shaped to operate a matching lock when inserted."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lock key"
+plural = "lock keys"
+
+[words.kniga]
+gloss = "book (bound volume)"
+definition = "A physical volume made of pages fastened together along one edge."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a book"
+plural = "books"
+
+[words.bumaga]
+gloss = "sheet of paper"
+definition = "A flat individual piece of the thin fibrous material used for writing or printing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sheet of paper"
+plural = "sheets of paper"
+
+[words.pismo]
+gloss = "letter (message)"
+definition = "A written message addressed to a recipient that takes the conventional form of personal or formal correspondence."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a letter of correspondence"
+plural = "letters of correspondence"
+
+[words.bukva]
+gloss = "letter (alphabet)"
+definition = "A member of an alphabet used as a basic written symbol."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a letter of an alphabet"
+plural = "letters of an alphabet"
+
+[words.slovo]
+gloss = "word (language unit)"
+definition = "A conventional unit of a language's vocabulary that can occupy a word position in an utterance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a word"
+plural = "words"
+
+[words.fraza]
+gloss = "phrase (grammar)"
+definition = "A word or group of words functioning as one constituent within a larger grammatical structure."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a grammatical phrase"
+plural = "grammatical phrases"
+
+[words.sentensa]
+gloss = "sentence (grammar)"
+definition = "A grammatical unit that forms a complete statement, question, command, or other standalone utterance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sentence"
+plural = "sentences"
+
+[words.telefon]
+gloss = "phone (device)"
+definition = "A device designed to transmit and receive speech over a telecommunications connection."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a phone"
+plural = "phones"
+
+[words.komputer]
+gloss = "computer"
+definition = "A device that carries out stored instructions to process data."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a computer"
+plural = "computers"
+
+[words.ekrana]
+gloss = "screen (display)"
+definition = "A surface or panel on which visual information is displayed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a display screen"
+plural = "display screens"
+
+[words.kamera]
+gloss = "camera"
+definition = "A device designed to capture still or moving images."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a camera"
+plural = "cameras"
+
+[words.skola]
+gloss = "school (institution)"
+definition = "An institution that provides organized primary or secondary education."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a school"
+plural = "schools"
+
+[words.biblioteka]
+gloss = "library (institution)"
+definition = "An institution maintaining an organized collection of material for people to consult or borrow."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a library"
+plural = "libraries"
+
+[words.bolnitsa]
+gloss = "hospital"
+definition = "A facility equipped to admit patients for medical or surgical care."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hospital"
+plural = "hospitals"
+
+[words.ofis]
+gloss = "office (workspace)"
+definition = "A room or group of rooms set aside for professional or administrative work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an office"
+plural = "offices"
+
+[words.fabrika]
+gloss = "factory"
+definition = "A facility where goods are manufactured with organized labor or machinery."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a factory"
+plural = "factories"
+
+[words.restoran]
+gloss = "restaurant"
+definition = "A business that prepares meals and serves them to customers for payment."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a restaurant"
+plural = "restaurants"
+
+[words.jurnal]
+gloss = "magazine (periodical)"
+definition = "A periodical publication containing articles or images prepared for a general or specialized readership."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a magazine"
+plural = "magazines"
+
+[words.banka]
+gloss = "bank (financial institution)"
+definition = "A financial institution authorized to accept deposits and provide banking services."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a deposit-taking bank"
+plural = "deposit-taking banks"
+
+[words.bereg]
+gloss = "riverbank"
+definition = "The ground along the side of a river channel."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a riverbank"
+plural = "riverbanks"
+
+[words.goroda]
+gloss = "city"
+definition = "A large permanent urban settlement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a city"
+plural = "cities"
+
+[words.derevna]
+gloss = "village"
+definition = "A small permanent settlement in a rural area."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a village"
+plural = "villages"
+
+[words.ulitsa]
+gloss = "street"
+definition = "A public way in a built-up area that serves and connects the properties along it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a street"
+plural = "streets"
+
+[words.doroga]
+gloss = "road"
+definition = "A prepared route intended for movement over land by road vehicles."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a road"
+plural = "roads"
+
+[words.pontik]
+gloss = "bridge (structure)"
+definition = "A structure that carries a route over an obstacle or gap."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bridge"
+plural = "bridges"
+
+[words.parkov]
+gloss = "park (public grounds)"
+definition = "A publicly accessible area of land maintained for recreation or enjoyment."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a public park"
+plural = "public parks"
+
+[words.aeroport]
+gloss = "airport"
+definition = "A facility equipped for aircraft takeoffs and landings and for processing passengers or cargo."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an airport"
+plural = "airports"
+
+[words.avtobus]
+gloss = "bus"
+definition = "A road vehicle built to carry many passengers, typically on a route with designated stops."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bus"
+plural = "buses"
+
+[words.velo]
+gloss = "bicycle"
+definition = "A two-wheeled vehicle powered by pedals operated by the rider."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bicycle"
+plural = "bicycles"
+
+[words.samolet]
+gloss = "airplane"
+definition = "A powered aircraft kept aloft in forward flight by fixed wings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an airplane"
+plural = "airplanes"
+
+[words.korabl]
+gloss = "ship"
+definition = "A large vessel designed to travel on water."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ship"
+plural = "ships"
+
+[words.reka]
+gloss = "river"
+definition = "A natural watercourse that carries flowing water along a channel."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a river"
+plural = "rivers"
+
+[words.leza]
+gloss = "forest"
+definition = "An area of land where trees form the predominant vegetation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a forest"
+plural = "forests"
+
+[words.gora]
+gloss = "mountain"
+definition = "A natural landform that rises prominently above the surrounding land."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mountain"
+plural = "mountains"
+
+[words.marea]
+gloss = "sea (body of water)"
+definition = "A large body of salt water conventionally identified as a distinct geographic region."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sea"
+plural = "seas"
+
+[words.derevo]
+gloss = "tree"
+definition = "A perennial woody plant with a self-supporting main stem that grows above the ground."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tree"
+plural = "trees"
+
+[words.tsveta]
+gloss = "flower (plant structure)"
+definition = "The reproductive structure of a flowering plant."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flower"
+plural = "flowers"
+
+[words.sabaka]
+gloss = "dog (domestic)"
+definition = "A member of the domesticated dog lineage of canids."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a domestic dog"
+plural = "domestic dogs"
+
+[words.kota]
+gloss = "cat (domestic)"
+definition = "A member of the domesticated species Felis catus."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a domestic cat"
+plural = "domestic cats"
+
+[words.ptitsa]
+gloss = "bird"
+definition = "A vertebrate of the group Aves, whose members have feathers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bird"
+plural = "birds"
+
+[words.riba]
+gloss = "fish (animal)"
+definition = "An aquatic vertebrate of one of the groups commonly called fishes, including jawless, cartilaginous, and ray- or lobe-finned fishes other than tetrapods."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fish"
+plural = "fish"
+
+[words.yablok]
+gloss = "apple"
+definition = "The edible fruit of a cultivated apple tree."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an apple"
+plural = "apples"
+
+[words.kartofel]
+gloss = "potato"
+definition = "An edible starchy tuber of the cultivated potato plant."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a potato"
+plural = "potatoes"
+
+[words.yatso]
+gloss = "egg (laid reproductive structure)"
+definition = "A structure laid by an animal that contains an ovum within a protective membrane or shell."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an egg"
+plural = "eggs"
+
+[words.limona]
+gloss = "lemon"
+definition = "The acidic citrus fruit of a lemon tree."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lemon"
+plural = "lemons"
+
+[words.sito]
+gloss = "seat (place to sit)"
+definition = "A place or support intended for one seated person."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a seat"
+plural = "seats"
+
+[words.meni]
+gloss = "menu (food list)"
+definition = "A list of foods or drinks available to order from a food-service provider."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a menu"
+plural = "menus"
+
+[words.senak]
+gloss = "price (amount charged)"
+definition = "The amount of money asked in exchange for a specified item or service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a price"
+plural = "prices"
+
+[words.tovar]
+gloss = "item for sale"
+definition = "A movable item offered for purchase."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an item for sale"
+plural = "items for sale"
+
+[words.golova]
+gloss = "head (body part)"
+definition = "The anatomically distinct part at the front of an animal's main body axis that contains its brain or primary sensory structures."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a head"
+plural = "heads"
+
+[words.litso]
+gloss = "face (body part)"
+definition = "The front of a human head, including the forehead, eyes, nose, cheeks, and mouth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a face"
+plural = "faces"
+
+[words.glaza]
+gloss = "eye (organ)"
+definition = "An organ specialized to detect light for vision."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an eye"
+plural = "eyes"
+
+[words.uho]
+gloss = "ear (organ)"
+definition = "An animal organ specialized to detect sound."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ear"
+plural = "ears"
+
+[words.zuba]
+gloss = "tooth"
+definition = "One of the hard structures growing in the mouth of a vertebrate and used for biting or processing food."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tooth"
+plural = "teeth"
+
+[words.ruka]
+gloss = "hand"
+definition = "The terminal part of a human upper limb, distal to the wrist, used to grasp and manipulate objects."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hand"
+plural = "hands"
+
+[words.armata]
+gloss = "arm (upper limb)"
+definition = "A human upper limb extending from the shoulder to the wrist."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an arm"
+plural = "arms"
+
+[words.noga]
+gloss = "leg (limb)"
+definition = "A limb used to bear the body's weight or move it across a supporting surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a leg"
+plural = "legs"
+
+[words.stupa]
+gloss = "foot (body part)"
+definition = "The terminal part of a human lower limb below the ankle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a foot"
+plural = "feet"
+
+[words.paltso]
+gloss = "finger"
+definition = "A digit of a human hand other than the thumb."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a finger"
+plural = "fingers"
+
+[words.nosik]
+gloss = "nose (body part)"
+definition = "The external part of a vertebrate's head through which the nasal passages open."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nose"
+plural = "noses"
+
+[words.serdse]
+gloss = "heart (organ)"
+definition = "A muscular organ that drives the circulation of blood by contracting."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a heart"
+plural = "hearts"
+
+[words.mleko]
+gloss = "milk (mammalian)"
+definition = "The nutrient-bearing secretion produced by the mammary glands of mammals."
+result = "Entity"
+form = "value"
+english = "milk"
+
+[words.saharo]
+gloss = "table sugar"
+definition = "Sucrose prepared for use as a sweetener in food or drink."
+result = "Entity"
+form = "value"
+english = "table sugar"
+
+[words.solita]
+gloss = "table salt"
+definition = "Sodium chloride prepared for use in food."
+result = "Entity"
+form = "value"
+english = "table salt"
+
+[words.kafe]
+gloss = "coffee (brewed drink)"
+definition = "The drink prepared by extracting flavor from roasted coffee seeds with water."
+result = "Entity"
+form = "value"
+english = "coffee"
+
+[words.teya]
+gloss = "tea (brewed drink)"
+definition = "The drink prepared by steeping leaves of Camellia sinensis in water."
+result = "Entity"
+form = "value"
+english = "tea"
+
+[words.risen]
+gloss = "rice grain"
+definition = "The edible grains of cultivated rice plants, considered as a food ingredient."
+result = "Entity"
+form = "value"
+english = "rice"
+
+[words.masa]
+gloss = "meat (animal muscle)"
+definition = "Animal muscle tissue considered as food."
+result = "Entity"
+form = "value"
+english = "meat"
+
+[words.maslo]
+gloss = "butter (dairy)"
+definition = "The dairy fat product made by churning cream."
+result = "Entity"
+form = "value"
+english = "butter"
+
+[words.sirna]
+gloss = "cheese"
+definition = "The food made by coagulating milk and processing the resulting curds."
+result = "Entity"
+form = "value"
+english = "cheese"
+
+[words.svet]
+gloss = "visible light"
+definition = "Electromagnetic radiation in the range that can stimulate human vision under ordinary conditions."
+result = "Entity"
+form = "value"
+english = "visible light"
+
+[words.vozduh]
+gloss = "air (atmospheric gas)"
+definition = "The mixture of gases that naturally makes up Earth's lower atmosphere."
+result = "Entity"
+form = "value"
+english = "air"
+
+[words.ognia]
+gloss = "fire (combustion)"
+definition = "Heat-releasing combustion that produces a flame or a glowing ember."
+result = "Entity"
+form = "value"
+english = "fire"
+
+[words.pesok]
+gloss = "sand"
+definition = "Loose mineral particles of the size ordinarily found in sand deposits."
+result = "Entity"
+form = "value"
+english = "sand"
+
+[words.snega]
+gloss = "snow"
+definition = "Frozen precipitation made up of ice crystals, considered collectively as a substance."
+result = "Entity"
+form = "value"
+english = "snow"
+
+[words.leda]
+gloss = "ice (solid water)"
+definition = "Water in its ordinary solid state."
+result = "Entity"
+form = "value"
+english = "ice"
+
+[words.sangva]
+gloss = "blood (circulating fluid)"
+definition = "The fluid circulated by an animal's blood vascular system."
+result = "Entity"
+form = "value"
+english = "blood"
+
+[words.ostavi]
+occurrence = true
+gloss = "leave behind"
+definition = "When departing from the third entity's location, the first leaves the second in that location."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "leave"
+english = "{0} {verb} {1} behind at {2}"
+
+[words.ostan]
+occurrence = true
+gloss = "leave unchanged"
+definition = "The first deliberately preserves the second in its existing state through an opportunity to alter it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "leave"
+english = "{0} {verb} {1} unchanged"
+
+[words.prinesi]
+occurrence = true
+gloss = "bring (object)"
+definition = "The first transports a physical object, the second, to the destination specified by the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "bring"
+past = "brought"
+english = "{0} {verb} {1} to {2}"
+
+[words.privedi]
+occurrence = true
+gloss = "bring (accompany)"
+definition = "The first accompanies the second to the destination specified by the third and causes the second to go there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "bring"
+past = "brought"
+english = "{0} {verb} {1} along to {2}"
+
+[words.nosi]
+occurrence = true
+gloss = "carry (support while moving)"
+definition = "The first moves while physically supporting the weight of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "carry"
+english = "{0} {verb} {1}"
+
+[words.poloji]
+occurrence = true
+gloss = "put (place)"
+definition = "The first causes the second to come to rest at the location specified by the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "put"
+past = "put"
+english = "{0} {verb} {1} at {2}"
+
+[words.snimi]
+occurrence = true
+gloss = "take off (garment)"
+definition = "The first removes the second, a garment or wearable item, from their own body."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} off {1}"
+
+[words.nadeni]
+occurrence = true
+gloss = "put on (garment)"
+definition = "The first positions the second, a garment or wearable item, on their own body for wear."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "put"
+past = "put"
+english = "{0} {verb} on {1}"
+
+[words.odeta]
+gloss = "wear (clothing)"
+definition = "The first has the second, a wearable item, on their body in its customary position for use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "wear"
+past = "wore"
+english = "{0} {verb} {1}"
+
+[words.odkri]
+occurrence = true
+gloss = "open (access)"
+definition = "The first changes the position or configuration of the second so its passage or interior is accessible."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "open"
+english = "{0} {verb} {1}"
+
+[words.zakroi]
+occurrence = true
+gloss = "close (access)"
+definition = "The first changes the position or configuration of the second so it blocks the passage or interior it can expose."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "close"
+english = "{0} {verb} {1}"
+
+[words.zaper]
+occurrence = true
+gloss = "lock (secure with a lock)"
+definition = "The first engages a locking mechanism that prevents the second from being opened normally."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lock"
+english = "{0} {verb} {1}"
+
+[words.otper]
+occurrence = true
+gloss = "unlock (disengage a lock)"
+definition = "The first disengages a locking mechanism that previously prevented the second from being opened normally."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "unlock"
+english = "{0} {verb} {1}"
+
+[words.begi]
+occurrence = true
+gloss = "run (on foot)"
+definition = "The first travels on foot using a gait with a phase in which both feet are off the ground."
+result = "Proposition"
+takes = ["Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} on foot"
+
+[words.peshi]
+occurrence = true
+gloss = "walk (on foot)"
+definition = "The first travels on foot using a gait that normally keeps at least one foot on the ground."
+result = "Proposition"
+takes = ["Entity"]
+verb = "walk"
+english = "{0} {verb} on foot"
+
+[words.plavat]
+occurrence = true
+gloss = "swim"
+definition = "The first propels their body through water by moving parts of their body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "swim"
+past = "swam"
+english = "{0} {verb}"
+
+[words.domitsi]
+gloss = "reside at"
+definition = "The first makes the second, a location, their usual place of residence."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "live"
+english = "{0} {verb} at {1}"
+
+[words.funkta]
+gloss = "run (machine operating)"
+definition = "The first, a machine, is operating and carrying out its intended mechanical or computational process."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} running"
+
+[words.remont]
+occurrence = true
+gloss = "repair"
+definition = "The first restores the second to usable condition after damage or a malfunction."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "repair"
+english = "{0} {verb} {1}"
+
+[words.lomit]
+occurrence = true
+gloss = "break (fracture)"
+definition = "The first causes a fracture that separates parts of the second entity's physical structure."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "break"
+past = "broke"
+english = "{0} {verb} {1} apart"
+
+[words.pauzat]
+occurrence = true
+gloss = "take a break"
+definition = "The first temporarily suspends their own current activity for a period of rest or relief."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a break"
+
+[words.razbit]
+occurrence = true
+gloss = "break (a rule)"
+definition = "The first acts in violation of the rule specified by the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "break"
+past = "broke"
+english = "{0} {verb} the rule {1}"
+
+[words.zvonit]
+occurrence = true
+gloss = "call (by phone)"
+definition = "The first initiates a call over a telecommunications network to reach the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "call"
+english = "{0} {verb} {1} by phone"
+
+[words.nazovi]
+occurrence = true
+gloss = "name (assign a name)"
+definition = "The first assigns the text in the third slot as a name for the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "name"
+english = "{0} {verb} {1} {2}"
+
+[words.otveti]
+occurrence = true
+gloss = "reply (with words)"
+definition = "The first sends or speaks the text in the second slot in response to an earlier communication."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "reply"
+english = "{0} {verb} with {1}"
+
+[words.raskaz]
+occurrence = true
+gloss = "tell (relate to someone)"
+definition = "The first communicates the content of the stated text to the third, who is its intended recipient."
+result = "Proposition"
+takes = ["Entity", "Text", "Entity"]
+verb = "tell"
+past = "told"
+english = "{0} {verb} {2} {1}"
+
+[words.ponima]
+gloss = "understand (meaning of text)"
+definition = "The first grasps the meaning conveyed by the text in the second slot."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "understand"
+past = "understood"
+english = "{0} {verb} the meaning of {1}"
+
+[words.tsitai]
+occurrence = true
+gloss = "read (interpret written text)"
+definition = "The first processes written symbols in the stated text to recover their words or meaning, whether silently or aloud."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "read"
+past = "read"
+english = "{0} {verb} {1}"
+
+[words.slusha]
+occurrence = true
+gloss = "listen to (attend to sound)"
+definition = "The first deliberately directs auditory attention toward sound from the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "listen"
+english = "{0} {verb} to {1}"
+
+[words.smotri]
+occurrence = true
+gloss = "look at (direct gaze)"
+definition = "The first directs their gaze toward the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "look"
+english = "{0} {verb} at {1}"
+
+[words.sakazi]
+occurrence = true
+gloss = "order (request a product or service)"
+definition = "The first places a request with a provider to supply the specified product or perform the specified service."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "order"
+english = "{0} {verb} {1}"
+
+[words.prodav]
+occurrence = true
+gloss = "sell"
+definition = "The first transfers ownership of the second to a buyer in exchange for payment."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sell"
+past = "sold"
+english = "{0} {verb} {1}"
+
+[words.zasni]
+occurrence = true
+gloss = "fall asleep"
+definition = "The first transitions from wakefulness to a state of sleep."
+result = "Proposition"
+takes = ["Entity"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} asleep"
+
+[words.probud]
+occurrence = true
+gloss = "wake up (become awake)"
+definition = "The first transitions from a state of sleep to wakefulness."
+result = "Proposition"
+takes = ["Entity"]
+verb = "wake"
+past = "woke"
+english = "{0} {verb} up"
+
+[words.saspi]
+gloss = "sleep"
+definition = "The first is in a state of sleep."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} asleep"
+
+[words.sigrai]
+occurrence = true
+gloss = "play (game)"
+definition = "The first takes part in the second, a game governed by its rules."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "play"
+english = "{0} {verb} the game {1}"
+
+[words.igrom]
+occurrence = true
+gloss = "play (instrument)"
+definition = "The first produces music by operating the second, a musical instrument."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+english = "{0} {verb} music on {1}"
+
+[words.tansa]
+occurrence = true
+gloss = "dance"
+definition = "The first moves their body rhythmically as a form of dance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "dance"
+english = "{0} {verb}"
+
+[words.hotet]
+gloss = "want (to possess)"
+definition = "The first desires to have the second in their possession."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "want"
+english = "{0} {verb} to have {1}"
+
+[words.vibor]
+occurrence = true
+gloss = "choose (select)"
+definition = "The first selects the second from two or more available alternatives."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "choose"
+past = "chose"
+english = "{0} {verb} {1}"
+
+[words.obresa]
+occurrence = true
+gloss = "decide (settle on a proposition)"
+definition = "The first reaches a decision to treat the proposition in the second slot as settled for their purpose."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "decide"
+english = "{0} {verb} that {1}"
+
+[words.navat]
+occurrence = true
+gloss = "learn (a fact)"
+definition = "The first comes to know the fact stated in the second slot."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "learn"
+english = "{0} {verb} that {1}"
+
+[words.utsit]
+occurrence = true
+gloss = "teach (instruct a learner)"
+definition = "The first gives instruction to the second with the aim that the second learns a skill or body of knowledge."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "teach"
+past = "taught"
+english = "{0} {verb} {1}"
+
+[words.zabit]
+occurrence = true
+gloss = "forget (fail to recall a fact)"
+definition = "The first loses the ability to recall the fact stated in the second slot at the relevant time."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "forget"
+past = "forgot"
+english = "{0} {verb} that {1}"
+
+[words.pervodi]
+occurrence = true
+gloss = "translate (render text in another language)"
+definition = "The first produces a rendering of the stated text in the different language specified by the third."
+result = "Proposition"
+takes = ["Entity", "Text", "Entity"]
+verb = "translate"
+english = "{0} {verb} {1} into {2}"
+
+[words.sluhai]
+occurrence = true
+gloss = "hear about (learn a report)"
+definition = "The first acquires a report that states the second proposition, without implying the report is true."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "hear"
+english = "{0} {verb} that {1}"
+
+[words.promis]
+occurrence = true
+gloss = "promise (undertake a commitment)"
+definition = "The first makes a commitment to bring about or maintain the state described in the second slot."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "promise"
+english = "{0} {verb} that {1}"
+
+[words.vozvrat]
+occurrence = true
+gloss = "return (go back to a place)"
+definition = "The first goes back to the place specified by the second after having left it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "return"
+english = "{0} {verb} to {1}"
+
+[words.vernuti]
+occurrence = true
+gloss = "return (give back an item)"
+definition = "The first transfers the second back into the possession of the third, who previously had it."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "give"
+english = "{0} {verb} {1} back to {2}"
+
+[words.trebova]
+gloss = "require (impose a condition)"
+definition = "The first makes the second proposition a condition that must be met."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "require"
+english = "{0} {verb} that {1}"

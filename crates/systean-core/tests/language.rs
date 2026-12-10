@@ -71,7 +71,7 @@ fn document_round_trip(language: &Language, source: &str) -> (Vec<Inspection>, V
 }
 
 #[test]
-fn original_words_have_executable_examples() {
+fn root_examples_use_their_word_in_both_forms() {
     let language = Language::standard().unwrap();
     let mut roots = BTreeSet::new();
     for row in rows(ROOTS) {
@@ -86,7 +86,6 @@ fn original_words_have_executable_examples() {
             "{example} does not exercise {root}"
         );
     }
-    assert_eq!(roots.len(), 175);
 }
 
 fn contains_root(meaning: &Meaning, expected: &str) -> bool {
@@ -282,7 +281,7 @@ fn new_words_compose_without_engine_changes() {
     let lexicon = format!(
         "{LEXICON}\n{}",
         r#"
-[words.beki]
+[words.testbeki]
 gloss = "welcome"
 definition = "Greet an arriving guest and receive them as a guest."
 result = "Proposition"
@@ -290,14 +289,14 @@ takes = ["Entity", "Entity"]
 verb = "welcome"
 english = "{0} {verb} {1}"
 
-[words.sestra]
+[words.testsestra]
 gloss = "sister of"
 definition = "Denotes the contextually designated sister of the stated person."
 result = "Entity"
 takes = ["Entity"]
 english = "the sister of {0}"
 
-[words.transa]
+[words.testtransa]
 gloss = "transfer"
 definition = "The coordinator transfers an item from its old holder to its new holder at the stated instant."
 result = "Proposition"
@@ -307,14 +306,16 @@ english = "{0} {verb} {1} from {2} to {3} at {4}"
 "#
     );
     let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
-    let analysis = language.analyze("Na Lani beki tu.").unwrap();
+    let analysis = language.analyze("Na Lani testbeki tu.").unwrap();
     assert_eq!(analysis.english, "Lani welcomes you.");
     round_trip(&language, &analysis.written);
-    let analysis = language.analyze("Mi beki ki na Mari sestra ku.").unwrap();
+    let analysis = language
+        .analyze("Mi testbeki ki na Mari testsestra ku.")
+        .unwrap();
     assert_eq!(analysis.english, "I welcome the sister of Mari.");
     round_trip(&language, &analysis.written);
 
-    let source = "Na Vera transa hleb na Lani ki na Mari sestra ku 2028-02-29T08:30:00Z.";
+    let source = "Na Vera testtransa hleb na Lani ki na Mari testsestra ku 2028-02-29T08:30:00Z.";
     let analysis = language.analyze(source).unwrap();
     assert_eq!(
         analysis.english,
@@ -323,13 +324,14 @@ english = "{0} {verb} {1} from {2} to {3} at {4}"
     let Meaning::Word { root, arguments } = round_trip(&language, source) else {
         panic!("Expected a transfer with five arguments");
     };
-    assert_eq!(root, "transa");
+    assert_eq!(root, "testtransa");
     assert_eq!(arguments.len(), 5);
-    assert!(matches!(&arguments[3], Meaning::Word { root, .. } if root == "sestra"));
+    assert!(matches!(&arguments[3], Meaning::Word { root, .. } if root == "testsestra"));
     assert!(
         matches!(&arguments[4], Meaning::Temporal { value, interval: false } if value == "2028-02-29T08:30:00Z")
     );
-    let appointment = "Na Vera transa hleb na Lani ki na Mari sestra ku 25 oktober 2026 at 2:30";
+    let appointment =
+        "Na Vera testtransa hleb na Lani ki na Mari testsestra ku 25 oktober 2026 at 2:30";
     let error = language.analyze(appointment).unwrap_err();
     assert!(error.detail().contains("Expected Instant"));
     let early = round_trip(&language, &format!("{appointment} utu+2."));
