@@ -3,12 +3,12 @@
 	"version": "0.0.1",
 	"scripts": {
 		"wasm:build": "../scripts/build-wasm.sh",
-		"dev": "pnpm wasm:build && vite dev",
-		"build": "pnpm wasm:build && vite build",
+		"dev": "../scripts/build-wasm.sh && vite dev",
+		"build": "../scripts/build-wasm.sh && vite build",
 		"preview": "vite preview",
-		"check": "pnpm wasm:build && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "pnpm wasm:build && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"test": "pnpm wasm:build && node --test tests/*.test.mjs",
+		"check": "../scripts/build-wasm.sh && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "../scripts/build-wasm.sh && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "../scripts/build-wasm.sh && node --test tests/*.test.mjs",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write ."
 	},
