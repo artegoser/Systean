@@ -82,8 +82,8 @@ calendar	Mi mit tu aro yeri.	I met you yesterday.
 calendar	Mi mit tu aro doman at 8:30 utu+3.	I will meet you tomorrow at 8:30 UTC+3.
 calendar	Mi mit tu aro doman at 8:30.	I will meet you tomorrow at 8:30.
 calendar	Mi mit tu aro di -3.	I met you 3 days ago.
-calendar	Mi rabot aro doman at 8:30 til 9:15 utu+3.	I will work tomorrow from 8:30 to 9:15 UTC+3.
-calendar	Mi rabot aro doman at 8:30 til 9:15.	I will work tomorrow from 8:30 to 9:15.
+calendar	Mi rabot aro doman at 8:30 til 9:15 utu+3.	I will work tomorrow sometime between 8:30 and 9:15 UTC+3.
+calendar	Mi rabot aro doman at 8:30 til 9:15.	I will work tomorrow sometime between 8:30 and 9:15.
 questions	Kes kesi vestel “privet” kesi?	Who or what sends “privet” to whom or what?
 questions	Kes kesi vestel “Ready” kesi aro kesi?	Who or what sends “Ready” to whom or what, and when?
 questions	Kes tu audi mi kare mi gov “pruve”?	I ask because I say “pruve”. Do you hear me?

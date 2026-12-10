@@ -55,13 +55,23 @@ The first pair fixes whether negation belongs to the belief or its content. A si
 | `Mi mit tu aro di -3.` | I met you three calendar days ago. |
 | `Mi mit tu aro di +4.` | I will meet you four calendar days from today. |
 | `Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.` | Vera meets Niko at 08:30 UTC on February 29, 2028. |
-| `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow from 8:30 to 9:15 UTC+3. |
+| `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow sometime between 8:30 and 9:15 UTC+3. |
 
 The five common relative days are `preyeri` (the day before yesterday), `yeri` (yesterday), `odi` (today), `doman` (tomorrow), and `posdoman` (the day after tomorrow). `di` uses an explicit sign for other offsets. Days and clock values default to the speaker’s local time. If an offset is supplied, the relative day is reckoned in that zone. Only fixed calendar times with explicit offsets normalize to UTC. The analyzer keeps speaker-local dates and times as values tied to the utterance, independently of the browser and server clocks. The calendar validates leap days, 24-hour times, offsets, and interval order.
 
 After `til`, a bare clock shares the starting date. A relative day marker or a day followed by a month starts a full ending date. These cues distinguish the alternatives in both forms. The local interval from `29 fevral 2028 at 23:00` to `1 marte 2028 at 1:00` crosses midnight. Two date-only endpoints select their local midnights. An independent comparison with Python's calendar arithmetic checked 220 offset instants and 22 cross-date local intervals across leap days, century boundaries, and offset extremes.
 
 An unzoned spoken clock can take an optional seconds field, so a following count or date may start with a sound that also reads as seconds. A predicate introduced by a lexicon extension can put either value next to a clock. When the short form fails to recover the original arguments, the explicit form encloses the time in `ki … ku`. This preserves the distinction between a count of three and three seconds past the minute.
+
+### Time values and negation
+
+A temporal value denotes a set of instants relative to the utterance context. A date denotes its civil day. A local clock reading can match zero, one, or several instants. A local window includes instants whose civil readings fall from its start up to its exclusive end. `ante` and `aft` order every instant of one nonempty set against every instant of the other nonempty set. `pot` says the first set is nonempty and contained in the interval.
+
+For example, the Berlin civil window from 02:10 to 02:20 contains no instants on March 29, 2026. On October 25, 2026, its two parts begin at 00:10 UTC and 01:10 UTC. Looking up the same readings in the zone's offset history distinguishes these cases.
+
+`P aro T` asserts that `P` holds at some instant denoted by `T`. Tense further restricts that choice in the same scope. An event predicate can hold while a corresponding occurrence takes place. An anchor on an event comparison chooses an instant of the first occurrence, and `dopo` still compares the occurrences' boundaries.
+
+The scope of negation matters. Suppose a window contains two instants and the speaker works at only the first. Both `Mi rabot aro T` and `Mi ne rabot aro T` are true, since each has a different instant as a witness. `Ne ki mi rabot aro T ku` is false in that model. When `T` gives one exact instant, the two positions of negation have the same truth conditions. This explains why the contradiction check can compare opposite claims anchored to `nau` or the same offset instant.
 
 ## Sound and legibility
 

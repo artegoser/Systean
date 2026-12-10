@@ -581,7 +581,7 @@ impl Translator<'_> {
             && days == last
         {
             let period = Phrase::from(format!(
-                "{} from {} to {}{}",
+                "{} sometime between {} and {}{}",
                 self.relative_day_label(*days),
                 clock_label(first),
                 clock_label(second),
@@ -594,7 +594,9 @@ impl Translator<'_> {
             return phrase!(statement, " ", self.object(time));
         }
         let preposition = match time {
-            Meaning::Temporal { interval: true, .. } | Meaning::RelativeInterval { .. } => "during",
+            Meaning::Temporal { interval: true, .. } | Meaning::RelativeInterval { .. } => {
+                "sometime during"
+            }
             Meaning::Temporal { value, .. } if value.contains('T') => "at",
             Meaning::Temporal { .. } => "on",
             _ => "at",

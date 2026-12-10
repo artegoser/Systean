@@ -555,7 +555,7 @@ english = "the day after tomorrow"
 
 [words.ante]
 gloss = "before"
-definition = "The first time precedes the second."
+definition = "Both time values identify instants, and every instant in the first is earlier than every instant in the second."
 result = "Proposition"
 takes = ["Temporal", "Temporal"]
 verb = "be"
@@ -563,7 +563,7 @@ english = "{0} {verb} before {1}"
 
 [words.aft]
 gloss = "after"
-definition = "The first time follows the second."
+definition = "Both time values identify instants, and every instant in the first is later than every instant in the second."
 result = "Proposition"
 takes = ["Temporal", "Temporal"]
 verb = "be"
@@ -590,7 +590,7 @@ english = "{0} {verb} a degree"
 
 [words.pot]
 gloss = "during"
-definition = "The first time falls within the stated interval."
+definition = "The first time identifies one or more instants, all of which are within the stated interval."
 result = "Proposition"
 takes = ["Temporal", "Interval"]
 verb = "be"
@@ -1607,7 +1607,7 @@ english = "{0} {verb} {1}"
 [words.aro]
 marker = "time_anchor"
 gloss = "at a time"
-definition = "The stated event or state takes place at the given instant or within the given calendar date or interval."
+definition = "The clause holds at some instant in the stated time. Any tense constraint on that same clause restricts the choice of instant."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Temporal"]
