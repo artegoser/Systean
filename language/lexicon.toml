@@ -7816,3 +7816,992 @@ takes = ["Entity", "Entity"]
 verb = "set"
 past = "set"
 english = "{0} {verb} {1} up for use"
+
+# Food, drink, and prepared dishes
+
+[words.fudara]
+gloss = "food (edible nourishment)"
+definition = "Material that is prepared or selected to be eaten and to supply nourishment."
+result = "Entity"
+form = "value"
+english = "food"
+
+[words.pomara]
+gloss = "fruit (produce eaten as fruit)"
+definition = "A part of a flowering plant harvested to be eaten for the sweet or tart flavor of its flesh or juice."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fruit harvested for eating"
+plural = "fruits harvested for eating"
+
+[words.verdura]
+gloss = "vegetable (culinary ingredient)"
+definition = "An edible plant part prepared or sold as an ingredient in savory meals, including leaves, stems, roots, and fruits used in that role."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vegetable"
+plural = "vegetables"
+
+[words.fraga]
+gloss = "strawberry"
+definition = "The fruit of a plant in the genus Fragaria, with seed-bearing structures on the outside of its fleshy surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a strawberry"
+plural = "strawberries"
+
+[words.frambu]
+gloss = "raspberry"
+definition = "An edible fruit of a bramble of the genus Rubus, made of clustered fleshy units that separate as one group from their central core when picked."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a raspberry"
+plural = "raspberries"
+
+[words.vinogra]
+gloss = "grape"
+definition = "An edible berry of a vine in the genus Vitis, borne in a cluster and containing juicy flesh inside a thin skin."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a grape"
+plural = "grapes"
+
+[words.pluma]
+gloss = "plum (European fruit)"
+definition = "The smooth-skinned fruit of Prunus domestica, with a single flattened hard pit surrounded by juicy flesh."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a European plum"
+plural = "European plums"
+
+[words.persika]
+gloss = "peach"
+definition = "The fleshy fruit of Prunus persica, with a single hard pit at its center."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a peach"
+plural = "peaches"
+
+[words.arbuzo]
+gloss = "watermelon"
+definition = "The fruit of Citrullus lanatus, with a firm outer rind enclosing watery flesh."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a watermelon"
+plural = "watermelons"
+
+[words.paprika]
+gloss = "sweet pepper (vegetable)"
+definition = "An edible fruit of a cultivar of Capsicum selected for sweet flesh and the absence of a burning sensation when eaten."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sweet pepper fruit"
+plural = "sweet pepper fruits"
+
+[words.kabesa]
+gloss = "cabbage"
+definition = "The compact head formed by the overlapping edible leaves of a head-forming cultivar of Brassica oleracea."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cabbage head"
+plural = "cabbage heads"
+
+[words.saluta]
+gloss = "lettuce (leaf vegetable)"
+definition = "A cultivated plant of the species Lactuca sativa grown for its edible leaves."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lettuce plant"
+plural = "lettuce plants"
+
+[words.fava]
+gloss = "bean (edible Phaseolus seed)"
+definition = "A mature edible seed from a cultivated pod-bearing legume of the genus Phaseolus, harvested separately from its pod."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bean from a Phaseolus plant"
+plural = "beans from a Phaseolus plant"
+
+[words.garosha]
+gloss = "pea (edible seed)"
+definition = "An edible seed of the plant Pisum sativum, whether collected green or dried for food."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pea"
+plural = "peas"
+
+[words.mais]
+gloss = "corn kernel (maize)"
+definition = "One edible grain grown in rows on an ear of the maize plant."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a maize kernel"
+plural = "maize kernels"
+
+[words.limoda]
+gloss = "lemonade (lemon drink)"
+definition = "A drink prepared by combining lemon juice, water, and a sweetener."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lemonade drink"
+plural = "lemonade drinks"
+
+[words.omleta]
+gloss = "omelet"
+definition = "A cooked dish made by heating a layer of beaten eggs in a pan until it sets as one piece."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an omelet"
+plural = "omelets"
+
+[words.pizza]
+gloss = "pizza"
+definition = "A dish made by baking a flat layer of bread dough with ingredients placed on top."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pizza"
+plural = "pizzas"
+
+[words.kasta]
+gloss = "cake (baked sweet food)"
+definition = "A sweet food baked from a batter that sets into a soft, self-supporting piece that can be sliced."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cake"
+plural = "cakes"
+
+[words.biskota]
+gloss = "cookie (individual sweet pastry)"
+definition = "An individual sweet baked item made by shaping a small portion of dough and baking it separately."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cookie"
+plural = "cookies"
+
+[words.palak]
+gloss = "pancake"
+definition = "A flat portion of food made by spreading batter on a hot cooking surface, letting it set, and turning it over to cook the other face."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pancake"
+plural = "pancakes"
+
+[words.kandi]
+gloss = "piece of candy"
+definition = "An individual portion of a confection made principally from sugar or another sweetener and formed to be eaten in one or a few bites."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a piece of candy"
+plural = "pieces of candy"
+
+[words.prosha]
+gloss = "snack (small meal between meals)"
+definition = "A portion of food eaten between the meals on someone's daily schedule as a separate eating occasion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a snack"
+plural = "snacks"
+
+[words.menuda]
+gloss = "meal (eating occasion)"
+definition = "A single occasion on which a person eats a serving of food as part of their day's eating schedule."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a meal"
+plural = "meals"
+
+[words.dezerta]
+gloss = "dessert (final sweet course)"
+definition = "A sweet dish served as the final course of a meal."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dessert"
+plural = "desserts"
+
+[words.pastara]
+gloss = "pasta (shaped dough food)"
+definition = "Food made of shaped portions of unleavened flour dough produced for cooking in a liquid."
+result = "Entity"
+form = "value"
+english = "pasta"
+
+[words.sosira]
+gloss = "sauce (prepared liquid accompaniment)"
+definition = "A liquid or soft mixture prepared to add flavor or moisture to another food."
+result = "Entity"
+form = "value"
+english = "sauce"
+
+[words.mele]
+gloss = "honey"
+definition = "A sweet substance that honeybees make from plant nectar or honeydew by processing it and storing it in comb cells."
+result = "Entity"
+form = "value"
+english = "honey"
+
+[words.yegura]
+gloss = "yogurt"
+definition = "Milk thickened and acidified by a culture of bacteria that ferment its sugars."
+result = "Entity"
+form = "value"
+english = "yogurt"
+
+[words.kremma]
+gloss = "cream (dairy liquid)"
+definition = "The liquid dairy part separated from milk and enriched in milk fat."
+result = "Entity"
+form = "value"
+english = "dairy cream"
+
+[words.gelata]
+gloss = "ice cream (frozen dairy dessert)"
+definition = "A frozen dessert made by churning sweetened milk, cream, or a mixture of the two as it freezes."
+result = "Entity"
+form = "value"
+english = "dairy ice cream"
+
+[words.tsokolata]
+gloss = "chocolate (with cocoa solids)"
+definition = "A confection made by combining cocoa solids with cocoa butter and cooling the processed mixture into a form for eating."
+result = "Entity"
+form = "value"
+english = "chocolate containing cocoa solids"
+
+[words.melasa]
+gloss = "jam (fruit preserve)"
+definition = "A spread made by cooking pieces or pulp of fruit with sugar until they form a thick mixture."
+result = "Entity"
+form = "value"
+english = "fruit jam"
+
+[words.gazella]
+gloss = "sparkling water (plain)"
+definition = "Plain drinking water containing dissolved carbon dioxide that can escape as bubbles when pressure on the water is released."
+result = "Entity"
+form = "value"
+english = "plain sparkling water"
+
+[words.sodora]
+gloss = "soft drink (sweetened and carbonated)"
+definition = "A prepared sweetened beverage containing dissolved carbon dioxide, made to be drunk without alcohol."
+result = "Entity"
+form = "value"
+english = "sweetened soda"
+
+[words.vinagra]
+gloss = "vinegar (food acid liquid)"
+definition = "A sour liquid used in food made by fermenting ethanol into acetic acid."
+result = "Entity"
+form = "value"
+english = "vinegar"
+
+[words.olio]
+gloss = "oil (edible fat)"
+definition = "An edible fat that is liquid at 20 °C and prepared to be poured as a cooking ingredient."
+result = "Entity"
+form = "value"
+english = "cooking oil"
+
+[words.minsa]
+gloss = "mince (ground meat)"
+definition = "Meat chopped or ground into pieces small enough to be spread and reshaped as a loose mass."
+result = "Entity"
+form = "value"
+english = "ground meat"
+
+[words.pastaia]
+gloss = "prepared food dressing"
+definition = "A fluid mixture made to coat the ingredients of a salad or another assembled dish when served."
+result = "Entity"
+form = "value"
+english = "food dressing"
+
+# Work, learning, and transactions
+
+[words.joba]
+gloss = "job (paid position)"
+definition = "A position for which a person is paid to carry out an agreed set of duties."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a paid job"
+plural = "paid jobs"
+
+[words.kariera]
+gloss = "career (work history)"
+definition = "The course of a person's working life across positions or activities in a profession."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a career"
+plural = "careers"
+
+[words.taska]
+gloss = "task (assigned unit of work)"
+definition = "A piece of work with a specified result that a person is assigned or undertakes to complete."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a task"
+plural = "tasks"
+
+[words.dutia]
+gloss = "duty (required responsibility)"
+definition = "An action or responsibility that someone is required to perform because of an assigned role or obligation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a duty"
+plural = "duties"
+
+[words.emplor]
+gloss = "employer (organization or person)"
+definition = "A person or organization that pays workers in exchange for their work under an employment arrangement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an employer"
+plural = "employers"
+
+[words.emploja]
+gloss = "employee"
+definition = "A person engaged and paid by an employer to carry out assigned work under that employer's direction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an employee"
+plural = "employees"
+
+[words.bosara]
+gloss = "supervisor (at work)"
+definition = "A person assigned authority to direct and review the work of specified people."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a work supervisor"
+plural = "work supervisors"
+
+[words.direktor]
+gloss = "director (organization head)"
+definition = "A person given executive responsibility for directing an organization or a defined division of it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an organizational director"
+plural = "organizational directors"
+
+[words.kompania]
+gloss = "company (commercial organization)"
+definition = "An organization formed to carry on commercial activity as one business."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a company"
+plural = "companies"
+
+[words.partnera]
+gloss = "partner (collaborator)"
+definition = "A person or organization who shares responsibility for a particular undertaking with another participant."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a collaborating partner"
+plural = "collaborating partners"
+
+[words.oferta]
+gloss = "offer (proposed transfer)"
+definition = "A proposal in which someone states what they are prepared to give or do for another person and on what conditions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an offer to provide something"
+plural = "offers to provide something"
+
+[words.kontrakta]
+gloss = "contract (binding agreement)"
+definition = "An agreement under which two or more identified parties undertake obligations recognized by a legal system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a contract"
+plural = "contracts"
+
+[words.konferensa]
+gloss = "conference (organized meeting)"
+definition = "An organized meeting with scheduled sessions in which participants exchange information on a shared subject."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a conference"
+plural = "conferences"
+
+[words.sesiona]
+gloss = "session (meeting period)"
+definition = "A distinct period of a planned meeting set aside for a topic or task."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a meeting session"
+plural = "meeting sessions"
+
+[words.salario]
+gloss = "salary"
+definition = "The agreed fixed amount of pay for a period of employment, paid at recurring intervals."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a salary"
+plural = "salaries"
+
+[words.bonusa]
+gloss = "bonus (extra employment payment)"
+definition = "A payment given to a worker in addition to the agreed base pay for that worker's position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pay bonus"
+plural = "pay bonuses"
+
+[words.gratuo]
+gloss = "tip (gratuity)"
+definition = "A discretionary payment from a customer to a person who has provided a service, additional to any stated charge."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gratuity"
+plural = "gratuities"
+
+[words.tarifa]
+gloss = "rate (price per unit)"
+definition = "A stated amount of money charged for each unit of a specified quantity, time, or service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a price rate"
+plural = "price rates"
+
+[words.budjeta]
+gloss = "budget (planned spending)"
+definition = "A plan specifying how much money is available or may be spent for particular purposes in a stated period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spending budget"
+plural = "spending budgets"
+
+[words.formular]
+gloss = "form (document to fill in)"
+definition = "A document with labeled spaces prepared for entering specified pieces of information."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a form to fill in"
+plural = "forms to fill in"
+
+[words.raporta]
+gloss = "report (account of observations)"
+definition = "A document or spoken account that presents findings or observations to an audience."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a report"
+plural = "reports"
+
+[words.proyeta]
+gloss = "project (planned undertaking)"
+definition = "An undertaking organized as several tasks with one stated outcome and a point at which the work is considered complete."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a project"
+plural = "projects"
+
+[words.personel]
+gloss = "staff (workers as a group)"
+definition = "The people engaged to perform work for an organization or for one of its divisions, considered together."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a staff group"
+plural = "staff groups"
+
+[words.lisensa]
+gloss = "license (authorization document)"
+definition = "A record issued by an authority documenting that an identified holder has permission to carry out a specified activity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a license"
+plural = "licenses"
+
+[words.registo]
+gloss = "register (official list)"
+definition = "A maintained list that an organization uses to record individual people, items, or events under a specified procedure."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an official register"
+plural = "official registers"
+
+[words.dosiera]
+gloss = "case file (collected records)"
+definition = "A collection of documents kept together to record the handling of one identified matter."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a case file"
+plural = "case files"
+
+[words.kasera]
+gloss = "checkout counter"
+definition = "A counter at which goods are identified, the amount due is calculated, and payment is accepted."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a checkout counter"
+plural = "checkout counters"
+
+[words.rekorda]
+gloss = "record (stored account of a fact)"
+definition = "A set of information saved as evidence of a specified event, transaction, or state of affairs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stored record"
+plural = "stored records"
+
+[words.indiketa]
+gloss = "price tag"
+definition = "A label attached to merchandise or placed next to it that states the amount a customer will be asked to pay."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a price tag"
+plural = "price tags"
+
+[words.redunda]
+gloss = "redundancy (job elimination)"
+definition = "A termination of employment because the employer has removed the person's position from its organization."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a job elimination"
+plural = "job eliminations"
+
+[words.skriven]
+gloss = "writer (profession)"
+definition = "A person whose paid work consists of composing written material."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a professional writer"
+plural = "professional writers"
+
+[words.sekreta]
+gloss = "secretary (office role)"
+definition = "A worker assigned to handle another person's or a group's correspondence, scheduling, and administrative records."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a secretary"
+plural = "secretaries"
+
+[words.kolega]
+gloss = "colleague (shared workplace)"
+definition = "A person working in the same organization or professional group as a specified other worker."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a work colleague"
+plural = "work colleagues"
+
+[words.volunta]
+gloss = "volunteer (unpaid worker)"
+definition = "A person who chooses to do work for a cause or organization without receiving wages for that work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a volunteer"
+plural = "volunteers"
+
+[words.uniono]
+gloss = "union (labor organization)"
+definition = "An organization of workers formed to represent its members in dealings with their employers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a labor union"
+plural = "labor unions"
+
+[words.kluba]
+gloss = "club (member association)"
+definition = "An association whose members take part in a recurring shared activity or pursue a shared interest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a membership club"
+plural = "membership clubs"
+
+[words.asumi]
+occurrence = true
+gloss = "hire (take on a worker)"
+definition = "The first engages the second to work for the first in return for pay under an employment arrangement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hire"
+english = "{0} {verb} {1} as an employee"
+
+[words.renta]
+occurrence = true
+gloss = "rent (temporary use for payment)"
+definition = "The first obtains temporary use of the second from the third under an agreement to pay for that use."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "rent"
+english = "{0} {verb} {1} from {2}"
+
+[words.letara]
+occurrence = true
+gloss = "rent out (grant use for payment)"
+definition = "The first grants the third temporary use of the second under an agreement that the third pays for that use."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "rent"
+english = "{0} {verb} {1} out to {2}"
+
+[words.bukara]
+occurrence = true
+gloss = "book (schedule an appointment)"
+definition = "The first obtains an appointment with the person or provider in the second slot for the time in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Temporal"]
+verb = "book"
+english = "{0} {verb} an appointment with {1} for {2}"
+
+[words.oraria]
+occurrence = true
+gloss = "schedule (assign an event a time)"
+definition = "The first assigns the time named in the third slot for the event named in the second to take place."
+result = "Proposition"
+takes = ["Entity", "Entity", "Temporal"]
+verb = "schedule"
+english = "{0} {verb} {1} for {2}"
+
+[words.ordina]
+occurrence = true
+gloss = "order (arrange a sequence)"
+definition = "The first arranges the elements of the collection named in the second slot in the sequence specified by the quoted text."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "arrange"
+english = "{0} {verb} {1} in the order {2}"
+
+[words.tsekina]
+occurrence = true
+gloss = "check in (register arrival)"
+definition = "The first reports arrival at the place or facility named in the second slot so that it records their presence."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "check"
+english = "{0} {verb} in at {1}"
+
+[words.desmisa]
+occurrence = true
+gloss = "dismiss (end employment)"
+definition = "The first terminates the employment of the second by an act of the employer."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "dismiss"
+english = "{0} {verb} {1} from employment"
+
+[words.rezigna]
+occurrence = true
+gloss = "resign (leave one's position voluntarily)"
+definition = "The first voluntarily ends their own tenure in the job or position named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "resign"
+english = "{0} {verb} from {1}"
+
+[words.vakaida]
+occurrence = true
+gloss = "take leave (authorized absence)"
+definition = "The first is absent from the job or duty in the second slot during the stated period with permission to be absent."
+result = "Proposition"
+takes = ["Entity", "Entity", "Temporal"]
+verb = "take"
+past = "took"
+english = "{0} {verb} approved leave from {1}, with {2} as the leave period"
+
+[words.kosta]
+gloss = "cost (have a price in a currency)"
+definition = "The amount charged for the first item or service is the stated number of units of the currency named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Number", "Entity"]
+verb = "cost"
+past = "cost"
+english = "{0} {verb} {1} units of {2}"
+
+[words.refunda]
+occurrence = true
+gloss = "refund (return part or all of a payment)"
+definition = "The first gives the specified sum of money back to the third, reversing all or part of a payment the third made."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "refund"
+english = "{0} {verb} {1} to {2}"
+
+[words.subsira]
+occurrence = true
+gloss = "subscribe (enroll for a paid recurring service)"
+definition = "The first enrolls to receive successive issues or continued access to the named service under a recurring payment agreement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "subscribe"
+english = "{0} {verb} to {1}"
+
+[words.deposita]
+occurrence = true
+gloss = "deposit (credit money to an account)"
+definition = "The first transfers the specified money to the stated financial account so the amount is credited there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "deposit"
+english = "{0} {verb} {1} into {2}"
+
+[words.utaka]
+occurrence = true
+gloss = "withdraw (debit money from an account)"
+definition = "The first takes out the specified amount of money from the stated financial account so the amount is debited there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "withdraw"
+past = "withdrew"
+english = "{0} {verb} {1} from {2}"
+
+[words.debetar]
+occurrence = true
+gloss = "charge (make a customer liable for payment)"
+definition = "The first makes the third liable to pay the specified amount for goods or services provided."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "charge"
+english = "{0} {verb} {1} to {2}"
+
+[words.manafa]
+gloss = "manage (direct ongoing work)"
+definition = "The first directs the ongoing work, resources, or decisions of the organization or project named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "manage"
+english = "{0} {verb} {1}"
+
+[words.negosia]
+occurrence = true
+gloss = "negotiate (seek agreement on terms)"
+definition = "The first and second discuss and revise proposed terms for the arrangement named in the third slot with the aim of reaching agreement."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "negotiate"
+english = "{0} {verb} with {1} about {2}"
+
+[words.promota]
+occurrence = true
+gloss = "promote (advance job rank)"
+definition = "The first moves the second to the higher job rank specified by the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "promote"
+english = "{0} {verb} {1} to {2}"
+
+[words.revisa]
+occurrence = true
+gloss = "review (reexamine material)"
+definition = "The first examines the second again to evaluate its quality, correctness, or suitability for a stated purpose."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "review"
+english = "{0} {verb} {1}"
+
+[words.apreva]
+occurrence = true
+gloss = "approve (authorize something examined)"
+definition = "The first examines or considers the second and formally accepts it for the intended use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "approve"
+english = "{0} {verb} {1}"
+
+[words.rejeta]
+occurrence = true
+gloss = "reject (decline authorization)"
+definition = "The first considers the second and formally refuses to accept it for the intended use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reject"
+english = "{0} {verb} {1}"
+
+[words.updata]
+occurrence = true
+gloss = "update (bring information current)"
+definition = "The first changes information in the second so that it records facts current at the time of the change."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "update"
+english = "{0} {verb} {1}"
+
+[words.deleta]
+occurrence = true
+gloss = "delete (remove stored data)"
+definition = "The first removes the data named in the second slot from the active contents of the system, file, or collection in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "delete"
+english = "{0} {verb} {1} from {2}"
+
+[words.kopira]
+occurrence = true
+gloss = "copy (reproduce text as written)"
+definition = "The first reproduces the written symbols of the quoted text in the same order in a separate copy."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "copy"
+english = "{0} {verb} {1} as written"
+
+[words.skana]
+occurrence = true
+gloss = "scan (record a document as digital image)"
+definition = "The first uses a device to read the visible surface of the document named in the second slot and record it as a digital image."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "scan"
+past = "scanned"
+english = "{0} {verb} {1} into a digital image"
+
+# Practice and recreation
+
+[words.traina]
+occurrence = true
+gloss = "practice (rehearse a skill)"
+definition = "The first repeats the skill or activity named in the second slot deliberately to improve their performance."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "practice"
+english = "{0} {verb} {1}"
+
+[words.luda]
+occurrence = true
+gloss = "play (improvise for recreation)"
+definition = "The first takes part in freely improvised recreation carried out for the enjoyment of the activity itself."
+result = "Proposition"
+takes = ["Entity"]
+verb = "play"
+english = "{0} {verb} freely"
+
+[words.vinna]
+occurrence = true
+gloss = "win (be declared winner of a contest)"
+definition = "The first is declared a winner of the contest named in the second slot under that contest's rules."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "win"
+past = "won"
+english = "{0} {verb} {1}"
+
+[words.defeta]
+occurrence = true
+gloss = "lose (be defeated in a contest)"
+definition = "The first participates in the contest named in the second slot and is defeated according to its rules."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lose"
+past = "lost"
+english = "{0} {verb} {1}"
+
+[words.skora]
+occurrence = true
+gloss = "score (gain a scored point)"
+definition = "The first gains one point under the scoring rules of the contest named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "score"
+english = "{0} {verb} a point in {1}"
+
+[words.konkura]
+occurrence = true
+gloss = "compete (seek best contest result)"
+definition = "The first takes part in the contest named in the second slot as a participant seeking the result that determines success."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "compete"
+english = "{0} {verb} in {1}"
+
+[words.juda]
+occurrence = true
+gloss = "judge (declare a score or result in a contest)"
+definition = "The first assigns or announces an official score or result for the participant in the second slot under the rules of the contest in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "judge"
+english = "{0} {verb} {1} in {2}"
+
+[words.trekora]
+occurrence = true
+gloss = "hike (walk for outdoor recreation)"
+definition = "The first walks along the route named in the second slot as an outdoor recreational trip."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hike"
+english = "{0} {verb} along {1}"
+
+[words.kampara]
+occurrence = true
+gloss = "camp (stay outdoors overnight)"
+definition = "The first stays overnight at the outdoor location named in the second slot in a portable shelter or at an outdoor campsite."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "camp"
+english = "{0} {verb} at {1}"
+
+[words.piknika]
+occurrence = true
+gloss = "picnic"
+definition = "The first eats a meal brought or prepared for eating outdoors at the location named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "picnic"
+past = "picnicked"
+english = "{0} {verb} at {1}"
+
+[words.skita]
+occurrence = true
+gloss = "ski (travel on skis)"
+definition = "The first moves over a supporting surface while wearing elongated runners fastened to their feet and using those runners to slide."
+result = "Proposition"
+takes = ["Entity"]
+verb = "ski"
+english = "{0} {verb}"
