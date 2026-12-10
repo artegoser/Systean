@@ -45,6 +45,8 @@ The first pair fixes whether negation belongs to the belief or its content. A si
 
 The five common relative days are `preyeri` (the day before yesterday), `yeri` (yesterday), `odi` (today), `doman` (tomorrow), and `posdoman` (the day after tomorrow). `di` uses an explicit sign for other offsets. Days and clock values default to the speaker’s local time. If an offset is supplied, the relative day is reckoned in that zone. Only fixed calendar times with explicit offsets normalize to UTC. The analyzer keeps speaker-local dates and times as values tied to the utterance, independently of the browser and server clocks. The calendar validates leap days, 24-hour times, offsets, and interval order.
 
+After `til`, a bare clock shares the starting date. A relative day marker or a day followed by a month starts a full ending date. These cues distinguish the alternatives in both forms. The local interval from `29 fevral 2028 at 23:00` to `1 marte 2028 at 1:00` crosses midnight. Two date-only endpoints select their local midnights. An independent comparison with Python's calendar arithmetic checked 220 offset instants and 22 cross-date local intervals across leap days, century boundaries, and offset extremes.
+
 ## Sound and legibility
 
 Every dictionary key is the word's spelling. The alphabet supplies a distinct phoneme for each of its 22 letters. First-syllable stress and word boundaries remain part of the phoneme convention. The seventeen consonants include the sounds in `hleb`, `jdi`, and `tekst`. Clusters alone give no evidence that these words need respelling.

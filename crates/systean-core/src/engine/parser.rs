@@ -624,7 +624,7 @@ impl Parser<'_> {
             _ => {}
         }
         if let Some(calendar) = &self.language.syntax.named_calendar
-            && self.calendar_start(text, calendar)
+            && self.calendar_start(text, self.word(), calendar)
         {
             return self.named_calendar(text, calendar);
         }
@@ -992,16 +992,19 @@ impl Parser<'_> {
         Ok(digits)
     }
 
-    fn calendar_start(&self, word: &str, calendar: &super::NamedCalendar) -> bool {
+    fn calendar_start(
+        &self,
+        word: &str,
+        following: Option<&str>,
+        calendar: &super::NamedCalendar,
+    ) -> bool {
         word == calendar.day_unit
             || self
                 .language
                 .lookup(word)
                 .is_some_and(|(_, entry)| entry.day_offset.is_some())
             || self.calendar_digits(word).is_some()
-                && self
-                    .word()
-                    .is_some_and(|month| calendar.months.iter().any(|name| name == month))
+                && following.is_some_and(|month| calendar.months.iter().any(|name| name == month))
     }
 
     fn named_calendar(
@@ -1209,7 +1212,15 @@ impl Parser<'_> {
     ) -> Result<(String, Option<String>, Option<i16>), Error> {
         self.pos += 1;
         let start = self.clock_value()?;
-        let end = if self.word() == Some(&calendar.until) {
+        let word_at_offset = |offset| {
+            self.tokens
+                .get(self.pos + offset)
+                .and_then(LocatedToken::word)
+        };
+        let end = if self.word() == Some(&calendar.until)
+            && word_at_offset(1)
+                .is_none_or(|word| !self.calendar_start(word, word_at_offset(2), calendar))
+        {
             self.pos += 1;
             Some(self.clock_value()?)
         } else {

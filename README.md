@@ -54,7 +54,7 @@ Use `pre` or `pos` when the only time you want to give is past or future. `aro` 
 
 The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from two days ago through two days from now. `di` followed by a signed count extends the same calendar convention, as in `di -3` and `di +4`. Calendar days and clock times use the speaker’s local time unless the speaker specifies an offset. With an explicit offset, the relative day is reckoned in that zone.
 
-Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify an offset, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A shared-day window needs the date once. A clock reading without an offset denotes the matching local time or times, including both occurrences during a clock change. A slot that requires one instant takes `nau` or a clock reading with an explicit offset.
+Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify an offset, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A clock alone after `til` uses the start date. Give the end date explicitly when the window crosses midnight, as in `odi at 23:00 til doman at 1:00`. An endpoint given as a date starts at midnight. A clock reading without an offset denotes the matching local time or times, including both occurrences during a clock change. A slot that requires one instant takes `nau` or a clock reading with an explicit offset.
 
 ## References across sentences
 

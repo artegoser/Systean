@@ -414,6 +414,65 @@ fn calendar_dates_and_clock_ranges_are_exact_in_both_forms() {
 }
 
 #[test]
+fn clock_ranges_can_end_on_a_stated_later_date() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        (
+            "29 fevral 2028 at 23:00 til 1 marte 2028 at 1:00",
+            "2028-02-29T23:00:00/2028-03-01T01:00:00",
+        ),
+        (
+            "29 fevral 2028 til 1 marte 2028",
+            "2028-02-29T00:00:00/2028-03-01T00:00:00",
+        ),
+        (
+            "29 fevral 2028 at 23:00 til 1 marte 2028",
+            "2028-02-29T23:00:00/2028-03-01T00:00:00",
+        ),
+    ] {
+        assert_eq!(
+            assert_forms(&language, source),
+            Meaning::Temporal {
+                value: expected.into(),
+                interval: true
+            }
+        );
+    }
+
+    let relative = |days, clock: &str| {
+        Box::new(Meaning::RelativeTime {
+            days,
+            clock: Some(clock.into()),
+            offset_minutes: None,
+        })
+    };
+    assert_eq!(
+        assert_forms(&language, "odi at 23:00 til doman at 1:00"),
+        Meaning::RelativeInterval {
+            start: relative(0, "23:00:00"),
+            end: relative(1, "01:00:00"),
+        },
+    );
+    assert_eq!(
+        assert_forms(&language, "odi at 8:30 til odi at 9:15"),
+        assert_forms(&language, "odi at 8:30 til 9:15"),
+    );
+    for invalid in [
+        "odi at 23:00 til 1:00",
+        "doman at 1:00 til odi at 23:00",
+        "1 marte 2028 at 1:00 til 29 fevral 2028 at 23:00",
+    ] {
+        let error = language.analyze(invalid).unwrap_err();
+        assert!(
+            error
+                .detail()
+                .contains("end of the interval must follow its start"),
+            "{error}"
+        );
+    }
+}
+
+#[test]
 fn a_time_anchor_marks_only_its_operand() {
     let language = Language::standard().unwrap();
     let meeting = call("mit", [call("mi", []), call("tu", [])]);
