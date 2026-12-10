@@ -9929,3 +9929,1236 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "recognize"
 english = "{0} {verb} {1} from prior familiarity"
+
+# People, clothing, and personal belongings
+
+[words.garson]
+gloss = "boy (male child)"
+definition = "A male human being from live birth up to but excluding the eighteenth anniversary of their birth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a boy under 18"
+plural = "boys under 18"
+
+[words.devitsa]
+gloss = "girl (female child)"
+definition = "A female human being from live birth up to but excluding the eighteenth anniversary of their birth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a girl under 18"
+plural = "girls under 18"
+
+[words.adolesa]
+gloss = "teenager (age thirteen through nineteen)"
+definition = "A human being from the thirteenth anniversary of their birth up to but excluding the twentieth anniversary."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a teenager"
+plural = "teenagers"
+
+[words.minora]
+gloss = "younger than (lower age threshold)"
+definition = "The first has completed fewer calendar years since its birth than the count in the second slot."
+result = "Proposition"
+takes = ["Entity", "Count"]
+verb = "be"
+english = "{0} {verb} younger than {1}"
+
+[words.senesa]
+gloss = "at least a stated age"
+definition = "The first has completed at least as many calendar years since its birth as the count in the second slot."
+result = "Proposition"
+takes = ["Entity", "Count"]
+verb = "be"
+english = "{0} {verb} at least {1} years old"
+
+[words.romana]
+gloss = "partner (romantic relationship)"
+definition = "The first and second knowingly share an ongoing personal relationship that both acknowledge as romantic."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} in a romantic relationship with {1}"
+
+[words.nupta]
+occurrence = true
+gloss = "marry (enter a marriage)"
+definition = "The first and second enter the same marriage through an act recognized as establishing that union by the applicable authority."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "marry"
+english = "{0} {verb} {1}"
+
+[words.divorsa]
+occurrence = true
+gloss = "divorce (dissolve a marriage)"
+definition = "The marriage between the first and second is dissolved by an act recognized as terminating it by the applicable authority."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "divorce"
+english = "{0} {verb} {1}"
+
+[words.pozna]
+occurrence = true
+gloss = "become acquainted (begin acquaintance)"
+definition = "The first and second interact and thereby first learn enough about one another to identify one another in subsequent encounters."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "get"
+past = "got"
+english = "{0} {verb} acquainted with {1}"
+
+[words.vizita]
+occurrence = true
+gloss = "visit (go to see someone)"
+definition = "The first goes to the place in the third slot and spends time there in order to see the person in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "visit"
+english = "{0} {verb} {1} at {2}"
+
+[words.obrasai]
+occurrence = true
+gloss = "introduce (identify someone to someone)"
+definition = "The first identifies the second to the third in a social encounter intended to begin their acquaintance."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "introduce"
+english = "{0} {verb} {1} to {2}"
+
+[words.sabrati]
+occurrence = true
+gloss = "gather (people assemble at a place)"
+definition = "The people in the first slot move to the place in the second and form one assembled group there."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "gather"
+english = "{0} {verb} at {1}"
+
+[words.priatela]
+gloss = "acquaintance (known person)"
+definition = "The first and second recognize one another from prior social interaction, with their relationship outside the circles of family and personal friendship."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a social acquaintance of {1}"
+
+[words.blizneta]
+gloss = "twin (child from the same pregnancy)"
+definition = "One of exactly two offspring born from the same pregnancy."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a twin"
+plural = "twins"
+
+[words.domalia]
+gloss = "household (shared living group)"
+definition = "A person living alone or a group of people living together in one dwelling who jointly arrange or pay for daily necessities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a household"
+plural = "households"
+
+[words.rodbina]
+gloss = "relative (family connection)"
+definition = "The first is connected to the second through direct descent, a shared ancestor within the recognized family, adoption, or a marriage linking their families."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a family relative of {1}"
+
+[words.pitoma]
+gloss = "pet (domestic companion animal)"
+definition = "An animal kept by a person or household for companionship."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pet animal"
+plural = "pet animals"
+
+[words.indola]
+gloss = "personality (enduring behavioral traits)"
+definition = "The set of enduring dispositions that influence how a specified person thinks, feels, and behaves across different situations."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a personality"
+plural = "personalities"
+
+[words.golos]
+gloss = "voice (speech and singing sound)"
+definition = "The characteristic sound a particular person produces through their vocal folds and shapes through their mouth and throat when speaking or singing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a voice"
+plural = "voices"
+
+[words.vestura]
+gloss = "clothing item (wearable fabric article)"
+definition = "An article designed to be worn on the body for covering or protection, constructed to fit or cover a body area."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a piece of clothing"
+plural = "pieces of clothing"
+
+[words.platia]
+gloss = "dress (one-piece garment)"
+definition = "A one-piece garment covering the torso and hanging from the waist or upper body in a skirt with a shared opening for both legs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dress"
+plural = "dresses"
+
+[words.teshira]
+gloss = "T-shirt (knitted short-sleeved shirt)"
+definition = "A collarless knitted garment covering the torso, with sleeves that end above the elbows and an opening through which the wearer puts their head."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a T-shirt"
+plural = "T-shirts"
+
+[words.pulover]
+gloss = "sweater (knitted pullover)"
+definition = "A knitted upper-body garment with sleeves that is put on over the head for warmth and has no full-length opening at the front."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pullover sweater"
+plural = "pullover sweaters"
+
+[words.djinsa]
+gloss = "jeans (denim trousers)"
+definition = "A pair of trousers made from denim, with a waistband and a separate fabric tube around each leg."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pair of jeans"
+plural = "pairs of jeans"
+
+[words.pijama]
+gloss = "pajamas (two-piece sleepwear)"
+definition = "A matching top and pair of loose trousers made to be worn together while sleeping."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pair of pajamas"
+plural = "pairs of pajamas"
+
+[words.kostuma]
+gloss = "suit (matching jacket and trousers)"
+definition = "A set of clothing consisting of a jacket and trousers made from matching fabric and intended to be worn as one outfit."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a suit with matching trousers"
+plural = "suits with matching trousers"
+
+[words.uniforma]
+gloss = "uniform (prescribed clothing)"
+definition = "A set of clothing specified by an organization for members to wear in a designated role or activity so they can be identified as such."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a uniform"
+plural = "uniforms"
+
+[words.kasket]
+gloss = "cap (hat with front visor)"
+definition = "A close-fitting hat with a visor projecting only from the front to shade the wearer's eyes."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cap with a visor"
+plural = "caps with visors"
+
+[words.sandala]
+gloss = "sandal (open strapped shoe)"
+definition = "A shoe with a sole secured by straps that leave part of the top of the foot uncovered."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sandal"
+plural = "sandals"
+
+[words.ketsara]
+gloss = "sneaker (flexible athletic shoe)"
+definition = "A shoe with a closed upper, a flexible cushioned sole, and construction intended for physical activity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sneaker"
+plural = "sneakers"
+
+[words.tempola]
+gloss = "watch (wearable timepiece)"
+definition = "A timekeeping device attached to the wrist that displays the current time of day."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wristwatch"
+plural = "wristwatches"
+
+[words.ringola]
+gloss = "ring (finger jewelry)"
+definition = "An article of jewelry forming a closed band meant to encircle a finger."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a finger ring"
+plural = "finger rings"
+
+[words.brasleta]
+gloss = "bracelet (wrist jewelry)"
+definition = "An article of jewelry fastened or slipped around the wrist as an ornament."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bracelet"
+plural = "bracelets"
+
+[words.kolyera]
+gloss = "necklace (neck ornament)"
+definition = "An article of jewelry hung around the neck as an ornament, with a rigid or flexible loop supporting its weight."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a necklace"
+plural = "necklaces"
+
+[words.ruksaka]
+gloss = "backpack (bag worn on shoulders)"
+definition = "A bag with two straps intended to suspend it from both shoulders against the wearer's back."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a backpack"
+plural = "backpacks"
+
+[words.tapeta]
+gloss = "carpet (textile floor covering)"
+definition = "A thick textile floor covering made to cover a room from wall to wall."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a carpet"
+plural = "carpets"
+
+[words.kovrika]
+gloss = "rug (movable textile mat)"
+definition = "A textile floor covering laid over a portion of the floor and made to be lifted and moved as one piece."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rug"
+plural = "rugs"
+
+[words.kloseta]
+gloss = "wardrobe (clothes cupboard)"
+definition = "An enclosed cabinet made to store clothing on a hanging rail, on shelves, or both."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a clothes wardrobe"
+plural = "clothes wardrobes"
+
+[words.baltoa]
+gloss = "bucket (handled container)"
+definition = "A deep open container with a handle across its opening for carrying liquid or bulk material by hand."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bucket"
+plural = "buckets"
+
+[words.bolera]
+gloss = "bowl (deep open dish)"
+definition = "A vessel for holding or serving food whose top opening is wider than its depth and whose interior curves or slopes inward toward the base."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bowl"
+plural = "bowls"
+
+[words.napkina]
+gloss = "napkin (table wiping cloth)"
+definition = "A piece of paper or cloth supplied at a meal to wipe a diner's mouth or fingers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a table napkin"
+plural = "table napkins"
+
+[words.brosa]
+gloss = "brush (bristled hand tool)"
+definition = "A hand tool with many projecting bristles fixed to a support and made to sweep, scrub, apply, or arrange material through contact."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a brush"
+plural = "brushes"
+
+[words.dentosa]
+gloss = "toothbrush (dental cleaning brush)"
+definition = "A small hand-held brush with a head shaped to clean tooth surfaces and the line where they meet the gums."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a toothbrush"
+plural = "toothbrushes"
+
+[words.greben]
+gloss = "comb (toothed hair tool)"
+definition = "A hand-held grooming tool with a row of parallel teeth used to arrange or separate hair."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a comb"
+plural = "combs"
+
+[words.tsizera]
+gloss = "scissors (two-blade cutting tool)"
+definition = "A hand-operated cutting tool whose two pivoted blades pass across one another as their handles close."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pair of scissors"
+plural = "pairs of scissors"
+
+[words.sponga]
+gloss = "sponge (porous cleaning pad)"
+definition = "A flexible porous pad made to take up liquid and release it during wiping or when squeezed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cleaning sponge"
+plural = "cleaning sponges"
+
+[words.britva]
+gloss = "razor (blade for shaving)"
+definition = "A hand-held tool with an exposed or guarded cutting edge that cuts hair close to the skin."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a razor"
+plural = "razors"
+
+[words.rukava]
+gloss = "sleeve (garment arm covering)"
+definition = "The part of a garment projecting from a shoulder opening to cover some or all of an arm."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sleeve"
+plural = "sleeves"
+
+[words.zipera]
+gloss = "zipper (interlocking fastener)"
+definition = "A fastener with two rows of interlocking elements that a movable slider joins or separates."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a zipper"
+plural = "zippers"
+
+[words.butonel]
+gloss = "button (garment fastener)"
+definition = "A small piece attached to one part of a garment that closes the garment by passing through a hole or loop on another part."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a garment button"
+plural = "garment buttons"
+
+[words.detera]
+gloss = "detergent (fabric washing substance)"
+definition = "A preparation made to be dispersed in water to loosen and remove soil from fabric during washing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a laundry detergent"
+plural = "laundry detergents"
+
+[words.bastona]
+gloss = "cane (walking aid)"
+definition = "A rigid rod held in one hand and planted against the ground to support its user while walking."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a walking cane"
+plural = "walking canes"
+
+[words.vitaia]
+gloss = "vitamin (essential organic nutrient)"
+definition = "An organic nutrient that a specified organism requires in small quantities for normal function and cannot make in sufficient amounts under the stated conditions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vitamin"
+plural = "vitamins"
+
+[words.kapusa]
+gloss = "hood (attached head covering)"
+definition = "A flexible head covering attached to a garment at its neck and drawn up over the wearer's head."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a garment hood"
+plural = "garment hoods"
+
+# Towns, travel, public places, and natural features
+
+[words.burgo]
+gloss = "town (municipal settlement)"
+definition = "A settlement with permanent buildings for residence and commerce incorporated with the legal status of a town."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an incorporated town"
+plural = "incorporated towns"
+
+[words.sentro]
+gloss = "town center (designated district)"
+definition = "A district designated by a town through its planning or administrative system as the central area for civic and commercial functions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a designated town center"
+plural = "designated town centers"
+
+[words.edifisa]
+gloss = "building (enclosed structure)"
+definition = "A permanently sited construction with a roof and enclosing walls that provide usable interior space for occupancy or storage."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a building"
+plural = "buildings"
+
+[words.bankomat]
+gloss = "cash machine (automated bank terminal)"
+definition = "A public self-service terminal that authenticates a bank customer and uses their account instructions to dispense banknotes."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cash machine"
+plural = "cash machines"
+
+[words.bustopa]
+gloss = "bus stop (designated pickup point)"
+definition = "A marked place on a bus route where buses can stop to pick up or set down passengers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bus stop"
+plural = "bus stops"
+
+[words.platfora]
+gloss = "platform (rail passenger boarding surface)"
+definition = "A level surface alongside a railway track designed to give passengers access to train doors."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a train platform"
+plural = "train platforms"
+
+[words.autovia]
+gloss = "highway (controlled-access main road)"
+definition = "A road for motor vehicles with separate carriageways for opposing traffic, no crossings at road level, and access through interchange ramps."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a controlled-access highway"
+plural = "controlled-access highways"
+
+[words.fervia]
+gloss = "railway (track system)"
+definition = "A system of tracks and connected infrastructure built for vehicles that travel along parallel rails."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a railway"
+plural = "railways"
+
+[words.stropasa]
+gloss = "pedestrian crossing (marked roadway crossing)"
+definition = "A marked strip across a roadway designated as a place for people on foot to cross it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pedestrian crossing"
+plural = "pedestrian crossings"
+
+[words.lifta]
+gloss = "elevator (vertical transport cabin)"
+definition = "A guided cabin that carries people or goods vertically between fixed levels of a building or structure."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an elevator"
+plural = "elevators"
+
+[words.eskolata]
+gloss = "escalator (moving stairway)"
+definition = "A device whose linked steps continuously move between levels to carry standing passengers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an escalator"
+plural = "escalators"
+
+[words.etaja]
+gloss = "story (building level)"
+definition = "A horizontal level of a building comprising the spaces between its walking surface and the level immediately above or the building's roof."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a building story"
+plural = "building stories"
+
+[words.eglisa]
+gloss = "church (building for Christian worship)"
+definition = "A building assigned by a Christian congregation or institution as a place for communal worship."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a church building"
+plural = "church buildings"
+
+[words.batara]
+gloss = "bar (drinking establishment)"
+definition = "An establishment whose principal service is serving alcoholic drinks for consumption on its premises."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drinking bar"
+plural = "drinking bars"
+
+[words.palasa]
+gloss = "palace (formal residence)"
+definition = "An official residence built or assigned for a sovereign, a head of state, or an officeholder of equivalent ceremonial rank."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a palace"
+plural = "palaces"
+
+[words.zamoko]
+gloss = "castle (fortified residence)"
+definition = "A residence enclosed by defensive walls built so that its occupants can resist attack from inside."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a castle"
+plural = "castles"
+
+[words.galeria]
+gloss = "gallery (visual art exhibition room)"
+definition = "A place whose designated activity is displaying works of visual art for visitors to view."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an art gallery"
+plural = "art galleries"
+
+[words.abrig]
+gloss = "shelter (protective structure)"
+definition = "A covered structure designed to protect its occupants from outdoor exposure and allowing them to stay beneath its covering."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a protective shelter"
+plural = "protective shelters"
+
+[words.klinika]
+gloss = "clinic (outpatient care site)"
+definition = "A place organized to examine or treat patients who come for care without being admitted to stay overnight."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an outpatient clinic"
+plural = "outpatient clinics"
+
+[words.atela]
+gloss = "studio (workroom for an art)"
+definition = "A room or building equipped for the making or rehearsal of a particular art."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an art studio"
+plural = "art studios"
+
+[words.aerodroma]
+gloss = "airfield (aircraft operating area)"
+definition = "An area of land prepared for aircraft to take off, land, and move between those operations."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an airfield"
+plural = "airfields"
+
+[words.flota]
+gloss = "fleet (vehicles under shared control)"
+definition = "A group of vehicles operated or maintained together under one manager or organization."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fleet"
+plural = "fleets"
+
+[words.viyaja]
+gloss = "trip (bounded journey)"
+definition = "A single occasion of travel away from an origin to one or more specified destinations, bounded by its departure and completion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trip"
+plural = "trips"
+
+[words.itenera]
+gloss = "itinerary (planned travel sequence)"
+definition = "A plan listing the stops of a journey in intended travel order and recording scheduled times where they have been assigned."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an itinerary"
+plural = "itineraries"
+
+[words.rotara]
+gloss = "route (path to destination)"
+definition = "An ordered path between an origin and a destination along a specified sequence of places or links."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a route"
+plural = "routes"
+
+[words.turanda]
+gloss = "tour (visit multiple stops)"
+definition = "A journey arranged to visit or view a sequence of selected sites as parts of the same outing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tour"
+plural = "tours"
+
+[words.depara]
+gloss = "departure (act of setting out)"
+definition = "The event of a person or vehicle leaving a specified place to begin a journey."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a departure"
+plural = "departures"
+
+[words.arivata]
+gloss = "arrival (act of reaching destination)"
+definition = "The event of a traveler or vehicle coming to a specified destination at the completion of a leg of travel."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an arrival"
+plural = "arrivals"
+
+[words.distansa]
+gloss = "distance (straight-line separation)"
+definition = "The length of the shortest straight line between two specified points, measured in the same spatial coordinate system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a straight-line distance"
+plural = "straight-line distances"
+
+[words.okreba]
+gloss = "surrounding area (area around a place)"
+definition = "The geographic area outside and next to a specified place, bounded at a specified distance from that place."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a surrounding area"
+plural = "surrounding areas"
+
+[words.nordik]
+gloss = "north (geographic direction)"
+definition = "The horizontal geographic direction along a local meridian toward Earth's geographic North Pole."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a northward geographic direction"
+plural = "northward geographic directions"
+
+[words.surda]
+gloss = "south (geographic direction)"
+definition = "The horizontal geographic direction along a local meridian toward Earth's geographic South Pole."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a southward geographic direction"
+plural = "southward geographic directions"
+
+[words.oriente]
+gloss = "east (geographic direction)"
+definition = "The horizontal geographic direction tangential to a local parallel of latitude in the direction of increasing longitude."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an eastward geographic direction"
+plural = "eastward geographic directions"
+
+[words.oksida]
+gloss = "west (geographic direction)"
+definition = "The horizontal geographic direction tangential to a local parallel of latitude in the direction of decreasing longitude."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a westward geographic direction"
+plural = "westward geographic directions"
+
+[words.sopra]
+occurrence = true
+gloss = "upward (towards higher elevation)"
+definition = "The first moves so that its elevation at the end of the movement is greater than its elevation at the start."
+result = "Proposition"
+takes = ["Entity"]
+verb = "move"
+english = "{0} {verb} upward"
+
+[words.desenda]
+occurrence = true
+gloss = "downward (towards lower elevation)"
+definition = "The first moves so that its elevation at the end of the movement is lower than its elevation at the start."
+result = "Proposition"
+takes = ["Entity"]
+verb = "move"
+english = "{0} {verb} downward"
+
+[words.konvia]
+occurrence = true
+gloss = "go together (joint travel to a destination)"
+definition = "The first and second travel as companions on the same journey to the destination named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} with {1} to {2}"
+
+[words.ridara]
+occurrence = true
+gloss = "ride (travel on a ridden vehicle or animal)"
+definition = "The first travels to the third by sitting or standing on and being carried by the vehicle or animal in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "ride"
+past = "rode"
+english = "{0} {verb} {1} to {2}"
+
+[words.embarka]
+occurrence = true
+gloss = "board (enter a vehicle as passenger)"
+definition = "The first enters the vehicle in the second slot to travel as its passenger."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "board"
+english = "{0} {verb} {1} as a passenger"
+
+[words.disbarka]
+occurrence = true
+gloss = "get off (exit a vehicle as passenger)"
+definition = "The first moves out of or off the vehicle in the second slot after being in or on it as a passenger."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "get"
+past = "got"
+english = "{0} {verb} off {1}"
+
+[words.mimota]
+occurrence = true
+gloss = "pass (move past a place)"
+definition = "The first moves along a path that brings it alongside the place in the second slot and then leaves that place behind without entering it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pass"
+english = "{0} {verb} {1} on the way"
+
+[words.surpasa]
+occurrence = true
+gloss = "overtake (pass in same direction)"
+definition = "The first moves past the second from behind to ahead while both are traveling in the same direction."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "overtake"
+past = "overtook"
+english = "{0} {verb} {1}"
+
+[words.girata]
+occurrence = true
+gloss = "turn (change heading toward a direction)"
+definition = "The moving first changes its heading so it proceeds in the direction stated in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "turn"
+english = "{0} {verb} to head toward {1}"
+
+[words.dosyaga]
+occurrence = true
+gloss = "reach (get within physical reach)"
+definition = "The first moves to a position from which it can physically touch the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "get"
+past = "got"
+english = "{0} {verb} within reach of {1}"
+
+[words.restana]
+gloss = "stay (remain in a place over a period)"
+definition = "The first remains at the place in the second slot throughout the time interval in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Temporal"]
+verb = "stay"
+english = "{0} {verb} at {1} throughout {2}"
+
+[words.traversa]
+occurrence = true
+gloss = "travel (make a journey between places)"
+definition = "The first covers the distance between the second and third places as one connected journey."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "travel"
+english = "{0} {verb} from {1} to {2}"
+
+[words.holma]
+gloss = "hill (landform within a stated height range)"
+definition = "A naturally raised landform with a distinct summit that rises at least 10 and less than 300 meters above the highest saddle connecting it to higher terrain, or above sea level if no such connection exists."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hill"
+plural = "hills"
+
+[words.stomba]
+gloss = "trunk (main tree stem)"
+definition = "The woody main stem of a tree extending from the roots to the first major branching."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tree trunk"
+plural = "tree trunks"
+
+[words.branika]
+gloss = "branch (woody tree growth)"
+definition = "A woody stem growing from the trunk or from another such stem of a tree or shrub as a separate axis of growth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tree branch"
+plural = "tree branches"
+
+[words.grasta]
+gloss = "grass (plant of family Poaceae)"
+definition = "A flowering plant of the family Poaceae, with its flowers borne in spikelets."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a grass plant"
+plural = "grass plants"
+
+[words.nebora]
+gloss = "sky (visible area overhead)"
+definition = "The expanse visible above the local horizon from an observer's location on the surface of a celestial body, excluding foreground obstructions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a visible sky"
+plural = "visible skies"
+
+[words.lunara]
+gloss = "moon (natural planetary satellite)"
+definition = "A naturally formed astronomical body that orbits a planet, dwarf planet, or small Solar System body as a satellite."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a natural moon"
+plural = "natural moons"
+
+[words.planeta]
+gloss = "planet (Solar System class)"
+definition = "A body orbiting the Solar System's Sun that is massive enough for its gravity to make it nearly round and that has cleared its orbital neighborhood."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a Solar System planet"
+plural = "Solar System planets"
+
+[words.kosmara]
+gloss = "outer space (above Earth's Kármán line)"
+definition = "The region at least 100 kilometers above Earth's mean sea level under the Kármán line convention of the World Air Sports Federation."
+result = "Entity"
+form = "value"
+english = "outer space"
+
+[words.okiana]
+gloss = "ocean (major named sea region)"
+definition = "One of the five geographic divisions of Earth's continuous saltwater expanse, comprising the Atlantic, Pacific, Indian, Arctic, and Southern regions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ocean"
+plural = "oceans"
+
+[words.pluvuza]
+gloss = "storm (severe wind event)"
+definition = "A bounded weather event in which the sustained wind in the affected area reaches at least 24.5 meters per second."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a severe windstorm"
+plural = "severe windstorms"
+
+[words.gradona]
+gloss = "hailstorm (precipitating hail incident)"
+definition = "A bounded precipitation event in which balls or lumps of ice formed in a cloud reach the ground in a specified area."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hailstorm"
+plural = "hailstorms"
+
+[words.aurafo]
+gloss = "weather (atmospheric conditions)"
+definition = "The state of the atmosphere at a specified place and time as described by its temperature, wind, humidity, atmospheric pressure, cloud cover, and precipitation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a weather state"
+plural = "weather states"
+
+[words.klimata]
+gloss = "climate (long-term weather distribution)"
+definition = "The statistical distribution of weather conditions in a defined region over a reference period of at least thirty consecutive years."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a climate"
+plural = "climates"
+
+[words.fumoza]
+gloss = "smoke (particles suspended by burning)"
+definition = "A visible suspension of particles emitted by burning or thermal decomposition of material."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a smoke cloud"
+plural = "smoke clouds"
+
+[words.polvera]
+gloss = "dust (fine solid particles)"
+definition = "A collection of dry solid particles fine enough to be raised into the air by light disturbance."
+result = "Entity"
+form = "value"
+english = "dust"
+
+[words.lujaro]
+gloss = "mud (water-saturated soil mixture)"
+definition = "A soft mixture of soil and water containing enough water for the mixture to deform as a coherent mass under light pressure."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mud mixture"
+plural = "mud mixtures"
+
+[words.venensa]
+gloss = "poison (harmful substance as exposure)"
+definition = "A substance capable of causing illness, injury, or death to an organism through its chemical action at a stated dose and route of exposure."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a poisonous substance"
+plural = "poisonous substances"
+
+[words.floraia]
+gloss = "flowering plant (angiosperm)"
+definition = "A plant of a lineage that bears ovules enclosed in an ovary in its flowers, with mature seeds developing from those ovules."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flowering plant"
+plural = "flowering plants"
+
+[words.telura]
+gloss = "Earth (planet)"
+definition = "The third planet outward from the Sun in the Solar System and the home planet of human beings."
+result = "Entity"
+form = "value"
+english = "Earth"
+
+[words.selena]
+gloss = "the Moon (Earth's natural satellite)"
+definition = "Earth's large, rocky natural satellite whose sunlit surface appears to wax and wane to an observer on Earth over the course of its orbit."
+result = "Entity"
+form = "value"
+english = "the Moon"
+
+[words.mapamun]
+gloss = "world map (whole Earth)"
+definition = "A flat geographic representation designed to show Earth's whole surface in one map or a coordinated set of map panels."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a world map"
+plural = "world maps"
+
+[words.meteora]
+gloss = "weather forecast (prediction of conditions)"
+definition = "A statement predicting the state of the atmosphere for a specified place and future time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a weather forecast"
+plural = "weather forecasts"
+
+[words.soleva]
+gloss = "sunny (receives unobstructed direct sunlight)"
+definition = "The first receives a direct beam of sunlight at the instant in the second slot or throughout the entire interval it specifies, with no cloud or obstacle blocking the beam."
+result = "Proposition"
+takes = ["Entity", "Temporal"]
+verb = "receive"
+english = "{0} {verb} direct sunlight at the stated time ({1})"
+
+[words.rekrea]
+occurrence = true
+gloss = "rest (stop exertion for recovery)"
+definition = "The first temporarily stops physical or mental exertion to give themselves time to recover."
+result = "Proposition"
+takes = ["Entity"]
+verb = "rest"
+english = "{0} {verb} from exertion"
+
+[words.relaksa]
+occurrence = true
+gloss = "relax (release bodily tension)"
+definition = "The first reduces muscular tension by allowing previously tightened muscles to loosen."
+result = "Proposition"
+takes = ["Entity"]
+verb = "release"
+english = "{0} {verb} muscular tension"
+
+[words.opreta]
+occurrence = true
+gloss = "protect (interpose a physical barrier)"
+definition = "The first acts as a physical barrier that prevents the stated source in the third slot from reaching the second through the covered path."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "shield"
+english = "{0} {verb} {1} from {2}"
+
+[words.nedoma]
+gloss = "away (physically outside a base)"
+definition = "The first is outside the site in the second slot that serves as their home or other regular base."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} away from their base at {1}"
+
+[words.namesti]
+gloss = "at home (physically in one's dwelling)"
+definition = "The first is physically present within their own dwelling, which is identified in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} at their home at {1}"
+
+[words.servisa]
+gloss = "service (work provided to a recipient)"
+definition = "An activity a provider carries out for a recipient to meet an agreed need such as cleaning, transport, or maintenance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a provided service"
+plural = "provided services"
+
+[words.ekserisa]
+gloss = "exercise (physical training activity)"
+definition = "A planned bodily activity performed to develop or maintain physical fitness."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a physical exercise"
+plural = "physical exercises"
+
+[words.mamifera]
+gloss = "mammal (animal lineage)"
+definition = "An animal of the vertebrate lineage whose members inherit mammary glands for feeding young, even in individuals that do not produce milk."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mammal"
+plural = "mammals"
+
+[words.masira]
+gloss = "body weight (measured mass)"
+definition = "A measurement of the mass of an organism's living body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a body mass measurement"
+plural = "body mass measurements"
+
+[words.severna]
+gloss = "north of (greater latitude)"
+definition = "The first place has a greater geographic latitude than the second when northern latitudes are positive and southern latitudes are negative."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lie"
+past = "lay"
+english = "{0} {verb} north of {1}"
+
+[words.meridona]
+gloss = "south of (lower latitude)"
+definition = "The first place has a lower geographic latitude than the second when northern latitudes are positive and southern latitudes are negative."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lie"
+past = "lay"
+english = "{0} {verb} south of {1}"
+
+[words.orentava]
+gloss = "east of (shorter eastward longitude difference)"
+definition = "Travel eastward in longitude from the second place reaches the longitude of the first after turning through an angle greater than zero and less than 180 degrees."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lie"
+past = "lay"
+english = "{0} {verb} east of {1}"
+
+[words.oksidava]
+gloss = "west of (shorter westward longitude difference)"
+definition = "Travel westward in longitude from the second place reaches the longitude of the first after turning through an angle greater than zero and less than 180 degrees."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lie"
+past = "lay"
+english = "{0} {verb} west of {1}"
+
+[words.supreta]
+gloss = "upstairs (on a higher building story)"
+definition = "The first is on a story of the building in the third slot whose floor is higher than the floor occupied there by the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} on a higher floor of {2} than {1} is"
+
+[words.nizeta]
+gloss = "downstairs (on a lower building story)"
+definition = "The first is on a story of the building in the third slot whose floor is lower than the floor occupied there by the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} on a lower floor of {2} than {1} is"
