@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { InputError } from '$lib/engine';
-	import type { TextRange } from '$lib/types';
+	import type { InputError } from '#lib/engine/index.js';
+	import type { TextRange } from '#lib/types.js';
 
 	let {
 		error,
@@ -50,15 +50,17 @@
 		<p id="analysis-error">{error.guidance?.help ?? error.detail}</p>
 	</div>
 	{#if excerpt}
-		<code class="diagnostic-excerpt"
-			>{excerpt.before}{#each excerpt.parts as part (part.range.start)}<button
+		<code class="diagnostic-excerpt">
+			{excerpt.before}{#each excerpt.parts as part (part.range.start)}<button
 					type="button"
 					class="diagnostic-location"
 					class:insertion={!part.text}
 					aria-label={part.text ? `Select “${part.text}” in the input` : 'Go to the missing text'}
-					onclick={() => onLocate(part.range)}>{part.text}</button
-				>{part.after}{/each}</code
-		>
+					onclick={() => onLocate(part.range)}
+				>
+					{part.text}
+				</button>{part.after}{/each}
+		</code>
 	{/if}
 	{#if error.guidance?.examples.length}
 		<div class="diagnostic-examples">

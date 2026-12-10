@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 
 	const sections = [
@@ -7,7 +8,7 @@
 		{ name: 'Alphabet', link: '/alphabet' },
 		{ name: 'Dictionary', link: '/dictionary' },
 		{ name: 'Workbench', link: '/analyzer' }
-	];
+	] as const;
 
 	let scrollY = $state(0);
 	const anim = $derived(Math.min(scrollY / 150, 1));
@@ -25,8 +26,10 @@
 	{#each sections as section (section.link)}
 		<a
 			class="section-link{page.url.pathname === section.link ? ' active' : ''}"
-			href={section.link}
-			aria-current={page.url.pathname === section.link ? 'page' : undefined}>{section.name}</a
+			href={resolve(section.link)}
+			aria-current={page.url.pathname === section.link ? 'page' : undefined}
 		>
+			{section.name}
+		</a>
 	{/each}
 </nav>

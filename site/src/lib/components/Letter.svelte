@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Letter } from '$lib/types';
+	import type { Letter } from '#lib/types.js';
 	let { letter }: { letter: Letter } = $props();
 </script>
 

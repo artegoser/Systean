@@ -1,6 +1,7 @@
 <script lang="ts">
-	import ConnectionArrows from '$lib/components/ConnectionArrows.svelte';
-	import type { Inspection } from '$lib/types';
+	import { resolve } from '$app/paths';
+	import ConnectionArrows from '#lib/components/ConnectionArrows.svelte';
+	import type { Inspection } from '#lib/types.js';
 
 	interface Selection {
 		primary: number;
@@ -38,18 +39,18 @@
 
 	const alignment = $derived.by(() => {
 		const { english } = result.analysis;
-		const groups = new Map<string, { start: number; end: number; linked: number[] }>();
+		const groups: Record<string, { start: number; end: number; linked: number[] }> = {};
 		for (const [index, token] of result.words.entries()) {
 			for (const { start, end } of token.english) {
 				const key = `${start}:${end}`;
-				const group = groups.get(key);
+				const group = groups[key];
 				if (group) group.linked.push(index);
-				else groups.set(key, { start, end, linked: [index] });
+				else groups[key] = { start, end, linked: [index] };
 			}
 		}
 
 		const ordered: { start: number; end: number; linked: number[] }[] = [];
-		for (const group of [...groups.values()].sort((a, b) => a.start - b.start)) {
+		for (const group of Object.values(groups).sort((a, b) => a.start - b.start)) {
 			const previous = ordered.at(-1);
 			if (
 				previous &&
@@ -125,10 +126,10 @@
 	);
 	const englishOrigin = $derived(inspected?.line === 'english' ? inspected.start : undefined);
 	const operandsByWord = $derived.by(() => {
-		const byWord = new Map<number, number>();
+		const byWord: (number | undefined)[] = [];
 		if (operandAnchor !== null) {
 			word.operands?.forEach((words, index) => {
-				for (const wordIndex of words) byWord.set(wordIndex, index);
+				for (const wordIndex of words) byWord[wordIndex] = index;
 			});
 		}
 		return byWord;
@@ -151,7 +152,7 @@
 		if (!piece) return;
 		if (matches(piece, active)) return 'active';
 		for (const index of piece.matches) {
-			const operand = operandsByWord.get(index);
+			const operand = operandsByWord[index];
 			if (operand !== undefined) return operand;
 		}
 	}
@@ -204,8 +205,10 @@
 							pressed: pressedBefore
 						}
 					]}
-					data-operand={joinedBefore ? operand : undefined}>{piece.before}</span
+					data-operand={joinedBefore ? operand : undefined}
 				>
+					{piece.before}
+				</span>
 			{/if}<button
 				type="button"
 				class={[
@@ -222,8 +225,10 @@
 				data-operand={operand}
 				aria-pressed={matches(piece, pinned)}
 				aria-controls="word-inspector"
-				{...interaction(piece, line)}>{piece.text}</button
+				{...interaction(piece, line)}
 			>
+				{piece.text}
+			</button>
 		{/each}{text.slice(parts.at(-1)?.end ?? 0)}
 	</span>
 {/snippet}
@@ -243,13 +248,15 @@
 							class="subtle-link"
 							href={`#sentence-${preview.sentence + 1}`}
 							aria-label={preview.name ? `${targetLabel} · ${preview.name}` : undefined}
-							onclick={() => onReference(preview.sentence)}>{targetLabel}</a
+							onclick={() => onReference(preview.sentence)}
 						>
+							{targetLabel}
+						</a>
 						<p>
 							{#if reference}
-								{targetSentence.slice(0, reference.target.start)}<mark
-									>{targetSentence.slice(reference.target.start, reference.target.end)}</mark
-								>{targetSentence.slice(reference.target.end)}
+								{targetSentence.slice(0, reference.target.start)}<mark>
+									{targetSentence.slice(reference.target.start, reference.target.end)}
+								</mark>{targetSentence.slice(reference.target.end)}
 							{:else}
 								{targetSentence}
 							{/if}
@@ -293,7 +300,10 @@
 						<button class="chip" type="button" onclick={() => (pinned = null)}>Unpin</button>
 					{/if}
 					{#if word.root}
-						<a class="subtle-link" href={'/dictionary?word=' + encodeURIComponent(word.root)}>
+						<a
+							class="subtle-link"
+							href={resolve(`/dictionary?word=${encodeURIComponent(word.root)}`)}
+						>
 							Dictionary
 						</a>
 					{/if}
@@ -323,8 +333,9 @@
 						<p class="help">
 							Syllables {#each word.syllables as syllable, index (index)}{index
 									? ' · '
-									: ' '}{#if syllable.stressed}<strong>{syllable.spelling}</strong
-									>{:else}{syllable.spelling}{/if}{/each}
+									: ' '}{#if syllable.stressed}<strong>
+										{syllable.spelling}
+									</strong>{:else}{syllable.spelling}{/if}{/each}
 						</p>
 					{/if}
 					{#if word.letters.length}

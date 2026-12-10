@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { onMount, tick } from 'svelte';
-	import { loadEngine, type SysteanEngine } from '$lib/engine';
-	import { analyzerLink } from '$lib/examples';
-	import { exerciseAt, exercisesPerLesson, lessons, practiceAnalysis } from '$lib/lessons';
+	import { loadEngine, type SysteanEngine } from '#lib/engine/index.js';
+	import { analyzerLink } from '#lib/examples.js';
+	import { exerciseAt, exercisesPerLesson, lessons, practiceAnalysis } from '#lib/lessons.js';
 
 	interface Progress {
 		cursor: number;
@@ -197,7 +198,7 @@
 							</div>
 							<a
 								class="subtle-link"
-								href={analyzerLink(example.written)}
+								href={resolve(analyzerLink(example.written))}
 								aria-label={'Inspect ' + example.written}
 							>
 								Inspect
@@ -281,7 +282,7 @@
 								<p>{result.message}</p>
 								{#if answered}
 									<p class="practice-solution">
-										<a class="subtle-link" href={analyzerLink(exercise.expected.written)}>
+										<a class="subtle-link" href={resolve(analyzerLink(exercise.expected.written))}>
 											{exercise.expected.written}
 										</a>
 										<span>{exercise.expected.english}</span>

@@ -1,4 +1,4 @@
-import type { Alphabet, Analysis, DictionaryEntry, Inspection, TextRange } from '$lib/types';
+import type { Alphabet, Analysis, DictionaryEntry, Inspection, TextRange } from '#lib/types.js';
 
 export interface SysteanEngine {
 	alphabet(): Alphabet;

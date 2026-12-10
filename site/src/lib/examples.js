@@ -14,7 +14,10 @@ export const sampleSentences = [
 	{ label: 'References', source: linkedSentences }
 ];
 
-/** @param {string} source */
+/**
+ * @param {string} source
+ * @returns {`/analyzer?text=${string}`}
+ */
 export function analyzerLink(source) {
 	return `/analyzer?text=${encodeURIComponent(source)}`;
 }

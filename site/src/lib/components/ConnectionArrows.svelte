@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { arrowheadHeight, roundedPath, routeOperands, type Point } from '$lib/connection-layout';
+	import {
+		arrowheadHeight,
+		roundedPath,
+		routeOperands,
+		type Point
+	} from '#lib/connection-layout.js';
 
 	type Span = { left: number; right: number; top: number; bottom: number };
 	type OperandPart = { operand: number; rows: Span[] };

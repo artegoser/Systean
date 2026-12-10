@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Letter from '$lib/components/Letter.svelte';
-	import { loadEngine, type SysteanEngine } from '$lib/engine';
-	import type { Alphabet } from '$lib/types';
+	import Letter from '#lib/components/Letter.svelte';
+	import { loadEngine, type SysteanEngine } from '#lib/engine/index.js';
+	import type { Alphabet } from '#lib/types.js';
 
 	let engine = $state<SysteanEngine | null>(null);
 	let alphabet = $state<Alphabet | null>(null);

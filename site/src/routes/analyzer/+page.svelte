@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import AnalysisError from '$lib/components/AnalysisError.svelte';
-	import SentenceInspector from '$lib/components/SentenceInspector.svelte';
-	import { InputError, loadEngine, type SysteanEngine } from '$lib/engine';
-	import { linkedSentences, sampleSentences } from '$lib/examples';
-	import type { Inspection, TextRange } from '$lib/types';
+	import AnalysisError from '#lib/components/AnalysisError.svelte';
+	import SentenceInspector from '#lib/components/SentenceInspector.svelte';
+	import { InputError, loadEngine, type SysteanEngine } from '#lib/engine/index.js';
+	import { linkedSentences, sampleSentences } from '#lib/examples.js';
+	import type { Inspection, TextRange } from '#lib/types.js';
 
 	type InputForm = 'written' | 'spoken';
 
@@ -178,16 +178,15 @@
 		spellcheck="false"
 		autocapitalize="off"
 		aria-invalid={error ? 'true' : undefined}
-		aria-describedby={error ? 'analysis-error-title analysis-error' : undefined}
-	></textarea>
+		aria-describedby={error ? 'analysis-error-title analysis-error' : undefined}></textarea>
 	{#if error}
 		<AnalysisError {error} {source} spoken={realization === 'spoken'} onLocate={selectRange} />
 	{/if}
 	<div class="sample-list" aria-label="Examples">
 		{#each sampleSentences as sample (sample.label)}
-			<button class="chip" type="button" onclick={() => example(sample.source)}
-				>{sample.label}</button
-			>
+			<button class="chip" type="button" onclick={() => example(sample.source)}>
+				{sample.label}
+			</button>
 		{/each}
 		{#if realization === 'spoken'}<p class="help">Separate spoken sentences with du.</p>{/if}
 	</div>

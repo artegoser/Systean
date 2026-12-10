@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { loadEngine } from '$lib/engine';
-	import type { DictionaryEntry } from '$lib/types';
+	import { loadEngine } from '#lib/engine/index.js';
+	import type { DictionaryEntry } from '#lib/types.js';
 
 	let entries = $state.raw<DictionaryEntry[]>([]);
 	let query = $state('');

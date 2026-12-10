@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { analyzerLink } from '$lib/examples';
+	import { asset, resolve } from '$app/paths';
+	import { analyzerLink } from '#lib/examples.js';
 
 	const question = 'Kes tu vedi mi?';
 </script>
@@ -15,7 +16,7 @@
 <section class="about" aria-labelledby="about-title">
 	<div class="about-intro">
 		<div class="about-title">
-			<img src="/systean-logo.png" alt="" width="56" height="56" />
+			<img src={asset('systean-logo.png')} alt="" width="56" height="56" />
 			<h1 id="about-title">Systean</h1>
 		</div>
 		<p class="about-lead">A constructed language for writing and speaking with precise meaning.</p>
@@ -23,7 +24,7 @@
 			It gives each letter a fixed sound and each word a defined sense. The same grammar shows who
 			does what in writing and speech.
 		</p>
-		<a class="primary" href="/learn">Start learning</a>
+		<a class="primary" href={resolve('/learn')}>Start learning</a>
 	</div>
 
 	<figure class="about-example">
@@ -42,7 +43,9 @@
 				<dd>Do you see me?</dd>
 			</div>
 		</dl>
-		<a class="subtle-link" href={analyzerLink(question)}>Inspect the question in the Workbench</a>
+		<a class="subtle-link" href={resolve(analyzerLink(question))}>
+			Inspect the question in the Workbench
+		</a>
 	</figure>
 </section>
 

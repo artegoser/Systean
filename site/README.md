@@ -2,7 +2,7 @@
 
 SvelteKit frontend for the Systean Rust engine.
 
-The frontend does not read `language/*.toml` directly. `pnpm dev`, `pnpm check`, and `pnpm build` first compile `crates/systean-wasm` through `scripts/build-wasm.sh`, then the browser initializes the generated WebAssembly module through `$lib/engine`.
+The frontend does not read `language/*.toml` directly. `pnpm dev`, `pnpm check`, and `pnpm build` first compile `crates/systean-wasm` through `scripts/build-wasm.sh`. The browser then initializes the generated WebAssembly module through `#lib/engine/index.js`.
 
 ```bash
 pnpm check
@@ -18,4 +18,4 @@ pnpm build-script approvals are committed in `pnpm-workspace.yaml`. The site exp
 
 The production branch is `main`. Set the Vercel project’s root directory to `site` and enable **Include source files outside of the Root Directory in the Build Step**. The build reads the Cargo workspace, alphabet, and lexicon from the repository root.
 
-Use Node.js 24. `vercel.json` runs the pinned pnpm version through Corepack, and the SvelteKit adapter writes the deployment to `.vercel/output`. The build sets up the Rust WebAssembly target and installs Rust on Vercel if needed.
+Use Node.js 26. The commands in `vercel.json` invoke the pnpm version pinned in `package.json`. The SvelteKit adapter writes the deployment to `.vercel/output`. The build sets up the Rust WebAssembly target and installs Rust on Vercel if needed.
