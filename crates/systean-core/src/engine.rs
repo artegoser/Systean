@@ -979,28 +979,17 @@ impl Language {
         parsed: &parser::Parsed,
         references: &HashMap<phrase::Owner, discourse::ResolvedReference>,
     ) -> Result<(), Error> {
-        let mut assertion = &parsed.meaning;
+        let Some(mut assertion) = self.asserted_content(&parsed.meaning) else {
+            return Ok(());
+        };
         while let Meaning::Word { root, arguments } = assertion {
-            let word = self.word(root);
-            assertion = match word.form {
-                Form::UtteranceInfix if word.takes[0] == Kind::Utterance => &arguments[0],
-                Form::UtteranceInfix if word.takes[1] == Kind::Proposition => &arguments[1],
-                _ if matches!(
-                    word.marker,
-                    Some(Marker::TimeAnchor | Marker::Past | Marker::Future | Marker::Truth)
-                ) =>
-                {
-                    &arguments[0]
-                }
-                Form::Utterance
-                    if word
-                        .relative_to
-                        .is_some_and(discourse::RelativeTarget::refers_to_statement) =>
-                {
-                    &arguments[0]
-                }
-                _ => break,
-            };
+            if !matches!(
+                self.word(root).marker,
+                Some(Marker::TimeAnchor | Marker::Past | Marker::Future | Marker::Truth)
+            ) {
+                break;
+            }
+            assertion = &arguments[0];
         }
         if !self.has_marker(assertion, Marker::Conjunction) {
             return Ok(());
@@ -1282,18 +1271,27 @@ impl Language {
     }
 
     fn is_statement(&self, node: &Meaning) -> bool {
-        let Meaning::Word { root, .. } = self.utterance_head(node) else {
-            return false;
-        };
-        let word = self.word(root);
-        word.result.is_proposition()
-            || match word.form {
-                Form::UtteranceInfix => word.takes[1].is_proposition(),
-                Form::Utterance => word
-                    .relative_to
-                    .is_some_and(discourse::RelativeTarget::refers_to_statement),
-                _ => false,
-            }
+        self.asserted_content(node).is_some()
+    }
+
+    fn asserted_content<'a>(&self, meaning: &'a Meaning) -> Option<&'a Meaning> {
+        let mut node = self.utterance_head(meaning);
+        while let Meaning::Word { root, arguments } = node {
+            let word = self.word(root);
+            node = match word.form {
+                Form::UtteranceInfix if word.takes[1].is_proposition() => &arguments[1],
+                Form::Utterance
+                    if word
+                        .relative_to
+                        .is_some_and(discourse::RelativeTarget::refers_to_statement) =>
+                {
+                    &arguments[0]
+                }
+                _ if word.marker == Some(Marker::Truth) => &arguments[0],
+                _ => return word.result.is_proposition().then_some(node),
+            };
+        }
+        None
     }
 
     fn embeds_clause(&self, mut meaning: &Meaning) -> bool {
@@ -1328,7 +1326,14 @@ impl Language {
         let word = self.word(root);
         match word.marker {
             Some(Marker::Conjunction) => return self.coordinated_subject(&arguments[1]),
-            Some(Marker::Negation | Marker::TimeAnchor | Marker::Past | Marker::Future) => {
+            Some(
+                Marker::Negation
+                | Marker::Truth
+                | Marker::Falsity
+                | Marker::TimeAnchor
+                | Marker::Past
+                | Marker::Future,
+            ) => {
                 return self.coordinated_subject(&arguments[0]);
             }
             _ => {}

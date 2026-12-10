@@ -1332,6 +1332,61 @@ fn a_conjunction_keeps_a_shared_named_subject_as_its_topic() {
 }
 
 #[test]
+fn assertive_wrappers_preserve_discourse_introductions() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Mi top mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.",
+        "Mi fok mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.",
+        "Ver ki mu na Neri per ki ref vedi mi ku ku. Ref na Neri rabot.",
+        "Mu na Vera per ki ref viv ku. Kor mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.",
+        "Mi vedi tu. Klar mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.",
+    ] {
+        let (written, spoken) = document_round_trip(&language, source);
+        for document in [written, spoken] {
+            let last = document.last().unwrap();
+            assert_eq!(last.analysis.english, "Neri works.");
+            let target = last
+                .words
+                .iter()
+                .find_map(|word| word.reference.as_ref())
+                .unwrap();
+            assert_eq!(target.sentence, document.len() - 2);
+            assert_eq!(target.name.as_deref(), Some("Neri"));
+        }
+    }
+
+    let error = language.inspect_text(
+        "Mu na Vera per ki ref viv ku. Kor mu na Neri per ki ref vedi mi ku. Ref na Vera rabot.",
+        false,
+    ).unwrap_err();
+    assert!(error.detail().contains("was withdrawn"), "{error}");
+
+    let error = language
+        .inspect_text(
+            "Fal ki mu na Neri per ki ref vedi mi ku ku. Ref na Neri rabot.",
+            false,
+        )
+        .unwrap_err();
+    assert!(
+        error.detail().contains("No visible quantifier binds"),
+        "{error}"
+    );
+
+    for source in [
+        "Fal na Vera viv. Ela rabot.",
+        "Ver na Vera viv va rabot. Ela mov.",
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        let expected = if source.starts_with("Fal") {
+            "Vera works."
+        } else {
+            "Vera moves."
+        };
+        assert_eq!(written[1].analysis.english, expected);
+    }
+}
+
+#[test]
 fn relative_references_require_a_clear_previous_target() {
     let language = Language::standard().unwrap();
     for standalone in [

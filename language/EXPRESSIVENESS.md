@@ -128,7 +128,7 @@ For a given utterance context, a sentence should give the listener one clear com
 
 `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` introduces an unnamed person under the label `Neri`. Later statements with `ref na Neri` constrain that same participant. A direct, positive, named existential assertion of an entity introduces the label. Introductions under negation, questions, and conditionals keep their labels inside the quantified clause. Withdrawing the introducing statement with `ret` or `kor` makes its label inaccessible in the rest of the text. [Discourse referents and scope](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
-An assertion followed by `kare` keeps its discourse effects. A positive named existential still introduces its label. The reason explains why the assertion was made, so the English preview presents the reason separately from the assertion's content.
+An assertion keeps its discourse effects under `top`, `fok`, `ver`, or a reason attached with `kare`. A positive named existential in the replacement supplied by `kor` or the explanation supplied by `klar` also introduces its label. The reason attached with `kare` explains why the assertion was made, so the English preview presents the reason separately from the assertion's content.
 
 The name marker carries information in speech. `Sol vedi mi.` says the contextually relevant system's primary star sees me, and `Na Sol vedi mi.` says a person or entity named Sol sees me. A shorter way to refer back can preserve that distinction at the introduction.
 

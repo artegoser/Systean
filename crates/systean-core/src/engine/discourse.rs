@@ -116,8 +116,9 @@ impl<'a> Discourse<'a> {
         self.check_marked_value(head, &references)?;
         self.language
             .check_conflicting_claims(parsed, &references)?;
-        if self.language.has_marker(head, Marker::Existential)
-            && let Meaning::Word { arguments, .. } = head
+        if let Some(assertion @ Meaning::Word { arguments, .. }) =
+            self.language.asserted_content(meaning)
+            && self.language.has_marker(assertion, Marker::Existential)
             && let Some(
                 binding @ Meaning::Binding {
                     name, restriction, ..
@@ -362,7 +363,14 @@ impl<'a> Discourse<'a> {
         }
         if matches!(
             word.marker,
-            Some(Marker::Negation | Marker::TimeAnchor | Marker::Past | Marker::Future)
+            Some(
+                Marker::Negation
+                    | Marker::Truth
+                    | Marker::Falsity
+                    | Marker::TimeAnchor
+                    | Marker::Past
+                    | Marker::Future
+            )
         ) || word.form == Form::Utterance && Kind::Proposition.accepts(word.takes[0])
         {
             return self.participants(&arguments[0], references, written);
@@ -399,9 +407,14 @@ impl<'a> Discourse<'a> {
                 let second = self.shared_subject(&arguments[1], references)?;
                 self.same_value(first, second, references).then_some(first)
             }
-            Some(Marker::Negation | Marker::TimeAnchor | Marker::Past | Marker::Future) => {
-                self.shared_subject(&arguments[0], references)
-            }
+            Some(
+                Marker::Negation
+                | Marker::Truth
+                | Marker::Falsity
+                | Marker::TimeAnchor
+                | Marker::Past
+                | Marker::Future,
+            ) => self.shared_subject(&arguments[0], references),
             _ if word.form == Form::Frame && Kind::Proposition.accepts(word.result) => {
                 entity_identity(&arguments[0], references)?;
                 Some(&arguments[0])
