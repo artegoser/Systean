@@ -457,6 +457,57 @@ fn questions_keep_the_participant_and_time_slots_together() {
 }
 
 #[test]
+fn english_keeps_the_queried_intensity_in_scope() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        (
+            "Kes tu amori mi kesi?",
+            "How strongly do you feel a lasting attachment to me?",
+        ),
+        (
+            "Kes kesi amori mi kesi?",
+            "Who or what feels a lasting attachment to me at what intensity?",
+        ),
+        (
+            "Kes mi amori kesi kesi?",
+            "Who or what do I feel a lasting attachment to at what intensity?",
+        ),
+        (
+            "Kes pre kesi amori kesi kesi aro kesi?",
+            "Who or what felt a lasting attachment to whom or what at what intensity, and when?",
+        ),
+        (
+            "Mi asker ki kes kesi amori mi kesi aro kesi ku.",
+            "I ask who or what feels a lasting attachment to me at what intensity and when.",
+        ),
+        (
+            "Kes mi ne amori tu kesi?",
+            "For which intensity is the following true: I do not feel a lasting attachment to you at that intensity?",
+        ),
+    ] {
+        round_trip(&language, source);
+        assert_eq!(
+            language.analyze(source).unwrap().english,
+            expected,
+            "{source}"
+        );
+    }
+
+    let analysis = language
+        .inspect("Kes kesi amori mi kesi aro kesi?", false)
+        .unwrap();
+    let english = analysis.analysis.english.encode_utf16().collect::<Vec<_>>();
+    let queries = analysis
+        .words
+        .iter()
+        .filter(|word| word.surface == "kesi")
+        .flat_map(|word| &word.english)
+        .map(|range| String::from_utf16(&english[range.start..range.end]).unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(queries, ["Who or what", "what intensity", "when"]);
+}
+
+#[test]
 fn reason_modifiers_preserve_the_utterance_ending() {
     let language = Language::standard().unwrap();
     for (with_ending, without_ending) in [

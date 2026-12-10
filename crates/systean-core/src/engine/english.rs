@@ -630,6 +630,7 @@ impl Translator<'_> {
         };
         let mut preverb = Phrase::default();
         let mut degree_tail = Phrase::default();
+        let mut queried_degree = None;
         let mut strength = Phrase::from("a");
         let has_strength_phrase = body.contains("{strength}");
         let omitted_intensity = self.language.omitted_intensity(word, args.len());
@@ -647,7 +648,7 @@ impl Translator<'_> {
                 value @ Meaning::Number { .. } => {
                     degree_tail = phrase!(" (intensity ", self.render(value, Mode::Statement), ")")
                 }
-                Meaning::QuestionValue { .. } => {}
+                value @ Meaning::QuestionValue { .. } => queried_degree = Some(value),
                 value @ Meaning::Word { root, .. }
                     if self.language.word(root).result == Kind::Intensity =>
                 {
@@ -700,6 +701,21 @@ impl Translator<'_> {
             },
             strength,
         );
+        if let Some(value) = queried_degree
+            && !complement
+                .marks
+                .iter()
+                .any(|(_, owner)| *owner == value.into())
+        {
+            let label = match question_slot {
+                Some(index) if index + 1 != word.takes.len() => Some("what intensity"),
+                Some(_) => None,
+                None => self.query_label,
+            };
+            if let Some(label) = label {
+                degree_tail = phrase!(" at ", Phrase::from(label).tag(value));
+            }
+        }
         let transformed = complement.trim_end();
         let inflection_mode = if question_slot == Some(0) || matches!(mode, Mode::IndirectQuestion)
         {
