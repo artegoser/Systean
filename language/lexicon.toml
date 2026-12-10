@@ -2079,11 +2079,11 @@ english = "{0} {verb} a friend of {1}"
 
 [words.sosed]
 gloss = "neighbor of (residence)"
-definition = "The first and second live near one another."
+definition = "The first and second live in dwellings with a shared floor, wall, or property boundary, or with entrances directly opposite each other across the same hall or street."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} a neighbor of {1}"
+english = "{0} {verb} a residential neighbor of {1}"
 
 [words.gosti]
 gloss = "guest of (visitor)"
@@ -2176,7 +2176,7 @@ plural = "doors"
 
 [words.okno]
 gloss = "window (opening)"
-definition = "An opening fitted into a building or vehicle to admit light or allow a view, typically covered with glass."
+definition = "A purpose-built opening in a wall, roof, or vehicle body through which light can enter or a person can see."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2275,7 +2275,7 @@ plural = "kitchens"
 
 [words.vanna]
 gloss = "bathtub"
-definition = "A large basin made for a person to bathe in."
+definition = "A watertight basin sized to hold both bathing water and the person sitting or lying in it."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2320,7 +2320,7 @@ plural = "bottles"
 
 [words.korob]
 gloss = "box (container)"
-definition = "A rigid container with a base and sides, typically closed with a lid."
+definition = "A rigid container with a flat base and flat sides that meet at corners and enclose a space for holding objects."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2347,7 +2347,7 @@ plural = "forks"
 
 [words.loska]
 gloss = "spoon"
-definition = "A utensil with a handle and a small concave bowl for lifting or stirring material."
+definition = "A utensil with a handle and a bowl-shaped end that can scoop, hold, or stir material."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2392,7 +2392,7 @@ plural = "sheets of paper"
 
 [words.pismo]
 gloss = "letter (message)"
-definition = "A written message addressed to a recipient that takes the conventional form of personal or formal correspondence."
+definition = "A standalone document written to a particular person or organization in order to communicate a message to that recipient."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2554,16 +2554,16 @@ plural = "riverbanks"
 
 [words.goroda]
 gloss = "city"
-definition = "A large permanent urban settlement."
+definition = "A permanent settlement granted city status by the public authority responsible for classifying settlements there."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a city"
-plural = "cities"
+english = "{0} {verb} a formally designated city"
+plural = "formally designated cities"
 
 [words.derevna]
 gloss = "village"
-definition = "A small permanent settlement in a rural area."
+definition = "A permanent rural settlement made up of a group of homes and recognized locally as a village."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2617,7 +2617,7 @@ plural = "airports"
 
 [words.avtobus]
 gloss = "bus"
-definition = "A road vehicle built to carry many passengers, typically on a route with designated stops."
+definition = "A road motor vehicle designed to carry at least nine passengers in addition to the driver."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2644,7 +2644,7 @@ plural = "airplanes"
 
 [words.korabl]
 gloss = "ship"
-definition = "A large vessel designed to travel on water."
+definition = "A decked watercraft built to carry its crew and supplies on open-water voyages."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2680,7 +2680,7 @@ plural = "mountains"
 
 [words.marea]
 gloss = "sea (body of water)"
-definition = "A large body of salt water conventionally identified as a distinct geographic region."
+definition = "A saltwater body classified geographically as a sea, with its limits marked by land or recognized geographic boundaries."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3021,7 +3021,7 @@ english = "snow"
 
 [words.leda]
 gloss = "ice (solid water)"
-definition = "Water in its ordinary solid state."
+definition = "Water in a solid state, including forms such as solid sheets, blocks, and frozen crystals."
 result = "Entity"
 form = "value"
 english = "ice"
@@ -3112,7 +3112,7 @@ english = "{0} {verb} on {1}"
 
 [words.odeta]
 gloss = "wear (clothing)"
-definition = "The first has the second, a wearable item, on their body in its customary position for use."
+definition = "The first has the second, a garment or another wearable item, on a part of their body that the item was designed to cover or attach to."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "wear"
@@ -3140,7 +3140,7 @@ english = "{0} {verb} {1}"
 [words.zaper]
 occurrence = true
 gloss = "lock (secure with a lock)"
-definition = "The first engages a locking mechanism that prevents the second from being opened normally."
+definition = "The first engages the locking mechanism on the second so that the secured opening stays shut until the mechanism is released."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "lock"
@@ -3149,7 +3149,7 @@ english = "{0} {verb} {1}"
 [words.otper]
 occurrence = true
 gloss = "unlock (disengage a lock)"
-definition = "The first disengages a locking mechanism that previously prevented the second from being opened normally."
+definition = "The first releases the locking mechanism on the second so that its secured opening can be operated."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "unlock"
@@ -3168,7 +3168,7 @@ english = "{0} {verb} on foot"
 [words.peshi]
 occurrence = true
 gloss = "walk (on foot)"
-definition = "The first travels on foot using a gait that normally keeps at least one foot on the ground."
+definition = "The first moves on foot by shifting weight from one foot to the other while keeping at least one foot in contact with the ground."
 result = "Proposition"
 takes = ["Entity"]
 verb = "walk"
@@ -3186,7 +3186,7 @@ english = "{0} {verb}"
 
 [words.domitsi]
 gloss = "reside at"
-definition = "The first makes the second, a location, their usual place of residence."
+definition = "The first lives at the location named in the second slot as a regular resident, with that location serving as a base for daily life."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "live"
@@ -3499,13 +3499,13 @@ english = "{0} {verb} that {1}"
 # Clothing and personal items
 
 [words.palto]
-gloss = "coat (outer garment)"
-definition = "An outer garment that covers the torso and typically extends below the waist, designed to be worn over other clothing."
+gloss = "coat (reaching below the hips)"
+definition = "A sleeved garment designed to be worn over other clothing, covering the torso and reaching below the hips in its intended fit."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a coat"
-plural = "coats"
+english = "{0} {verb} a coat that reaches below the hips"
+plural = "coats that reach below the hips"
 
 [words.rubaha]
 gloss = "shirt"
@@ -3554,7 +3554,7 @@ plural = "shoes"
 
 [words.nosoka]
 gloss = "sock (garment)"
-definition = "A close-fitting fabric garment worn on the foot, usually under footwear."
+definition = "A fitted fabric garment that encloses the toes, heel, and rest of the foot without having a rigid sole."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3590,7 +3590,7 @@ plural = "umbrellas"
 
 [words.sumarka]
 gloss = "wallet"
-definition = "A small flat case used to carry money, payment cards, or identity cards."
+definition = "A flat case with compartments for carrying banknotes, payment cards, or identity cards."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3599,7 +3599,7 @@ plural = "wallets"
 
 [words.karaman]
 gloss = "pocket (garment)"
-definition = "A small pouch sewn into or onto a garment, with an opening through which things can be put in."
+definition = "A pouch built into a garment or attached to it, with an opening through which the wearer can store and retrieve objects."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3651,7 +3651,7 @@ english = "shampoo"
 
 [words.tsaska]
 gloss = "cup (drinking vessel)"
-definition = "A small open vessel intended for drinking directly from its rim."
+definition = "An open-topped vessel designed to be held in the hand while a person drinks directly from its rim."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3660,7 +3660,7 @@ plural = "drinking cups"
 
 [words.kasrola]
 gloss = "saucepan"
-definition = "A deep cooking vessel with a single long handle, used to heat food or liquid."
+definition = "A cooking vessel with upright sides and one projecting handle, designed to heat food or liquid on a stove."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3696,7 +3696,7 @@ plural = "refrigerators"
 
 [words.zavtrak]
 gloss = "breakfast"
-definition = "The first meal a person eats after their main period of sleep in a daily cycle."
+definition = "The first meal a person eats after the sleep period that separates one waking day from the next."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3705,7 +3705,7 @@ plural = "breakfasts"
 
 [words.obeda]
 gloss = "lunch (midday meal)"
-definition = "A meal taken around the middle of a person's waking day."
+definition = "A meal eaten in the middle part of the day, after breakfast when both are eaten."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3714,7 +3714,7 @@ plural = "midday meals"
 
 [words.ujina]
 gloss = "dinner (evening meal)"
-definition = "A main meal eaten toward the end of a person's waking day."
+definition = "A meal eaten in the evening, after the midday meal when both are eaten."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3732,7 +3732,7 @@ plural = "soups"
 
 [words.salada]
 gloss = "salad"
-definition = "A dish made by mixing pieces of two or more ingredients without cooking the mixture together, often with a dressing."
+definition = "A dish assembled from separate pieces of food by mixing them and serving the mixture without cooking it as a whole."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3759,7 +3759,7 @@ plural = "carrots"
 
 [words.tomata]
 gloss = "tomato"
-definition = "The fleshy fruit of Solanum lycopersicum, usually eaten in savory dishes."
+definition = "The fleshy fruit of Solanum lycopersicum, with internal chambers in which seeds can develop."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3867,7 +3867,7 @@ plural = "price discounts"
 
 [words.dengi]
 gloss = "money (means of payment)"
-definition = "An asset denominated in currency units and generally accepted as payment for goods, services, or debts."
+definition = "An asset valued in units of an established currency that can be transferred to settle purchases or debts."
 result = "Entity"
 form = "value"
 english = "money"
@@ -3945,7 +3945,7 @@ plural = "harbors"
 
 [words.gostin]
 gloss = "hotel (lodging)"
-definition = "An establishment that supplies rooms to paying guests for short stays."
+definition = "A lodging business that rents furnished rooms to travelers by night for temporary stays."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3963,7 +3963,7 @@ plural = "chapels"
 
 [words.zabova]
 gloss = "fence"
-definition = "An upright barrier built along a boundary to impede passage, commonly made with posts and panels or mesh."
+definition = "An upright barrier fixed along a boundary to prevent or channel movement across it."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -4033,7 +4033,7 @@ english = "fog"
 
 [words.lujina]
 gloss = "puddle"
-definition = "A shallow pool of liquid collected in a small depression on a surface."
+definition = "A shallow pool that forms when liquid collects in a depression on a surface and whose bottom lies within that depression."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -4056,7 +4056,7 @@ english = "hail"
 
 [words.vetra]
 gloss = "wind (air movement)"
-definition = "Large-scale movement of atmospheric air along or near the surface."
+definition = "Movement of atmospheric air across a location relative to the ground."
 result = "Entity"
 form = "value"
 english = "wind"
@@ -4089,7 +4089,7 @@ english = "{0} {verb} {1}"
 [words.protira]
 occurrence = true
 gloss = "wipe (rub a surface)"
-definition = "The first passes a cloth or similar material over the surface of the second to remove what is on it."
+definition = "The first passes a piece of material across the surface of the second, in contact with that surface, to remove what is on it."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "wipe"
@@ -4098,7 +4098,7 @@ english = "{0} {verb} {1}"
 [words.sushit]
 occurrence = true
 gloss = "dry (remove moisture)"
-definition = "The first removes enough water or other liquid from the second for its surface to cease being wet."
+definition = "The first causes the second to lose surface liquid until its exposed surface is free of liquid."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "dry"
@@ -4179,7 +4179,7 @@ english = "{0} {verb} warmer than {1}"
 
 [words.mokro]
 gloss = "wet (liquid on surface)"
-definition = "Liquid covers or saturates a substantial part of the exposed surface of the first."
+definition = "Liquid is present on the exposed surface of the first."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -4187,7 +4187,7 @@ english = "{0} {verb} wet"
 
 [words.sukhano]
 gloss = "dry (surface condition)"
-definition = "The exposed surface of the first has no detectable liquid on it."
+definition = "The exposed surface of the first is free of liquid."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -4195,7 +4195,7 @@ english = "{0} {verb} dry"
 
 [words.tsita]
 gloss = "clean (free of dirt)"
-definition = "The first has no detectable dirt or unwanted residue on its exposed surface."
+definition = "The exposed surface of the first is free of dirt and unwanted residue visible to the unaided eye."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -4203,7 +4203,7 @@ english = "{0} {verb} clean"
 
 [words.gryaz]
 gloss = "dirty (soiled)"
-definition = "Detectable dirt or unwanted residue is present on the exposed surface of the first."
+definition = "Dirt or unwanted residue visible to the unaided eye is present on the exposed surface of the first."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -4258,7 +4258,7 @@ english = "{0} {verb} {1}"
 [words.preseli]
 occurrence = true
 gloss = "move (change residence)"
-definition = "The first changes their usual place of residence to the location specified by the second."
+definition = "The first begins living at the location named in the second slot in place of a previous residence."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "move"
@@ -4323,7 +4323,7 @@ english = "{0} {verb}"
 [words.smeha]
 occurrence = true
 gloss = "laugh (produce laughter)"
-definition = "The first produces a series of short vocal sounds through quick repeated breaths, as when amused."
+definition = "The first produces rhythmic vocal bursts on repeated outward breaths as an expression of mirth or a performance of that expression."
 result = "Proposition"
 takes = ["Entity"]
 verb = "laugh"
@@ -4391,7 +4391,7 @@ english = "{0} {verb} seated"
 
 [words.lejati]
 gloss = "lie down (body posture)"
-definition = "The first has their torso supported in a substantially horizontal position."
+definition = "The first rests with their torso in a horizontal posture supported along its length."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
