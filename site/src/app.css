@@ -813,8 +813,8 @@ pre {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
 	align-items: center;
-	gap: 2rem 3rem;
-	padding-block: 0.6rem 2.4rem;
+	gap: 2rem clamp(2rem, 5vw, 4.5rem);
+	padding-block: clamp(1.35rem, 4vw, 3.75rem) clamp(2.5rem, 6vw, 5rem);
 }
 .about-intro {
 	display: grid;
@@ -827,39 +827,81 @@ pre {
 	gap: 0.85rem;
 }
 .about-title h1 {
-	font-size: 3rem;
+	font-size: clamp(2.7rem, 6.5vw, 5rem);
 	font-weight: 780;
 	line-height: 1.1;
 	letter-spacing: -0.035em;
 }
 .about-intro p,
-.about-example figcaption,
+.about-example dd,
+.about-grammar dd,
+.about-grammar p,
 .lesson-rule {
 	color: var(--muted);
 	line-height: 1.6;
 }
+.about-intro .about-lead {
+	max-width: 29ch;
+	font-size: clamp(1.27rem, 2.45vw, 1.8rem);
+	font-weight: 680;
+	line-height: 1.27;
+	text-wrap: balance;
+	color: var(--ink);
+}
+.about-intro .primary {
+	margin-top: 0.35rem;
+}
 .about-example {
 	display: grid;
-	gap: 0.6rem;
+	gap: 1rem;
 	margin: 0;
-	padding: 1.25rem 1.45rem;
+	padding: clamp(1rem, 2.8vw, 1.8rem);
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
 	background: var(--surface);
 }
-.about-example blockquote {
-	margin: 0;
-	font-size: 1.15rem;
-	font-weight: 690;
-	line-height: 1.45;
-}
 .about-example figcaption {
+	font-size: 1.05rem;
+	font-weight: 730;
+}
+.about-example dl > div {
 	display: grid;
-	gap: 0.6rem;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.2rem 1rem;
+	align-items: baseline;
+	padding-block: 0.7rem;
+	border-top: 1px solid var(--border);
+}
+.about-example dl > div:last-child {
+	border-bottom: 1px solid var(--border);
+}
+.about-example code strong {
+	color: #a9d8ef;
 }
 .about-example a,
 .practice-solution a {
 	justify-self: start;
+}
+.about-grammar {
+	border-top: 1px solid var(--border);
+	padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+.about-grammar h2 {
+	font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+	font-weight: 750;
+}
+.about-grammar dl {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.1rem 2.5rem;
+	margin-block: 1.25rem 1.6rem;
+}
+.about-grammar dt {
+	font-weight: 720;
+	margin-bottom: 0.25rem;
+}
+.about-grammar p {
+	font-size: 0.9rem;
 }
 .course-heading,
 .lesson-heading {
@@ -1133,20 +1175,19 @@ pre {
 	.site-main {
 		padding: 1.8rem 0.85rem 3rem;
 	}
-	.page-heading h1,
-	.about-title h1 {
+	.page-heading h1 {
 		font-size: 2rem;
 	}
 	.about,
+	.about-grammar dl,
 	.lesson-grid,
 	.dictionary-results {
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.about {
-		padding-block: 0 1.5rem;
-		gap: 1rem;
+		padding-block: 0 1.9rem;
+		gap: 1.5rem;
 	}
-	.about-example,
 	.lesson-panel {
 		padding: 0.9rem;
 	}
@@ -1173,6 +1214,12 @@ pre {
 	}
 	.chip {
 		padding-inline: 0.42rem;
+	}
+}
+
+@media (min-width: 40.01rem) and (max-width: 53rem), (max-width: 23rem) {
+	.about-example dl > div {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 @media (prefers-reduced-motion: reduce) {

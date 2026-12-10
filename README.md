@@ -1,110 +1,45 @@
 # Systean
 
-**A language with explicit scope and typed roles.**
+**A constructed language for writing and speaking with precise meaning.**
 
-Systean uses the same grammar for writing and speech. The Rust engine gives an accepted expression one typed meaning, a canonical written form, a phoneme transcription, and a readable English translation. The terminal and website use the same engine.
+Systean gives each letter a fixed sound and each word a defined sense. The grammar makes clear who does what, which part of a sentence a word applies to, and how to refer back to someone already mentioned. The same grammar works in writing and speech.
 
-Chumsky recognizes words, punctuation, and quotations and records their source spans. The grammar uses the lexicon to resolve argument types and precedence. `clap` handles terminal commands, and Ariadne highlights exactly where the input needs a correction.
+[Learn Systean](https://systean.vercel.app/learn) · [Browse the dictionary](https://systean.vercel.app/dictionary) · [Open the Workbench](https://systean.vercel.app/analyzer)
 
-## Try it
-
-```sh
-cargo run --bin systean -- analyze 'Kes tu audi mi?'
-cargo run --bin systean -- english 'Mi amori tu forte.'
-cargo run --bin systean -- speak 'Na Artemi-Ivanov vedi na Mari.'
-cargo run --bin systean -- hear 'kes tu audi mi'
-cargo run --bin systean -- --help
-```
+## Your first sentence
 
 | Systean | English |
 | --- | --- |
-| `Sal.` | Hello. |
 | `Mi vedi tu.` | I see you. |
 | `Mi ne vedi tu.` | I do not see you. |
-| `Kes tu vedi kesi?` | Who or what do you see? |
-| `Mi gov “hello”.` | I say “hello”. |
-| `Mi ne amori tu.` | I do not feel a moderate lasting attachment to you. |
-| `Mi amori tu forte.` | I feel a strong lasting attachment to you. |
-| `Mi romat tu forte.` | I feel a strong romantic attraction to you. |
+| `Kes tu vedi mi?` | Do you see me? |
 
-## Grammar
+`mi` is the speaker and `tu` is the addressee. `vedi` takes the person who sees first and the person or thing they see second. `ne` negates the predicate, and `kes` turns a statement into a question.
 
-- A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Every required slot must be filled.
-- Within a `va` chain, a verb with an omitted subject inherits the preceding clause’s subject. `Na Vera vedi na Niko va rabot.` means “Vera sees Niko and works.” Start a new group with its own subject. In `Mi bel ki tu viv ku va mi rabot.`, the `ku` closes the belief before the speaker says they work. In `Mi bel ki tu viv va rabot ku.`, both claims are part of the belief.
-- `kes` introduces a question. Each `kesi` asks for the value of its typed slot. Ask for several slots of a predicate together with its time, as in `Kes kesi mit tu aro kesi?` (“Who or what meets you, and when?”). A reason introduced by `kare` leaves the question ending in `?`. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
-- `kare` gives the speaker's reason for an utterance, including an assertion. `Na Vera viv kare tu rabot.` asserts that Vera is alive and gives your work as the reason for saying so.
-- `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
-- `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. Bare `ref` denotes the value bound by the innermost quantifier. `ra na Vero ki … ku` names the binding, and `ref na Vero` can still refer to it inside an inner quantifier. Use a class after the label to choose the value’s type, such as `per` for people, `temp` for times, or `grad` for degrees.
-- Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
-- Use `eni` when some degree must satisfy the predicate and its exact value can stay open. Zero is the lower endpoint of the numeric degree scale. `Mi ne amori tu eni.` denies lasting attachment at every degree. `Kes tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
+## What the language specifies
 
-## Time
+- **Roles.** `Mi don sol tu.` puts the giver, the thing given, and the recipient in a fixed order.
+- **Scope.** `ki … ku` groups a clause so you can choose exactly what a negation, condition, or other operator applies to.
+- **References.** `na` introduces a name. You can label a person or thing and refer to it in a later sentence.
+- **Time and degree.** You can give a calendar date, a time window with a UTC offset, or an explicit degree of a feeling.
 
-| Systean | English |
-| --- | --- |
-| `Pre mi mit tu.` | I met you. |
-| `Pos mi mit tu.` | I will meet you. |
-| `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.` | I left Stasion after you arrived at Stasion. |
-| `Mi mit tu aro nau.` | I meet you now. |
-| `Mi mit tu aro doman at 8:30.` | I will meet you tomorrow at 8:30. |
-| `Mi mit tu aro doman at 8:30 utu+3.` | I will meet you tomorrow at 8:30 UTC+3. |
-| `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow sometime between 8:30 and 9:15 UTC+3. |
-| `Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.` | Vera meets Niko at 08:30 UTC on February 29, 2028. |
+Systean is in active development. The browser Workbench and terminal use the same Rust engine. They show an expression’s grammatical structure, English rendering, and pronunciation, and check that its canonical written and spoken forms recover the same structure.
 
-Use `pre` or `pos` when the only time you want to give is past or future. `aro` says the clause holds at some instant within the stated time. The tense and stated time must agree. `A dopo B` says the start of A is strictly later than the end of B. Give one affirmative occurrence on each side. A start or finish clause can name a boundary explicitly. A tense or time anchor on the whole comparison applies to A. B must finish before A starts. An unmarked clause leaves its time open.
+## Try it locally
 
-The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from two days ago through two days from now. `di` followed by a signed count extends the same calendar convention, as in `di -3` and `di +4`. Calendar days and clock times use the speaker’s local time unless the speaker specifies an offset. With an explicit offset, the relative day is reckoned in that zone.
-
-Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify an offset, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A clock alone after `til` uses the start date. Give the end date explicitly when the window crosses midnight, as in `odi at 23:00 til doman at 1:00`. An endpoint given as a date starts at midnight. A clock reading without an offset denotes the matching local time or times, including both occurrences during a clock change. A slot that requires one instant takes `nau` or a clock reading with an explicit offset.
-
-## References across sentences
-
-`Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” `tara` refers to the prior clause’s single named counterpart. `ela` refers to the preceding sentence’s named subject, including a subject shared by every clause in a `va` chain. In `Na Vera vedi na Niko va rabot. Ela mov.`, Vera moves. Bare interjections such as `Sal.` preserve these targets.
-
-Use `top` to choose an explicit topic and `fok` to mark focus. The selected value must also appear in the clause. `Na Niko top na Vera vedi na Niko. Ela rabot.` sets Niko as the topic, so the second sentence means “Niko works.”
-
-Use a discourse label for a participant you want to refer to throughout a text. `Mu na Neri per ki ref vedi mi ku. Ref na Neri rabot.` means “Someone sees me. That person works.” Only an entity introduced by a top-level named existential assertion gets a discourse label. Each label can be introduced once per text.
-
-Each use of `vak`, `hid`, or `unk` leaves its argument's identity open independently, including under negation. Use a bound reference when two slots must share a value.
-
-The Workbench accepts full text separated by sentence punctuation or spoken `du`. The `discourse` CLI reads one expression per line. `ret`, `kor`, and `klar` require a statement immediately before them. If `ret` withdraws a statement or `kor` replaces it, any label introduced by that statement leaves scope.
-
-## Writing and speech
-
-Capitalization and commas help readers. The grammar takes its question, scope, and reference cues from words. Written quotation marks correspond to spoken `sit … tis`. Plain quoted words can be pronounced directly. `kapi` marks a quote that starts with a capital letter. `liter` encodes exact text as consonant–vowel groups, one group of syllables per Unicode character. Written name parts use hyphens, and spoken name parts use `noma`.
-
-Pronunciation is defined over sequences of phonemes with audible word boundaries. Spaces in the phoneme transcription represent those boundaries. A token can be pronounced as one continuous word, and speakers keep a boundary audible wherever two words would otherwise merge. Lexical stress falls on the first syllable, marked with `ˈ` on words of more than one syllable. The engine requires both canonical forms of an accepted expression to recover its original tree. Whether near-sounding forms remain easy to distinguish at conversational speed is a separate listening question.
-
-Use `kes` to ask a question and `morta` to say someone dies. Each is at least two phoneme edits from every other dictionary root. Older written text can use `ke` and `mor` as aliases. Spoken input uses the full forms.
-
-The expressiveness audit gives the Boolean proof and the first-order construction, examines structural limits, and compares real examples in writing, speech, and English. [Expressiveness audit](language/EXPRESSIVENESS.md)
-
-## Add a word
-
-The key in `[words]` is the word's spelling. The alphabet supplies one sound for each letter. The lexicon records the word's definition, argument types, and English template. [Lexicon](language/lexicon.toml) · [Alphabet](language/alphabet.toml)
-
-A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
-
-Set `occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
-
-```toml
-[words.mit]
-occurrence = true
-gloss = "meet"
-definition = "The first person and the second person come together in person."
-result = "Proposition"
-takes = ["Entity", "Entity"]
-verb = "meet"
-english = "{0} {verb} {1}"
-```
-
-Add a real sentence and its English rendering to [`language/corpus/dialogues.tsv`](language/corpus/dialogues.tsv). The tests reparse both generated forms and compare the resulting tree and English to the original. [`language/corpus/roots.tsv`](language/corpus/roots.tsv) exercises the original vocabulary. [`language/corpus/rejected.tsv`](language/corpus/rejected.tsv) covers incomplete expressions and invalid constructions.
+Run the analyzer from the repository root with Rust installed.
 
 ```sh
-cargo fmt --all -- --check
-cargo test --workspace
-cargo run --bin systean -- check
-cd site
-pnpm check
-pnpm build
+cargo run --bin systean -- analyze 'Kes tu vedi mi?'
 ```
+
+For the browser lessons, dictionary, and Workbench, see the [site setup](site/README.md).
+
+## Explore the language
+
+- [Language guide](language/GUIDE.md) for grammar, time, references, and pronunciation.
+- [Lexicon](language/lexicon.toml) and [alphabet](language/alphabet.toml) for the words and sounds.
+- [Expressiveness audit](language/EXPRESSIVENESS.md) for the design and its limits.
+- [Contributing a word](language/GUIDE.md#add-a-word) for dictionary entries and verification.
+
+[MIT License](LICENSE)

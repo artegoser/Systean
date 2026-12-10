@@ -1,25 +1,15 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { loadEngine } from '$lib/engine';
-	import { analyzerLink, quotedMessage } from '$lib/examples';
+	import { analyzerLink } from '$lib/examples';
 
-	const introduction =
-		'Systean is a constructed language designed to be unambiguous at every level.';
-	let english = $state('');
-
-	onMount(async () => {
-		try {
-			const engine = await loadEngine();
-			english = engine.analyze(quotedMessage).english;
-		} catch {
-			// The example remains available to open in the Workbench.
-		}
-	});
+	const question = 'Kes tu vedi mi?';
 </script>
 
 <svelte:head>
-	<title>About · Systean</title>
-	<meta name="description" content={introduction} />
+	<title>Systean · A constructed language</title>
+	<meta
+		name="description"
+		content="Systean is a constructed language for writing and speaking with precise meaning."
+	/>
 </svelte:head>
 
 <section class="about" aria-labelledby="about-title">
@@ -28,17 +18,54 @@
 			<img src="/systean-logo.png" alt="" width="56" height="56" />
 			<h1 id="about-title">Systean</h1>
 		</div>
+		<p class="about-lead">A constructed language for writing and speaking with precise meaning.</p>
 		<p>
-			{introduction} Letters have fixed sounds, and words have defined meanings. The grammar determines
-			how words fit together, what an operator applies to, and what each reference points to.
+			It gives each letter a fixed sound and each word a defined sense. The same grammar shows who
+			does what in writing and speech.
 		</p>
 		<a class="primary" href="/learn">Start learning</a>
 	</div>
+
 	<figure class="about-example">
-		<blockquote>{quotedMessage}</blockquote>
-		<figcaption>
-			{#if english}<p>{english}</p>{/if}
-			<a class="subtle-link" href={analyzerLink(quotedMessage)}>Inspect this sentence</a>
-		</figcaption>
+		<figcaption>Your first sentences</figcaption>
+		<dl>
+			<div>
+				<dt><code>Mi vedi tu.</code></dt>
+				<dd>I see you.</dd>
+			</div>
+			<div>
+				<dt><code>Mi <strong>ne</strong> vedi tu.</code></dt>
+				<dd>I do not see you.</dd>
+			</div>
+			<div>
+				<dt><code><strong>Kes</strong> tu vedi mi?</code></dt>
+				<dd>Do you see me?</dd>
+			</div>
+		</dl>
+		<a class="subtle-link" href={analyzerLink(question)}>Inspect the question in the Workbench</a>
 	</figure>
+</section>
+
+<section class="about-grammar" aria-labelledby="about-grammar-title">
+	<h2 id="about-grammar-title">How the grammar works</h2>
+	<dl>
+		<div>
+			<dt>Who does what</dt>
+			<dd>With <code>vedi</code>, the person who sees comes first, then what they see.</dd>
+		</div>
+		<div>
+			<dt>What negation applies to</dt>
+			<dd>
+				<code>ne</code> negates the predicate. Use <code>ne ki … ku</code> to negate a whole clause.
+			</dd>
+		</div>
+		<div>
+			<dt>How to refer back</dt>
+			<dd>
+				<code>na</code> introduces a name. You can label a person or thing and refer to it in a later
+				sentence.
+			</dd>
+		</div>
+	</dl>
+	<p>Systean is in active development.</p>
 </section>
