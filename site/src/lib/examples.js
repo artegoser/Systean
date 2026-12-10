@@ -1,4 +1,4 @@
-export const simpleQuestion = 'Ke tu audi mi?';
+export const simpleQuestion = 'Kes tu audi mi?';
 export const simpleNegation = 'Mi ne vedi tu.';
 export const simpleFeeling = 'Mi ne amori tu.';
 export const scopeExample = 'Ki mi vedi tu zo tu audi mi ku va mi viv.';

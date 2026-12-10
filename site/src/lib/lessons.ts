@@ -102,12 +102,12 @@ const course: readonly Lesson[] = [
 	{
 		id: 'questions',
 		title: 'Ask a question',
-		rule: 'Start a question with ke. Put kesi in each slot you want to ask about within one predicate.',
+		rule: 'Start a question with kes. Put kesi in each slot you want to ask about within one predicate.',
 		hint: 'Keep the usual word order. A question with no kesi asks for yes or no.',
-		vocabulary: ['ke', 'mit', 'vedi', 'audi', messageVerb],
-		examples: [simpleQuestion, 'Ke na Vera-Petrova mit kesi?'],
+		vocabulary: ['kes', 'mit', 'vedi', 'audi', messageVerb],
+		examples: [simpleQuestion, 'Kes na Vera-Petrova mit kesi?'],
 		sentences: vary(
-			['ke {person} {verb} {other}?', 'ke {person} {verb} kesi?', 'ke kesi {verb} {other}?'],
+			['kes {person} {verb} {other}?', 'kes {person} {verb} kesi?', 'kes kesi {verb} {other}?'],
 			{ person: ['tu', ...people], verb: ['mit', 'vedi', 'audi'], other: ['mi', ...recipients] }
 		)
 	},
@@ -191,7 +191,7 @@ const course: readonly Lesson[] = [
 				'{person} {action} {goods}.',
 				'{person} nuz {goods} va {recipient} kupi {goods}.',
 				'{person} edi hleb va {recipient} bibe voda.',
-				'ke {person} {action} {goods}?'
+				'kes {person} {action} {goods}?'
 			],
 			{
 				person: ['mi', ...people],
@@ -225,14 +225,14 @@ const course: readonly Lesson[] = [
 		hint: 'Write dates as day, month, year. Use til for a time window, utu for UTC, and aro kesi to ask when.',
 		vocabulary: ['pre', 'pos', 'aro', 'yeri', 'odi', 'doman', 'preyeri', 'posdoman'],
 		examples: [
-			'Ke tu mit na Mila-Rossi aro kesi?',
+			'Kes tu mit na Mila-Rossi aro kesi?',
 			'Pre mi mit tu.',
 			'Mi mit tu aro doman at 8:30.',
 			'Na Alina-Morozova rabot aro 6 maio 2027 at 9:00 til 11:00.'
 		],
 		sentences: vary(
 			[
-				'ke {person} mit {recipient} aro kesi?',
+				'kes {person} mit {recipient} aro kesi?',
 				'{tense} {person} mit {recipient}.',
 				'{person} mit {recipient} aro {time}.',
 				`{person} ${messageVerb} {text} {recipient} aro {time}.`,

@@ -30,8 +30,8 @@ fn commands_accept_quoted_or_separate_words_and_keep_aliases() {
         assert!(output.status.success());
         assert_eq!(String::from_utf8(output.stdout).unwrap(), "I see you.\n");
     }
-    let current = systean(&["analyze", "ke tu audi mi"]);
-    let alias = systean(&["syntax", "analyze", "ke tu audi mi"]);
+    let current = systean(&["analyze", "kes tu audi mi"]);
+    let alias = systean(&["syntax", "analyze", "kes tu audi mi"]);
     assert!(current.status.success() && alias.status.success());
     assert_eq!(current.stdout, alias.stdout);
 

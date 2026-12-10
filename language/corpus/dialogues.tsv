@@ -1,27 +1,27 @@
 # Situation<TAB>Systean<TAB>English
 perception	Mi vedi tu.	I see you.
-perception	Ke tu audi mi?	Do you hear me?
+perception	Kes tu audi mi?	Do you hear me?
 perception	Mi ne vedi tu.	I do not see you.
 introductions	Na Artemi-Ivanov vedi na Mari.	Artemi Ivanov sees Mari.
 introductions	Mi gov “hello”.	I say “hello”.
 introductions	Mi gov “Привет! 🌊”.	I say “Привет! 🌊”.
 requests	Da tu vad na Porta-Nord!	Go toward Porta Nord!
 requests	Me tu skrib “hello”.	Please write “hello”.
-meeting	Ke tu mit mi aro 2026-12-08?	Do you meet me on December 8, 2026?
+meeting	Kes tu mit mi aro 2026-12-08?	Do you meet me on December 8, 2026?
 meeting	Mi vad na Porta-Nord aro 2026-12-08T14:00:00Z.	I go toward Porta Nord at 14:00 UTC on December 8, 2026.
 meeting	Ne mi vad na Porta-Sud.	I do not go toward Porta Sud.
 meeting	Mi vad na Porta-Sud. Kor mi vad na Porta-Nord.	I go toward Porta Sud. Correction: I go toward Porta Nord.
-questions	Ke tu vedi kesi?	Who or what do you see?
-questions	Ke kesi vedi tu?	Who or what sees you?
-questions	Ke tu mit mi aro kesi?	When do you meet me?
-questions	Ke mi vedi unk tu?	Do I see something unknown to you?
+questions	Kes tu vedi kesi?	Who or what do you see?
+questions	Kes kesi vedi tu?	Who or what sees you?
+questions	Kes tu mit mi aro kesi?	When do you meet me?
+questions	Kes mi vedi unk tu?	Do I see something unknown to you?
 feelings	Mi amori tu leto.	I feel a mild lasting attachment to you.
 feelings	Mi amori tu.	I feel a moderate lasting attachment to you.
 feelings	Mi amori tu moder.	I feel a moderate lasting attachment to you.
 feelings	Mi ne amori tu.	I do not feel a moderate lasting attachment to you.
 feelings	Mi ne amori tu eni.	I do not feel a lasting attachment to you at any intensity.
-feelings	Ke tu felis?	Are you moderately joyful?
-feelings	Ke tu amori mi kesi?	How strongly do you feel a lasting attachment to me?
+feelings	Kes tu felis?	Are you moderately joyful?
+feelings	Kes tu amori mi kesi?	How strongly do you feel a lasting attachment to me?
 feelings	Mi amori tu forte.	I feel a strong lasting attachment to you.
 feelings	Mi amori tu vasto.	I feel an intense lasting attachment to you.
 feelings	Mi amori tu 0.8.	I feel a lasting attachment to you (intensity 0.8).
@@ -38,11 +38,11 @@ measurements	1 m	1 meter
 measurements	pent metr	5 meters
 measurements	2.5 km	2.5 kilometers
 travel	Na Delta-Transit reserva 24 na Aero-Ekspres aro 2028-02-29T08:30:00Z.	Delta Transit reserves seats for 24 on Aero Ekspres at 08:30 UTC on February 29, 2028.
-travel	Ke tu reserva 12 na Aero-Ekspres aro 2028-02-29?	Do you reserve seats for 12 on Aero Ekspres on February 29, 2028?
+travel	Kes tu reserva 12 na Aero-Ekspres aro 2028-02-29?	Do you reserve seats for 12 on Aero Ekspres on February 29, 2028?
 travel	Me tu reserva 1 na Aero-Ekspres aro 2028-02-29!	Please reserve seats for 1 on Aero Ekspres on February 29, 2028.
 travel	Da tu jdi na Vera-Petrova!	Wait for Vera Petrova!
 travel	Mi jdi na Tren-Sed va na Vera-Petrova parti na Severnaya-Stasion.	I wait for Tren Sed and Vera Petrova leaves Severnaya Stasion.
-travel	Ke na Vera-Petrova mit kesi aro 2028-02-29T08:30:00Z?	Who or what does Vera Petrova meet at 08:30 UTC on February 29, 2028?
+travel	Kes na Vera-Petrova mit kesi aro 2028-02-29T08:30:00Z?	Who or what does Vera Petrova meet at 08:30 UTC on February 29, 2028?
 travel	Na Tren-Sed tren va na Severnaya-Stasion stasion.	Tren Sed is a train and Severnaya Stasion is a station.
 errands	Na Lada-Niva avto va na Nord butika.	Lada Niva is a car and Nord is a shop.
 errands	Na Lipa apteka va mi vad na Lipa.	Lipa is a pharmacy and I go toward Lipa.
@@ -54,8 +54,8 @@ inventory	Mini 2 ki ref bilet va na Vera-Petrova hab ref ku.	At least 2 tickets 
 quantities	Na Vera-Petrova reserva dek uno dva na Aero-Ekspres.	Vera Petrova reserves seats for 12 on Aero Ekspres.
 measurements	2.75 l	2.75 liters
 messages	Na Vera-Petrova vestel “Я у входа 3.” na Lev-Sokolov aro 2028-02-29T08:30:00Z.	Vera Petrova sends “Я у входа 3.” to Lev Sokolov at 08:30 UTC on February 29, 2028.
-messages	Ke tu vestel kesi na Lev-Sokolov?	What do you send to Lev Sokolov?
-work	Ke tu rabot aro kesi?	When do you work?
+messages	Kes tu vestel kesi na Lev-Sokolov?	What do you send to Lev Sokolov?
+work	Kes tu rabot aro kesi?	When do you work?
 work	Mi rabot aro 2028-02-29 va tu ajuta mi.	(I work on February 29, 2028) and you help me.
 work	Me tu ajuta na Vera-Petrova.	Please help Vera Petrova.
 coordination	Ne ki na Niko-Rossi reserva 3 na Aero-Ekspres zo tu kupi na Bilet-Sed ku.	It is not true that (Niko Rossi reserves seats for 3 on Aero Ekspres or you buy Bilet Sed).
@@ -76,7 +76,7 @@ appointment	Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.	Vera meets Niko 
 tense	Pre mi mit tu.	I met you.
 tense	Pos mi mit tu.	I will meet you.
 tense	Ne pos mi mit tu.	I will not meet you.
-tense	Ke pre tu mit kesi?	Who or what did you meet?
+tense	Kes pre tu mit kesi?	Who or what did you meet?
 tense	Mi bel ki pos tu rabot ku.	I believe that you will work.
 calendar	Mi mit tu aro yeri.	I met you yesterday.
 calendar	Mi mit tu aro doman at 8:30 utu+3.	I will meet you tomorrow at 8:30 UTC+3.
@@ -84,10 +84,10 @@ calendar	Mi mit tu aro doman at 8:30.	I will meet you tomorrow at 8:30.
 calendar	Mi mit tu aro di -3.	I met you 3 days ago.
 calendar	Mi rabot aro doman at 8:30 til 9:15 utu+3.	I will work tomorrow from 8:30 to 9:15 UTC+3.
 calendar	Mi rabot aro doman at 8:30 til 9:15.	I will work tomorrow from 8:30 to 9:15.
-questions	Ke kesi vestel “privet” kesi?	Who or what sends “privet” to whom or what?
-questions	Ke kesi vestel “Ready” kesi aro kesi?	Who or what sends “Ready” to whom or what, and when?
-questions	Ke tu audi mi kare mi gov “pruve”?	I ask because I say “pruve”. Do you hear me?
-questions	Pre mi asker ki ke tu audi mi ku.	I asked whether you hear me.
+questions	Kes kesi vestel “privet” kesi?	Who or what sends “privet” to whom or what?
+questions	Kes kesi vestel “Ready” kesi aro kesi?	Who or what sends “Ready” to whom or what, and when?
+questions	Kes tu audi mi kare mi gov “pruve”?	I ask because I say “pruve”. Do you hear me?
+questions	Pre mi asker ki kes tu audi mi ku.	I asked whether you hear me.
 conditions	Mi kupi hleb hip tu don voda mi.	If I bought bread, you would give water to me.
 coordination	Na Vera vedi na Niko va rabot.	Vera sees Niko and works.
 references	Mu na Neri per ki ref vedi mi ku. Sal. Ref na Neri rabot.	There is a person labeled Neri such that Neri sees me. Hello. Neri works.

@@ -240,7 +240,7 @@ fn coordination_recovers_the_last_subject_without_crossing_a_group() {
         "Ki mi rabot ku va bibe voda.",
         "Mi rabot va ki bibe voda ku.",
         "Mi rabot va ki tu viv ku va bibe voda.",
-        "Ke kesi vedi tu va rabot?",
+        "Kes kesi vedi tu va rabot?",
     ] {
         assert!(language.analyze(rejected).is_err(), "{rejected}");
     }
@@ -584,14 +584,14 @@ fn english_preserves_number_agreement_and_query_gaps() {
             "mu ki ref mov ku",
             "There is at least one entity for which that entity moves.",
         ),
-        ("ke tu don kesi mi", "Who or what do you give to me?"),
+        ("kes tu don kesi mi", "Who or what do you give to me?"),
         (
-            "ke kesi amori mi forte",
+            "kes kesi amori mi forte",
             "Who or what feels a strong lasting attachment to me?",
         ),
-        ("ke kesi felis vasto", "Who or what is intensely joyful?"),
+        ("kes kesi felis vasto", "Who or what is intensely joyful?"),
         (
-            "ke mi viv prob 0.3",
+            "kes mi viv prob 0.3",
             "Is it true that the probability that I am alive is 0.3?",
         ),
         ("mi gov “alpha\\”beta”", "I say ‘alpha”beta’."),
@@ -639,14 +639,14 @@ fn written_and_spoken_grammar_markers_can_be_name_parts() {
 fn a_query_gets_its_type_from_the_consuming_slot_across_grouping() {
     let language = Language::standard().unwrap();
     assert_eq!(
-        assert_forms(&language, "ke ki kesi ku vedi tu"),
-        assert_forms(&language, "ke kesi vedi tu")
+        assert_forms(&language, "kes ki kesi ku vedi tu"),
+        assert_forms(&language, "kes kesi vedi tu")
     );
     assert_eq!(
-        assert_forms(&language, "ke mi vedi ki kesi ku"),
-        assert_forms(&language, "ke mi vedi kesi")
+        assert_forms(&language, "kes mi vedi ki kesi ku"),
+        assert_forms(&language, "kes mi vedi kesi")
     );
-    assert!(language.analyze("ke kesi").is_err());
+    assert!(language.analyze("kes kesi").is_err());
 }
 
 #[test]

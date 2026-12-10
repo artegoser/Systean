@@ -8,7 +8,7 @@ wrong role	mi gov tu
 wrong role	mi vedi “hello”
 question without marker	mi vedi tu?
 query without question	mi vedi kesi
-queried positions in separate predicates	ke kesi vedi mi va tu audi kesi
+queried positions in separate predicates	kes kesi vedi mi va tu audi kesi
 invalid time	2026-02-29 temp
 invalid UTC instant	2026-12-08T24:00:00Z temp
 unclosed scope	ki mi vedi tu va mi viv

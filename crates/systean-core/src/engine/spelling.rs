@@ -408,6 +408,14 @@ pub(super) fn tokenize(
                     return Err(
                         Error::new("Quotation markers must surround a payload.".into()).at(span),
                     );
+                } else if let Some(root) = language.written_aliases.get(&word) {
+                    if spoken {
+                        return Err(Error::new(format!(
+                            "`{word}` is a written alias. Say `{root}`."
+                        ))
+                        .at(span));
+                    }
+                    Token::Word(root.clone())
                 } else {
                     Token::Word(word)
                 }

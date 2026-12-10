@@ -26,11 +26,11 @@ The lexicon extension test loads a new five-argument transfer predicate and a ne
 | --- | --- |
 | `Mi ne bel ki tu viv ku.` | I do not believe that you are alive. |
 | `Mi bel ki tu ne viv ku.` | I believe that you are not alive. |
-| `Ke kesi vestel “privet” kesi?` | Who or what sends “privet” to whom or what? |
-| `Pre mi asker ki ke tu audi mi ku.` | I asked whether you hear me. |
+| `Kes kesi vestel “privet” kesi?` | Who or what sends “privet” to whom or what? |
+| `Pre mi asker ki kes tu audi mi ku.` | I asked whether you hear me. |
 | `Mi kupi hleb hip tu don voda mi.` | If I bought bread, you would give water to me. |
 
-The first pair fixes whether negation belongs to the belief or its content. A single predicate can request multiple typed slots together and include an open time, as in `Ke kesi mit tu aro kesi?` A reported question has its own scope. Multiple requested slots spread across different predicates require a fuller construction. The dialogue tests also cover roles across sentences, degrees of feeling, quantities, and corrections. [Dialogue corpus](corpus/dialogues.tsv)
+The first pair fixes whether negation belongs to the belief or its content. A single predicate can request multiple typed slots together and include an open time, as in `Kes kesi mit tu aro kesi?` A reported question has its own scope. Multiple requested slots spread across different predicates require a fuller construction. The dialogue tests also cover roles across sentences, degrees of feeling, quantities, and corrections. [Dialogue corpus](corpus/dialogues.tsv)
 
 ## Calendar and tense
 
@@ -51,7 +51,7 @@ Every dictionary key is the word's spelling. The alphabet supplies a distinct ph
 
 A date-only example, `Mi mit tu aro 29 fevral 2028.`, has eight phoneme tokens. The earlier digit-by-digit rendering of the same statement had sixteen. `Mi skrib “Privet” va tu jdi mi.` has ten phoneme tokens instead of fifty-one. It uses `kapi` and reads the quoted word directly. For mixed Unicode, `liter` spells one Unicode character per group of consonant–vowel syllables. The phoneme form preserves case, spaces, and punctuation.
 
-The audited dictionary has 228 headwords. Of those, 204 are five letters or shorter. `ne` and `ke` remain a minimal pair. `nau` and `na U` remain distinguishable in the phoneme transcription through stress and boundaries. Conversation requires listeners to pick up those cues. The software checks the transcription and the letter mapping, and a listening trial is needed to measure intelligibility at speed and sound preference.
+The dictionary used for the original length sample had 228 headwords. Of those, 204 were five letters or shorter. `nau` and `na U` remain distinguishable in the phoneme transcription through stress and boundaries. Conversation requires listeners to pick up those cues. The software checks the transcription and the letter mapping. A listening trial can measure intelligibility at speed.
 
 ## Expressiveness index
 
@@ -98,7 +98,7 @@ In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station a
 
 ### Measure what a listener recovers
 
-The written and spoken forms `Ne ra per viv.` and `Ke ra per viv?` differ by one consonant in speech, `/ne/` versus `/ke/`. The rest of the phoneme sequence is identical, and the utterance changes from a denial to a question. This proves exposure to a one-phoneme substitution in a real grammatical frame. It gives no estimate of how often listeners would confuse those sounds. Test minimal pairs that fit the same context before changing roots or removing audible cues.
+The earlier `ke` question marker differed by one consonant from both `ne` and `me`. The current `kes` requires two phoneme edits to reach either root. In `Tu mov.` and `Tu morta.`, the predicate forms differ by three edits. The regression test checks `kes` and `morta` against the dictionary for single-phoneme insertions, deletions, and substitutions. Listener error rates require a listening trial.
 
 Use the same scenarios to compare competing designs, including cases with unnamed participants, repeated events, and unknown times. Record which scenarios can preserve every intended distinction, how many syllables a speaker uses, and how often an independent listener recovers the complete meaning. Keep coverage and listener accuracy beside the length index. A design that shortens easy sentences while losing a participant, scope distinction, or event order has lost coverage.
 

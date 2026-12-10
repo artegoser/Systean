@@ -139,7 +139,7 @@ fn changing_scope_strength_or_kind_changes_the_formal_meaning() {
             "mi vedi tu va ki mi viv zo tu mov ku",
         ),
         ("ne ki mi vedi tu va mi viv ku", "ne mi vedi tu va mi viv"),
-        ("ke mi vedi kesi", "ke mi vedi unk tu"),
+        ("kes mi vedi kesi", "kes mi vedi unk tu"),
         ("mi amori tu forte", "mi amori tu vasto"),
         ("mi amori tu forte", "mi romat tu forte"),
         ("ra ki ref per va ref viv ku", "ra per viv"),
@@ -188,7 +188,7 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
     }
     for (bare, explicit) in [
         ("Mi ne amori tu.", "Mi ne amori tu moder."),
-        ("Ke tu felis?", "Ke tu felis moder?"),
+        ("Kes tu felis?", "Kes tu felis moder?"),
         ("mi amori tu va tu viv", "mi amori tu moder va tu viv"),
         ("mi amori tu aro nau", "mi amori tu moder aro nau"),
         (
@@ -249,11 +249,11 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
         .replace("[words.na]", "[words.nami]")
         .replace("[words.vedi]", "[words.veda]");
     let language = Language::from_sources(ALPHABET, &updated).unwrap();
-    let analysis = language.analyze("Ke nami Mari veda kera?").unwrap();
-    assert_eq!(analysis.written, "Ke nami Mari veda kera?");
+    let analysis = language.analyze("Kes nami Mari veda kera?").unwrap();
+    assert_eq!(analysis.written, "Kes nami Mari veda kera?");
     assert_eq!(analysis.english, "Who or what does Mari see?");
     round_trip(&language, &analysis.written);
-    assert!(language.analyze("ke na mari vedi kesi").is_err());
+    assert!(language.analyze("kes na mari vedi kesi").is_err());
 }
 
 #[test]
@@ -262,6 +262,9 @@ fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
         LEXICON.replace("question_value = \"kesi\"", "question_value = \"ku\""),
         LEXICON.replace("[words.audi]", "[words.vedi]"),
         LEXICON.replace("[words.afek]", "[words.afek]\nmarker = \"name\""),
+        LEXICON.replace("ke = \"kes\"", "ku = \"kes\""),
+        LEXICON.replace("ke = \"kes\"", "me = \"kes\""),
+        LEXICON.replace("ke = \"kes\"", "ke = \"dudo\""),
         LEXICON.replace(
             "default_intensity = \"moder\"",
             "default_intensity = \"sol\"",
@@ -425,7 +428,7 @@ fn coordination_keeps_scope_and_subject_visible() {
 #[test]
 fn questions_keep_the_participant_and_time_slots_together() {
     let language = Language::standard().unwrap();
-    let source = "Ke kesi mit tu aro kesi?";
+    let source = "Kes kesi mit tu aro kesi?";
     let query = |kind| Meaning::QuestionValue { kind };
     use systean_core::Kind;
     let Meaning::Word { arguments, .. } = round_trip(&language, source) else {
@@ -446,7 +449,7 @@ fn questions_keep_the_participant_and_time_slots_together() {
     );
     assert_eq!(
         language
-            .analyze("Mi asker ki ke kesi mit tu aro kesi ku.")
+            .analyze("Mi asker ki kes kesi mit tu aro kesi ku.")
             .unwrap()
             .english,
         "I ask who or what meets you and when."
@@ -458,8 +461,8 @@ fn reason_modifiers_preserve_the_utterance_ending() {
     let language = Language::standard().unwrap();
     for (with_ending, without_ending) in [
         (
-            "Ke tu audi mi kare mi gov “pruve”?",
-            "Ke tu audi mi kare mi gov “pruve”",
+            "Kes tu audi mi kare mi gov “pruve”?",
+            "Kes tu audi mi kare mi gov “pruve”",
         ),
         (
             "Da tu audi mi kare mi gov “pruve”!",
@@ -490,26 +493,75 @@ fn any_intensity_stays_inside_predicate_scope() {
         round_trip(&language, "Mi ne amori tu.")
     );
     assert_eq!(
-        language.analyze("Ke tu romat mi eni?").unwrap().english,
+        language.analyze("Kes tu romat mi eni?").unwrap().english,
         "Do you feel a romantic attraction to me at any intensity?"
     );
 }
 
 #[test]
-fn high_impact_minimal_pairs_remain_distinct_in_phonemes() {
+fn critical_words_are_separated_by_multiple_phoneme_edits() {
     let language = Language::standard().unwrap();
-    for (first, second) in [("Ke tu audi mi?", "Me tu audi mi."), ("Tu mov.", "Tu mor.")] {
-        let first = language.analyze(first).unwrap();
-        let second = language.analyze(second).unwrap();
-        assert_ne!(first.pronunciation, second.pronunciation);
-        assert_ne!(first.meaning, second.meaning);
-        for analysis in [first, second] {
-            assert_eq!(
-                language.analyze_spoken(&analysis.pronunciation).unwrap(),
-                analysis
+    let phonemes = |root| {
+        language
+            .alphabet()
+            .pronounce(root)
+            .unwrap()
+            .chars()
+            .collect::<Vec<_>>()
+    };
+    for protected in ["kes", "morta"] {
+        let sound = phonemes(protected);
+        for root in language
+            .words()
+            .keys()
+            .filter(|root| root.as_str() != protected)
+        {
+            let other = phonemes(root);
+            let (short, long) = if sound.len() <= other.len() {
+                (&sound, &other)
+            } else {
+                (&other, &sound)
+            };
+            let mut differences = short.iter().zip(long).filter(|(left, right)| left != right);
+            let within_one_edit = match long.len() - short.len() {
+                0 => differences.nth(1).is_none(),
+                1 => {
+                    let shared = short
+                        .iter()
+                        .zip(long)
+                        .take_while(|(left, right)| left == right)
+                        .count();
+                    short[shared..] == long[shared + 1..]
+                }
+                _ => false,
+            };
+            assert!(
+                !within_one_edit,
+                "`{protected}` and `{root}` are within one phoneme edit"
             );
         }
     }
+}
+
+#[test]
+fn written_aliases_canonicalize_without_entering_spoken_grammar() {
+    let language = Language::standard().unwrap();
+    for (alias, canonical, old_speech) in [
+        ("Ke tu audi mi?", "Kes tu audi mi?", "ke tu audi mi"),
+        ("Tu mor.", "Tu morta.", "tu mor"),
+    ] {
+        let analysis = language.analyze(alias).unwrap();
+        assert_eq!(analysis.written, canonical);
+        assert_eq!(round_trip(&language, alias), analysis.meaning);
+        assert!(
+            language
+                .analyze_spoken(old_speech)
+                .unwrap_err()
+                .detail()
+                .contains("written alias")
+        );
+    }
+    round_trip(&language, "Na Ke gov “ke mor”.");
 }
 
 #[test]
@@ -542,9 +594,9 @@ fn inspection_tracks_reordering_repetition_and_split_translations() {
     };
     for (source, expected) in [
         (
-            "Ke tu audi mi?",
+            "Kes tu audi mi?",
             vec![
-                ("Ke", vec!["Do", "?"]),
+                ("Kes", vec!["Do", "?"]),
                 ("tu", vec!["you"]),
                 ("audi", vec!["hear"]),
                 ("mi", vec!["me"]),
@@ -790,7 +842,7 @@ fn contradictory_assertions_report_both_claims() {
 
     for source in [
         "Mi ne amori tu zo mi amori tu.",
-        "Ke mi ne amori tu va mi amori tu?",
+        "Kes mi ne amori tu va mi amori tu?",
         "Ne ki mi ne amori tu va mi amori tu ku.",
         "Mi ne amori tu va mi amori tu forte.",
         "Mi ne amori tu aro 2020-01-01 va mi amori tu aro 2020-01-02.",
@@ -859,7 +911,7 @@ fn inspection_tracks_explicit_arguments_in_grammar_order() {
         (negation, "ne", &["Mi amori tu"]),
         (negation, "amori", &["Mi", "tu"]),
         ("Mi don hleb tu.", "don", &["Mi", "hleb", "tu"]),
-        ("Ke tu vedi mi?", "ke", &["tu vedi mi"]),
+        ("Kes tu vedi mi?", "kes", &["tu vedi mi"]),
         ("Mi viv.", "viv", &["Mi"]),
     ] {
         let result = language.inspect(source, false).unwrap();
@@ -1056,7 +1108,7 @@ fn relative_references_require_a_clear_previous_target() {
             "needs a statement in the preceding sentence",
         ),
         (
-            "Ke na Vera rabot? Ret.",
+            "Kes na Vera rabot? Ret.",
             "needs a statement in the preceding sentence",
         ),
         (
@@ -1116,7 +1168,7 @@ fn only_asserted_entity_introductions_export_a_discourse_label() {
     let language = Language::standard().unwrap();
     for input in [
         "Ne mu na Neri per ki ref vedi mi ku.",
-        "Ke mu na Neri per ki ref vedi mi ku?",
+        "Kes mu na Neri per ki ref vedi mi ku?",
         "Mu na Neri per ki ref vedi mi ku zo mi rabot.",
         "Ra na Neri per ki ref vedi mi ku.",
         "Mu na Neri temp ki mi rabot aro ref ku.",

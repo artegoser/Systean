@@ -298,6 +298,8 @@ impl Syntax {
 #[serde(deny_unknown_fields)]
 struct Lexicon {
     default_intensity: Option<String>,
+    #[serde(default)]
+    written_aliases: BTreeMap<String, String>,
     syntax: Syntax,
     words: BTreeMap<String, Word>,
 }
@@ -443,6 +445,7 @@ pub struct Language {
     alphabet: Alphabet,
     words: BTreeMap<String, Word>,
     default_intensity: Option<Meaning>,
+    written_aliases: BTreeMap<String, String>,
     unit_symbols: BTreeMap<String, String>,
     syntax: Syntax,
     markers: BTreeMap<Marker, String>,
@@ -467,6 +470,7 @@ impl Language {
         let alphabet = Alphabet::read(alphabet)?;
         let Lexicon {
             default_intensity,
+            written_aliases,
             syntax,
             words,
         } = toml::from_str(lexicon)
@@ -581,6 +585,21 @@ impl Language {
             {
                 return Err(Error::new(format!(
                     "Invalid or duplicate unit symbol `{symbol}`."
+                )));
+            }
+        }
+        for (alias, root) in &written_aliases {
+            if !alphabet.valid_word(alias)
+                || reserved.contains(alias.as_str())
+                || words.contains_key(alias)
+                || unit_symbols.contains_key(alias)
+                || syntax.unpack_digits(alias).is_some()
+                || !words
+                    .get(root)
+                    .is_some_and(|word| word.marker != Some(Marker::Name))
+            {
+                return Err(Error::new(format!(
+                    "Invalid written alias `{alias}` for `{root}`."
                 )));
             }
         }
@@ -764,6 +783,7 @@ impl Language {
             alphabet,
             words,
             default_intensity,
+            written_aliases,
             unit_symbols,
             syntax,
             markers,

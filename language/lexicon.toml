@@ -2,6 +2,10 @@
 
 default_intensity = "moder"
 
+[written_aliases]
+ke = "kes"
+mor = "morta"
+
 [syntax]
 group = ["ki", "ku"]
 quotation = ["sit", "tis"]
@@ -83,7 +87,7 @@ form = "prefix"
 takes = ["Text"]
 english = "{0}"
 
-[words.ke]
+[words.kes]
 marker = "question"
 gloss = "question"
 definition = "Asks whether a statement is true or asks for the value marked by kesi."
@@ -281,7 +285,7 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} alive"
 
-[words.mor]
+[words.morta]
 occurrence = true
 gloss = "die"
 definition = "The entity ceases to live."

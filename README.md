@@ -9,10 +9,10 @@ Chumsky recognizes words, punctuation, and quotations and records their source s
 ## Try it
 
 ```sh
-cargo run --bin systean -- analyze 'Ke tu audi mi?'
+cargo run --bin systean -- analyze 'Kes tu audi mi?'
 cargo run --bin systean -- english 'Mi amori tu forte.'
 cargo run --bin systean -- speak 'Na Artemi-Ivanov vedi na Mari.'
-cargo run --bin systean -- hear 'ke tu audi mi'
+cargo run --bin systean -- hear 'kes tu audi mi'
 cargo run --bin systean -- --help
 ```
 
@@ -21,7 +21,7 @@ cargo run --bin systean -- --help
 | `Sal.` | Hello. |
 | `Mi vedi tu.` | I see you. |
 | `Mi ne vedi tu.` | I do not see you. |
-| `Ke tu vedi kesi?` | Who or what do you see? |
+| `Kes tu vedi kesi?` | Who or what do you see? |
 | `Mi gov “hello”.` | I say “hello”. |
 | `Mi ne amori tu.` | I do not feel a moderate lasting attachment to you. |
 | `Mi amori tu forte.` | I feel a strong lasting attachment to you. |
@@ -31,11 +31,11 @@ cargo run --bin systean -- --help
 
 - A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Every required slot must be filled.
 - Within a `va` chain, a verb with an omitted subject inherits the preceding clause’s subject. `Na Vera vedi na Niko va rabot.` means “Vera sees Niko and works.” Start a new group with its own subject. In `Mi bel ki tu viv ku va mi rabot.`, the `ku` closes the belief before the speaker says they work. In `Mi bel ki tu viv va rabot ku.`, both claims are part of the belief.
-- `ke` introduces a question. Each `kesi` asks for the value of its typed slot. Ask for several slots of a predicate together with its time, as in `Ke kesi mit tu aro kesi?` (“Who or what meets you, and when?”). A reason introduced by `kare` leaves the question ending in `?`. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
+- `kes` introduces a question. Each `kesi` asks for the value of its typed slot. Ask for several slots of a predicate together with its time, as in `Kes kesi mit tu aro kesi?` (“Who or what meets you, and when?”). A reason introduced by `kare` leaves the question ending in `?`. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
 - `ne` applies to the following predicate or grouped clause. The shorter `mi ne vedi tu` has the same scope as `ne mi vedi tu`. `ki … ku` makes grouping explicit. The grammar uses the binding strengths in the lexicon and groups operators of equal strength from the left.
 - `mi`, `tu`, and `nau` denote the current speaker, addressee, and utterance instant. Bare `ref` denotes the value bound by the innermost quantifier. `ra na Vero ki … ku` names the binding, and `ref na Vero` can still refer to it inside an inner quantifier. Use a class after the label to choose the value’s type, such as `per` for people, `temp` for times, or `grad` for degrees.
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Leaving the degree off the end of a predicate supplies `moder`, including in questions and under `ne`. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
-- Use `eni` when some degree must satisfy the predicate and its exact value can stay open. `Mi ne amori tu eni.` denies lasting attachment at every degree. `Ke tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
+- Use `eni` when some degree must satisfy the predicate and its exact value can stay open. `Mi ne amori tu eni.` denies lasting attachment at every degree. `Kes tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
 
 ## Time
 
@@ -73,6 +73,8 @@ The Workbench accepts full text separated by sentence punctuation or spoken `du`
 Capitalization and commas help readers. The grammar takes its question, scope, and reference cues from words. Written quotation marks correspond to spoken `sit … tis`. Plain quoted words can be pronounced directly. `kapi` marks a quote that starts with a capital letter. `liter` encodes exact text as consonant–vowel groups, one group of syllables per Unicode character. Written name parts use hyphens, and spoken name parts use `noma`.
 
 Pronunciation is defined over sequences of phonemes with audible word boundaries. Spaces in the phoneme transcription represent those boundaries. A token can be pronounced as one continuous word, and speakers keep a boundary audible wherever two words would otherwise merge. Lexical stress falls on the first syllable, marked with `ˈ` on words of more than one syllable. The engine requires both canonical forms of an accepted expression to recover its original tree. Whether near-sounding forms remain easy to distinguish at conversational speed is a separate listening question.
+
+Use `kes` to ask a question and `morta` to say someone dies. Each is at least two phoneme edits from every other dictionary root. Older written text can use `ke` and `mor` as aliases. Spoken input uses the full forms.
 
 The expressiveness audit gives the Boolean proof and the first-order construction, examines structural limits, and compares real examples in writing, speech, and English. [Expressiveness audit](language/EXPRESSIVENESS.md)
 
