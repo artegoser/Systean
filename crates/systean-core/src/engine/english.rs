@@ -814,7 +814,9 @@ impl Translator<'_> {
     fn coordination(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let left = self.grouped_clause(&args[0], Mode::Statement);
         let mut right = self.grouped_clause(&args[1], Mode::Statement);
-        let clause_boundary = self.language.embeds_clause(&args[0]);
+        let clause_boundary = self.language.embeds_clause(&args[0])
+            || matches!(&args[0], Meaning::Word { root, .. }
+                if self.language.word(root).form == Form::Quantifier);
         if !clause_boundary
             && word.marker == Some(Marker::Conjunction)
             && let Meaning::Word {
@@ -891,7 +893,7 @@ impl Translator<'_> {
                     " labeled ",
                     label,
                     " such that ",
-                    context.render(condition, Mode::Statement)
+                    context.grouped_clause(condition, Mode::Statement)
                 );
             }
             let introduction = if universal {
@@ -928,7 +930,10 @@ impl Translator<'_> {
                 )
             };
             return self.qualify(
-                phrase!(introduction, context.render(condition, Mode::Statement)),
+                phrase!(
+                    introduction,
+                    context.grouped_clause(condition, Mode::Statement)
+                ),
                 mode,
             );
         }
@@ -955,7 +960,7 @@ impl Translator<'_> {
                 &self.language.word(restriction).gloss
             };
             let noun = Phrase::from(noun).tag(&arguments[0]);
-            let predicate = context.render(&arguments[1], Mode::Statement);
+            let predicate = context.grouped_clause(&arguments[1], Mode::Statement);
             if predicate
                 .text
                 .strip_prefix(bound)
@@ -975,7 +980,10 @@ impl Translator<'_> {
                 )
             }
         } else if universal {
-            phrase!("for every entity, ", context.render(body, Mode::Statement))
+            phrase!(
+                "for every entity, ",
+                context.grouped_clause(body, Mode::Statement)
+            )
         } else {
             let (verb, noun) = if plural {
                 ("are", "entities")
@@ -986,7 +994,7 @@ impl Translator<'_> {
                 format!("there {verb} "),
                 quantifier,
                 format!(" {noun} for which "),
-                context.render(body, Mode::Statement)
+                context.grouped_clause(body, Mode::Statement)
             )
         };
         self.qualify(text, mode)

@@ -634,6 +634,52 @@ fn shorthand_quantifier_binds_all_arguments_of_its_predicate() {
 }
 
 #[test]
+fn english_preserves_what_a_counted_quantifier_ranges_over() {
+    let language = Language::standard().unwrap();
+    let outer = "Maks 1 per viv va mi rabot.";
+    let inner = "Maks 1 ki ref per va ki ref viv va mi rabot ku ku.";
+    assert_ne!(
+        assert_forms(&language, outer),
+        assert_forms(&language, inner)
+    );
+    assert_eq!(
+        language.analyze(outer).unwrap().english,
+        "At most 1 person is alive, and I work."
+    );
+    assert_eq!(
+        language.analyze(inner).unwrap().english,
+        "At most 1 person satisfies this condition: (that entity is alive and I work)."
+    );
+}
+
+#[test]
+fn named_entity_restrictions_and_quantifier_shorthand_agree() {
+    let language = Language::standard().unwrap();
+    for (short, named) in [
+        ("ra per viv", "ra na Vero per ki ref viv ku"),
+        ("mu per viv", "mu na Vero per ki ref na Vero viv ku"),
+        ("rov 2 per viv", "rov 2 na Vero per ki ref viv ku"),
+        ("mini 2 per viv", "mini 2 na Vero per ki ref viv ku"),
+        ("maks 2 per viv", "maks 2 na Vero per ki ref viv ku"),
+    ] {
+        assert_forms(&language, short);
+        assert_forms(&language, named);
+        for (claim, denied) in [(short, named), (named, short)] {
+            let source = format!("{claim} va ne ki {denied} ku");
+            let error = language.analyze(&source).unwrap_err();
+            assert!(
+                error.detail().contains("asserts a claim and its negation"),
+                "{source}: {error}"
+            );
+        }
+    }
+    assert_forms(
+        &language,
+        "Ra per viv va ne ki ra na Vero anim ki ref viv ku ku.",
+    );
+}
+
+#[test]
 fn english_preserves_number_agreement_and_query_gaps() {
     let language = Language::standard().unwrap();
     for (source, expected) in [

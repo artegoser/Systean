@@ -4,7 +4,7 @@ Systean gives accepted text a typed tree. Both canonical forms must recover that
 
 ## Composing statements
 
-For a Boolean truth table, write a clause for each row whose output is true. Use the statement itself for each true input and `ne ki … ku` for each false input. Join the row's literals with `va`, group the row with `ki … ku`, and join the rows with `zo`. Exactly the row matching the input can hold. The always-false case can use `ne ki mi viv zo mi ne viv ku`. This construction gives every finite truth table in the abstract. The engine has a 1,024-token limit per sentence and a recursive parsing limit of 96 levels. It rejects a direct assertion such as `Mi viv va mi ne viv.` [Disjunctive normal form](https://plato.stanford.edu/entries/logic-propositional/)
+For a Boolean truth table, write a clause for each row whose output is true. Use the statement itself for each true input and `ne ki … ku` for each false input. Join the row's literals with `va`, group the row with `ki … ku`, and join the rows with `zo`. Exactly the row matching the input can hold. The always-false case can use `ne ki mi viv zo mi ne viv ku`. When a direct conjunction would trigger the contradiction check, express it as the negation of the disjunction of its negated operands. This is equivalent by De Morgan's law. The construction gives every finite truth table in the abstract. The engine accepts encodings that fit its 1,024-token and 96-level parsing limits. [Disjunctive normal form](https://plato.stanford.edu/entries/logic-propositional/)
 
 The test generates all 256 three-input truth functions, round-trips both canonical forms, and evaluates the resulting tree on all eight inputs. It checks 2,048 truth values. [Executable checks](../crates/systean-core/tests/stress/mod.rs)
 
@@ -17,6 +17,10 @@ For “each person meets at least one person,” a test uses the following expre
 > Ra na Vero ki ref per imp mu na Niko ki ref per va ref na Vero mit ref na Niko ku ku.
 
 The meeting tree contains `ref na Vero` and `ref na Niko` as separate arguments. With bare `ref`, both arguments would refer to the innermost quantifier. The nested label `Niko` is available only within its body. A plain name such as `na Vero` in a participant slot names an entity directly. Renaming a local label preserves what its quantifier asserts, including when the analyzer compares a claim with its negation.
+
+For an entity class, `ra` with that class quantifies over each member, so it matches quantification over all entities with the class as the antecedent of `imp`. A named class under `mu`, `rov`, `mini`, or `maks` limits the candidates counted. This matches placing the class test in a conjunction with the body. The contradiction check compares those equivalent forms while keeping track of which quantifier binds each reference.
+
+The scope of a count can change the truth value. Suppose two people are alive and the speaker is off work. `Maks 1 per viv va mi rabot.` is false because it asserts both a limit on the number of people alive and that the speaker works. `Maks 1 ki ref per va ki ref viv va mi rabot ku ku.` is true because zero people satisfy the whole condition. The English preview marks that condition as a unit. The independent model check evaluated ten quantified expressions, including these two, over 66,064 interpretations with one to three entities. It checked the parsed trees against direct truth conditions for class restriction, counting, nesting, and argument order. [First-order semantics](https://plato.stanford.edu/entries/logic-classical/#Sem)
 
 The lexicon extension test loads a new five-argument transfer predicate and a new entity-valued term meaning “the sister of.” The new term fills the recipient slot and a UTC instant fills the fifth slot. The existing engine composes and round-trips both. [Lexicon extension test](../crates/systean-core/tests/language.rs)
 

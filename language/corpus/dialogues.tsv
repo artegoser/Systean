@@ -95,5 +95,5 @@ references	Na Vera vedi na Niko. Sal. Tara rabot.	Vera sees Niko. Hello. Niko wo
 event order	Pre ki mi parti na Stasion dopo tu ven na Stasion ku.	I left Stasion after you arrived at Stasion.
 event order	Pos ki mi parti na Stasion dopo tu ven na Stasion aro doman ku.	I will leave Stasion after you arrive at Stasion tomorrow.
 event order	Pos ki mi parti na Stasion dopo tu ven na Stasion aro yeri ku.	I will leave Stasion after you arrived at Stasion yesterday.
-time binding	Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.	There is a temporal value labeled Temo such that Temo is before now and (I meet you at Temo).
+time binding	Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.	There is a temporal value labeled Temo such that (Temo is before now and (I meet you at Temo)).
 degree binding	Ne mu na Grado grad ki mi romat tu ref na Grado ku.	There is no degree labeled Grado such that I feel a romantic attraction to you at an intensity of Grado.

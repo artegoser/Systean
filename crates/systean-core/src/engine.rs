@@ -1089,10 +1089,10 @@ impl Language {
         }
         match claim {
             Meaning::Word { root, arguments } => {
+                let quantifier = self.word(root).form == Form::Quantifier;
                 let (arguments, anonymous_body) = match arguments.split_last() {
                     Some((body, arguments))
-                        if self.word(root).form == Form::Quantifier
-                            && !matches!(body, Meaning::Binding { .. }) =>
+                        if quantifier && !matches!(body, Meaning::Binding { .. }) =>
                     {
                         (arguments, Some(body))
                     }
@@ -1106,6 +1106,30 @@ impl Language {
                     labels.push(None);
                     arguments.push(self.claim_key(body, labels, references));
                     labels.pop();
+                } else if quantifier && let Some(body) = arguments.pop() {
+                    let body = match body {
+                        Meaning::Binding {
+                            restriction: Some(class),
+                            body,
+                            ..
+                        } if self.word(&class).takes == [Kind::Entity] => {
+                            let combiner = if self.word(root).marker == Some(Marker::Universal) {
+                                Marker::Implication
+                            } else {
+                                Marker::Conjunction
+                            };
+                            let subject = Meaning::BoundReference {
+                                name: "0".into(),
+                                kind: Kind::Entity,
+                            };
+                            Meaning::word(
+                                self.marker(combiner),
+                                vec![Meaning::word(class, vec![subject]), *body],
+                            )
+                        }
+                        other => other,
+                    };
+                    arguments.push(body);
                 }
                 Meaning::word(root, arguments)
             }
