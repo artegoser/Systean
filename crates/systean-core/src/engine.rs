@@ -945,7 +945,11 @@ impl Language {
         }
     }
 
-    fn check_conflicting_claims(&self, parsed: &parser::Parsed) -> Result<(), Error> {
+    fn check_conflicting_claims(
+        &self,
+        parsed: &parser::Parsed,
+        references: &HashMap<phrase::Owner, discourse::ResolvedReference>,
+    ) -> Result<(), Error> {
         let mut assertion = &parsed.meaning;
         while let Meaning::Word { root, arguments } = assertion {
             let word = self.word(root);
@@ -1002,9 +1006,8 @@ impl Language {
             if self.has_unresolved_value(fact) {
                 continue;
             }
-            let mut key = fact.clone();
+            let mut key = self.claim_key(fact, &mut Vec::new(), references);
             self.fill_default_intensities(&mut key);
-            let key = self.claim_without_labels(key, &mut Vec::new());
             if let Some(&(sign, earlier)) = claims.get(&key)
                 && sign != positive
             {
@@ -1036,27 +1039,37 @@ impl Language {
         }
     }
 
-    // This comparison key uses lexical depth for references. The public tree keeps its labels.
-    fn claim_without_labels(&self, claim: Meaning, labels: &mut Vec<Option<String>>) -> Meaning {
+    // Compare lexical references by depth and discourse references by resolved identity.
+    fn claim_key<'m>(
+        &self,
+        claim: &'m Meaning,
+        labels: &mut Vec<Option<&'m str>>,
+        references: &HashMap<phrase::Owner, discourse::ResolvedReference>,
+    ) -> Meaning {
+        if let Some(entity) = references
+            .get(&claim.into())
+            .and_then(discourse::ResolvedReference::entity_term)
+        {
+            return entity;
+        }
         match claim {
-            Meaning::Word {
-                root,
-                mut arguments,
-            } => {
-                let anonymous_body = if self.word(&root).form == Form::Quantifier
-                    && !matches!(arguments.last(), Some(Meaning::Binding { .. }))
-                {
-                    arguments.pop()
-                } else {
-                    None
+            Meaning::Word { root, arguments } => {
+                let (arguments, anonymous_body) = match arguments.split_last() {
+                    Some((body, arguments))
+                        if self.word(root).form == Form::Quantifier
+                            && !matches!(body, Meaning::Binding { .. }) =>
+                    {
+                        (arguments, Some(body))
+                    }
+                    _ => (arguments.as_slice(), None),
                 };
                 let mut arguments = arguments
-                    .into_iter()
-                    .map(|child| self.claim_without_labels(child, labels))
+                    .iter()
+                    .map(|child| self.claim_key(child, labels, references))
                     .collect::<Vec<_>>();
                 if let Some(body) = anonymous_body {
                     labels.push(None);
-                    arguments.push(self.claim_without_labels(body, labels));
+                    arguments.push(self.claim_key(body, labels, references));
                     labels.pop();
                 }
                 Meaning::word(root, arguments)
@@ -1067,12 +1080,12 @@ impl Language {
                 body,
             } => {
                 labels.push(Some(name));
-                let body = self.claim_without_labels(*body, labels);
+                let body = self.claim_key(body, labels, references);
                 labels.pop();
                 if restriction.is_some() {
                     Meaning::Binding {
                         name: String::new(),
-                        restriction,
+                        restriction: restriction.clone(),
                         body: Box::new(body),
                     }
                 } else {
@@ -1083,11 +1096,11 @@ impl Language {
                 let depth = labels
                     .iter()
                     .rev()
-                    .position(|label| label.as_ref() == Some(&name))
+                    .position(|label| *label == Some(name.as_str()))
                     .expect("a bound reference has a lexical binder");
                 Meaning::BoundReference {
                     name: depth.to_string(),
-                    kind,
+                    kind: *kind,
                 }
             }
             Meaning::BoundEntity => Meaning::BoundReference {
@@ -1096,9 +1109,9 @@ impl Language {
             },
             Meaning::BoundValue { kind } => Meaning::BoundReference {
                 name: "0".into(),
-                kind,
+                kind: *kind,
             },
-            other => other,
+            other => other.clone(),
         }
     }
 

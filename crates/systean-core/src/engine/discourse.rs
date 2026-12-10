@@ -42,6 +42,15 @@ pub(super) struct ResolvedReference {
     entity: Option<NamedEntity>,
 }
 
+impl ResolvedReference {
+    pub(super) fn entity_term(&self) -> Option<Meaning> {
+        Some(match self.entity.as_ref()? {
+            NamedEntity::Name(name) => Meaning::Name { name: name.clone() },
+            NamedEntity::Label(name) => Meaning::DiscourseReference { name: name.clone() },
+        })
+    }
+}
+
 #[derive(Clone, Default)]
 struct Participants {
     topic: Option<ResolvedReference>,
@@ -105,7 +114,8 @@ impl<'a> Discourse<'a> {
         };
         self.visit(meaning, withdrawn, &mut references)?;
         self.check_marked_value(head, &references)?;
-        self.language.check_conflicting_claims(parsed)?;
+        self.language
+            .check_conflicting_claims(parsed, &references)?;
         if self.language.has_marker(meaning, Marker::Existential)
             && let Meaning::Word { arguments, .. } = meaning
             && let Some(

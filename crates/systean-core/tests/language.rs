@@ -853,6 +853,39 @@ fn contradictory_assertions_report_both_claims() {
 }
 
 #[test]
+fn contradiction_checks_use_resolved_discourse_referents() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Na Vera rabot. Ela viv va na Vera ne viv.",
+        "Mi vedi na Vera. Tara viv va na Vera ne viv.",
+        "Na Vera vedi na Niko. Ela vedi tara va na Vera ne vedi na Niko.",
+        "Na Vera rabot. Ela amori tu va na Vera ne amori tu moder.",
+        "Mu na Vera per ki ref vedi mi ku. Ref na Vera rabot. Ela viv va ref na Vera ne viv.",
+    ] {
+        let spoken = source
+            .trim_end_matches('.')
+            .replace(". ", " du ")
+            .to_ascii_lowercase();
+        let phonemes = language.alphabet().pronounce(&spoken).unwrap();
+        for error in [
+            language.inspect_text(source, false).unwrap_err(),
+            language.inspect_text(&phonemes, true).unwrap_err(),
+        ] {
+            assert!(
+                error.detail().contains("asserts a claim and its negation"),
+                "{source}: {error}"
+            );
+            assert_eq!(error.related_spans().len(), 2);
+        }
+    }
+    document_round_trip(
+        &language,
+        "Mu na Vera per ki ref vedi mi ku. Ref na Vera rabot. Ela viv va na Vera ne viv.",
+    );
+    document_round_trip(&language, "Na Vera rabot. Ela viv va na Niko ne viv.");
+}
+
+#[test]
 fn contradiction_checks_which_quantifier_binds_a_reference() {
     let language = Language::standard().unwrap();
     for (assertion, denial) in [
