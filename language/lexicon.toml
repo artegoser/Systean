@@ -11162,3 +11162,1141 @@ result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} on a lower floor of {2} than {1} is"
+
+# Frequent actions and speech
+
+[words.fabela]
+occurrence = true
+gloss = "speak (produce audible words)"
+definition = "The first produces audible utterances using the language named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "speak"
+past = "spoke"
+english = "{0} {verb} in {1}"
+
+[words.parlare]
+occurrence = true
+gloss = "talk (converse with a person)"
+definition = "The first and second exchange spoken utterances by taking turns in one conversation."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "talk"
+english = "{0} {verb} with {1}"
+
+[words.diskora]
+occurrence = true
+gloss = "speak (deliver a prepared address)"
+definition = "The first presents the prepared speech in the second slot aloud to the audience in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "deliver"
+english = "{0} {verb} the address {1} to {2}"
+
+[words.altevoka]
+occurrence = true
+gloss = "speak up (increase speaking volume)"
+definition = "The first speaks more loudly than they were speaking immediately before."
+result = "Proposition"
+takes = ["Entity"]
+verb = "raise"
+english = "{0} {verb} their speaking volume"
+
+[words.krikara]
+occurrence = true
+gloss = "shout (call with a raised voice)"
+definition = "The first utters the specified words with vocal force intended to make them audible to people who could not hear that speaker's ordinary conversational voice from the same position."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "shout"
+english = "{0} {verb} {1}"
+
+[words.susura]
+occurrence = true
+gloss = "whisper (speak without voicing)"
+definition = "The first utters the quoted content by shaping a quiet flow of breath with the mouth while the vocal folds refrain from regular vibration."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "whisper"
+english = "{0} {verb} {1}"
+
+[words.silaba]
+occurrence = true
+gloss = "spell (say a sequence of letters)"
+definition = "The first says in order the names of the written letters in the quoted word or sequence."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "spell"
+english = "{0} {verb} {1} aloud"
+
+[words.pronunsa]
+occurrence = true
+gloss = "pronounce (produce a specified speech form)"
+definition = "The first speaks the written expression in the second slot using the sequence of sounds transcribed in the third."
+result = "Proposition"
+takes = ["Entity", "Text", "Text"]
+verb = "pronounce"
+english = "{0} {verb} {1} with the sounds represented by {2}"
+
+[words.legora]
+occurrence = true
+gloss = "read aloud (voice written text)"
+definition = "The first converts the supplied written text into audible words or letter names in the same order."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "read"
+past = "read"
+english = "{0} {verb} {1} aloud"
+
+[words.resuma]
+occurrence = true
+gloss = "summarize (give a shorter account)"
+definition = "The first gives the quoted account of the source material in the second slot, retaining its main points in fewer words than that source."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "summarize"
+english = "{0} {verb} {1} as {2}"
+
+[words.mensora]
+occurrence = true
+gloss = "mention (refer briefly to a thing)"
+definition = "The first makes a brief reference to the second in a communication to the third, without making it the main subject."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "mention"
+english = "{0} {verb} {1} to {2}"
+
+[words.deklama]
+occurrence = true
+gloss = "recite (speak from memory)"
+definition = "The first speaks the specified text from memory, preserving its words in order."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "recite"
+english = "{0} {verb} {1} from memory"
+
+[words.prosita]
+occurrence = true
+gloss = "ask for (request something from someone)"
+definition = "The first addresses a request to the second to provide the item or service in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "ask"
+english = "{0} {verb} {1} for {2}"
+
+[words.rogata]
+occurrence = true
+gloss = "ask to (request that someone act)"
+definition = "The first requests that the second act to bring about the outcome described in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "ask"
+english = "{0} {verb} {1} to act so that {2}"
+
+[words.demandar]
+occurrence = true
+gloss = "demand (insist on receiving)"
+definition = "The first insists to the third on being given the item, payment, or service in the second slot, treating compliance as required."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "demand"
+english = "{0} {verb} {1} from {2}"
+
+[words.zaklasa]
+occurrence = true
+gloss = "agree (make an arrangement)"
+definition = "The first and second commit together to an arrangement under which the stated proposition is to hold."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "agree"
+english = "{0} {verb} with {1} that {2}"
+
+[words.neslaga]
+occurrence = true
+gloss = "disagree (reject another's judgment)"
+definition = "The first rejects the proposition in the third slot while the second holds it to be true."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "disagree"
+english = "{0} {verb} with {1} over the claim that {2}"
+
+[words.potverda]
+occurrence = true
+gloss = "confirm (verify and report)"
+definition = "The first reports to the second that the stated proposition holds after checking it against information or evidence."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "confirm"
+english = "{0} {verb} to {1} that {2}"
+
+[words.sinsera]
+occurrence = true
+gloss = "speak sincerely (express what one believes)"
+definition = "The first expresses the quoted words as a claim that the proposition in the third slot holds, and believes that proposition to be true."
+result = "Proposition"
+takes = ["Entity", "Text", "Proposition"]
+verb = "say"
+past = "said"
+english = "{0} {verb} {1} while believing that {2}"
+
+[words.loja]
+occurrence = true
+gloss = "lie (state something believed false)"
+definition = "The first states the proposition in the third slot to the second while believing it false and intending the second to take it as true."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "lie"
+english = "{0} {verb} to {1} by claiming that {2}"
+
+[words.pravda]
+occurrence = true
+gloss = "tell the truth (state what is actually true)"
+definition = "The first tells the second that the proposition in the third slot holds, and that proposition holds."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "tell"
+past = "told"
+english = "{0} {verb} {1} the truth that {2}"
+
+[words.beseda]
+occurrence = true
+gloss = "tell (recount connected events)"
+definition = "The first gives an account of the sequence of connected events constituting the story in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "recount"
+english = "{0} {verb} the events of {1}"
+
+[words.svideta]
+occurrence = true
+gloss = "witness (observe an event as it happens)"
+definition = "The first directly perceives the event stated in the second slot as that event takes place."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "witness"
+english = "{0} {verb} the occurrence in which {1}"
+
+[words.studira]
+occurrence = true
+gloss = "study (learn a subject through practice)"
+definition = "The first deliberately works with lessons, exercises, or other material to gain knowledge or skill in the subject in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "study"
+english = "{0} {verb} {1}"
+
+[words.osvoya]
+occurrence = true
+gloss = "learn (acquire a practical skill)"
+definition = "The first gains the ability to perform the skill or activity in the second slot through experience or instruction."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "learn"
+english = "{0} {verb} how to do {1}"
+
+[words.slojara]
+occurrence = true
+gloss = "compose (create a written work)"
+definition = "The first creates the written work in the second slot by selecting and arranging its words as its author."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "compose"
+english = "{0} {verb} {1} as an original written work"
+
+[words.risova]
+occurrence = true
+gloss = "draw (make a picture with marks)"
+definition = "The first makes a picture of the second by tracing lines or marks on the surface in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "draw"
+past = "drew"
+english = "{0} {verb} {1} on {2}"
+
+[words.depina]
+occurrence = true
+gloss = "paint (make an image with pigment)"
+definition = "The first makes an image of the second on the surface in the third slot by applying liquid or paste-like colored material."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "paint"
+english = "{0} {verb} an image of {1} on {2}"
+
+[words.pintura]
+occurrence = true
+gloss = "paint (coat a surface)"
+definition = "The first spreads the specified paint over the surface in the third slot to leave a coating after it dries."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "apply"
+english = "{0} {verb} a coat of {1} to {2}"
+
+[words.fotogra]
+occurrence = true
+gloss = "photograph (make an image with a camera)"
+definition = "The first makes an image of the second using a camera that registers light from the scene."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "photograph"
+english = "{0} {verb} {1}"
+
+[words.notagra]
+occurrence = true
+gloss = "record (capture sound for playback)"
+definition = "The first stores a representation of sound from the second in a form that can reproduce that sound during playback."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} an audio recording of {1}"
+
+[words.filmera]
+occurrence = true
+gloss = "film (capture moving images)"
+definition = "The first records successive images of the second in a form that can be played to show motion."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "film"
+english = "{0} {verb} {1}"
+
+[words.rekita]
+occurrence = true
+gloss = "play (start recorded media)"
+definition = "The first starts a device reproducing the recorded sound or images in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "start"
+english = "{0} {verb} playback of {1}"
+
+[words.sahrani]
+occurrence = true
+gloss = "save (store current digital state)"
+definition = "The first writes the current data named in the second slot to persistent storage named in the third slot for later use."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "save"
+english = "{0} {verb} {1} in {2}"
+
+[words.savia]
+occurrence = true
+gloss = "save (rescue someone from harm)"
+definition = "The first intervenes to bring the second out of immediate exposure to the danger in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "rescue"
+english = "{0} {verb} {1} from {2}"
+
+[words.erseta]
+occurrence = true
+gloss = "save (set money aside)"
+definition = "The first sets aside the sum in the second slot with the intention of keeping it available for the future use in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "set"
+past = "set"
+english = "{0} {verb} {1} aside for {2}"
+
+[words.spensa]
+occurrence = true
+gloss = "spend (use money to obtain something)"
+definition = "The first gives up the money in the second slot in exchange for the good or service named in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "spend"
+past = "spent"
+english = "{0} {verb} {1} on {2}"
+
+[words.tempasa]
+occurrence = true
+gloss = "spend (use time on an activity)"
+definition = "The first uses an amount of elapsed time equal to the measurement in the second slot carrying out the activity in the third."
+result = "Proposition"
+takes = ["Entity", "Measure", "Entity"]
+verb = "spend"
+past = "spent"
+english = "{0} {verb} {1} on {2}"
+
+[words.zaraba]
+occurrence = true
+gloss = "earn (get compensation for work)"
+definition = "The first gains a right to receive the compensation in the second slot by doing the work named in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "earn"
+english = "{0} {verb} {1} by working on {2}"
+
+[words.aforda]
+gloss = "afford (able to pay)"
+definition = "The first has access to enough funds to pay the price of the good or service in the second slot without foregoing required expenses."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} able to afford {1}"
+
+[words.komuna]
+occurrence = true
+gloss = "share (allow joint use)"
+definition = "The first makes the item or resource in the second slot available for both the first and third to use."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "share"
+english = "{0} {verb} the use of {1} with {2}"
+
+[words.porziona]
+occurrence = true
+gloss = "share (give someone a portion)"
+definition = "The first transfers the portion in the second slot to the third as an allocated part of the whole in the fourth slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity", "Entity"]
+verb = "give"
+past = "gave"
+english = "{0} {verb} {1} to {2} as a share of {3}"
+
+[words.disemina]
+occurrence = true
+gloss = "share (make content available to others)"
+definition = "The first enables the person or group in the third slot to view or retrieve the same digital content identified in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "share"
+english = "{0} {verb} access to {1} with {2}"
+
+[words.dedika]
+occurrence = true
+gloss = "devote (assign resources to a purpose)"
+definition = "The first assigns the resource in the second slot for use in pursuing the purpose in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "allocate"
+english = "{0} {verb} {1} to the purpose of {2}"
+
+[words.polaga]
+occurrence = true
+gloss = "assign (give someone a task)"
+definition = "The first makes the participant in the third slot responsible for doing the task in the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "assign"
+english = "{0} {verb} {1} to {2}"
+
+[words.delegara]
+occurrence = true
+gloss = "delegate (transfer decision authority)"
+definition = "The first gives the third authority to make decisions in the domain identified in the second while remaining the source of that authority."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "delegate"
+english = "{0} {verb} authority over {1} to {2}"
+
+[words.teneta]
+gloss = "hold (remain in possession through an occasion)"
+definition = "The first maintains continuous possession of the second throughout the event in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "retain"
+english = "{0} {verb} possession of {1} during {2}"
+
+[words.mantena]
+gloss = "keep (maintain physical condition)"
+definition = "The first acts over time to maintain the state of affairs specified in the second slot."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "maintain"
+english = "{0} {verb} a state in which {1}"
+
+[words.storena]
+occurrence = true
+gloss = "store (put something away for later)"
+definition = "The first puts the second in or at the place in the third slot so it remains there for later use or retrieval."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "store"
+english = "{0} {verb} {1} at {2}"
+
+[words.izvadi]
+occurrence = true
+gloss = "take out (remove from a container)"
+definition = "The first moves the second from the interior of the container in the third slot to its exterior."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} {1} out of {2}"
+
+[words.beraka]
+occurrence = true
+gloss = "take (pick up into one's grip)"
+definition = "The first closes a hand or gripping part around the second and lifts it clear of its support to control it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} {1} into their grasp"
+
+[words.aresti]
+occurrence = true
+gloss = "catch (detain an escaping person)"
+definition = "The first gains physical control of a person in the second slot who is evading them and prevents that person from getting away."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "detain"
+english = "{0} {verb} {1} to prevent their escape"
+
+[words.zaderga]
+gloss = "hold (restrain a person)"
+definition = "The first physically restrains the second so the second cannot leave or move freely."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hold"
+past = "held"
+english = "{0} {verb} {1} under restraint"
+
+[words.otpusa]
+occurrence = true
+gloss = "let go (release a held object)"
+definition = "The first voluntarily ends the grip with which they held the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "release"
+english = "{0} {verb} their hold on {1}"
+
+[words.zamota]
+occurrence = true
+gloss = "wrap (enclose with a covering)"
+definition = "The first folds the flexible material in the third slot around the item in the second so that its surface is enclosed."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "wrap"
+past = "wrapped"
+english = "{0} {verb} {1} in {2}"
+
+[words.kovara]
+occurrence = true
+gloss = "cover (conceal a surface with material)"
+definition = "The first puts the material in the third slot over the surface of the second so the surface is hidden from view."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "cover"
+english = "{0} {verb} {1} with {2}"
+
+[words.pokrita]
+gloss = "cover (occupy a surface area)"
+definition = "The first extends over the whole designated surface of the second, concealing that surface from direct view."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cover"
+english = "{0} {verb} the surface of {1}"
+
+[words.kuberi]
+occurrence = true
+gloss = "uncover (remove a covering)"
+definition = "The first removes the covering in the third slot from the surface of the second so that the surface is exposed."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "uncover"
+english = "{0} {verb} {1} by removing {2}"
+
+[words.zavista]
+occurrence = true
+gloss = "hang (suspend from a support)"
+definition = "The first attaches or places the second so that its weight is supported from above by the third and it extends downward from that point."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "hang"
+past = "hung"
+english = "{0} {verb} {1} from {2}"
+
+[words.tombar]
+occurrence = true
+gloss = "fall (descend under gravity)"
+definition = "After losing or leaving support, the first moves downward under gravity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} under gravity"
+
+[words.skokata]
+occurrence = true
+gloss = "jump (launch by pushing with legs)"
+definition = "The first pushes against a support with their legs so that their body leaves that support and becomes airborne."
+result = "Proposition"
+takes = ["Entity"]
+verb = "jump"
+english = "{0} {verb}"
+
+[words.opadina]
+occurrence = true
+gloss = "fall over (topple from upright)"
+definition = "The first loses its upright balance and rotates downward toward its supporting surface under its weight."
+result = "Proposition"
+takes = ["Entity"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} over"
+
+[words.slipara]
+occurrence = true
+gloss = "slip (lose traction while moving)"
+definition = "The first involuntarily loses traction on the surface in the second slot because the supporting point slides relative to it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "slip"
+past = "slipped"
+english = "{0} {verb} on {1}"
+
+[words.tropesa]
+occurrence = true
+gloss = "trip (stumble after catching the foot)"
+definition = "While moving on foot, the first catches a foot against the obstacle in the second slot and briefly loses balance."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "trip"
+past = "tripped"
+english = "{0} {verb} over {1}"
+
+[words.platera]
+occurrence = true
+gloss = "land (touch surface after a jump)"
+definition = "The first makes contact with the supporting surface in the second slot at the end of a jump."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "land"
+english = "{0} {verb} on {1} after a jump"
+
+[words.avariya]
+occurrence = true
+gloss = "break (stop operating through damage)"
+definition = "The first stops performing its intended mechanical or electronic function because a part is damaged or fails."
+result = "Proposition"
+takes = ["Entity"]
+verb = "break"
+past = "broke"
+english = "{0} {verb} down"
+
+[words.pervanya]
+occurrence = true
+gloss = "break (interrupt a flow)"
+definition = "The first temporarily stops the movement of material or energy along the flow identified in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "interrupt"
+english = "{0} {verb} the flow of {1}"
+
+[words.sreza]
+occurrence = true
+gloss = "cut (reduce a stated budget amount)"
+definition = "The first lowers the stated spending amount allocated in the second slot by the numerical amount in the third, in the same currency."
+result = "Proposition"
+takes = ["Entity", "Entity", "Number"]
+verb = "reduce"
+english = "{0} {verb} the amount in {1} by {2} units"
+
+[words.strega]
+occurrence = true
+gloss = "cut (trim hair)"
+definition = "The first uses a cutting edge to shorten the hair of the person or animal in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "trim"
+past = "trimmed"
+english = "{0} {verb} the hair of {1}"
+
+[words.nadreza]
+occurrence = true
+gloss = "cut (make a surface incision)"
+definition = "The first uses the cutting edge in the third slot to make a cut extending into the surface of the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "cut"
+past = "cut"
+english = "{0} {verb} into {1} with {2}"
+
+[words.kolot]
+occurrence = true
+gloss = "pierce (make a hole through material)"
+definition = "The first drives the pointed object in the third slot through the material in the second slot, producing an opening."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "pierce"
+english = "{0} {verb} {1} with {2}"
+
+[words.protrasi]
+occurrence = true
+gloss = "push through (force passage with pressure)"
+definition = "The first applies sustained pressure to the second until it passes through the opening in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "push"
+english = "{0} {verb} {1} through {2}"
+
+[words.tsarapa]
+occurrence = true
+gloss = "scratch (mark a surface with a point)"
+definition = "The first drags a harder point or edge in the third slot across the second, leaving a narrow surface mark."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "scratch"
+english = "{0} {verb} {1} with {2}"
+
+[words.grinda]
+occurrence = true
+gloss = "grind (crush into small particles)"
+definition = "The first uses the implement in the third slot to crush the second into small particles by rubbing or compressing it."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "grind"
+past = "ground"
+english = "{0} {verb} {1} with {2}"
+
+[words.podavi]
+occurrence = true
+gloss = "crush (collapse by pressure)"
+definition = "The first subjects the second to pressure that causes its structure to collapse."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "crush"
+english = "{0} {verb} {1}"
+
+[words.gibara]
+occurrence = true
+gloss = "bend (make something curve)"
+definition = "The first applies force to the second and changes its shape by curving it, keeping it physically continuous at the place of curvature."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "bend"
+past = "bent"
+english = "{0} {verb} {1}"
+
+[words.rektara]
+occurrence = true
+gloss = "straighten (remove a bend)"
+definition = "The first alters the second so that a previously curved length lies along a straight line."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "straighten"
+english = "{0} {verb} {1}"
+
+[words.tesera]
+occurrence = true
+gloss = "weave (interlace strands)"
+definition = "The first produces the object in the second slot by interlacing strands of the material in the third slot in a crossing pattern."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "weave"
+past = "wove"
+english = "{0} {verb} {1} from {2}"
+
+[words.siveta]
+occurrence = true
+gloss = "sew (join material with stitches)"
+definition = "The first uses stitches of thread to fasten the piece in the second slot to the piece in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "sew"
+english = "{0} {verb} {1} to {2}"
+
+[words.kleiva]
+occurrence = true
+gloss = "glue (fasten with an adhesive)"
+definition = "The first fastens the second to the third using an adhesive applied between their contacting surfaces."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "glue"
+english = "{0} {verb} {1} to {2}"
+
+[words.svepa]
+occurrence = true
+gloss = "sweep (move debris with a brush)"
+definition = "The first uses a brush or broom to move the loose debris in the second slot off the surface in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "sweep"
+past = "swept"
+english = "{0} {verb} {1} off {2}"
+
+[words.polira]
+occurrence = true
+gloss = "polish (make a surface smooth and glossy)"
+definition = "The first rubs the surface of the second until its finish reflects light more evenly and shows a gloss."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "polish"
+english = "{0} {verb} {1} to a gloss"
+
+[words.rinsara]
+occurrence = true
+gloss = "rinse (remove residue with clean liquid)"
+definition = "The first passes the liquid in the third slot over the second to carry away residue left from a prior use or cleaning."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "rinse"
+english = "{0} {verb} {1} with {2}"
+
+[words.sorba]
+occurrence = true
+gloss = "soak (leave submerged to absorb liquid)"
+definition = "The first leaves the second immersed in the liquid in the third slot long enough for that liquid to penetrate the material."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "soak"
+english = "{0} {verb} {1} in {2}"
+
+[words.suglia]
+occurrence = true
+gloss = "dry (lose moisture naturally)"
+definition = "The first loses moisture to its surroundings until its material is dry for its stated use."
+result = "Proposition"
+takes = ["Entity"]
+verb = "dry"
+english = "{0} {verb} out"
+
+[words.ohladna]
+occurrence = true
+gloss = "cool (lose heat)"
+definition = "The temperature of the first decreases as it releases heat to its surroundings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "cool"
+english = "{0} {verb} down"
+
+[words.podgreva]
+occurrence = true
+gloss = "reheat (heat previously hot food)"
+definition = "The first raises the temperature of the food in the second slot after it was previously heated and allowed to cool."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reheat"
+english = "{0} {verb} {1}"
+
+[words.varoza]
+occurrence = true
+gloss = "steam (cook with vapor)"
+definition = "The first cooks the second by exposing it to steam as the heat source."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "steam"
+english = "{0} {verb} {1}"
+
+[words.tostera]
+occurrence = true
+gloss = "toast (brown bread by heating)"
+definition = "The first heats the surface of the bread in the second slot until it browns and becomes crisp."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "toast"
+english = "{0} {verb} {1}"
+
+[words.frizara]
+occurrence = true
+gloss = "freeze (cause a liquid to solidify through cooling)"
+definition = "The first cools the liquid in the second slot until it becomes solid."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "freeze"
+past = "froze"
+english = "{0} {verb} {1} solid"
+
+[words.topila]
+occurrence = true
+gloss = "melt (cause solid material to become liquid)"
+definition = "The first heats the solid material in the second slot until it changes to a liquid."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "liquefy"
+english = "{0} {verb} {1} by heating"
+
+[words.evapora]
+occurrence = true
+gloss = "evaporate (turn to vapor at the exposed surface)"
+definition = "Molecules of the liquid in the first slot escape from its surface into a gas, reducing the amount of liquid present."
+result = "Proposition"
+takes = ["Entity"]
+verb = "evaporate"
+english = "{0} {verb}"
+
+[words.otbrosa]
+occurrence = true
+gloss = "discard (put out as waste)"
+definition = "The first gives up possession of the second by putting it out for disposal as waste."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "discard"
+english = "{0} {verb} {1} as waste"
+
+[words.arkaiva]
+occurrence = true
+gloss = "archive (preserve inactive records)"
+definition = "The first transfers the records in the second slot from active use into a repository in the third slot for long-term retrieval."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "archive"
+english = "{0} {verb} {1} in {2}"
+
+[words.komensa]
+occurrence = true
+gloss = "start (put a device into operation)"
+definition = "The first operates a control or otherwise acts so that the device in the second slot begins functioning."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "start"
+english = "{0} {verb} up {1}"
+
+[words.haltara]
+occurrence = true
+gloss = "stop (cause a device to stop operating)"
+definition = "The first operates a control or otherwise acts so that the operating device in the second slot stops functioning."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "shut"
+past = "shut"
+english = "{0} {verb} {1} down"
+
+[words.reprisa]
+occurrence = true
+gloss = "resume (restart an interrupted activity)"
+definition = "The first returns to carrying out the same activity in the second slot after an interruption."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "resume"
+english = "{0} {verb} {1}"
+
+[words.afinka]
+occurrence = true
+gloss = "end (bring an arranged meeting to a close)"
+definition = "The first officially brings the organized meeting in the second slot to its end."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "close"
+english = "{0} {verb} the meeting {1}"
+
+[words.pasav]
+occurrence = true
+gloss = "pass (meet a test standard)"
+definition = "The first performs on the examination in the second slot at or above its established passing standard."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pass"
+english = "{0} {verb} {1}"
+
+[words.faldek]
+occurrence = true
+gloss = "fail (fall below a test standard)"
+definition = "The first performs on the examination in the second slot below its established passing standard."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fail"
+english = "{0} {verb} {1}"
+
+[words.primeri]
+occurrence = true
+gloss = "test (try on clothing for fit)"
+definition = "The first temporarily puts on the garment in the second slot to check how it fits."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "try"
+english = "{0} {verb} {1} on for fit"
+
+[words.gustara]
+occurrence = true
+gloss = "try (taste food as a sample)"
+definition = "The first eats or drinks a small sample of the food or drink in the second slot in order to assess its flavor."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sample"
+english = "{0} {verb} {1} by tasting it"
+
+[words.useva]
+occurrence = true
+gloss = "use (employ as a tool)"
+definition = "The first employs the second as a tool to bring about the outcome stated in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "use"
+english = "{0} {verb} {1} to bring about this outcome ({2})"
+
+[words.poseda]
+gloss = "occupy (be physically located in a seat)"
+definition = "The first is physically seated in the place designated by the second and prevents another person from sitting in that place at the same time."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "occupy"
+english = "{0} {verb} the seat {1}"
+
+[words.mestira]
+gloss = "fit (be able to fit inside)"
+definition = "The dimensions of the first permit it to be placed wholly in the interior of the second without altering either shape."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fit"
+english = "{0} {verb} inside {1}"
+
+[words.vestafo]
+gloss = "fit (garment suits given body dimensions)"
+definition = "The garment in the first slot can be worn as designed by the person in the second, with their body dimensions within its specified fit allowance."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fit"
+english = "{0} {verb} {1} at their current body size"
+
+[words.korespa]
+gloss = "match (agree in a selected property)"
+definition = "The first and second have the same value of the property named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "match"
+english = "{0} {verb} {1} in {2}"
+
+[words.regulir]
+occurrence = true
+gloss = "adjust (set a control to a value)"
+definition = "The first changes the setting of the adjustable control in the second slot so that it takes the value named in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Number"]
+verb = "set"
+past = "set"
+english = "{0} {verb} {1} to the value {2}"
+
+[words.sekuta]
+occurrence = true
+gloss = "follow (carry out steps of a procedure)"
+definition = "The first performs the prescribed steps of the procedure in the second slot in their required sequence."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "follow"
+english = "{0} {verb} the steps of {1}"
+
+[words.tratar]
+occurrence = true
+gloss = "treat (deal with someone in a specified manner)"
+definition = "The first behaves toward the second in the manner specified in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "treat"
+english = "{0} {verb} {1} in the manner described by {2}"
+
+[words.tavlera]
+occurrence = true
+gloss = "serve (supply a meal to a guest)"
+definition = "The first presents the prepared food named in the second slot to the person in the third for that person to eat."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "serve"
+english = "{0} {verb} {1} to {2}"
+
+[words.fornesa]
+occurrence = true
+gloss = "supply (provide requested resources)"
+definition = "The first supplies the requested material, equipment, or goods named in the second slot for use by the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "provide"
+english = "{0} {verb} {2} with {1}"
+
+[words.despena]
+occurrence = true
+gloss = "offer (propose to provide an item)"
+definition = "The first indicates a willingness to provide the item or service in the second slot to the third on stated terms."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "offer"
+english = "{0} {verb} {1} to {2}"
+
+[words.invitera]
+occurrence = true
+gloss = "invite (request someone to enter a place)"
+definition = "The first asks the second to enter the place in the third slot and indicates that the second is welcome there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "invite"
+english = "{0} {verb} {1} into {2}"
+
+[words.rekomenda]
+occurrence = true
+gloss = "recommend (endorse an option to someone)"
+definition = "The first endorses the option in the second slot to the third as suitable for the third's stated purpose."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "recommend"
+english = "{0} {verb} {1} to {2}"
+
+[words.opozira]
+occurrence = true
+gloss = "oppose (take action against a proposal)"
+definition = "The first takes action intended to prevent the proposed outcome in the second slot from being adopted or carried out."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "act"
+english = "{0} {verb} against the proposal that {1}"
+
+[words.apoya]
+occurrence = true
+gloss = "support (endorse a proposal)"
+definition = "The first publicly expresses approval of adopting or carrying out the proposal stated in the second slot."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "endorse"
+english = "{0} {verb} the proposal that {1}"
+
+[words.permeta]
+occurrence = true
+gloss = "permit (make an action legally permissible)"
+definition = "Acting under an applicable system of rules, the first grants the second permission to bring about the outcome stated in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "authorize"
+english = "{0} {verb} {1} to bring about the stated outcome ({2})"
+
+[words.zapreta]
+occurrence = true
+gloss = "ban (prohibit by rule)"
+definition = "The first establishes or applies a binding prohibition on the second bringing about the outcome stated in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "prohibit"
+english = "{0} {verb} {1} from bringing about the stated outcome ({2})"
+
+[words.amenasa]
+occurrence = true
+gloss = "threaten (state intended adverse consequence)"
+definition = "The first tells the second that they will cause the adverse outcome in the third slot unless a stated demand is met."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "threaten"
+english = "{0} {verb} {1} with the outcome that {2}"
+
+[words.garanta]
+occurrence = true
+gloss = "guarantee (undertake a specified obligation)"
+definition = "The first makes a commitment enforceable under an agreement with the second to ensure the outcome in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "guarantee"
+english = "{0} {verb} to {1} that {2}"
+
+[words.esperafo]
+occurrence = true
+gloss = "wait (stay until an event occurs)"
+definition = "The first postpones departure or further action until the event in the second slot begins."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "wait"
+english = "{0} {verb} until {1}"
+
+[words.maraka]
+occurrence = true
+gloss = "mark (put a visible sign on a surface)"
+definition = "The first places the visible sign specified by the quoted text on the surface of the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "mark"
+english = "{0} {verb} {1} with {2}"
+
+[words.signifara]
+gloss = "mean (convey a stated proposition)"
+definition = "Under the linguistic convention named in the second slot, the quoted expression conveys the proposition in the third slot."
+result = "Proposition"
+takes = ["Text", "Entity", "Proposition"]
+verb = "mean"
+past = "meant"
+english = "{0} {verb}, in {1}, that {2}"
