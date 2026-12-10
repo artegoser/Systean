@@ -927,7 +927,14 @@ impl Language {
             return Ok(compact);
         }
         let explicit = render(false);
-        validate(&explicit)?;
+        validate(&explicit).map_err(|error| {
+            let form = if spoken { "spoken" } else { "written" };
+            // The verification error locates the generated text, which has different offsets.
+            Error::new(format!(
+                "The canonical {form} form could not preserve this expression. {}",
+                error.detail()
+            ))
+        })?;
         Ok(explicit)
     }
 

@@ -874,7 +874,18 @@ fn grouped(language: &Language, node: &Meaning, text: Phrase) -> Phrase {
 
 fn argument(language: &Language, node: &Meaning, style: RenderStyle, group: bool) -> Phrase {
     let text = render(language, node, style);
-    if group && matches!(node, Meaning::Word { arguments, .. } if !arguments.is_empty()) {
+    let time_boundary = style.spoken
+        && !style.compact
+        && matches!(
+            node,
+            Meaning::Temporal { .. }
+                | Meaning::RelativeTime { .. }
+                | Meaning::RelativeInterval { .. }
+        );
+    if group
+        && (time_boundary
+            || matches!(node, Meaning::Word { arguments, .. } if !arguments.is_empty()))
+    {
         grouped(language, node, text)
     } else {
         text

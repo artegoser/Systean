@@ -55,6 +55,8 @@ The five common relative days are `preyeri` (the day before yesterday), `yeri` (
 
 After `til`, a bare clock shares the starting date. A relative day marker or a day followed by a month starts a full ending date. These cues distinguish the alternatives in both forms. The local interval from `29 fevral 2028 at 23:00` to `1 marte 2028 at 1:00` crosses midnight. Two date-only endpoints select their local midnights. An independent comparison with Python's calendar arithmetic checked 220 offset instants and 22 cross-date local intervals across leap days, century boundaries, and offset extremes.
 
+An unzoned spoken clock can take an optional seconds field, so a following count or date may start with a sound that also reads as seconds. A predicate introduced by a lexicon extension can put either value next to a clock. When the short form fails to recover the original arguments, the explicit form encloses the time in `ki … ku`. This preserves the distinction between a count of three and three seconds past the minute.
+
 ## Sound and legibility
 
 Every dictionary key is the word's spelling. The alphabet supplies a distinct phoneme for each of its 22 letters. First-syllable stress and word boundaries remain part of the phoneme convention. The seventeen consonants include the sounds in `hleb`, `jdi`, and `tekst`. Clusters alone give no evidence that these words need respelling.

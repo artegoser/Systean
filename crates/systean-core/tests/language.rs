@@ -667,6 +667,52 @@ english = "{0} {verb} {1} by {2}"
 }
 
 #[test]
+fn spoken_frames_keep_local_clocks_separate_from_following_values() {
+    let lexicon = format!(
+        "{LEXICON}\n{}",
+        r#"
+[words.progr]
+gloss = "schedule"
+definition = "Schedules the stated count at the stated temporal value."
+result = "Proposition"
+takes = ["Entity", "Temporal", "Count"]
+verb = "schedule"
+english = "{0} {verb} {2} for {1}"
+
+[words.period]
+gloss = "record"
+definition = "Records two temporal values in the stated order."
+result = "Proposition"
+takes = ["Entity", "Temporal", "Temporal"]
+verb = "record"
+english = "{0} {verb} {1} and {2}"
+"#
+    );
+    let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
+    for source in [
+        "Mi progr 29 fevral 2028 at 8:30 3.",
+        "Mi progr doman at 8:30 3.",
+        "Mi progr doman at 8:30 til 9:15 3.",
+        "Mi period 29 fevral 2028 at 8:30 1 marte 2028.",
+    ] {
+        let analysis = language.analyze(source).unwrap();
+        assert_eq!(round_trip(&language, source), analysis.meaning);
+        assert_eq!(analysis.written, source);
+        assert!(analysis.pronunciation.contains(" ku "), "{source}");
+    }
+
+    for source in [
+        "Mi progr 29 fevral 2028 at 8:30:45 3.",
+        "Mi progr 29 fevral 2028 at 8:30 utu 3.",
+        "Mi progr 29 fevral 2028 at 8:30 12.",
+    ] {
+        let analysis = language.analyze(source).unwrap();
+        assert_eq!(round_trip(&language, source), analysis.meaning);
+        assert!(!analysis.pronunciation.contains(" ku "), "{source}");
+    }
+}
+
+#[test]
 fn inspection_tracks_reordering_repetition_and_split_translations() {
     let language = Language::standard().unwrap();
     let select = |text: &str, span: systean_core::TextRange| {
