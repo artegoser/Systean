@@ -7,6 +7,6 @@ authors.workspace = true
 description = "Config-driven core engine for the Systean language"
 
 [dependencies]
-chumsky = { version = "0.13", default-features = false, features = ["std"] }
+chumsky = { version = "0.14", default-features = false, features = ["std"] }
 serde.workspace = true
 toml.workspace = true
