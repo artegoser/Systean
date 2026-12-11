@@ -25883,3 +25883,480 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a commuter"
 plural = "commuters"
+
+# Public institutions, laws and court proceedings
+
+[words.sudakt]
+roles = ["WrittenWork"]
+gloss = "ruling (written court decision)"
+definition = "A document in which a court states its decision on a question brought before it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a written court ruling"
+plural = "written court rulings"
+
+[words.zakona]
+roles = ["WrittenWork"]
+gloss = "statute (enacted text)"
+definition = "The complete text of a law as enacted by a legislature, which may contain many separate rules."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a statute"
+plural = "statutes"
+
+[words.iskava]
+gloss = "lawsuit (civil proceeding)"
+definition = "A proceeding in which one party asks a court to resolve a civil claim against another party."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a civil lawsuit"
+plural = "civil lawsuits"
+
+[words.dekret]
+roles = ["WrittenWork"]
+gloss = "decree (executive order)"
+definition = "A written order that a head of state or government issues under an official power to make binding decisions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a decree"
+plural = "decrees"
+
+[words.reglament]
+roles = ["WrittenWork"]
+gloss = "regulation (administrative rule)"
+definition = "A written rule issued by an administrative body under its legal power to make binding rules."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an administrative regulation"
+plural = "administrative regulations"
+
+[words.deputat]
+gloss = "member of parliament"
+definition = "A person holding a seat in a national parliament with the right to participate in its proceedings."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a member of parliament"
+plural = "members of parliament"
+
+[words.alyans]
+gloss = "alliance (between states)"
+definition = "A formal association of states that agree to support one another in pursuit of a common political or security objective."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an alliance between states"
+plural = "alliances between states"
+
+[words.armia]
+gloss = "army (land forces)"
+definition = "The branch of a country's armed forces organized for military service on land."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an army"
+plural = "armies"
+
+[words.bilpro]
+roles = ["WrittenWork"]
+gloss = "bill (legislative proposal)"
+definition = "The text of a proposed law formally submitted to a legislature for consideration."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a legislative bill"
+plural = "legislative bills"
+
+[words.narushen]
+gloss = "violation (breach of a rule)"
+definition = "An act or omission that fails to meet a requirement imposed by an applicable rule."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rule violation"
+plural = "rule violations"
+
+[words.respublik]
+gloss = "republic (form of state)"
+definition = "A state in which the electorate chooses the head of state directly or through representatives and the office does not pass by hereditary succession."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a republic"
+plural = "republics"
+
+[words.sivilan]
+gloss = "civilian (outside the armed forces)"
+definition = "A person outside the armed forces at the time in question."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a civilian"
+plural = "civilians"
+
+[words.yustis]
+gloss = "justice (administration of law)"
+definition = "The activity of hearing disputes and deciding cases through courts under the law."
+result = "Entity"
+form = "value"
+english = "the administration of justice"
+
+[words.kabmin]
+gloss = "cabinet (government ministers)"
+definition = "The group of senior ministers who meet with the head of government to determine executive policy."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a government cabinet"
+plural = "government cabinets"
+
+[words.komisia]
+gloss = "commission (appointed body)"
+definition = "A body appointed to investigate a particular issue and report its findings to the appointing authority."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a commission of inquiry"
+plural = "commissions of inquiry"
+
+[words.ministri]
+gloss = "ministry (government department)"
+definition = "A department of national government headed by a minister responsible for a particular field of policy."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a government ministry"
+plural = "government ministries"
+
+[words.legiset]
+roles = ["WrittenWork"]
+gloss = "legislation (body of enacted texts)"
+definition = "The statutes enacted by a legislature and in force in a given jurisdiction at a particular time, taken together."
+result = "Entity"
+form = "value"
+english = "legislation"
+
+[words.apelats]
+roles = ["WrittenWork"]
+gloss = "appeal (request for judicial review)"
+definition = "A written request that a higher court review and change a decision made by a lower court."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an appeal against a court decision"
+plural = "appeals against court decisions"
+
+[words.referendum]
+gloss = "referendum"
+definition = "A vote in which an electorate is asked to decide a specified question of public policy directly."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a referendum"
+plural = "referendums"
+
+[words.nasili]
+gloss = "violence (physical force against a person)"
+definition = "The deliberate use of physical force against another person to hurt them or make them act against their will."
+result = "Entity"
+form = "value"
+english = "physical violence"
+
+[words.premyer]
+gloss = "prime minister"
+definition = "The head of a national government whose office is designated prime minister and who leads the cabinet."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prime minister"
+plural = "prime ministers"
+
+[words.advokat]
+gloss = "defense lawyer (criminal case)"
+definition = "A lawyer representing the accused in a criminal proceeding."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a defense lawyer"
+plural = "defense lawyers"
+
+[words.opozit]
+gloss = "opposition (parliamentary)"
+definition = "The parties in a parliament that stand against the government and take no part in it."
+result = "Entity"
+form = "value"
+english = "the parliamentary opposition"
+
+[words.kingdom]
+gloss = "kingdom (state)"
+definition = "A state whose constitutional head is a king or a reigning queen."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a kingdom"
+plural = "kingdoms"
+
+[words.inkvest]
+gloss = "investigation (formal inquiry)"
+definition = "An organized inquiry in which evidence is collected and examined to establish what happened in a particular matter."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an investigation"
+plural = "investigations"
+
+[words.gubern]
+gloss = "governor (regional executive)"
+definition = "The official who heads the executive government of a state, province or comparable region within a country."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a regional governor"
+plural = "regional governors"
+
+[words.senatum]
+gloss = "senate (legislative chamber)"
+definition = "A legislative chamber constituted as the upper house of a legislature and officially named a senate."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a senate"
+plural = "senates"
+
+[words.prinsen]
+gloss = "prince (title)"
+definition = "A male member of a royal family who holds the title of prince by birth or formal grant."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prince"
+plural = "princes"
+
+[words.imigratsia]
+gloss = "immigration (settlement from abroad)"
+definition = "The movement of people into a country from abroad to make their usual home there."
+result = "Entity"
+form = "value"
+english = "immigration"
+
+[words.indepara]
+gloss = "independence (state sovereignty)"
+definition = "The condition of a state whose government has final authority over its internal and external affairs without being subject to another state."
+result = "Entity"
+form = "value"
+english = "political independence"
+
+[words.prigovor]
+gloss = "sentence (criminal penalty)"
+definition = "The punishment a court imposes on a person convicted of a crime."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a criminal sentence"
+plural = "criminal sentences"
+
+[words.demokratia]
+gloss = "democracy (political system)"
+definition = "A system in which citizens decide public policy by voting directly or by choosing representatives in competitive elections."
+result = "Entity"
+form = "value"
+english = "democracy"
+
+[words.prokur]
+gloss = "prosecutor (public official)"
+definition = "An official who presents criminal charges in court on behalf of the state."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a public prosecutor"
+plural = "public prosecutors"
+
+[words.miting]
+gloss = "demonstration (public protest)"
+definition = "An organized public gathering at which participants collectively express opposition to a specific decision, practice or condition."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a protest demonstration"
+plural = "protest demonstrations"
+
+[words.elektor]
+gloss = "electorate"
+definition = "All the people entitled to vote in a particular election, including those who choose to abstain."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an electorate"
+plural = "electorates"
+
+[words.senator]
+gloss = "senator (legislator)"
+definition = "A member of a legislative chamber formally designated as a senate."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a senator"
+plural = "senators"
+
+[words.ekvalit]
+gloss = "equality (equal rights)"
+definition = "The principle that the same legal rules apply to everyone in equivalent circumstances regardless of social status."
+result = "Entity"
+form = "value"
+english = "equality before the law"
+
+[words.juripan]
+gloss = "jury (trial panel)"
+definition = "A group of people sworn in to decide questions of fact from evidence presented at a trial."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trial jury"
+plural = "trial juries"
+
+[words.podsud]
+gloss = "defendant (person accused)"
+definition = "A person formally charged with a crime in the court proceeding under discussion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a criminal defendant"
+plural = "criminal defendants"
+
+[words.testimon]
+gloss = "testimony (evidence given by a witness)"
+definition = "An account a witness gives in formal proceedings as evidence about the matter being decided."
+result = "Entity"
+form = "value"
+english = "witness testimony"
+
+[words.korupt]
+gloss = "corruption (abuse of office)"
+definition = "The use of powers entrusted to a public official to obtain an unauthorized private benefit."
+result = "Entity"
+form = "value"
+english = "corruption in public office"
+
+[words.posol]
+gloss = "ambassador"
+definition = "A diplomat appointed as a state's highest-ranking representative to another state or an international organization."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ambassador"
+plural = "ambassadors"
+
+[words.embasi]
+gloss = "embassy (diplomatic mission)"
+definition = "The permanent diplomatic mission that represents one country to the government of another under an ambassador."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an embassy"
+plural = "embassies"
+
+[words.petis]
+roles = ["WrittenWork"]
+gloss = "petition (signed request)"
+definition = "A written request signed by one or more people asking an authority to take a particular action."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a petition"
+plural = "petitions"
+
+[words.istets]
+gloss = "plaintiff (civil case)"
+definition = "A person or organization that brings a civil claim before a court."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a plaintiff"
+plural = "plaintiffs"
+
+[words.grajdanstvo]
+gloss = "citizenship (legal status)"
+definition = "The legal status of membership in a state with the rights and duties that its laws attach to that membership."
+result = "Entity"
+form = "value"
+english = "citizenship"
+
+[words.uznik]
+gloss = "prisoner (in custody)"
+definition = "A person held under guard in a jail or prison by order of a public authority."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prisoner"
+plural = "prisoners"
+
+[words.novosel]
+gloss = "immigrant (person settling abroad)"
+definition = "A person who has moved from another country to establish a usual residence in the country being discussed."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an immigrant"
+plural = "immigrants"
+
+[words.monarh]
+gloss = "monarch (sovereign)"
+definition = "A head of state who reigns as sovereign under a royal or imperial title, whether by inheritance or by election."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a monarch"
+plural = "monarchs"
+
+[words.jurorin]
+gloss = "juror"
+definition = "A person selected to serve on a panel that decides questions of fact in a trial."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a juror"
+plural = "jurors"
