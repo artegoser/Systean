@@ -377,6 +377,15 @@ impl fmt::Display for Dimension {
     }
 }
 
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum Infinitive {
+    Subject,
+    Object,
+    Independent,
+    Explicit,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Word {
@@ -408,7 +417,7 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     verb: Option<String>,
     #[serde(default, skip_serializing)]
-    infinitive: Option<english::Infinitive>,
+    infinitive: Option<Infinitive>,
     #[serde(default, skip_serializing)]
     past: Option<String>,
     #[serde(default, skip_serializing)]
@@ -445,6 +454,13 @@ impl Word {
 
     fn is_entity_class(&self) -> bool {
         self.class && self.takes.first() == Some(&Kind::Entity)
+    }
+
+    fn can_share_actor(&self) -> bool {
+        self.form == Form::Frame
+            && !self.class
+            && self.takes.first() == Some(&Kind::Entity)
+            && Kind::Proposition.accepts(self.result)
     }
 
     fn is_relation(&self) -> bool {
@@ -1576,7 +1592,19 @@ impl Language {
         {
             return None;
         }
-        let subject = &arguments[0];
+        self.shareable_subject(&arguments[0])
+    }
+
+    fn infinitive_actor<'a>(&self, word: &Word, arguments: &'a [Meaning]) -> Option<&'a Meaning> {
+        let index = match word.infinitive? {
+            Infinitive::Object => 1,
+            Infinitive::Subject | Infinitive::Independent => 0,
+            Infinitive::Explicit => return None,
+        };
+        self.shareable_subject(arguments.get(index)?)
+    }
+
+    fn shareable_subject<'a>(&self, subject: &'a Meaning) -> Option<&'a Meaning> {
         match subject {
             Meaning::Name { .. }
             | Meaning::BoundEntity

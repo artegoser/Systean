@@ -459,15 +459,7 @@ impl Parser<'_> {
     ) -> Result<(Meaning, Kind), Error> {
         let start = self.pos;
         let mut shares_subject = self.word() != Some(&self.language.syntax.group[0]);
-        let seed = subject.filter(|_| {
-            self.word()
-                .and_then(|word| self.language.lookup(word))
-                .is_some_and(|(_, word)| {
-                    word.form == Form::Frame
-                        && word.takes.first() == Some(&Kind::Entity)
-                        && !word.is_entity_class()
-                })
-        });
+        let seed = subject.filter(|_| self.starts_shared_predicate());
         let (mut value, mut kind) = match seed {
             Some(subject) => (subject.clone(), Kind::Entity),
             None => self.atom(expected, outer)?,
@@ -599,6 +591,23 @@ impl Parser<'_> {
         false
     }
 
+    fn starts_shared_predicate(&self) -> bool {
+        let word_at = |index| {
+            self.tokens
+                .get(index)
+                .and_then(LocatedToken::word)
+                .and_then(|token| self.language.lookup(token))
+                .map(|(_, word)| word)
+        };
+        match word_at(self.pos) {
+            Some(word) if word.marker == Some(Marker::Negation) => {
+                word_at(self.pos + 1).is_some_and(Word::can_share_actor)
+            }
+            Some(word) => word.can_share_actor(),
+            None => false,
+        }
+    }
+
     fn frame(&mut self, root: &str, rule: &Word, first: Meaning) -> Result<Meaning, Error> {
         let mut arguments = vec![first];
         for &kind in &rule.takes[1..] {
@@ -610,11 +619,17 @@ impl Parser<'_> {
             {
                 break;
             }
+            let actor = if kind == Kind::Proposition && self.starts_shared_predicate() {
+                self.language.infinitive_actor(rule, &arguments)
+            } else {
+                None
+            };
             arguments.push(
-                self.expression(
+                self.expression_with_subject(
                     kind,
                     FRAME_POWER + u8::from(kind != Kind::Proposition),
                     false,
+                    actor,
                 )?
                 .0,
             );

@@ -914,12 +914,30 @@ fn frame_predicate(
     arguments: &[Meaning],
     style: RenderStyle,
 ) -> Phrase {
-    let takes = &language.word(root).takes;
+    let rule = language.word(root);
+    let takes = &rule.takes;
     Phrase::join(
         std::iter::once(Phrase::from(root).tag(node)).chain(
             arguments.iter().enumerate().skip(1).map(|(index, operand)| {
                 let trailing_clause = style.compact && index + 1 == takes.len() && takes[index] == Kind::Proposition
                     && matches!(operand, Meaning::Word { root, .. } if matches!(language.word(root).form, Form::Frame | Form::Prefix | Form::Quantifier));
+                if trailing_clause && let Some(actor) = language.infinitive_actor(rule, arguments) {
+                    let (predicate, negative) = match operand {
+                        Meaning::Word { root, arguments } if language.word(root).marker == Some(Marker::Negation) =>
+                            (&arguments[0], Some(Phrase::from(root).tag(operand))),
+                        _ => (operand, None),
+                    };
+                    if let Meaning::Word { root, arguments } = predicate
+                        && language.word(root).can_share_actor()
+                        && arguments.first() == Some(actor)
+                    {
+                        let verb = frame_predicate(language, predicate, root, arguments, style);
+                        return match negative {
+                            Some(negation) => phrase!(negation, " ", verb),
+                            None => verb,
+                        };
+                    }
+                }
                 argument(language, operand, style, !trailing_clause)
             }),
         ),

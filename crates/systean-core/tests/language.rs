@@ -657,6 +657,52 @@ fn questions_keep_the_participant_and_time_slots_together() {
 }
 
 #[test]
+fn omitted_actors_match_explicit_clauses_in_both_forms() {
+    let language = Language::standard().unwrap();
+    for (short, full) in [
+        ("Mi desea zasni.", "Mi desea ki mi zasni ku."),
+        ("Kes tu desea rabot?", "Kes tu desea ki tu rabot ku?"),
+        ("Mi desea vedi mama tu.", "Mi desea ki mi vedi mama tu ku."),
+        ("Mi rogata tu ajuta mi.", "Mi rogata tu ki tu ajuta mi ku."),
+        ("Pre mi oferi ajuta tu.", "Pre mi oferi ki mi ajuta tu ku."),
+        (
+            "Pre mi useva klaver otper dvera.",
+            "Pre mi useva klaver ki mi otper dvera ku.",
+        ),
+        (
+            "Mi intenda traia ne zasni.",
+            "Mi intenda ki mi traia ki mi ne zasni ku ku.",
+        ),
+        (
+            "Pre mi rogata na Vera ne parti ofis.",
+            "Pre mi rogata na Vera ki na Vera ne parti ofis ku.",
+        ),
+    ] {
+        assert_eq!(round_trip(&language, short), round_trip(&language, full));
+        assert_eq!(language.analyze(full).unwrap().written, short);
+    }
+    for (a, b) in [
+        ("Mi desea zasni.", "Mi desea tu zasni."),
+        ("Mi desea ne rabot.", "Mi ne desea rabot."),
+        (
+            "Mi desea rabot va ajuta tu.",
+            "Mi desea ki mi rabot va ajuta tu ku.",
+        ),
+    ] {
+        assert_ne!(round_trip(&language, a), round_trip(&language, b));
+    }
+    for invalid in [
+        "Mi desea medik.",
+        "Mi bel zasni.",
+        "Mi rogata medik ajuta mi.",
+        "Mi desea ki zasni ku.",
+        "Mi traia sahrani fail kniga.",
+    ] {
+        assert!(language.analyze(invalid).is_err(), "{invalid}");
+    }
+}
+
+#[test]
 fn infinitives_preserve_the_actor_tense_and_scope() {
     let language = Language::standard().unwrap();
     for (source, expected) in [

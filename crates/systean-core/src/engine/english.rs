@@ -3,21 +3,13 @@ use std::collections::HashMap;
 use super::discourse::ResolvedReference;
 use super::phrase::{Owner, Phrase, phrase};
 use super::spelling::{clock_label, format_name, zone_label};
-use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
-
-#[derive(Clone, Copy, Debug, serde::Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub(super) enum Infinitive {
-    Subject,
-    Object,
-    Independent,
-}
+use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     if let Some(control) = word.infinitive {
         let valid = match word.takes.as_slice() {
             [Kind::Entity, Kind::Entity, Kind::Proposition] => {
-                !matches!(control, Infinitive::Independent)
+                matches!(control, Infinitive::Subject | Infinitive::Object)
             }
             [Kind::Entity, Kind::Proposition] => !matches!(control, Infinitive::Object),
             _ => false,
@@ -784,13 +776,8 @@ impl Translator<'_> {
             // “No doctor works” and “a doctor does not work” have different scopes.
             return None;
         }
-        let controller = match control {
-            Infinitive::Object => participants.get(1)?,
-            Infinitive::Subject | Infinitive::Independent => participants.first()?,
-        };
-        // Two bare nouns can introduce different people even when spelled alike.
-        let same = actor == controller && self.reflexive(actor).is_some();
-        if !same && !matches!(control, Infinitive::Independent) {
+        let same = self.language.infinitive_actor(word, participants) == Some(actor);
+        if !same && !matches!(control, Infinitive::Independent | Infinitive::Explicit) {
             return None;
         }
         let prefix = if participants.len() == 2 {

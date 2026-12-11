@@ -3667,7 +3667,7 @@ verb = "give"
 english = "{0} {verb} {1} back to {2}"
 
 [words.trebova]
-infinitive = "independent"
+infinitive = "explicit"
 gloss = "require (impose a condition)"
 definition = "The first makes the second proposition a condition that must be met."
 result = "Proposition"
