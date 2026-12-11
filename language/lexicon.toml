@@ -3667,6 +3667,7 @@ verb = "give"
 english = "{0} {verb} {1} back to {2}"
 
 [words.trebova]
+infinitive = "independent"
 gloss = "require (impose a condition)"
 definition = "The first makes the second proposition a condition that must be met."
 result = "Proposition"
@@ -4609,6 +4610,7 @@ verb = "agree"
 english = "{0} {verb} that {1}"
 
 [words.soveti]
+infinitive = "object"
 occurrence = true
 gloss = "advise (recommend action)"
 definition = "The first communicates to the second that they recommend taking action to bring about the stated proposition."
@@ -4618,13 +4620,14 @@ verb = "advise"
 english = "{0} {verb} {1} to act so that {2}"
 
 [words.dopu]
+infinitive = "object"
 occurrence = true
 gloss = "allow (grant permission)"
 definition = "The first permits the second to take action to bring about the stated proposition."
 result = "Proposition"
 takes = ["Entity", "Entity", "Proposition"]
-verb = "give"
-english = "{0} {verb} {1} permission to act so that {2}"
+verb = "allow"
+english = "{0} {verb} {1} to act so that {2}"
 
 [words.zavedi]
 occurrence = true
@@ -5748,6 +5751,7 @@ past = "lost"
 english = "{0} {verb} track of where {1} is"
 
 [words.falia]
+infinitive = "subject"
 occurrence = true
 gloss = "fail (attempted action)"
 definition = "The first attempts to make the stated proposition true but the attempt does not achieve that result."
@@ -5757,6 +5761,7 @@ verb = "fail"
 english = "{0} {verb} to bring it about that {1}"
 
 [words.traia]
+infinitive = "subject"
 occurrence = true
 gloss = "try (attempt an action)"
 definition = "The first takes action aimed at making the stated proposition true."
@@ -8095,6 +8100,7 @@ verb = "be"
 english = "{0} {verb} aged {1}"
 
 [words.desea]
+infinitive = "independent"
 gloss = "want (desire a state of affairs)"
 definition = "The first desires the stated proposition to be true."
 result = "Proposition"
@@ -8103,6 +8109,7 @@ verb = "want"
 english = "{0} {verb} it to be the case that {1}"
 
 [words.intenda]
+infinitive = "subject"
 gloss = "intend (plan to bring about a result)"
 definition = "The first has committed to taking action aimed at making the stated proposition true."
 result = "Proposition"
@@ -8119,6 +8126,7 @@ verb = "prefer"
 english = "{0} {verb} {1} over {2}"
 
 [words.esita]
+infinitive = "subject"
 occurrence = true
 gloss = "hesitate (delay a decision)"
 definition = "The first delays deciding whether to act toward making the stated proposition true because they are undecided or reluctant."
@@ -10583,6 +10591,7 @@ verb = "predict"
 english = "{0} {verb} that {1}"
 
 [words.espara]
+infinitive = "independent"
 gloss = "expect (anticipate an outcome as likely)"
 definition = "The first judges the outcome stated in the second slot likely to occur in the future."
 result = "Proposition"
@@ -12117,6 +12126,7 @@ verb = "ask"
 english = "{0} {verb} {1} for {2}"
 
 [words.rogata]
+infinitive = "object"
 occurrence = true
 gloss = "ask to (request that someone act)"
 definition = "The first requests that the second act to bring about the outcome described in the third slot."
@@ -12942,13 +12952,14 @@ verb = "sample"
 english = "{0} {verb} {1} by tasting it"
 
 [words.useva]
+infinitive = "subject"
 occurrence = true
 gloss = "use (employ as a tool)"
 definition = "The first employs the second as a tool to bring about the outcome stated in the third slot."
 result = "Proposition"
 takes = ["Entity", "Entity", "Proposition"]
 verb = "use"
-english = "{0} {verb} {1} to bring about this outcome ({2})"
+english = "{0} {verb} {1} so that {2}"
 
 [words.poseda]
 gloss = "occupy (be physically located in a seat)"
@@ -13074,6 +13085,7 @@ verb = "endorse"
 english = "{0} {verb} the proposal that {1}"
 
 [words.permeta]
+infinitive = "object"
 occurrence = true
 gloss = "permit (make an action legally permissible)"
 definition = "Acting under an applicable system of rules, the first grants the second permission to bring about the outcome stated in the third slot."

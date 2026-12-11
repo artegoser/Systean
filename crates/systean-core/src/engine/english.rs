@@ -5,7 +5,29 @@ use super::phrase::{Owner, Phrase, phrase};
 use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
 
+#[derive(Clone, Copy, Debug, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum Infinitive {
+    Subject,
+    Object,
+    Independent,
+}
+
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
+    if let Some(control) = word.infinitive {
+        let valid = match word.takes.as_slice() {
+            [Kind::Entity, Kind::Entity, Kind::Proposition] => {
+                !matches!(control, Infinitive::Independent)
+            }
+            [Kind::Entity, Kind::Proposition] => !matches!(control, Infinitive::Object),
+            _ => false,
+        };
+        if word.verb.is_none() || !valid {
+            return Err(Error::new(format!(
+                "Invalid infinitive frame for `{root}`."
+            )));
+        }
+    }
     if word.result != Kind::Measure && word.class != word.plural.is_some()
         || word.class
             && word
@@ -739,6 +761,62 @@ impl Translator<'_> {
         phrase!(statement, " ", preposition, " ", self.object(time))
     }
 
+    fn infinitive(&self, word: &Word, args: &[Meaning]) -> Option<(&'static str, Phrase)> {
+        let control = word.infinitive?;
+        let (complement, participants) = args.split_last()?;
+        let negative = self.language.has_marker(complement, Marker::Negation);
+        let clause = if negative && let Meaning::Word { arguments, .. } = complement {
+            &arguments[0]
+        } else {
+            complement
+        };
+        let Meaning::Word { root, arguments } = clause else {
+            return None;
+        };
+        let predicate = self.language.word(root);
+        if predicate.verb.is_none() || predicate.takes.first() != Some(&Kind::Entity) {
+            return None;
+        }
+        let actor = arguments.first()?;
+        if negative
+            && matches!(actor, Meaning::ClassEntity { arguments, .. } if arguments.is_empty())
+        {
+            // “No doctor works” and “a doctor does not work” have different scopes.
+            return None;
+        }
+        let controller = match control {
+            Infinitive::Object => participants.get(1)?,
+            Infinitive::Subject | Infinitive::Independent => participants.first()?,
+        };
+        // Two bare nouns can introduce different people even when spelled alike.
+        let same = actor == controller && self.reflexive(actor).is_some();
+        if !same && !matches!(control, Infinitive::Independent) {
+            return None;
+        }
+        let prefix = if participants.len() == 2 {
+            " {1} {2}"
+        } else {
+            " {1}"
+        };
+        let mut phrase = Phrase::default();
+        if !same {
+            phrase.push(self.object(actor));
+            phrase.push(" ");
+        }
+        if negative {
+            phrase.push(Phrase::from("not").tag(complement));
+            phrase.push(" ");
+        }
+        phrase.push("to ");
+        let context = Translator {
+            tense: Tense::Present,
+            tense_owner: None,
+            ..*self
+        };
+        phrase.push(context.render(clause, Mode::Command));
+        Some((prefix, phrase.tag(clause)))
+    }
+
     fn clause(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let negative_subject = matches!(mode, Mode::Negative)
             && matches!(&args[0], Meaning::ClassEntity { arguments, .. } if arguments.is_empty());
@@ -784,7 +862,10 @@ impl Translator<'_> {
             _ if matches!(person, Person::Third) => self.operator_text("does"),
             _ => self.operator_text("do"),
         };
-        let body = if plural_bound && word.is_entity_class() && !word.is_relation() {
+        let infinitive = self.infinitive(word, args);
+        let body = if let Some((template, _)) = &infinitive {
+            *template
+        } else if plural_bound && word.is_entity_class() && !word.is_relation() {
             word.plural.as_deref().expect("validated class plural")
         } else {
             word.english
@@ -868,6 +949,10 @@ impl Translator<'_> {
                 |index| {
                     if Some(index) == question_slot {
                         Phrase::default()
+                    } else if index + 1 == args.len()
+                        && let Some((_, phrase)) = &infinitive
+                    {
+                        phrase.clone()
                     } else if let Some(quantity) = self.counted(word, args, index, question_slot) {
                         quantity
                     } else if question_slot.is_some()

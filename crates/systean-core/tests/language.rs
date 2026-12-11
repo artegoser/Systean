@@ -657,6 +657,49 @@ fn questions_keep_the_participant_and_time_slots_together() {
 }
 
 #[test]
+fn infinitives_preserve_the_actor_tense_and_scope() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Mi desea ki mi vedi mi ku.", "I want to see myself."),
+        ("Mi ne desea ki mi rabot ku.", "I do not want to work."),
+        ("Mi desea ki tu ne rabot ku.", "I want you not to work."),
+        (
+            "Pre mi intenda ki mi traia ki mi otper dvera ku ku.",
+            "I intended to try to unlock a door.",
+        ),
+        (
+            "Pre mi rogata tu ki tu ne otper dvera ku.",
+            "I asked you not to unlock a door.",
+        ),
+        (
+            "Pre mi rogata tu ki na Vera rabot ku.",
+            "I asked you to act so that Vera works.",
+        ),
+        (
+            "Pre mi rogata medik ki medik rabot ku.",
+            "I asked a physician to act so that a physician works.",
+        ),
+        (
+            "Mi desea ki medik ne rabot ku.",
+            "I want it to be the case that no physician works.",
+        ),
+        (
+            "Mi desea ki pre tu rabot ku.",
+            "I want it to be the case that you worked.",
+        ),
+    ] {
+        round_trip(&language, source);
+        assert_eq!(
+            language.analyze(source).unwrap().english,
+            expected,
+            "{source}"
+        );
+    }
+    let invalid = LEXICON.replace("infinitive = \"independent\"", "infinitive = \"object\"");
+    assert!(Language::from_sources(ALPHABET, &invalid).is_err());
+}
+
+#[test]
 fn english_keeps_the_queried_intensity_in_scope() {
     let language = Language::standard().unwrap();
     for (source, expected) in [

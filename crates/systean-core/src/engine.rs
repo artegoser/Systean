@@ -408,6 +408,8 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     verb: Option<String>,
     #[serde(default, skip_serializing)]
+    infinitive: Option<english::Infinitive>,
+    #[serde(default, skip_serializing)]
     past: Option<String>,
     #[serde(default, skip_serializing)]
     strength: Option<String>,

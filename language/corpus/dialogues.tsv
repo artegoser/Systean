@@ -148,7 +148,7 @@ east and west	Na Moskva orentava na Londra. Na Londra oksidava na Moskva.	Moskva
 building floors	Na Mila supreta na Vera na Aurora. Na Vera nizeta na Mila na Aurora.	Mila is on a higher floor of Aurora than Vera. Vera is on a lower floor of Aurora than Mila.
 Earth and Moon	Telura planeta. Selena lunara.	Earth is a Solar System planet. The Moon is a natural moon.
 speaking and conversation	Pre mi fabela na Systean. Pre mi parlare tu.	I spoke in Systean. I talked with you.
-two kinds of request	Pre mi prosita tu bilet. Pre mi rogata tu ki tu ajuta na Mila ku.	I asked you for a ticket. I asked you to act so that you help Mila.
+two kinds of request	Pre mi prosita tu bilet. Pre mi rogata tu ki tu ajuta na Mila ku.	I asked you for a ticket. I asked you to help Mila.
 three senses of save	Pre mi sahrani fail diskof. Pre mi savia na Mila ognia. Pre mi erseta dengi viyaja.	I saved a file to a storage disk. I rescued Mila from fire. I set money aside for a trip.
 drawing and painting	Pre mi risova derevo bumaga. Pre mi depina domo planka. Pre mi pintura pintalo dvera.	I drew a tree on a sheet of paper. I painted an image of a house on a shelf. I applied a coat of paint to a door.
 change of state and its cause	Pre voda friza. Pre mi frizara voda.	Water froze solid. I froze water solid.
@@ -261,3 +261,11 @@ weighing options	Pre mi merkara advanta. Pre mi merkara minusar.	I noticed an ad
 asking for time	Mi nuz vremya. Mi nuz eksplana.	I need time. I need an explanation.
 reviewing a claim	Pre mi legita dokaz. Pre mi revisa itoga.	I read a proof. I reviewed a conclusion.
 a sound and a voice	Pre mi audi zvuk. Pre mi audi golos.	I heard a sound. I heard a voice.
+intention and attempt	Mi intenda ki mi bilda domo ku. Pre mi traia ki mi otper dvera ku.	I intend to build a house. I tried to unlock a door.
+asking about plans	Kes tu desea ki mi rabot ku? Mi desea ki tu rabot ku.	Do you want me to work? I want you to work.
+staying awake	Pre mi traia ki mi ne zasni ku. Mi bodro.	I tried not to fall asleep. I am awake.
+asking for help	Pre mi rogata na Vera ki na Vera ajuta mi ku. Na Vera ajuta mi.	I asked Vera to help me. Vera helps me.
+permission and advice	Na Vera dopu mi ki mi intrai ofis ku. Mi soveti tu ki tu intrai ofis ku.	Vera allows me to enter an office. I advise you to enter an office.
+use of a tool	Pre mi useva klaver ki mi otper dvera ku. Dvera otvero.	I used a key to unlock a door. A door is open.
+entry requirement	Regula trebova ki mi pagi bilet ku. Mi nuz bilet.	A rule requires me to pay for a ticket. I need a ticket.
+expected arrival	Mi espara ki tu ven ofis ku. Mi espara ki pos tu ven ofis ku.	I expect you to arrive at an office. I expect that you will arrive at an office.
