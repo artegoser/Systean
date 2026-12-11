@@ -107,6 +107,11 @@ impl std::error::Error for Error {}
 pub enum Kind {
     Any,
     Entity,
+    DigitalContent,
+    Storage,
+    Money,
+    FinancialAccount,
+    Currency,
     Text,
     Number,
     Count,
@@ -126,6 +131,21 @@ pub enum Kind {
 }
 
 impl Kind {
+    fn entity_role(self) -> Option<&'static str> {
+        match self {
+            Self::DigitalContent => Some("digital content"),
+            Self::Storage => Some("a digital storage location"),
+            Self::Money => Some("money"),
+            Self::FinancialAccount => Some("a financial account"),
+            Self::Currency => Some("a currency"),
+            _ => None,
+        }
+    }
+
+    fn is_entity(self) -> bool {
+        self == Self::Entity || self.entity_role().is_some()
+    }
+
     fn is_proposition(self) -> bool {
         self != Self::Any && Self::Proposition.accepts(self)
     }
@@ -134,6 +154,7 @@ impl Kind {
         self == actual
             || self == Self::Any
             || actual == Self::Any
+            || actual == Self::Entity && self.entity_role().is_some()
             || matches!(
                 (self, actual),
                 (Self::Temporal, Self::Interval | Self::Instant)
@@ -360,6 +381,8 @@ pub struct Word {
     relative_to: Option<discourse::RelativeTarget>,
     #[serde(default)]
     pub takes: Vec<Kind>,
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    roles: BTreeSet<Kind>,
     #[serde(default, skip_serializing)]
     precedence: u8,
     #[serde(default, skip_serializing)]
@@ -368,8 +391,6 @@ pub struct Word {
     english: String,
     #[serde(default, skip_serializing)]
     count_noun: Option<[String; 2]>,
-    #[serde(default, skip_serializing)]
-    currency_slot: Option<usize>,
     #[serde(default, skip_serializing)]
     currency_unit: Option<[String; 2]>,
     #[serde(default, skip_serializing)]
@@ -393,6 +414,11 @@ pub struct Word {
 }
 
 impl Word {
+    fn currency_slot(&self) -> Option<usize> {
+        self.count_noun.as_ref()?;
+        self.takes.iter().position(|&kind| kind == Kind::Currency)
+    }
+
     pub fn takes_degree(&self) -> bool {
         self.form == Form::Frame
             && self.takes.len() > 1
@@ -597,6 +623,18 @@ impl Language {
                 return Err(Error::new(format!(
                     "Incomplete grammar or translation for `{root}`."
                 )));
+            }
+            if word.result.entity_role().is_some()
+                || word.roles.iter().any(|kind| kind.entity_role().is_none())
+                || !word.roles.is_empty()
+                    && !(word.is_entity_class()
+                        || word.result == Kind::Entity && word.form == Form::Value)
+                || word.takes.iter().any(|kind| kind.entity_role().is_some())
+                    && (word.form != Form::Frame
+                        || word.takes[0] != Kind::Entity
+                        || !word.result.is_proposition())
+            {
+                return Err(Error::new(format!("Invalid entity roles for `{root}`.")));
             }
             if let Some(days) = word.day_offset
                 && (syntax.named_calendar.is_none()
@@ -1302,6 +1340,53 @@ impl Language {
         self.words
             .get_key_value(spelling)
             .map(|(root, word)| (root.as_str(), word))
+    }
+
+    fn restricted_body<'a>(
+        &self,
+        marker: Option<Marker>,
+        body: &'a Meaning,
+    ) -> Option<(&'a str, &'a Meaning, &'a Meaning)> {
+        let combiner = if marker == Some(Marker::Universal) {
+            Marker::Implication
+        } else {
+            Marker::Conjunction
+        };
+        let Meaning::Word { root, arguments } = body else {
+            return None;
+        };
+        let [restriction, predicate] = arguments.as_slice() else {
+            return None;
+        };
+        let Meaning::Word {
+            root: class,
+            arguments,
+        } = restriction
+        else {
+            return None;
+        };
+        let rule = self.word(class);
+        (root == self.marker(combiner)
+            && arguments == &[Meaning::BoundEntity]
+            && rule.form == Form::Frame
+            && rule.takes == [Kind::Entity]
+            && rule.result == Kind::Proposition)
+            .then_some((class.as_str(), restriction, predicate))
+    }
+
+    fn check_entity_role(&self, expected: Kind, root: &str) -> Result<(), Error> {
+        let word = self.word(root);
+        if let Some(role) = expected.entity_role()
+            && !word.roles.contains(&expected)
+            && !word.unresolved
+            && word.relative_to.is_none()
+        {
+            return Err(Error::new(format!(
+                "Expected {role} here. `{root}` means {}.",
+                word.gloss
+            )));
+        }
+        Ok(())
     }
 
     fn word(&self, root: &str) -> &Word {

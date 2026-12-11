@@ -81,6 +81,7 @@ pub(super) fn parse(
         Kind::Any,
         true,
         &mut parser.numbers.into_iter(),
+        &mut Vec::new(),
     )?;
     check_time_scope(language, &meaning, ALL_TIMES, false)
         .map_err(|error| error.at(tokens[0].span.start..tokens[tokens.len() - 1].span.end))?;
@@ -198,6 +199,7 @@ fn check_arguments(
     expected: Kind,
     allows_class_entity: bool,
     numbers: &mut impl Iterator<Item = Range<usize>>,
+    scopes: &mut Vec<(Option<String>, Option<String>)>,
 ) -> Result<(), Error> {
     match meaning {
         Meaning::Word { root, arguments } => {
@@ -209,6 +211,22 @@ fn check_arguments(
                 return Err(Error::new(format!(
                     "`{root}` needs a position that determines its type."
                 )));
+            }
+            if word.form == Form::Quantifier {
+                let body = arguments.last().expect("quantified body");
+                let scope = match body {
+                    Meaning::Binding {
+                        name, restriction, ..
+                    } => (Some(name.clone()), restriction.clone()),
+                    _ => (
+                        None,
+                        language
+                            .restricted_body(word.marker, body)
+                            .filter(|(root, _, _)| language.word(root).is_entity_class())
+                            .map(|(root, _, _)| root.to_owned()),
+                    ),
+                };
+                scopes.push(scope);
             }
             let mut dimension = word.dimension;
             for (argument, &kind) in arguments.iter_mut().zip(&word.takes) {
@@ -227,14 +245,30 @@ fn check_arguments(
                         dimension = Some(actual);
                     }
                 }
-                let direct_entity = kind == Kind::Entity
-                    && word.form == Form::Frame
-                    && word.result.is_proposition();
-                check_arguments(language, argument, kind, direct_entity, numbers)?;
+                let direct_entity =
+                    kind.is_entity() && word.form == Form::Frame && word.result.is_proposition();
+                check_arguments(language, argument, kind, direct_entity, numbers, scopes)?;
+            }
+            if word.form == Form::Quantifier {
+                scopes.pop();
             }
         }
         Meaning::Binding { body, .. } => {
-            check_arguments(language, body, expected, false, numbers)?;
+            check_arguments(language, body, expected, false, numbers, scopes)?;
+        }
+        Meaning::BoundEntity | Meaning::BoundReference { .. }
+            if expected.entity_role().is_some() =>
+        {
+            let scope = match meaning {
+                Meaning::BoundReference { name, .. } => scopes
+                    .iter()
+                    .rev()
+                    .find(|(label, _)| label.as_ref() == Some(name)),
+                _ => scopes.last(),
+            };
+            if let Some((_, Some(class))) = scope {
+                language.check_entity_role(expected, class)?;
+            }
         }
         Meaning::ClassEntity { root } if !allows_class_entity => {
             return Err(Error::new(format!(
@@ -518,6 +552,13 @@ impl Parser<'_> {
         if !expected.accepts(kind) {
             let error = self.error_at(start, format!("Expected {expected:?}; found {kind:?}."));
             return Err(self.expected_error(error, expected, Some(kind), start));
+        }
+        if expected.entity_role().is_some()
+            && let Meaning::ClassEntity { root } | Meaning::Word { root, .. } = &value
+        {
+            self.language
+                .check_entity_role(expected, root)
+                .map_err(|error| self.error_at(start, error.message))?;
         }
         Ok((value, kind))
     }

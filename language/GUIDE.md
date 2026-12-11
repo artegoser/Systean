@@ -65,9 +65,11 @@ Prioritize concepts used in ordinary conversation. Use English and Russian frequ
 
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
+Use `roles` on a noun to say which specialized slots it can fill. For example, `fail` can name digital content or serve as storage, `diskof` names storage, and `dengi` names money. The roles are `DigitalContent`, `Storage`, `Money`, `FinancialAccount`, and `Currency`. A predicate lists the required roles in `takes`. The same nouns can still fill ordinary `Entity` slots. A label introduced with a noun keeps that noun’s roles. A proper name alone leaves them open.
+
 For a unit with `result = "Measure"`, give its `dimension`, such as `"duration"` or `"length"`. Give a predicate the same `dimension` to require that kind of measurement in its measure slots. Use `same_dimension = true` when the measurements must be compatible with one another and the predicate accepts more than one dimension.
 
-If a number or count takes a noun in English, give its singular and plural forms in `count_noun`, as in `["seat", "seats"]`. The numeric placeholder then includes the noun. For a price, `currency_slot` gives the index of the argument supplying the currency. A currency word provides the two forms in `currency_unit`, as in `["euro", "euros"]`.
+If a number or count takes a noun in English, give its singular and plural forms in `count_noun`, as in `["seat", "seats"]`. The numeric placeholder then includes the noun. For a price, the `Currency` argument supplies the unit for the amount. A currency word provides the two forms in `currency_unit`, as in `["euro", "euros"]`.
 
 Set `occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
 

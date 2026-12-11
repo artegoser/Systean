@@ -154,6 +154,35 @@ fn measurement_constraints_follow_the_unit_across_forms() {
 }
 
 #[test]
+fn entity_roles_follow_nouns_and_explicit_references() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Pre mi sahrani fail diskof.",
+        "Pre mi sahrani foto fail.",
+        "Pre mi sahrani dokuma na Nord.",
+        "Pre mi sahrani vak diskof.",
+        "Mu na Dara diskof ki mi sahrani fail ref ku.",
+        "Mu na Dara diskof ki mi vedi ref ku. Pre mi sahrani fail ref na Dara.",
+        "Mu na Dara diskof ki mi vedi ref ku. Ref na Dara in domo. Pre mi sahrani fail ela.",
+    ] {
+        document_round_trip(&language, source);
+    }
+    let error = language
+        .inspect_text(
+            "Mu na Dara kniga ki mi vedi ref ku. Pre mi sahrani fail ref na Dara.",
+            false,
+        )
+        .unwrap_err();
+    assert!(error.detail().contains("storage") && error.detail().contains("kniga"));
+    let renamed = LEXICON
+        .replace("[words.sahrani]", "[words.salvari]")
+        .replace("[words.diskof]", "[words.diskum]");
+    let renamed = Language::from_sources(ALPHABET, &renamed).unwrap();
+    round_trip(&renamed, "Pre mi salvari fail diskum.");
+    assert!(renamed.analyze("Pre mi salvari dengi diskum.").is_err());
+}
+
+#[test]
 fn common_nouns_fill_argument_slots_without_names() {
     let language = Language::standard().unwrap();
     for (source, english) in [
@@ -171,7 +200,7 @@ fn common_nouns_fill_argument_slots_without_names() {
         ("Na Fail in diskof.", "Fail is inside a storage disk."),
         (
             "Kes tu sahrani kesi diskof?",
-            "Who or what do you save to a storage disk?",
+            "What data do you save to a storage disk?",
         ),
         (
             "Mi bel ki fail in diskof ku.",
@@ -341,8 +370,9 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
-        LEXICON.replace("currency_slot = 2", "currency_slot = 1"),
-        LEXICON.replace("currency_slot = 2", "currency_slot = 50"),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nroles = [\"Storage\"]"),
+        LEXICON.replace("[words.per]", "[words.per]\nroles = [\"Count\"]"),
+        LEXICON.replace("[words.per]", "[words.per]\nroles = [\"UnknownRole\"]"),
         LEXICON.replace(
             "[words.vedi]",
             "[words.vedi]\ncount_noun = [\"part\", \"parts\"]",

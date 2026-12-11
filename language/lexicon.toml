@@ -2407,6 +2407,7 @@ english = "{0} {verb} a sheet of paper"
 plural = "sheets of paper"
 
 [words.pismo]
+roles = ["DigitalContent"]
 gloss = "letter (message)"
 definition = "A standalone document written to a particular person or organization in order to communicate a message to that recipient."
 result = "Proposition"
@@ -2461,6 +2462,7 @@ english = "{0} {verb} a phone"
 plural = "phones"
 
 [words.komputer]
+roles = ["Storage"]
 gloss = "computer"
 definition = "A device that carries out stored instructions to process data."
 result = "Proposition"
@@ -2812,6 +2814,7 @@ english = "{0} {verb} a menu"
 plural = "menus"
 
 [words.senak]
+roles = ["Money"]
 gloss = "price (amount charged)"
 definition = "The amount of money asked in exchange for a specified item or service."
 result = "Proposition"
@@ -3837,6 +3840,7 @@ english = "{0} {verb} a sandwich"
 plural = "sandwiches"
 
 [words.moneta]
+roles = ["Money"]
 gloss = "coin (physical currency)"
 definition = "A small piece of metal stamped with a denomination by an issuing authority and made for use as money."
 result = "Proposition"
@@ -3846,6 +3850,7 @@ english = "{0} {verb} a coin"
 plural = "coins"
 
 [words.banknota]
+roles = ["Money"]
 gloss = "banknote"
 definition = "A printed sheet issued by a monetary authority or authorized bank and made for use as money at its marked value."
 result = "Proposition"
@@ -3873,6 +3878,7 @@ english = "{0} {verb} a bill"
 plural = "bills"
 
 [words.skidka]
+roles = ["Money"]
 gloss = "discount (price reduction)"
 definition = "A reduction from the amount of money that would otherwise be charged for an item."
 result = "Proposition"
@@ -3882,6 +3888,7 @@ english = "{0} {verb} a price discount"
 plural = "price discounts"
 
 [words.dengi]
+roles = ["Money"]
 gloss = "money (means of payment)"
 definition = "An asset valued in units of an established currency that can be transferred to settle purchases or debts."
 result = "Entity"
@@ -4856,6 +4863,7 @@ english = "{0} {verb} a calendar"
 plural = "calendars"
 
 [words.filma]
+roles = ["DigitalContent"]
 gloss = "film (motion-picture work)"
 definition = "An ordered sequence of images presented as a single recorded work that produces the appearance of motion when shown."
 result = "Proposition"
@@ -4865,6 +4873,7 @@ english = "{0} {verb} a film"
 plural = "films"
 
 [words.foto]
+roles = ["DigitalContent"]
 gloss = "photograph"
 definition = "An image formed by recording light from a scene with a camera."
 result = "Proposition"
@@ -4874,6 +4883,7 @@ english = "{0} {verb} a photograph"
 plural = "photographs"
 
 [words.diskof]
+roles = ["Storage"]
 gloss = "disk (storage medium)"
 definition = "A flat circular object designed to store data that a device reads from its surface."
 result = "Proposition"
@@ -4883,6 +4893,7 @@ english = "{0} {verb} a storage disk"
 plural = "storage disks"
 
 [words.fail]
+roles = ["DigitalContent", "Storage"]
 gloss = "file (stored data)"
 definition = "A separately addressable unit of stored data that a computing system handles as one item."
 result = "Proposition"
@@ -4946,6 +4957,7 @@ english = "{0} {verb} a dictionary"
 plural = "dictionaries"
 
 [words.artikul]
+roles = ["DigitalContent"]
 gloss = "article (published text)"
 definition = "A self-contained piece of writing on a particular subject that appears as one contribution to a periodical or information service."
 result = "Proposition"
@@ -4955,6 +4967,7 @@ english = "{0} {verb} an article"
 plural = "articles"
 
 [words.mesaje]
+roles = ["DigitalContent"]
 gloss = "message (communication)"
 definition = "Content prepared by a sender to convey information to a recipient in a particular act of communication."
 result = "Proposition"
@@ -4964,6 +4977,7 @@ english = "{0} {verb} a message"
 plural = "messages"
 
 [words.imeil]
+roles = ["DigitalContent"]
 gloss = "email (individual message)"
 definition = "A written message sent to an address using an electronic mail system."
 result = "Proposition"
@@ -4991,6 +5005,7 @@ english = "{0} {verb} a news item"
 plural = "news items"
 
 [words.mapa]
+roles = ["DigitalContent"]
 gloss = "map (geographic representation)"
 definition = "A graphical representation that shows the relative positions of selected features of a geographic area."
 result = "Proposition"
@@ -5063,6 +5078,7 @@ english = "{0} {verb} a law"
 plural = "laws"
 
 [words.konto]
+roles = ["FinancialAccount"]
 gloss = "account (balance record)"
 definition = "A record of amounts credited and debited for an identified holder within a financial institution or accounting system."
 result = "Proposition"
@@ -5144,6 +5160,7 @@ english = "{0} {verb} a triangle"
 plural = "triangles"
 
 [words.musik]
+roles = ["DigitalContent"]
 gloss = "music (organized sound)"
 definition = "Sound organized in time to be heard as a performance or composition with rhythm, pitch, timbre, or a combination of those features."
 result = "Entity"
@@ -7470,6 +7487,7 @@ english = "{0} {verb} a balcony"
 plural = "balconies"
 
 [words.arhiva]
+roles = ["DigitalContent", "Storage"]
 gloss = "archive (preserved records)"
 definition = "A collection of records kept together for long-term preservation and later consultation."
 result = "Proposition"
@@ -8286,6 +8304,7 @@ english = "{0} {verb} a meeting session"
 plural = "meeting sessions"
 
 [words.salario]
+roles = ["Money"]
 gloss = "salary"
 definition = "The agreed fixed amount of pay for a period of employment, paid at recurring intervals."
 result = "Proposition"
@@ -8295,6 +8314,7 @@ english = "{0} {verb} a salary"
 plural = "salaries"
 
 [words.bonusa]
+roles = ["Money"]
 gloss = "bonus (extra employment payment)"
 definition = "A payment given to a worker in addition to the agreed base pay for that worker's position."
 result = "Proposition"
@@ -8304,6 +8324,7 @@ english = "{0} {verb} a pay bonus"
 plural = "pay bonuses"
 
 [words.gratuo]
+roles = ["Money"]
 gloss = "tip (gratuity)"
 definition = "A discretionary payment from a customer to a person who has provided a service, additional to any stated charge."
 result = "Proposition"
@@ -8313,6 +8334,7 @@ english = "{0} {verb} a gratuity"
 plural = "gratuities"
 
 [words.tarifa]
+roles = ["Money"]
 gloss = "rate (price per unit)"
 definition = "A stated amount of money charged for each unit of a specified quantity, time, or service."
 result = "Proposition"
@@ -8331,6 +8353,7 @@ english = "{0} {verb} a budget"
 plural = "budgets"
 
 [words.formular]
+roles = ["DigitalContent"]
 gloss = "form (document to fill in)"
 definition = "A document with labeled spaces prepared for entering specified pieces of information."
 result = "Proposition"
@@ -8340,6 +8363,7 @@ english = "{0} {verb} a form"
 plural = "forms"
 
 [words.raporta]
+roles = ["DigitalContent"]
 gloss = "report (account of observations)"
 definition = "A document or spoken account that presents findings or observations to an audience."
 result = "Proposition"
@@ -8385,6 +8409,7 @@ english = "{0} {verb} an official register"
 plural = "official registers"
 
 [words.dosiera]
+roles = ["DigitalContent"]
 gloss = "case file (collected records)"
 definition = "A collection of documents kept together to record the handling of one identified matter."
 result = "Proposition"
@@ -8403,6 +8428,7 @@ english = "{0} {verb} a checkout counter"
 plural = "checkout counters"
 
 [words.rekorda]
+roles = ["DigitalContent"]
 gloss = "record (stored account of a fact)"
 definition = "A set of information saved as evidence of a specified event, transaction, or state of affairs."
 result = "Proposition"
@@ -8578,19 +8604,18 @@ english = "{0} {verb} approved leave from {1}, with {2} as the leave period"
 gloss = "cost (have a price in a currency)"
 definition = "The amount charged for the first item or service is the stated number of units of the currency named in the third slot."
 result = "Proposition"
-takes = ["Entity", "Number", "Entity"]
+takes = ["Entity", "Number", "Currency"]
 verb = "cost"
 past = "cost"
 english = "{0} {verb} {1}"
 count_noun = ["unit", "units"]
-currency_slot = 2
 
 [words.refunda]
 occurrence = true
 gloss = "refund (return part or all of a payment)"
 definition = "The first gives the specified sum of money back to the third, reversing all or part of a payment the third made."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "refund"
 english = "{0} {verb} {1} to {2}"
 
@@ -8608,7 +8633,7 @@ occurrence = true
 gloss = "deposit (credit money to an account)"
 definition = "The first transfers the specified money to the stated financial account so the amount is credited there."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "FinancialAccount"]
 verb = "deposit"
 english = "{0} {verb} {1} into {2}"
 
@@ -8617,7 +8642,7 @@ occurrence = true
 gloss = "withdraw (debit money from an account)"
 definition = "The first takes out the specified amount of money from the stated financial account so the amount is debited there."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "FinancialAccount"]
 verb = "withdraw"
 past = "withdrew"
 english = "{0} {verb} {1} from {2}"
@@ -8627,7 +8652,7 @@ occurrence = true
 gloss = "charge (make a customer liable for payment)"
 definition = "The first makes the third liable to pay the specified amount for goods or services provided."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "charge"
 english = "{0} {verb} {1} to {2}"
 
@@ -8698,7 +8723,7 @@ occurrence = true
 gloss = "delete (remove stored data)"
 definition = "The first removes the data named in the second slot from the active contents of the system, file, or collection in the third slot."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Storage"]
 verb = "delete"
 english = "{0} {verb} {1} from {2}"
 
@@ -9586,6 +9611,7 @@ english = "{0} {verb} a deliberate action"
 plural = "deliberate actions"
 
 [words.novela]
+roles = ["DigitalContent"]
 gloss = "novel (fictional book-length narrative)"
 definition = "An extended fictional story written in prose and organized as one complete work for reading."
 result = "Proposition"
@@ -9595,6 +9621,7 @@ english = "{0} {verb} a novel"
 plural = "novels"
 
 [words.rakonto]
+roles = ["DigitalContent"]
 gloss = "story (account of connected events)"
 definition = "An account presenting a connected sequence of events involving participants in a setting, whether those events are factual or fictional."
 result = "Proposition"
@@ -9658,6 +9685,7 @@ english = "{0} {verb} a concert"
 plural = "concerts"
 
 [words.prezentio]
+roles = ["DigitalContent"]
 gloss = "presentation (prepared communication)"
 definition = "A spoken or visual communication prepared to explain a subject to a particular audience at a planned occasion."
 result = "Proposition"
@@ -11495,7 +11523,7 @@ occurrence = true
 gloss = "save (store current digital state)"
 definition = "The first writes the current data named in the second slot to persistent storage named in the third slot for later use."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Storage"]
 verb = "save"
 english = "{0} {verb} {1} to {2}"
 
@@ -11513,7 +11541,7 @@ occurrence = true
 gloss = "save (set money aside)"
 definition = "The first sets aside the sum in the second slot with the intention of keeping it available for the future use in the third."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "set"
 past = "set"
 english = "{0} {verb} {1} aside for {2}"
@@ -11523,7 +11551,7 @@ occurrence = true
 gloss = "spend (use money to obtain something)"
 definition = "The first gives up the money in the second slot in exchange for the good or service named in the third."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "spend"
 past = "spent"
 english = "{0} {verb} {1} on {2}"
@@ -12832,6 +12860,7 @@ plural = "percent"
 english = "{0} {unit}"
 
 [words.dolaro]
+roles = ["Currency"]
 gloss = "US dollar (currency)"
 definition = "The currency issued under the monetary system of the United States, identified by the ISO 4217 code USD."
 result = "Entity"
@@ -12840,6 +12869,7 @@ english = "the US dollar"
 currency_unit = ["US dollar", "US dollars"]
 
 [words.euro]
+roles = ["Currency"]
 gloss = "euro (currency)"
 definition = "The currency issued under the monetary system of the euro area, identified by the ISO 4217 code EUR."
 result = "Entity"
@@ -12848,6 +12878,7 @@ english = "the euro"
 currency_unit = ["euro", "euros"]
 
 [words.rubla]
+roles = ["Currency"]
 gloss = "Russian ruble (currency)"
 definition = "The currency issued under the monetary system of the Russian Federation, identified by the ISO 4217 code RUB."
 result = "Entity"
@@ -12856,6 +12887,7 @@ english = "the Russian ruble"
 currency_unit = ["Russian ruble", "Russian rubles"]
 
 [words.sterlina]
+roles = ["Currency"]
 gloss = "pound sterling (currency)"
 definition = "The currency issued under the monetary system of the United Kingdom, identified by the ISO 4217 code GBP."
 result = "Entity"
@@ -12884,6 +12916,7 @@ english = "{0} {unit}"
 # Devices, media, art, and materials
 
 [words.nouvera]
+roles = ["Storage"]
 gloss = "laptop (portable computer)"
 definition = "A portable computer with a battery, keyboard, and screen built into a single hinged body for operation with the display open."
 result = "Proposition"
@@ -12893,6 +12926,7 @@ english = "{0} {verb} a laptop"
 plural = "laptops"
 
 [words.mobila]
+roles = ["Storage"]
 gloss = "smartphone (handheld network computer)"
 definition = "A handheld cellular telephone with a graphical operating system on which its user can run general-purpose applications."
 result = "Proposition"
@@ -12902,6 +12936,7 @@ english = "{0} {verb} a smartphone"
 plural = "smartphones"
 
 [words.tableta]
+roles = ["Storage"]
 gloss = "tablet (slate computer)"
 definition = "A portable computer built as a flat slab with a touchscreen that provides the main means of viewing and controlling it."
 result = "Proposition"
@@ -12938,6 +12973,7 @@ english = "{0} {verb} a calculator"
 plural = "calculators"
 
 [words.programa]
+roles = ["DigitalContent"]
 gloss = "program (computer instructions)"
 definition = "A set of instructions represented in a form that a computer can execute to perform a defined task."
 result = "Proposition"
@@ -12947,6 +12983,7 @@ english = "{0} {verb} a computer program"
 plural = "computer programs"
 
 [words.aplikon]
+roles = ["DigitalContent"]
 gloss = "application (user-facing software)"
 definition = "A computer program designed to let its user carry out one or more specified tasks through an interface."
 result = "Proposition"
@@ -12956,6 +12993,7 @@ english = "{0} {verb} a software application"
 plural = "software applications"
 
 [words.plataforma]
+roles = ["DigitalContent"]
 gloss = "platform (software operating environment)"
 definition = "A defined computing environment that supplies interfaces and services on which other software runs."
 result = "Proposition"
@@ -12965,6 +13003,7 @@ english = "{0} {verb} a software platform"
 plural = "software platforms"
 
 [words.servora]
+roles = ["Storage"]
 gloss = "server (network service host)"
 definition = "A computer or running program assigned to answer service requests from other programs over a network."
 result = "Proposition"
@@ -12999,6 +13038,7 @@ form = "value"
 english = "the Internet"
 
 [words.vebsaida]
+roles = ["DigitalContent", "Storage"]
 gloss = "website (collection of web pages)"
 definition = "A collection of web pages operated as one publication or service under a common organizational address or identity."
 result = "Proposition"
@@ -13008,6 +13048,7 @@ english = "{0} {verb} a website"
 plural = "websites"
 
 [words.vebpaja]
+roles = ["DigitalContent"]
 gloss = "web page (individual web document)"
 definition = "One document made available at a web address for viewing in a web browser."
 result = "Proposition"
@@ -13017,6 +13058,7 @@ english = "{0} {verb} a web page"
 plural = "web pages"
 
 [words.navigara]
+roles = ["DigitalContent"]
 gloss = "browser (web navigation software)"
 definition = "An application that retrieves web resources and presents web pages for a user to view and navigate."
 result = "Proposition"
@@ -13026,6 +13068,7 @@ english = "{0} {verb} a web browser"
 plural = "web browsers"
 
 [words.hiperla]
+roles = ["DigitalContent"]
 gloss = "link (interactive reference)"
 definition = "An interactive reference in a document that sends a viewer to the resource or document location it identifies."
 result = "Proposition"
@@ -13035,6 +13078,7 @@ english = "{0} {verb} a hyperlink"
 plural = "hyperlinks"
 
 [words.pasvorda]
+roles = ["DigitalContent"]
 gloss = "password (secret text credential)"
 definition = "A secret sequence of characters that a user presents to a system as evidence of identity when requesting access."
 result = "Proposition"
@@ -13053,6 +13097,7 @@ english = "{0} {verb} a user account"
 plural = "user accounts"
 
 [words.avataro]
+roles = ["DigitalContent"]
 gloss = "avatar (user's visible representation)"
 definition = "An image or character displayed in an interactive system to represent one user."
 result = "Proposition"
@@ -13062,6 +13107,7 @@ english = "{0} {verb} an avatar"
 plural = "avatars"
 
 [words.profila]
+roles = ["DigitalContent"]
 gloss = "profile (display of user details)"
 definition = "A set of account details organized for viewing as a description of a user within a service."
 result = "Proposition"
@@ -13071,6 +13117,7 @@ english = "{0} {verb} a user profile"
 plural = "user profiles"
 
 [words.foldera]
+roles = ["DigitalContent", "Storage"]
 gloss = "folder (file grouping)"
 definition = "A named logical container for files and other such containers in a file system or document service."
 result = "Proposition"
@@ -13080,6 +13127,7 @@ english = "{0} {verb} a file folder"
 plural = "file folders"
 
 [words.datora]
+roles = ["DigitalContent", "Storage"]
 gloss = "database (structured records)"
 definition = "An organized collection of data stored with an explicit structure that supports retrieval and updates by a computer program."
 result = "Proposition"
@@ -13089,6 +13137,7 @@ english = "{0} {verb} a database"
 plural = "databases"
 
 [words.dataia]
+roles = ["DigitalContent"]
 gloss = "data (recorded information for processing)"
 definition = "Information represented as recorded values in a form that can be stored, transmitted, or processed."
 result = "Entity"
@@ -13096,6 +13145,7 @@ form = "value"
 english = "data"
 
 [words.dokuma]
+roles = ["DigitalContent"]
 gloss = "document (recorded work unit)"
 definition = "A bounded unit of recorded text, images, or other information made to be read, viewed, or consulted as one work or record."
 result = "Proposition"
@@ -13105,6 +13155,7 @@ english = "{0} {verb} a document"
 plural = "documents"
 
 [words.grafika]
+roles = ["DigitalContent"]
 gloss = "chart (graphic presentation of data)"
 definition = "A graphic that represents specified information through visual marks arranged according to a defined relationship or scale."
 result = "Proposition"
@@ -13114,6 +13165,7 @@ english = "{0} {verb} a chart"
 plural = "charts"
 
 [words.tabula]
+roles = ["DigitalContent", "Storage"]
 gloss = "table (data in rows and columns)"
 definition = "An arrangement of values in rows and columns where position identifies the category or record associated with each value."
 result = "Proposition"
@@ -13123,6 +13175,7 @@ english = "{0} {verb} a data table"
 plural = "data tables"
 
 [words.kolumna]
+roles = ["DigitalContent"]
 gloss = "column (vertical data group)"
 definition = "A vertical series of entries at the same horizontal position within a table."
 result = "Proposition"
@@ -13132,6 +13185,7 @@ english = "{0} {verb} a table column"
 plural = "table columns"
 
 [words.stroka]
+roles = ["DigitalContent"]
 gloss = "row (horizontal data group)"
 definition = "A horizontal series of entries at the same vertical position within a table."
 result = "Proposition"
@@ -13141,6 +13195,7 @@ english = "{0} {verb} a table row"
 plural = "table rows"
 
 [words.ikona]
+roles = ["DigitalContent"]
 gloss = "icon (visual interface symbol)"
 definition = "A compact graphical symbol displayed by an interface to represent an object, status, or action."
 result = "Proposition"
@@ -13168,6 +13223,7 @@ english = "{0} {verb} a click"
 plural = "clicks"
 
 [words.obnova]
+roles = ["DigitalContent"]
 gloss = "update (published software revision)"
 definition = "A release containing changes intended to modify or replace an earlier installed version of the same software."
 result = "Proposition"
@@ -13177,6 +13233,7 @@ english = "{0} {verb} a software update"
 plural = "software updates"
 
 [words.seriala]
+roles = ["DigitalContent"]
 gloss = "series (ordered works or installments)"
 definition = "A sequence of related works, issues, or installments intended to be identified together under one title or presentation."
 result = "Proposition"
@@ -13186,6 +13243,7 @@ english = "{0} {verb} a series"
 plural = "series"
 
 [words.epizoda]
+roles = ["DigitalContent"]
 gloss = "episode (individual installment)"
 definition = "One separately presented installment of a story or program designated as part of a series."
 result = "Proposition"
@@ -13195,6 +13253,7 @@ english = "{0} {verb} an episode"
 plural = "episodes"
 
 [words.videoa]
+roles = ["DigitalContent"]
 gloss = "video (moving-image recording)"
 definition = "A recording of successive images encoded for playback as movement, with sound included where captured."
 result = "Proposition"
@@ -13204,6 +13263,7 @@ english = "{0} {verb} a video recording"
 plural = "video recordings"
 
 [words.audioma]
+roles = ["DigitalContent"]
 gloss = "audio (recorded or transmitted sound)"
 definition = "A recording or transmission whose represented content is sound."
 result = "Proposition"
@@ -13276,6 +13336,7 @@ english = "{0} {verb} a dance"
 plural = "dances"
 
 [words.melodia]
+roles = ["DigitalContent"]
 gloss = "melody (ordered pitches with rhythm)"
 definition = "An ordered series of musical pitches and durations heard as one continuing musical line."
 result = "Proposition"
@@ -13321,6 +13382,7 @@ english = "{0} {verb} a sculpture"
 plural = "sculptures"
 
 [words.kartuna]
+roles = ["DigitalContent"]
 gloss = "cartoon (animated work)"
 definition = "A moving-image work made by showing successive drawn or electronically modeled images to create the appearance of motion."
 result = "Proposition"
@@ -13330,6 +13392,7 @@ english = "{0} {verb} an animated cartoon"
 plural = "animated cartoons"
 
 [words.komika]
+roles = ["DigitalContent"]
 gloss = "comedy (work intended to amuse)"
 definition = "A dramatic or narrative work organized chiefly to amuse an audience through humorous situations, characters, or dialogue."
 result = "Proposition"
@@ -13339,6 +13402,7 @@ english = "{0} {verb} a comedy"
 plural = "comedies"
 
 [words.dramata]
+roles = ["DigitalContent"]
 gloss = "drama (work enacted by performers)"
 definition = "A written or performed work that presents events through participants' actions and utterances enacted for an audience."
 result = "Proposition"
@@ -13348,6 +13412,7 @@ english = "{0} {verb} a dramatic work"
 plural = "dramatic works"
 
 [words.kolaje]
+roles = ["DigitalContent"]
 gloss = "collage (assembled visual work)"
 definition = "A visual artwork made by fastening separately prepared pieces of material to a supporting surface as one composition."
 result = "Proposition"
@@ -14173,6 +14238,7 @@ english = "{0} {verb} a model"
 plural = "models"
 
 [words.sumona]
+roles = ["Money"]
 gloss = "amount (total monetary value)"
 definition = "A monetary quantity stated as a number of units of a specified currency, independent of how it is divided among payments or holdings."
 result = "Proposition"
@@ -15586,7 +15652,7 @@ occurrence = true
 gloss = "view (inspect digital content)"
 definition = "The first deliberately looks at the content in the second slot as presented on an electronic display."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "DigitalContent"]
 verb = "view"
 english = "{0} {verb} {1} on screen"
 
@@ -15613,7 +15679,7 @@ occurrence = true
 gloss = "process (transform data)"
 definition = "The first applies a defined sequence of operations to input data in the second slot to obtain a result."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "DigitalContent"]
 verb = "process"
 english = "{0} {verb} {1}"
 
@@ -15642,7 +15708,7 @@ occurrence = true
 gloss = "open (access digital content)"
 definition = "The first uses software to open a view in which the contents of a stored item can be inspected."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "DigitalContent"]
 verb = "open"
 english = "{0} {verb} {1} for viewing"
 
@@ -15696,7 +15762,7 @@ occurrence = true
 gloss = "rename (change a stored name)"
 definition = "The first replaces the existing name of the stored item in the second slot with the exact text in the third slot while retaining the same item."
 result = "Proposition"
-takes = ["Entity", "Entity", "Text"]
+takes = ["Entity", "DigitalContent", "Text"]
 verb = "rename"
 english = "{0} {verb} {1} to {2}"
 
@@ -15741,7 +15807,7 @@ occurrence = true
 gloss = "close (dismiss a digital view)"
 definition = "The first dismisses the active software view of the item in the second slot. The underlying item may remain stored."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "DigitalContent"]
 verb = "close"
 english = "{0} {verb} {1} on screen"
 
@@ -15787,7 +15853,7 @@ occurrence = true
 gloss = "move (relocate stored data)"
 definition = "The first transfers a stored item to the destination in the third slot so that the item is accessible there and no longer at its former location."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Storage"]
 verb = "move"
 english = "{0} {verb} {1} into {2}"
 
@@ -15923,7 +15989,7 @@ occurrence = true
 gloss = "back up (make a recovery copy)"
 definition = "The first makes a separate copy of the second at the destination in the third slot specifically for use if the working copy is lost or damaged."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Storage"]
 verb = "make"
 english = "{0} {verb} a backup of {1} on {2}"
 
@@ -15968,7 +16034,7 @@ occurrence = true
 gloss = "download (receive a remote copy)"
 definition = "The first transfers a copy of the digital item in the second slot from the remote source in the third to local storage."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Entity"]
 verb = "download"
 english = "{0} {verb} {1} from {2}"
 
@@ -16004,7 +16070,7 @@ occurrence = true
 gloss = "copy (duplicate a file)"
 definition = "The first creates a second file with the same contents as the source file in the second slot at the destination in the third, leaving the source in place."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Storage"]
 verb = "copy"
 english = "{0} {verb} {1} to {2}"
 
@@ -16142,7 +16208,7 @@ occurrence = true
 gloss = "attach (include a file)"
 definition = "The first adds the file in the second slot to the message in the third so the recipient can obtain it with that message."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Entity"]
 verb = "attach"
 english = "{0} {verb} {1} to {2}"
 
@@ -16207,13 +16273,14 @@ occurrence = true
 gloss = "upload (send a local copy)"
 definition = "The first transfers a copy of the digital item in the second slot from local storage to the remote destination in the third."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Entity"]
 verb = "upload"
 english = "{0} {verb} {1} to {2}"
 
 # Education, media, and technology
 
 [words.informa]
+roles = ["DigitalContent"]
 gloss = "information (content conveyed)"
 definition = "Content that tells a recipient something about a subject, independently of the words, symbols, or medium used to convey it."
 result = "Entity"
@@ -16287,6 +16354,7 @@ form = "value"
 english = "history"
 
 [words.letopis]
+roles = ["DigitalContent"]
 gloss = "history (recorded sequence of events)"
 definition = "A connected account that records past events concerning a particular person, place, or subject in their temporal order."
 result = "Proposition"
@@ -16296,6 +16364,7 @@ english = "{0} {verb} a historical account"
 plural = "historical accounts"
 
 [words.tekstbuk]
+roles = ["DigitalContent"]
 gloss = "textbook"
 definition = "A book organized to teach the material of a specified course or subject in a planned sequence."
 result = "Proposition"
@@ -16428,6 +16497,7 @@ form = "value"
 english = "science"
 
 [words.dizain]
+roles = ["DigitalContent"]
 gloss = "design (specification of form and function)"
 definition = "A plan describing the intended form, arrangement, and operation of something to be made."
 result = "Proposition"
@@ -16498,6 +16568,7 @@ english = "{0} {verb} a technical term"
 plural = "technical terms"
 
 [words.adresel]
+roles = ["DigitalContent"]
 gloss = "email address"
 definition = "A destination identifier used by an electronic mail system to route messages to a particular mailbox."
 result = "Proposition"
@@ -16523,6 +16594,7 @@ english = "{0} {verb} an input field"
 plural = "input fields"
 
 [words.nomeris]
+roles = ["DigitalContent"]
 gloss = "issue (one periodical installment)"
 definition = "A dated or numbered installment of a periodical published as a unit under its recurring title."
 result = "Proposition"
@@ -16550,6 +16622,7 @@ english = "{0} {verb} a newspaper"
 plural = "newspapers"
 
 [words.adresnik]
+roles = ["DigitalContent"]
 gloss = "contact (address book entry)"
 definition = "A record kept in an address book that associates an individual or organization with details for reaching them."
 result = "Proposition"
@@ -16602,6 +16675,7 @@ english = "{0} {verb} a scientist"
 plural = "scientists"
 
 [words.kontent]
+roles = ["DigitalContent"]
 gloss = "content (message substance)"
 definition = "The ideas, facts, or impressions conveyed by a work or message, considered apart from the medium and layout used to present them."
 result = "Entity"
@@ -16643,6 +16717,7 @@ english = "{0} {verb} a grade"
 plural = "grades"
 
 [words.softvera]
+roles = ["DigitalContent"]
 gloss = "software (programs collectively)"
 definition = "Computer programs and the associated files used to direct a computer's operation, considered together."
 result = "Entity"
@@ -16854,6 +16929,7 @@ english = "{0} {verb} a collection"
 plural = "collections"
 
 [words.zaproso]
+roles = ["DigitalContent"]
 gloss = "query (request for information from a system)"
 definition = "A set of words or conditions supplied to a search system to specify which items it should retrieve."
 result = "Proposition"
@@ -16881,6 +16957,7 @@ english = "{0} {verb} a campaign"
 plural = "campaigns"
 
 [words.piktera]
+roles = ["DigitalContent"]
 gloss = "image (visual representation)"
 definition = "A visible arrangement of colors or marks that presents a likeness, scene, or design on a surface or display."
 result = "Proposition"
@@ -16899,6 +16976,7 @@ english = "{0} {verb} a written character"
 plural = "written characters"
 
 [words.alboma]
+roles = ["DigitalContent"]
 gloss = "album (music release)"
 definition = "A set of musical recordings issued together as one named release in an intended sequence."
 result = "Proposition"
@@ -16924,6 +17002,7 @@ english = "{0} {verb} a theory"
 plural = "theories"
 
 [words.versiya]
+roles = ["DigitalContent"]
 gloss = "version (distinct state of a work)"
 definition = "A particular state of a work or product distinguished from other states by changes in its contents or design."
 result = "Proposition"
@@ -16933,6 +17012,7 @@ english = "{0} {verb} a version"
 plural = "versions"
 
 [words.audiotrek]
+roles = ["DigitalContent"]
 gloss = "track (individual recording)"
 definition = "One separately identifiable recording or segment of recorded sound that can be selected for playback as a unit."
 result = "Proposition"
@@ -16951,6 +17031,7 @@ english = "{0} {verb} a tradition"
 plural = "traditions"
 
 [words.kodigo]
+roles = ["DigitalContent"]
 gloss = "code (representation system)"
 definition = "A convention that maps elements of one set to symbols or sequences of symbols so that the original information can be represented in another form."
 result = "Proposition"
@@ -16960,6 +17041,7 @@ english = "{0} {verb} a code"
 plural = "codes"
 
 [words.setinga]
+roles = ["DigitalContent"]
 gloss = "setting (configurable value)"
 definition = "A value a user or system can change to control one aspect of a device's or program's behavior."
 result = "Proposition"
@@ -17066,6 +17148,7 @@ english = "{0} {verb} a graduate"
 plural = "graduates"
 
 [words.logent]
+roles = ["DigitalContent"]
 gloss = "entry (item in a log)"
 definition = "A single item entered in a running log to record an event or change at a particular time."
 result = "Proposition"
@@ -17084,6 +17167,7 @@ english = "{0} {verb} an experiment"
 plural = "experiments"
 
 [words.perevod]
+roles = ["DigitalContent"]
 gloss = "translation (translated work)"
 definition = "A text or spoken rendering that conveys the content of an identified original in another language."
 result = "Proposition"
@@ -17111,6 +17195,7 @@ english = "{0} {verb} a laboratory"
 plural = "laboratories"
 
 [words.replika]
+roles = ["DigitalContent"]
 gloss = "copy (reproduction)"
 definition = "A reproduction made from an existing work or record to preserve its content in a separate physical or digital form."
 result = "Proposition"
@@ -17138,6 +17223,7 @@ english = "{0} {verb} an editor"
 plural = "editors"
 
 [words.adverta]
+roles = ["DigitalContent"]
 gloss = "advertisement (promotional message)"
 definition = "A public message intended to persuade an audience to choose a particular product, service, or offer."
 result = "Proposition"
@@ -17154,6 +17240,7 @@ form = "value"
 english = "philosophy"
 
 [words.sertifa]
+roles = ["DigitalContent"]
 gloss = "certificate (attestation document)"
 definition = "A document issued by an identified authority to confirm that a specified fact, status, or achievement has been verified."
 result = "Proposition"
@@ -17188,6 +17275,7 @@ english = "{0} {verb} a measurement"
 plural = "measurements"
 
 [words.poema]
+roles = ["DigitalContent"]
 gloss = "poem"
 definition = "A verbal work arranged to make patterns of sound, rhythm, imagery, or line structure central to its effect."
 result = "Proposition"
@@ -17206,6 +17294,7 @@ english = "{0} {verb} a singer"
 plural = "singers"
 
 [words.stipendia]
+roles = ["Money"]
 gloss = "scholarship (study award)"
 definition = "Financial support awarded to a student to cover educational costs under stated eligibility conditions without an ordinary obligation to repay it."
 result = "Proposition"
@@ -17247,6 +17336,7 @@ form = "value"
 english = "physics"
 
 [words.format]
+roles = ["DigitalContent"]
 gloss = "format (file structure)"
 definition = "A specification for how the contents of a file are organized and encoded so software can interpret them."
 result = "Proposition"
@@ -17286,6 +17376,7 @@ english = "{0} {verb} a publisher"
 plural = "publishers"
 
 [words.tsitato]
+roles = ["DigitalContent"]
 gloss = "quotation (reproduced words)"
 definition = "A sequence of words reproduced from an identified utterance or work and presented as the wording of that source."
 result = "Proposition"
@@ -17295,6 +17386,7 @@ english = "{0} {verb} a quotation"
 plural = "quotations"
 
 [words.rezkop]
+roles = ["DigitalContent"]
 gloss = "backup (recovery copy)"
 definition = "A separate stored copy of data kept so the data can be restored if the working version is damaged or lost."
 result = "Proposition"
@@ -17374,6 +17466,7 @@ english = "{0} {verb} a text chat"
 plural = "text chats"
 
 [words.logotip]
+roles = ["DigitalContent"]
 gloss = "logo"
 definition = "A graphic design used consistently as an identifying mark for a particular organization, product, or service."
 result = "Proposition"
@@ -17417,6 +17510,7 @@ english = "{0} {verb} an entrepreneur"
 plural = "entrepreneurs"
 
 [words.dotatsia]
+roles = ["Money"]
 gloss = "subsidy"
 definition = "Financial support provided by a public authority to reduce the cost of a specified activity, product, or service for the intended beneficiaries."
 result = "Proposition"
@@ -17426,6 +17520,7 @@ english = "{0} {verb} a subsidy"
 plural = "subsidies"
 
 [words.donar]
+roles = ["Money"]
 gloss = "donation"
 definition = "Money or goods voluntarily given to support a person or cause without payment or goods being due in return."
 result = "Proposition"
@@ -17444,6 +17539,7 @@ english = "{0} {verb} a purchase order"
 plural = "purchase orders"
 
 [words.valyut]
+roles = ["Currency"]
 gloss = "currency (monetary system)"
 definition = "A system of money identified by its unit of account and used as a means of payment within a particular economy or group of economies."
 result = "Proposition"
@@ -17485,6 +17581,7 @@ english = "{0} {verb} an industry"
 plural = "industries"
 
 [words.tsennost]
+roles = ["Money"]
 gloss = "value (estimated sale price)"
 definition = "The estimated price for which a particular asset could be exchanged between willing parties in its market at a specified time."
 result = "Proposition"
@@ -17494,6 +17591,7 @@ english = "{0} {verb} a market value"
 plural = "market values"
 
 [words.zaempro]
+roles = ["Money"]
 gloss = "interest (payment for use of money)"
 definition = "Money owed to a lender for the use of borrowed funds over a period, in addition to the amount borrowed."
 result = "Entity"
@@ -17510,6 +17608,7 @@ english = "{0} {verb} an insurance policy"
 plural = "insurance policies"
 
 [words.zarplata]
+roles = ["Money"]
 gloss = "pay (compensation for work)"
 definition = "Money due to a worker for services performed under an employment agreement, before deductions."
 result = "Entity"
@@ -17517,6 +17616,7 @@ form = "value"
 english = "pay for work"
 
 [words.viplata]
+roles = ["Money"]
 gloss = "paycheck (individual wage payment)"
 definition = "One payment of earnings made to a worker for a specified pay period after applicable deductions."
 result = "Proposition"
@@ -17544,6 +17644,7 @@ english = "{0} {verb} a share in a company"
 plural = "shares in a company"
 
 [words.ekspens]
+roles = ["Money"]
 gloss = "cost (expense incurred)"
 definition = "An amount spent or owed for goods or services used in carrying out a particular activity during a stated period."
 result = "Proposition"
@@ -17594,6 +17695,7 @@ form = "value"
 english = "wholesale trade"
 
 [words.nalog]
+roles = ["Money"]
 gloss = "tax (compulsory public charge)"
 definition = "A compulsory payment imposed by a public authority under law to finance public spending, independent of any specific service supplied to the payer."
 result = "Proposition"
@@ -17680,6 +17782,7 @@ english = "{0} {verb} a financial transaction"
 plural = "financial transactions"
 
 [words.kredit]
+roles = ["Money"]
 gloss = "credit (available borrowing)"
 definition = "The amount a lender currently permits a borrower to draw under a credit agreement after accounting for what is already in use."
 result = "Entity"
@@ -17696,6 +17799,7 @@ english = "{0} {verb} a credit entry"
 plural = "credit entries"
 
 [words.ubitok]
+roles = ["Money"]
 gloss = "loss (financial shortfall)"
 definition = "The amount by which expenses exceed the corresponding revenue for a specified activity and period."
 result = "Proposition"
@@ -17712,6 +17816,7 @@ form = "value"
 english = "market supply"
 
 [words.inkom]
+roles = ["Money"]
 gloss = "income (money received)"
 definition = "Money received by a person or household during a specified period from work, property, investments, or transfers, excluding borrowed money."
 result = "Entity"
@@ -17728,6 +17833,7 @@ english = "{0} {verb} a manager"
 plural = "managers"
 
 [words.posobie]
+roles = ["Money"]
 gloss = "benefit (public payment)"
 definition = "A payment from a public program to someone who meets its eligibility conditions for financial support."
 result = "Proposition"
@@ -17737,6 +17843,7 @@ english = "{0} {verb} a benefit payment"
 plural = "benefit payments"
 
 [words.fond]
+roles = ["Money"]
 gloss = "fund (earmarked money)"
 definition = "A pool of money set aside and administered for a particular purpose under specified rules."
 result = "Proposition"
@@ -17762,6 +17869,7 @@ form = "value"
 english = "market demand"
 
 [words.funding]
+roles = ["Money"]
 gloss = "funding (money provided)"
 definition = "Money made available to a person or organization to pay for a particular undertaking or activity."
 result = "Entity"
@@ -17787,6 +17895,7 @@ english = "{0} {verb} a supplier"
 plural = "suppliers"
 
 [words.balans]
+roles = ["Money"]
 gloss = "balance (amount in an account)"
 definition = "The amount held in an account or owed on it after all entries up to a stated point have been applied."
 result = "Proposition"
@@ -17837,6 +17946,7 @@ form = "value"
 english = "stock on hand"
 
 [words.dolg]
+roles = ["Money"]
 gloss = "debt (amount owed)"
 definition = "A sum of money that one party is obliged to pay to another and that remains outstanding at the time in question."
 result = "Proposition"
@@ -17846,6 +17956,7 @@ english = "{0} {verb} a debt"
 plural = "debts"
 
 [words.nalitsa]
+roles = ["Money"]
 gloss = "cash (physical money)"
 definition = "Money in the form of banknotes and coins that can be handed directly to another person in payment."
 result = "Entity"
@@ -17905,6 +18016,7 @@ form = "value"
 english = "finance"
 
 [words.platej]
+roles = ["Money"]
 gloss = "payment (transfer of money)"
 definition = "A transfer of money from one party to another toward the settlement of an obligation or the price of something supplied."
 result = "Proposition"
@@ -17914,6 +18026,7 @@ english = "{0} {verb} a payment"
 plural = "payments"
 
 [words.refand]
+roles = ["Money"]
 gloss = "refund (money returned)"
 definition = "Money returned to a payer to reverse all or part of a previous charge."
 result = "Proposition"
@@ -17923,6 +18036,7 @@ english = "{0} {verb} a refund"
 plural = "refunds"
 
 [words.grant]
+roles = ["Money"]
 gloss = "grant (financial award)"
 definition = "Money awarded for a specified purpose under terms that allow the recipient to keep it if the conditions are met."
 result = "Proposition"
@@ -17932,6 +18046,7 @@ english = "{0} {verb} a grant"
 plural = "grants"
 
 [words.zaem]
+roles = ["Money"]
 gloss = "loan (repayable sum)"
 definition = "A sum of money provided on the condition that the recipient repay the lender over time or on demand."
 result = "Proposition"
@@ -17941,6 +18056,7 @@ english = "{0} {verb} a loan"
 plural = "loans"
 
 [words.ipoteka]
+roles = ["Money"]
 gloss = "mortgage loan"
 definition = "A loan secured by a right over specified real estate that the lender can exercise under the agreement if the borrower fails to repay."
 result = "Proposition"
@@ -17950,6 +18066,7 @@ english = "{0} {verb} a mortgage loan"
 plural = "mortgage loans"
 
 [words.virutska]
+roles = ["Money"]
 gloss = "revenue (business receipts)"
 definition = "The amount a business earns from selling goods or services in a specified period before expenses are deducted."
 result = "Entity"
@@ -17984,6 +18101,7 @@ english = "{0} {verb} a bank transfer"
 plural = "bank transfers"
 
 [words.pribil]
+roles = ["Money"]
 gloss = "profit (financial surplus)"
 definition = "The positive difference remaining when all expenses counted for an activity and period are subtracted from the corresponding revenue."
 result = "Proposition"
@@ -18002,6 +18120,7 @@ english = "{0} {verb} a delivery"
 plural = "deliveries"
 
 [words.servisbor]
+roles = ["Money"]
 gloss = "fee (service charge)"
 definition = "A charge made for providing a particular service, stated separately from the price of any goods involved."
 result = "Proposition"
@@ -18011,6 +18130,7 @@ english = "{0} {verb} a service fee"
 plural = "service fees"
 
 [words.depozit]
+roles = ["Money"]
 gloss = "deposit (money placed in an account)"
 definition = "A sum of money placed with a bank and credited to an account on terms governing when it can be withdrawn."
 result = "Proposition"
@@ -18020,6 +18140,7 @@ english = "{0} {verb} a bank deposit"
 plural = "bank deposits"
 
 [words.avans]
+roles = ["Money"]
 gloss = "advance (early payment)"
 definition = "Money paid toward an agreed total before the work, delivery, or regular payment date to which it relates."
 result = "Proposition"
@@ -18047,6 +18168,7 @@ english = "{0} {verb} a product warranty"
 plural = "product warranties"
 
 [words.pension]
+roles = ["Money"]
 gloss = "pension (retirement income)"
 definition = "A recurring payment made to a person under a retirement plan once the plan's eligibility conditions are satisfied."
 result = "Proposition"
@@ -18056,6 +18178,7 @@ english = "{0} {verb} a retirement pension"
 plural = "retirement pensions"
 
 [words.arenda]
+roles = ["Money"]
 gloss = "rent (payment)"
 definition = "An amount paid for the right to occupy property or use an item belonging to someone else for an agreed period."
 result = "Proposition"
@@ -18065,6 +18188,7 @@ english = "{0} {verb} a rent payment"
 plural = "rent payments"
 
 [words.sberej]
+roles = ["Money"]
 gloss = "savings (money set aside)"
 definition = "The portion of previous income a person has kept for later use instead of spending it."
 result = "Entity"
@@ -18090,6 +18214,7 @@ english = "{0} {verb} a seller"
 plural = "sellers"
 
 [words.zalogar]
+roles = ["Money"]
 gloss = "deposit (security for an obligation)"
 definition = "Money held by one party as protection against damage or failure to meet an obligation and returnable to the extent it is unused."
 result = "Proposition"
@@ -18141,7 +18266,7 @@ occurrence = true
 gloss = "lend (advance money)"
 definition = "The first provides the money in the second slot to the third, who agrees to repay an equivalent sum on the agreed terms."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "lend"
 past = "lent"
 english = "{0} {verb} {1} to {2} under a loan agreement"
@@ -18160,7 +18285,7 @@ occurrence = true
 gloss = "open (establish an account)"
 definition = "The first establishes the account in the second slot with the provider in the third so it can be used for transactions."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "FinancialAccount", "Entity"]
 verb = "open"
 english = "{0} {verb} {1} with {2}"
 
@@ -18169,7 +18294,7 @@ occurrence = true
 gloss = "close (terminate an account)"
 definition = "The first terminates the account in the second slot so that it can no longer be used for new transactions."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "FinancialAccount"]
 verb = "close"
 english = "{0} {verb} {1} permanently"
 
@@ -18188,7 +18313,7 @@ occurrence = true
 gloss = "pay (money to a recipient)"
 definition = "The first transfers the amount in the second slot to the recipient in the third to meet a payment obligation."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "pay"
 english = "{0} {verb} {1} to {2}"
 
@@ -18259,7 +18384,7 @@ occurrence = true
 gloss = "borrow (receive money on loan)"
 definition = "The first receives the money in the second slot from the third on the condition of repaying an equivalent amount under agreed terms."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "borrow"
 english = "{0} {verb} {1} from {2} under a loan agreement"
 
@@ -18268,7 +18393,7 @@ occurrence = true
 gloss = "save (reduce spending)"
 definition = "The first spends less on the purchase in the third slot than the comparison price by the monetary amount in the second slot."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "save"
 english = "{0} {verb} {1} on {2}"
 
@@ -18286,7 +18411,7 @@ occurrence = true
 gloss = "raise (obtain funds for a purpose)"
 definition = "The first obtains the money in the second slot from contributors to support the purpose in the third."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "Entity"]
 verb = "raise"
 english = "{0} {verb} {1} for {2}"
 
@@ -18323,7 +18448,7 @@ occurrence = true
 gloss = "transfer (move money between accounts)"
 definition = "The first moves the funds in the second slot from the source account in the third to the destination account in the fourth."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity", "Entity"]
+takes = ["Entity", "Money", "FinancialAccount", "FinancialAccount"]
 verb = "transfer"
 past = "transferred"
 english = "{0} {verb} {1} from {2} to {3}"
@@ -18393,6 +18518,7 @@ english = "{0} {verb} a startup company"
 plural = "startup companies"
 
 [words.sdatska]
+roles = ["Money"]
 gloss = "change (money returned)"
 definition = "Money returned to a customer because the amount of cash handed over exceeded the price due."
 result = "Entity"
@@ -18434,6 +18560,7 @@ form = "value"
 english = "financial risk"
 
 [words.sberkonto]
+roles = ["FinancialAccount"]
 gloss = "savings account"
 definition = "A bank account intended for keeping money for future use and governed by the bank's terms for savings deposits and withdrawals."
 result = "Proposition"
@@ -18443,6 +18570,7 @@ english = "{0} {verb} a savings account"
 plural = "savings accounts"
 
 [words.peikonto]
+roles = ["FinancialAccount"]
 gloss = "checking account"
 definition = "A bank account designed for frequent everyday payments, withdrawals, and incoming transfers."
 result = "Proposition"

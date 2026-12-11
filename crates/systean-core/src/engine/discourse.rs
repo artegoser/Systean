@@ -66,7 +66,7 @@ struct SentenceContext {
 pub struct Discourse<'a> {
     language: &'a Language,
     previous: Option<SentenceContext>,
-    labels: HashMap<String, TextReference>,
+    labels: HashMap<String, (TextReference, Option<String>)>,
     withdrawn: HashSet<usize>,
     sentence: usize,
 }
@@ -142,11 +142,14 @@ impl<'a> Discourse<'a> {
                 .expect("renderer produces character boundaries");
             self.labels.insert(
                 name.clone(),
-                TextReference {
-                    name: Some(spelling::format_name(name, " ")),
-                    sentence: self.sentence,
-                    target,
-                },
+                (
+                    TextReference {
+                        name: Some(spelling::format_name(name, " ")),
+                        sentence: self.sentence,
+                        target,
+                    },
+                    restriction.clone(),
+                ),
             );
         }
         let participants = if matches!(meaning, Meaning::Word { root, arguments }
@@ -187,7 +190,7 @@ impl<'a> Discourse<'a> {
             return self.visit(body, withdrawn, references);
         }
         if let Meaning::DiscourseReference { name } = node {
-            let reference = self.labels.get(name).ok_or_else(|| {
+            let (reference, _) = self.labels.get(name).ok_or_else(|| {
                 Error::new(format!("No visible quantifier binds the label `{name}`."))
                     .with_guidance("Unknown reference label",
                         "Introduce the participant with a named existential statement earlier in the text, or check the label's spelling.",
@@ -255,8 +258,14 @@ impl<'a> Discourse<'a> {
             };
             references.insert(node.into(), reference);
         }
-        for argument in arguments {
+        for (argument, expected) in arguments.iter().zip(&self.language.word(root).takes) {
             self.visit(argument, withdrawn, references)?;
+            if expected.entity_role().is_some()
+                && let Some(NamedEntity::Label(name)) = entity_identity(argument, references)
+                && let Some((_, Some(class))) = self.labels.get(&name)
+            {
+                self.language.check_entity_role(*expected, class)?;
+            }
         }
         Ok(())
     }
@@ -383,7 +392,7 @@ impl<'a> Discourse<'a> {
         let mut counterparts = arguments[1..]
             .iter()
             .zip(&word.takes[1..])
-            .filter_map(|(argument, kind)| (*kind == Kind::Entity).then_some(argument));
+            .filter_map(|(argument, kind)| kind.is_entity().then_some(argument));
         let other = counterparts
             .next()
             .filter(|_| counterparts.next().is_none())

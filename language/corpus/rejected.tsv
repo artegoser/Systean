@@ -48,3 +48,16 @@ mass as distance	Na Mila distala na Vera ki 4 gram ku.
 duration as volume	Butel kapasita ki 1 sek ku.
 incompatible quantities	Ki 2 metr ku dimidia ki 4 litro ku.
 different currencies	Ki 1 sentavo ku dimidia ki 2 sentima ku.
+money as stored data	Pre mi sahrani dengi diskof.
+physical book as storage	Pre mi sahrani fail kniga.
+grouped book as storage	Pre mi sahrani fail ki kniga ku.
+file as savings	Pre mi erseta fail viyaja.
+disk as payment	Pre mi spensa diskof bilet.
+money as backup destination	Pre mi rezervi datora dengi.
+user account as bank account	Pre mi deposita dengi akonta.
+file as destination account	Pre mi perevela dengi peikonto fail.
+bank account as currency	Bilet kosta 2 konto.
+bound book as storage	Mu na Dara kniga ki mi sahrani fail ref ku.
+outer label as storage	Mu na Dara kniga ki mu na Fira fail ki mi sahrani ref ref na Dara ku ku.
+bound book as content in shorthand	Ra kniga sahrani ref diskof.
+bound book as content in full	Ra ki ref kniga imp ref sahrani ref diskof ku.

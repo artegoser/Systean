@@ -41,12 +41,8 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     {
         return Err(Error::new(format!("Invalid counted noun for `{root}`.")));
     }
-    if let Some(index) = word.currency_slot {
-        if index == 0
-            || word.count_noun.is_none()
-            || word.takes.get(index) != Some(&Kind::Entity)
-            || word.verb.is_none()
-        {
+    if let Some(index) = word.currency_slot() {
+        if word.verb.is_none() {
             return Err(Error::new(format!("Invalid unit source for `{root}`.")));
         }
         slots[index] = true;
@@ -54,7 +50,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     if let Some(forms) = &word.currency_unit
         && (forms.iter().any(|form| form.trim().is_empty())
             || word.form != Form::Value
-            || word.result != Kind::Entity)
+            || !word.roles.contains(&Kind::Currency))
     {
         return Err(Error::new(format!("Invalid currency units for `{root}`.")));
     }
@@ -74,7 +70,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         } else if slot == "unit" {
             !std::mem::replace(&mut unit, true) && word.result == Kind::Measure
         } else if let Ok(index) = slot.parse::<usize>() {
-            Some(index) != word.currency_slot
+            Some(index) != word.currency_slot()
                 && slots.get_mut(index).map(|seen| *seen = true).is_some()
         } else {
             false
@@ -437,6 +433,11 @@ impl Translator<'_> {
         }
         let label = match kind {
             Kind::Entity => "entity",
+            Kind::DigitalContent => "item of digital content",
+            Kind::Storage => "storage location",
+            Kind::Money => "amount of money",
+            Kind::FinancialAccount => "financial account",
+            Kind::Currency => "currency",
             Kind::Number | Kind::Count => "number",
             Kind::Probability => "probability",
             Kind::Intensity => "intensity",
@@ -518,7 +519,7 @@ impl Translator<'_> {
                 self.object(number)
             };
         let form = usize::from(!singular_quantity(number));
-        let Some(unit) = word.currency_slot else {
+        let Some(unit) = word.currency_slot() else {
             return Some(phrase!(quantity, " ", &forms[form]));
         };
         if let Meaning::Word { root, .. } = &args[unit]
@@ -533,9 +534,6 @@ impl Translator<'_> {
         let prefix = phrase!(quantity, " ", &forms[form], " of");
         Some(if gap == Some(unit) {
             prefix
-        } else if matches!(&args[unit], Meaning::QuestionValue { .. }) && self.query_label.is_none()
-        {
-            phrase!(prefix, " ", Phrase::from("which currency").tag(&args[unit]))
         } else {
             phrase!(prefix, " ", self.object(&args[unit]))
         })
@@ -955,12 +953,9 @@ impl Translator<'_> {
             ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
-            let question = if word.currency_slot == Some(index) {
-                Phrase::from("which currency").tag(&args[index])
-            } else {
-                self.counted(word, args, index, question_slot)
-                    .unwrap_or_else(|| self.render(&args[index], Mode::Statement))
-            };
+            let question = self
+                .counted(word, args, index, question_slot)
+                .unwrap_or_else(|| self.render(&args[index], Mode::Statement));
             phrase!(question, " ", clause)
         } else {
             clause
@@ -1126,27 +1121,17 @@ impl Translator<'_> {
             },
             ..*self
         };
-        let combiner = self.language.marker(if universal {
-            Marker::Implication
-        } else {
-            Marker::Conjunction
-        });
-        let text = if let Meaning::Word { root, arguments } = body
-            && root == combiner
-            && let Meaning::Word {
-                root: restriction,
-                arguments: subjects,
-            } = &arguments[0]
-            && subjects == &[Meaning::BoundEntity]
-            && let class = self.language.word(restriction)
+        let text = if let Some((root, restriction, predicate)) =
+            self.language.restricted_body(word.marker, body)
+            && let class = self.language.word(root)
             && let Some(plural_noun) = class.plural.as_deref()
         {
             let singular = class.class_noun().expect("validated class noun").1;
             let context = context(singular);
             let bound = context.bound.subject().text;
             let noun = if plural { plural_noun } else { singular };
-            let noun = Phrase::from(noun).tag(&arguments[0]);
-            let predicate = context.grouped_clause(&arguments[1], Mode::Statement);
+            let noun = Phrase::from(noun).tag(restriction);
+            let predicate = context.grouped_clause(predicate, Mode::Statement);
             if predicate
                 .text
                 .strip_prefix(&bound)
@@ -1200,6 +1185,11 @@ impl Translator<'_> {
 fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
+        Kind::DigitalContent => "what data",
+        Kind::Storage => "which storage location",
+        Kind::Money => "how much money",
+        Kind::FinancialAccount => "which financial account",
+        Kind::Currency => "which currency",
         Kind::Temporal | Kind::Instant | Kind::Interval => "what time",
         Kind::Number | Kind::Count => "what number",
         Kind::Probability => "what probability",

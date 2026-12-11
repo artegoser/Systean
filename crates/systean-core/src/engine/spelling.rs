@@ -933,35 +933,7 @@ fn quantifier_shorthand(
     body: &Meaning,
     style: RenderStyle,
 ) -> Option<Phrase> {
-    let combiner = if marker == Some(Marker::Universal) {
-        Marker::Implication
-    } else {
-        Marker::Conjunction
-    };
-    let Meaning::Word { root, arguments } = body else {
-        return None;
-    };
-    if root != language.marker(combiner) {
-        return None;
-    }
-    let [restriction, predicate] = arguments.as_slice() else {
-        return None;
-    };
-    let Meaning::Word {
-        root: class,
-        arguments,
-    } = restriction
-    else {
-        return None;
-    };
-    let rule = language.word(class);
-    if arguments != &[Meaning::BoundEntity]
-        || rule.form != Form::Frame
-        || rule.takes != [Kind::Entity]
-        || rule.result != Kind::Proposition
-    {
-        return None;
-    }
+    let (class, restriction, predicate) = language.restricted_body(marker, body)?;
     let Meaning::Word { root, arguments } = predicate else {
         return None;
     };
