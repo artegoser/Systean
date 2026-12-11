@@ -354,6 +354,22 @@ impl Word {
             && self.takes.len() > 1
             && self.takes.last() == Some(&Kind::Intensity)
     }
+
+    fn is_entity_class(&self) -> bool {
+        self.form == Form::Frame
+            && self.result == Kind::Proposition
+            && self.takes == [Kind::Entity]
+            && self.plural.is_some()
+    }
+
+    fn entity_noun(&self) -> Option<(&str, &str)> {
+        if self.verb.as_deref() != Some("be") {
+            return None;
+        }
+        let (article, noun) = self.english.strip_prefix("{0} {verb} ")?.split_once(' ')?;
+        (matches!(article, "a" | "an") && !noun.is_empty() && !noun.contains(['{', '}']))
+            .then_some((article, noun))
+    }
 }
 
 #[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]
@@ -365,6 +381,10 @@ pub enum Meaning {
     },
     Name {
         name: String,
+    },
+    /// An independent existential argument of its enclosing predicate, or a standalone noun phrase.
+    ClassEntity {
+        root: String,
     },
     Text {
         text: String,

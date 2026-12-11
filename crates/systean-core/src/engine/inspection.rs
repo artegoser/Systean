@@ -134,7 +134,9 @@ pub(super) fn words(
             let is_name_marker = is_name && previous != Some(*owner);
             previous = Some(*owner);
             let lexical_root = match position.node {
-                Meaning::Word { root, .. } if scope.is_none() => Some(root.as_str()),
+                Meaning::Word { root, .. } | Meaning::ClassEntity { root } if scope.is_none() => {
+                    Some(root.as_str())
+                }
                 Meaning::Name { .. } if is_name_marker => Some(language.marker(Marker::Name)),
                 Meaning::BoundEntity
                 | Meaning::BoundValue { .. }
@@ -158,7 +160,7 @@ pub(super) fn words(
                     let word = language.word(root);
                     let result = match position.node {
                         Meaning::BoundReference { kind, .. } | Meaning::BoundValue { kind } => *kind,
-                        Meaning::BoundEntity | Meaning::DiscourseReference { .. } => Kind::Entity,
+                        Meaning::BoundEntity | Meaning::DiscourseReference { .. } | Meaning::ClassEntity { .. } => Kind::Entity,
                         _ => word.result,
                     };
                     (

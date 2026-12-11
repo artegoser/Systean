@@ -6,6 +6,11 @@ use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
+    if word.is_entity_class() && word.entity_noun().is_none() {
+        return Err(Error::new(format!(
+            "The English class predicate for `{root}` needs a noun phrase after `{{0}} {{verb}}`, such as `a person`."
+        )));
+    }
     if word.verb.is_some() && (word.form != Form::Frame || !word.english.starts_with("{0} {verb}"))
     {
         return Err(Error::new(format!(
@@ -129,6 +134,7 @@ impl Translator<'_> {
     fn render(&self, meaning: &Meaning, mode: Mode) -> Phrase {
         let rendered = match meaning {
             Meaning::Name { name } => format_name(name, " ").into(),
+            Meaning::ClassEntity { root } => self.class_noun(root, None),
             Meaning::Text { text } if !text.contains(['“', '”']) => format!("“{text}”").into(),
             Meaning::Text { text } if !text.contains(['‘', '’']) => format!("‘{text}’").into(),
             Meaning::Text { text } => super::spelling::quote(text).into(),
@@ -613,15 +619,18 @@ impl Translator<'_> {
     }
 
     fn clause(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
-        let subject = self.render(&args[0], Mode::Statement);
-        let subject = if let Meaning::Word { root, .. } = &args[0]
+        let negative_subject =
+            matches!(mode, Mode::Negative) && matches!(&args[0], Meaning::ClassEntity { .. });
+        let subject = if negative_subject && let Meaning::ClassEntity { root } = &args[0] {
+            self.class_noun(root, Some("no")).tag(&args[0])
+        } else if let Meaning::Word { root, .. } = &args[0]
             && let result = self.language.word(root).result
             && result != Kind::Any
             && Kind::Proposition.accepts(result)
         {
-            phrase!("the fact that ", subject)
+            phrase!("the fact that ", self.render(&args[0], Mode::Statement))
         } else {
-            subject
+            self.render(&args[0], Mode::Statement)
         };
         let person = if self.language.has_marker(&args[0], Marker::Speaker) {
             Person::First
@@ -718,7 +727,15 @@ impl Translator<'_> {
                                 .text
                                 .into()
                         },
-                        |argument| self.object(argument),
+                        |argument| {
+                            if matches!(mode, Mode::Negative)
+                                && let Meaning::ClassEntity { root } = argument
+                            {
+                                self.class_noun(root, Some("any")).tag(argument)
+                            } else {
+                                self.object(argument)
+                            }
+                        },
                     )
                 }
             },
@@ -740,7 +757,9 @@ impl Translator<'_> {
             }
         }
         let transformed = complement.trim_end();
-        let inflection_mode = if question_slot == Some(0) || matches!(mode, Mode::IndirectQuestion)
+        let inflection_mode = if negative_subject
+            || question_slot == Some(0)
+            || matches!(mode, Mode::IndirectQuestion)
         {
             Mode::Statement
         } else {
@@ -832,6 +851,11 @@ impl Translator<'_> {
         } else {
             clause
         }
+    }
+
+    fn class_noun(&self, root: &str, determiner: Option<&str>) -> Phrase {
+        let (article, noun) = self.language.word(root).entity_noun().expect("entity noun");
+        phrase!(determiner.unwrap_or(article), " ", noun)
     }
 
     fn coordination(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {

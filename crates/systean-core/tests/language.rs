@@ -94,6 +94,7 @@ fn contains_root(meaning: &Meaning, expected: &str) -> bool {
             root == expected || arguments.iter().any(|term| contains_root(term, expected))
         }
         Meaning::Name { .. } => expected == "na",
+        Meaning::ClassEntity { root } => root == expected,
         Meaning::BoundEntity
         | Meaning::BoundReference { .. }
         | Meaning::BoundValue { .. }
@@ -126,6 +127,60 @@ fn incomplete_or_ill_typed_sentences_are_rejected() {
     for row in rows(REJECTED) {
         let (condition, text) = row.split_once('\t').unwrap();
         assert!(language.analyze(text).is_err(), "{condition}: {text}");
+    }
+}
+
+#[test]
+fn common_nouns_fill_argument_slots_without_names() {
+    let language = Language::standard().unwrap();
+    for (source, english) in [
+        ("fail", "a file"),
+        (
+            "Pre mi sahrani fail diskof.",
+            "I saved a file to a storage disk.",
+        ),
+        (
+            "Pre mi erseta dengi viyaja.",
+            "I set money aside for a trip.",
+        ),
+        ("Fail ne in diskof.", "No file is inside any storage disk."),
+        ("Mi ne vedi fail.", "I do not see any file."),
+        ("Na Fail in diskof.", "Fail is inside a storage disk."),
+        (
+            "Kes tu sahrani kesi diskof?",
+            "Who or what do you save to a storage disk?",
+        ),
+        (
+            "Mi bel ki fail in diskof ku.",
+            "I believe that a file is inside a storage disk.",
+        ),
+    ] {
+        round_trip(&language, source);
+        assert_eq!(
+            language.analyze(source).unwrap().english,
+            english,
+            "{source}"
+        );
+    }
+
+    assert_ne!(
+        round_trip(&language, "Mi vedi fail."),
+        round_trip(&language, "Mi vedi na Fail.")
+    );
+    assert_ne!(
+        round_trip(&language, "Mi bel ki fail in diskof ku."),
+        round_trip(
+            &language,
+            "Mu na Filo fail ki mi bel ki ref in diskof ku ku."
+        )
+    );
+    for source in [
+        "Fail in diskof va in arhiva.",
+        "Fail set diskof",
+        "Fail top mi vedi fail.",
+        "Mi sahrani fail diskof va mi ne sahrani fail diskof.",
+    ] {
+        assert!(language.analyze(source).is_err(), "{source}");
     }
 }
 

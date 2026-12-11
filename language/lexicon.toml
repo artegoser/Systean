@@ -4863,8 +4863,8 @@ definition = "A flat circular object designed to store data that a device reads 
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a data storage disc"
-plural = "data storage discs"
+english = "{0} {verb} a storage disk"
+plural = "storage disks"
 
 [words.fail]
 gloss = "file (stored data)"
@@ -4872,8 +4872,8 @@ definition = "A separately addressable unit of stored data that a computing syst
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a digital file"
-plural = "digital files"
+english = "{0} {verb} a file"
+plural = "files"
 
 [words.notbuk]
 gloss = "notebook (bound blank pages)"

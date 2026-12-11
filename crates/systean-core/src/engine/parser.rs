@@ -79,6 +79,7 @@ pub(super) fn parse(
         language,
         &mut meaning,
         Kind::Any,
+        true,
         &mut parser.numbers.into_iter(),
     )?;
     check_time_scope(language, &meaning, ALL_TIMES, false)
@@ -195,6 +196,7 @@ fn check_arguments(
     language: &Language,
     meaning: &mut Meaning,
     expected: Kind,
+    allows_class_entity: bool,
     numbers: &mut impl Iterator<Item = Range<usize>>,
 ) -> Result<(), Error> {
     match meaning {
@@ -209,10 +211,20 @@ fn check_arguments(
                 )));
             }
             for (argument, &kind) in arguments.iter_mut().zip(&word.takes) {
-                check_arguments(language, argument, kind, numbers)?;
+                let direct_entity = kind == Kind::Entity
+                    && word.form == Form::Frame
+                    && word.result.is_proposition();
+                check_arguments(language, argument, kind, direct_entity, numbers)?;
             }
         }
-        Meaning::Binding { body, .. } => check_arguments(language, body, expected, numbers)?,
+        Meaning::Binding { body, .. } => {
+            check_arguments(language, body, expected, false, numbers)?;
+        }
+        Meaning::ClassEntity { root } if !allows_class_entity => {
+            return Err(Error::new(format!(
+                "Use `{root}` directly as the subject or an argument of a predicate. Use a quantified label if you need to refer to the same entity in more than one place."
+            )));
+        }
         Meaning::Number { exact } => {
             let span = numbers.next().expect("a number has a source span");
             let valid = match expected {
@@ -321,7 +333,7 @@ impl Parser<'_> {
                 return error.with_guidance("Complete the clause", help, example);
             }
             Kind::Entity => (
-                "Use a name or a pronoun for the person, thing, or group in this slot.",
+                "Use a common noun, a name, or a pronoun for the person, thing, or group in this slot.",
                 Some(self.language.marker(Marker::Addressee).to_owned()),
             ),
             Kind::Text => (
@@ -683,6 +695,9 @@ impl Parser<'_> {
                 [],
             ));
         };
+        if rule.is_entity_class() {
+            return Ok((Meaning::ClassEntity { root: root.into() }, Kind::Entity));
+        }
         let kind = if rule.result == Kind::Any {
             expected
         } else {

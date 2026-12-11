@@ -1071,6 +1071,7 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
     let spoken = style.spoken;
     let literal = match meaning {
         Meaning::Name { name } => return name_phrase(language, meaning, name, spoken),
+        Meaning::ClassEntity { root } => root.clone(),
         Meaning::Text { text } if spoken => encode_quoted_speech(language, text),
         Meaning::Text { text } => quote(text),
         Meaning::Number { exact } if spoken => number_speech(language, exact, style.compact),

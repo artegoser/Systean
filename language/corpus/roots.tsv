@@ -509,8 +509,8 @@ kloka	Na Talo kloka.
 kalendar	Na Talo kalendar.
 filma	Na Talo filma.
 foto	Na Talo foto.
-diskof	Mu ki ref diskof va mi hab ref ku.
-fail	Mu ki ref fail va mi hab ref ku.
+diskof	Mi hab diskof.
+fail	Mi hab fail.
 notbuk	Na Talo notbuk.
 pena	Na Talo pena.
 pensil	Na Talo pensil.
@@ -945,7 +945,7 @@ revisa	Pre mi revisa na Raporta.
 apreva	Pre na Vera apreva na Formular.
 rejeta	Pre na Vera rejeta na Formular.
 updata	Pre mi updata na Registo.
-deleta	Mu na Fi fail ki mu na Di diskof ki pre mi deleta ref na Fi ref na Di ku ku.
+deleta	Pre mi deleta fail diskof.
 kopira	Pre mi kopira “Odi”.
 skana	Pre mi skana na Pismo.
 traina	Pre na Mila traina na Gitara.
@@ -1265,16 +1265,16 @@ fotogra	Pre mi fotogra na Goroda.
 notagra	Pre mi notagra na Konserta.
 filmera	Pre mi filmera na Eskolata.
 rekita	Pre mi rekita na Filma.
-sahrani	Mu na Fi fail ki mu na Di diskof ki pre mi sahrani ref na Fi ref na Di ku ku.
+sahrani	Pre mi sahrani fail diskof.
 savia	Pre mi savia na Mila ognia.
-erseta	Mu ki ref viyaja va ki pre mi erseta dengi ref ku ku.
+erseta	Pre mi erseta dengi viyaja.
 spensa	Pre mi spensa dengi na Bilet.
 tempasa	Pre mi tempasa ki 2 hor ku na Proyeta.
 zaraba	Pre mi zaraba dengi na Proyeta.
 aforda	Mi aforda na Bilet.
 komuna	Pre mi komuna na Komnata tu.
 porziona	Pre mi porziona na Torta tu na Kasta.
-disemina	Mu ki ref fail va ki pre mi disemina ref tu ku ku.
+disemina	Pre mi disemina fail tu.
 dedika	Pre mi dedika dengi na Proyeta.
 polaga	Pre mi polaga na Taska na Vera.
 delegara	Pre na Mira delegara na Proyeta na Vera.
