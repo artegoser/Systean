@@ -23542,3 +23542,460 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} an overview"
 plural = "overviews"
+
+# Conversation, decisions, and requests
+
+[words.izvesti]
+occurrence = true
+gloss = "tell (convey information)"
+definition = "The first communicates the proposition in the third slot to the second as information, without specifying the words used or whether the claim is true."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "tell"
+past = "told"
+english = "{0} {verb} {1} that {2}"
+
+[words.podraz]
+gloss = "mean (intend a message)"
+definition = "The first intends the listener to take the proposition in the second slot as the message of the first person’s utterance."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "mean"
+past = "meant"
+english = "{0} {verb} that {1}"
+
+[words.sprosit]
+occurrence = true
+gloss = "ask (put a question to someone)"
+definition = "The first directs the question in the third slot to the second with the intention of obtaining an answer from them."
+result = "Proposition"
+takes = ["Entity", "Entity", "Utterance"]
+verb = "ask"
+english = "{0} {verb} {1} {2}"
+
+[words.sprovet]
+occurrence = true
+gloss = "consult (ask for an opinion)"
+definition = "The first asks the second for a recommendation about how to handle the matter in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "ask"
+english = "{0} {verb} {1} for advice about {2}"
+
+[words.otmetit]
+occurrence = true
+gloss = "point out (draw attention to a fact)"
+definition = "The first deliberately draws the second person’s attention to the truth of the proposition in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "point"
+english = "{0} {verb} out to {1} that {2}"
+
+[words.prikazi]
+infinitive = "object"
+occurrence = true
+gloss = "order (command a person)"
+definition = "The first directs the second to bring about the stated outcome while claiming the authority to require compliance."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "order"
+english = "{0} {verb} {1} to act so that {2}"
+
+[words.demosti]
+occurrence = true
+gloss = "show (establish with evidence)"
+definition = "The evidence presented by the first is sufficient to establish the conclusion in the second slot through observation or testing."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "show"
+past = "showed"
+english = "{0} {verb} that {1}"
+
+[words.pomnit]
+gloss = "remember (bring a person or thing to mind)"
+definition = "The first retains enough of a previous encounter with the second to bring that person or thing to mind."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "remember"
+english = "{0} {verb} {1}"
+
+[words.prezenta]
+occurrence = true
+gloss = "present (introduce work to an audience)"
+definition = "The first shows the work in the second slot to the audience in the third and explains its main points."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "present"
+english = "{0} {verb} {1} to {2}"
+
+[words.ospori]
+occurrence = true
+gloss = "question (challenge the truth of a claim)"
+definition = "The first openly expresses doubt about the truth of the proposition and invites examination of its grounds."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "question"
+english = "{0} {verb} whether {1}"
+
+[words.reporti]
+occurrence = true
+gloss = "report (give an official account)"
+definition = "The first gives the second an account of an event or finding as part of a formal duty to provide information."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "report"
+english = "{0} {verb} to {1} that {2}"
+
+[words.planiro]
+infinitive = "subject"
+occurrence = true
+gloss = "plan (arrange steps toward a goal)"
+definition = "The first selects a sequence of actions intended to reach the outcome described in the second slot."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "plan"
+past = "planned"
+english = "{0} {verb} to bring it about that {1}"
+
+[words.verit]
+gloss = "trust (accept a report as credible)"
+definition = "The first accepts the account given by the second as true on the strength of the second person’s word."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "believe"
+english = "{0} {verb} {1}"
+
+[words.oferi]
+infinitive = "subject"
+occurrence = true
+gloss = "offer (volunteer to act)"
+definition = "The first communicates a willingness to act toward the stated outcome if the offer is accepted."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "offer"
+english = "{0} {verb} to bring it about that {1}"
+
+[words.riskni]
+occurrence = true
+gloss = "risk (expose to possible loss)"
+definition = "The first knowingly takes an action that could deprive them of the valued thing in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "risk"
+english = "{0} {verb} losing {1}"
+
+[words.kontakt]
+occurrence = true
+gloss = "contact (establish communication)"
+definition = "The first succeeds in establishing communication with the second by a call, message, or other direct channel."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "contact"
+english = "{0} {verb} {1}"
+
+[words.referta]
+gloss = "refer to (identify the intended subject)"
+definition = "The first expression is used on a particular occasion to pick out the entity in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "refer"
+english = "{0} {verb} to {1}"
+
+[words.adresat]
+occurrence = true
+gloss = "address (speak to an audience)"
+definition = "The first delivers spoken remarks directed to the people in the second slot as an audience."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "address"
+english = "{0} {verb} {1}"
+
+[words.podnyat]
+occurrence = true
+gloss = "raise (introduce a topic)"
+definition = "The first brings the issue in the second slot to a group’s attention with the intention of having the group discuss it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "raise"
+english = "{0} {verb} {1} for discussion"
+
+[words.defini]
+occurrence = true
+gloss = "define (state the meaning)"
+definition = "The first explicitly assigns the expression quoted in the second slot the meaning described by the text in the third slot."
+result = "Proposition"
+takes = ["Entity", "Text", "Text"]
+verb = "define"
+english = "{0} {verb} {1} as {2}"
+
+[words.razdeli]
+gloss = "agree with (share someone’s view)"
+definition = "The first holds the same opinion on the matter under discussion as the person in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "agree"
+english = "{0} {verb} with {1}"
+
+[words.otkaza]
+infinitive = "subject"
+occurrence = true
+gloss = "refuse (decline to act)"
+definition = "The first makes it clear they will not take the requested action toward the stated result."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "refuse"
+english = "{0} {verb} to bring it about that {1}"
+
+[words.donesi]
+occurrence = true
+gloss = "pass on (relay a message)"
+definition = "The first conveys to the third a message the first received from someone else, preserving its intended content."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "pass"
+english = "{0} {verb} {1} on to {2}"
+
+[words.smeitsa]
+occurrence = true
+gloss = "laugh at (mock a person)"
+definition = "The first makes the second an object of ridicule through words, imitation, or gestures meant to make others laugh at them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "mock"
+english = "{0} {verb} {1}"
+
+[words.intervyu]
+occurrence = true
+gloss = "interview (ask planned questions)"
+definition = "The first asks the second a planned series of questions to obtain information for a stated purpose."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "interview"
+english = "{0} {verb} {1}"
+
+[words.polinga]
+occurrence = true
+gloss = "survey (poll a group)"
+definition = "The first collects comparable responses from the members of the group in the second slot by asking each the same set of questions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "survey"
+english = "{0} {verb} {1}"
+
+[words.gaday]
+gloss = "wonder (ask oneself whether)"
+definition = "The first considers the question of whether the stated proposition is true and wants to learn the answer."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "wonder"
+english = "{0} {verb} whether {1}"
+
+[words.obsudi]
+occurrence = true
+gloss = "discuss (consider a topic together)"
+definition = "The first and third exchange views and information about the subject in the second slot as part of a shared conversation."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "discuss"
+english = "{0} {verb} {1} with {2}"
+
+[words.submita]
+occurrence = true
+gloss = "submit (present for review)"
+definition = "The first formally presents the material in the second slot to the third for evaluation or a decision."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "submit"
+past = "submitted"
+english = "{0} {verb} {1} to {2} for review"
+
+[words.enkura]
+infinitive = "object"
+occurrence = true
+gloss = "encourage (support an effort)"
+definition = "The first gives the second support or confidence intended to help them pursue the outcome in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "encourage"
+english = "{0} {verb} {1} to act so that {2}"
+
+[words.povtori]
+occurrence = true
+gloss = "repeat (say the same words)"
+definition = "The first speaks the quoted words again in the same order as in an earlier utterance."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "repeat"
+english = "{0} {verb} {1}"
+
+[words.formira]
+occurrence = true
+gloss = "express (put an idea into words)"
+definition = "The first puts the idea or feeling in the second slot into the exact words quoted in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "express"
+english = "{0} {verb} {1} in the words {2}"
+
+[words.signalit]
+gloss = "indicate (provide evidence)"
+definition = "The first supplies observable evidence in favor of the claim in the second slot without establishing it conclusively."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "indicate"
+english = "{0} {verb} that {1}"
+
+[words.ubedi]
+occurrence = true
+gloss = "convince (change a belief)"
+definition = "The first causes the second to accept the proposition in the third slot as true by presenting reasons or evidence."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "convince"
+english = "{0} {verb} {1} that {2}"
+
+[words.vinova]
+occurrence = true
+gloss = "blame (assign responsibility for harm)"
+definition = "The first judges the second responsible for an undesirable event or result in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "blame"
+english = "{0} {verb} {1} for {2}"
+
+[words.protest]
+occurrence = true
+gloss = "protest against (public objection)"
+definition = "The first publicly expresses opposition to a specific decision, practice, or action in order to have it changed."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "protest"
+english = "{0} {verb} against {1}"
+
+[words.prizovi]
+infinitive = "object"
+occurrence = true
+gloss = "urge (press for action)"
+definition = "The first strongly appeals to the second to take action toward the result in the third slot, whether or not the second agrees."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "urge"
+english = "{0} {verb} {1} to act so that {2}"
+
+[words.suspekta]
+gloss = "suspect (tentative belief)"
+definition = "The first regards the proposition as likely on limited evidence but considers the evidence insufficient to accept it as established."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "suspect"
+english = "{0} {verb} that {1}"
+
+[words.osteregi]
+occurrence = true
+gloss = "warn against (advise avoidance)"
+definition = "The first advises the second to avoid the action in the third slot because it may have harmful consequences."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "warn"
+english = "{0} {verb} {1} against {2}"
+
+[words.insista]
+occurrence = true
+gloss = "insist (maintain a disputed claim)"
+definition = "The first continues to assert the proposition in response to an objection or expression of doubt."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "insist"
+english = "{0} {verb} that {1}"
+
+[words.ugovori]
+infinitive = "object"
+occurrence = true
+gloss = "persuade (secure agreement to act)"
+definition = "The first uses reasons or appeals to secure the second person’s agreement to act toward the stated result."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "persuade"
+english = "{0} {verb} {1} to act so that {2}"
+
+[words.klarifa]
+occurrence = true
+gloss = "clarify (resolve uncertainty)"
+definition = "The first adds information that resolves a particular uncertainty the third had about the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "clarify"
+english = "{0} {verb} {1} for {2}"
+
+[words.perebit]
+occurrence = true
+gloss = "interrupt (cut into speech)"
+definition = "The first starts speaking before the second has finished and breaks the flow of the second person’s speech."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "interrupt"
+english = "{0} {verb} {1}"
+
+[words.pohvali]
+occurrence = true
+gloss = "praise (express approval)"
+definition = "The first expresses a favorable judgment of the second for a particular action or achievement in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "praise"
+english = "{0} {verb} {1} for {2}"
+
+[words.pritvor]
+infinitive = "subject"
+occurrence = true
+gloss = "pretend (act as if true)"
+definition = "The first knowingly acts as if the proposition in the second slot were true while believing that it is false."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "pretend"
+english = "{0} {verb} that {1}"
+
+[words.asura]
+occurrence = true
+gloss = "assure (offer confidence)"
+definition = "The first tells the second that the stated proposition is true in order to remove the second person’s doubts or concerns."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "assure"
+english = "{0} {verb} {1} that {2}"
+
+[words.obvini]
+occurrence = true
+gloss = "accuse (make an allegation)"
+definition = "The first openly claims that the second committed the wrongful act in the third slot, whether or not it can be proved."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "accuse"
+english = "{0} {verb} {1} of {2}"
+
+[words.kritika]
+occurrence = true
+gloss = "criticize (identify faults)"
+definition = "The first states what they consider faults in the second or in what the second has done."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "criticize"
+english = "{0} {verb} {1}"
+
+[words.oskorbi]
+occurrence = true
+gloss = "insult (express contempt)"
+definition = "The first directs words or gestures at the second with the intention of expressing contempt for them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "insult"
+english = "{0} {verb} {1}"
+
+[words.instruk]
+occurrence = true
+gloss = "instruct (give directions)"
+definition = "The first gives the second practical directions on how to carry out the activity in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "instruct"
+english = "{0} {verb} {1} in {2}"
