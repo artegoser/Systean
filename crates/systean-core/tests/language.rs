@@ -80,10 +80,21 @@ fn root_examples_use_their_word_in_both_forms() {
         assert!(roots.insert(root), "duplicate fixture for {root}");
         let (inspections, _) = document_round_trip(&language, example);
         assert!(
-            inspections
-                .iter()
-                .any(|part| contains_root(&part.analysis.meaning, root)),
+            inspections.iter().any(|part| {
+                contains_root(&part.analysis.meaning, root)
+                    || language.words()[root].day_offset.is_some()
+                        && part
+                            .words
+                            .iter()
+                            .any(|word| word.root.as_deref() == Some(root))
+            }),
             "{example} does not exercise {root}"
+        );
+    }
+    for root in language.words().keys() {
+        assert!(
+            roots.contains(root.as_str()),
+            "missing review example for {root}"
         );
     }
 }
@@ -2001,22 +2012,9 @@ fn inspection_preserves_ranges_and_letter_details_across_corpus() {
 }
 
 #[test]
-fn every_dictionary_entry_has_a_written_and_spoken_use() {
+fn relative_days_round_trip_as_offsets() {
     let language = Language::standard().unwrap();
-    let corpus = rows(ROOTS)
-        .chain(rows(DIALOGUES))
-        .flat_map(|row| {
-            language
-                .inspect_text(row.split('\t').nth(1).unwrap(), false)
-                .unwrap()
-                .into_iter()
-                .map(|part| part.analysis.meaning)
-        })
-        .collect::<Vec<_>>();
     for (root, entry) in language.words() {
-        if corpus.iter().any(|meaning| contains_root(meaning, root)) {
-            continue;
-        }
         if let Some(days) = entry.day_offset {
             assert_eq!(
                 round_trip(&language, root),
@@ -2026,14 +2024,6 @@ fn every_dictionary_entry_has_a_written_and_spoken_use() {
                     offset_minutes: None,
                 }
             );
-            continue;
         }
-        assert_eq!(
-            entry.result,
-            systean_core::Kind::Measure,
-            "add a corpus example for {root}"
-        );
-        let meaning = round_trip(&language, &format!("2 {root}"));
-        assert!(contains_root(&meaning, root));
     }
 }

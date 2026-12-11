@@ -1,6 +1,8 @@
 # Root	Systean example
 sol	sol
 ref	Ra ki ref per imp ref respira ku.
+ela	Na Vera vedi na Niko. Ela rabot.
+tara	Na Vera vedi na Niko. Tara rabot.
 mi	mi
 tu	tu
 na	na Vera
@@ -52,9 +54,17 @@ tekst	“Hello” tekst.
 ling	Na Systean ling.
 gov	Mi gov “Sal”.
 skrib	Pre mi skrib “Vera”.
+asker	Mi asker ki kes tu mit mi aro kesi ku.
 nau	nau
+preyeri	Mi mit tu aro preyeri.
+yeri	Mi rabot aro yeri.
+odi	Kes tu rabot aro odi?
+doman	Mi mit tu aro doman.
+posdoman	Mi domova aro posdoman.
 ante	Yeri ante odi.
 aft	Doman aft odi.
+dopo	Pre ki mi parti ofis dopo tu ven ofis ku.
+grad	Ne mu na Grado grad ki mi romat tu ref na Grado ku.
 pot	2026-08-11T12:15:00Z pot 2026-08-11T12:00:00Z/2026-08-11T13:00:00Z.
 temp	2026-08-11 temp
 sta	Sta ki mi rabot ku.
@@ -176,6 +186,52 @@ gula	Mi gula forte.
 leni	Mi leni forte.
 
 # Everyday vocabulary
+leto	Mi frigi leto.
+moder	Mi famen moder.
+forte	Mi simpat tu forte.
+vasto	Pre mi enjora konserta vasto.
+eni	Kes tu romat mi eni?
+mit	Kes tu mit mi?
+aro	Mi rabot aro odi at 9:00.
+pre	Pre mi rabot.
+pos	Pos mi ajuta tu.
+metr	2 metr
+kilometr	2 kilometr
+santimetr	2 santimetr
+sek	2 sek
+milisek	2 milisek
+hor	2 hor
+kilogram	2 kilogram
+gram	2 gram
+kelvin	2 kelvin
+amper	2 amper
+mol	2 mol
+kandela	2 kandela
+sal	Sal.
+avto	Pre mi kupi avto.
+stasion	Pre mi peshom stasion.
+tren	Mi jdi tren.
+bilet	Mi nuz bilet.
+butika	Mi poydi butika.
+apteka	Kes apteka otkrita?
+voda	Mi nuz voda.
+hleb	Pre mi kupi hleb.
+kupi	Mi desea kupi kniga.
+pagi	Pre mi pagi bilet.
+reserva	Pre mi reserva 2 tren.
+nuz	Kes tu nuz voda?
+bibe	Mi bibe voda.
+edi	Mi edi hleb.
+vestel	Pre mi vestel “Sal” tu.
+zamen	Da tu zamen “sol”!
+ridikul	Ki mi tansa ku ridikul.
+kare	Mi jdi tu kare mi desea vedi tu.
+lol	Lol.
+rabot	Mama mi rabot.
+jdi	Pre mi jdi tu.
+parti	Pre mi parti stasion.
+ajuta	Me tu ajuta mi.
+litro	2 litro
 rebion	Mi vedi rebion.
 mladen	Pre mi fotogra mladen.
 adulto	Pre mi mit adulto.

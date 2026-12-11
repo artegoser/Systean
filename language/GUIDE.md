@@ -90,7 +90,7 @@ verb = "meet"
 english = "{0} {verb} {1}"
 ```
 
-Add an example for each word to [`language/corpus/roots.tsv`](corpus/roots.tsv) or [`language/corpus/dialogues.tsv`](corpus/dialogues.tsv). The tests reparse the written and spoken forms. Dialogue examples also check the expected English sentence. [`language/corpus/rejected.tsv`](corpus/rejected.tsv) covers incomplete expressions and invalid constructions.
+Give every word a review example in [`language/corpus/roots.tsv`](corpus/roots.tsv). Use several sentences when a word needs a prior reference. The tests reparse the written and spoken forms. [Dialogue examples](corpus/dialogues.tsv) also check the expected English translation. [`language/corpus/rejected.tsv`](corpus/rejected.tsv) covers incomplete expressions and invalid constructions.
 
 ## Review the dictionary
 

@@ -149,16 +149,19 @@ def review(directory, root):
     path = directory / "lexicon.toml"
     state = directory / ".lexicon-review.json"
     approvals = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
-    examples = roots_examples(directory)
+    source = None
     while True:
-        source = path.read_text(encoding="utf-8")
-        words = tomllib.loads(source)["words"]
-        roots = list(words)
-        verified = {
-            name
-            for name, word in words.items()
-            if approvals.get(name) == fingerprint(word)
-        }
+        current = path.read_text(encoding="utf-8")
+        if current != source:
+            source = current
+            words = tomllib.loads(source)["words"]
+            roots = list(words)
+            examples = roots_examples(directory)
+            verified = {
+                name
+                for name, word in words.items()
+                if approvals.get(name) == fingerprint(word)
+            }
         if root is None:
             root = next((name for name in roots if name not in verified), None)
             if root is None:
@@ -193,9 +196,12 @@ def review(directory, root):
                 if not sentence:
                     print("Enter v followed by a Systean expression to check it.")
                     continue
-                analysis = json.loads(run_engine(directory, "analyze", sentence))
-                for field in ("written", "pronunciation", "english"):
-                    print(f"{field.capitalize()}: {analysis[field]}")
+                analyses = json.loads(
+                    run_engine(directory, "analyze-text", "--", sentence)
+                )
+                for analysis in analyses:
+                    for field in ("written", "pronunciation", "english"):
+                        print(f"{field.capitalize()}: {analysis[field]}")
             elif action == "p":
                 root = roots[max(index - 1, 0)]
             elif action == "g" and argument.strip() in words:

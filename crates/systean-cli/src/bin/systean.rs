@@ -25,6 +25,8 @@ enum Command {
     Check,
     /// Show a written expression's formal meaning, English, and pronunciation.
     Analyze(Source),
+    /// Analyze a passage as a JSON array, resolving references between sentences.
+    AnalyzeText(Source),
     /// Translate a written expression into English.
     English(Source),
     /// Render a written expression as Systean phonemes.
@@ -152,6 +154,14 @@ fn run(cli: Cli) -> Result<()> {
                 "{}",
                 serde_json::to_string_pretty(&source.evaluate(|text| language.analyze(text))?)?
             );
+        }
+        Command::AnalyzeText(source) => {
+            let parts = source.evaluate(|text| language.inspect_text(text, false))?;
+            let analyses = parts
+                .into_iter()
+                .map(|part| part.analysis)
+                .collect::<Vec<_>>();
+            println!("{}", serde_json::to_string_pretty(&analyses)?);
         }
         Command::English(source) => println!(
             "{}",

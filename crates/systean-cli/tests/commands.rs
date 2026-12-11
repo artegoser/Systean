@@ -41,6 +41,26 @@ fn commands_accept_quoted_or_separate_words_and_keep_aliases() {
 }
 
 #[test]
+fn analyze_text_resolves_references_and_keeps_quoted_punctuation() {
+    let result = systean(&["analyze-text", "Na Vera vedi na Niko. Tara gov “Sal!”"]);
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let parts: Vec<serde_json::Value> = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(parts.len(), 2);
+    assert_eq!(parts[0]["english"], "Vera sees Niko.");
+    assert_eq!(parts[1]["english"], "Niko says “Sal!”.");
+    assert!(
+        parts[1]["pronunciation"]
+            .as_str()
+            .unwrap()
+            .starts_with("ˈtara ")
+    );
+}
+
+#[test]
 fn sentence_endings_preserve_the_grammar_token_limit() {
     let body = format!("Mi viv{}", " va viv".repeat(511));
     let bare = systean(&["analyze", &body]);
