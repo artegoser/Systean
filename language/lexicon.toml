@@ -9727,16 +9727,16 @@ gloss = "easy (requires less effort)"
 definition = "The first task requires less effort from the performer in the third slot than the second task does under comparable conditions."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
-verb = "require"
-english = "{0} {verb} less effort from {2} than {1} does"
+verb = "be"
+english = "{0} {verb} easier than {1} for {2}"
 
 [words.ardivo]
 gloss = "difficult (requires more effort)"
 definition = "The first task requires more effort from the performer in the third slot than the second task does under comparable conditions."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
-verb = "require"
-english = "{0} {verb} more effort from {2} than {1} does"
+verb = "be"
+english = "{0} {verb} harder than {1} for {2}"
 
 [words.osmotra]
 gloss = "careful (takes precautions)"
@@ -11985,7 +11985,7 @@ definition = "The first is on a story of the building in the third slot whose fl
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} on a higher floor of {2} than {1} is"
+english = "{0} {verb} on a higher floor of {2} than {1}"
 
 [words.nizeta]
 gloss = "downstairs (on a lower building story)"
@@ -11993,7 +11993,7 @@ definition = "The first is on a story of the building in the third slot whose fl
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} on a lower floor of {2} than {1} is"
+english = "{0} {verb} on a lower floor of {2} than {1}"
 
 # Frequent actions and speech
 
@@ -22665,3 +22665,405 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} bleeding"
+
+# Public life, judgments, and comparisons
+
+[words.dolger]
+gloss = "longer than (duration)"
+definition = "The interval from the beginning of the first event to its end exceeds the corresponding interval for the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "last"
+english = "{0} {verb} longer than {1}"
+
+[words.sinhron]
+gloss = "simultaneous (same start)"
+definition = "The two events begin at the same instant even if they end at different times."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "start"
+english = "{0} {verb} at the same time as {1}"
+
+[words.bigera]
+gloss = "larger than (volume occupied)"
+definition = "The first occupies a greater three-dimensional volume than the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+english = "{0} {verb} up more space than {1}"
+
+[words.otmir]
+gloss = "public (open to everyone)"
+definition = "Any member of the public is eligible to enter or attend on the stated terms without a personal invitation or membership."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} open to the public"
+
+[words.osnovni]
+gloss = "main (primary subject)"
+definition = "The first is the subject to which the work or discussion in the second slot devotes the greatest share of its attention."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} the main subject of {1}"
+
+[words.vajno]
+gloss = "important to (personal priorities)"
+definition = "The second gives the first enough weight to let it influence their choices when other interests compete with it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} important to {1}"
+
+[words.natsional]
+gloss = "national (countrywide scope)"
+definition = "The first rule or arrangement applies throughout the country in the second slot, including all its regions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "apply"
+english = "{0} {verb} throughout {1}"
+
+[words.maluma]
+gloss = "smaller than (volume occupied)"
+definition = "The first occupies a smaller three-dimensional volume than the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+english = "{0} {verb} up less space than {1}"
+
+[words.dalsi]
+gloss = "farther from (greater distance)"
+definition = "The straight-line distance from the first to the third exceeds the straight-line distance from the second to the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} farther than {1} from {2}"
+
+[words.internas]
+gloss = "international (between countries)"
+definition = "The activity or arrangement includes participants acting on behalf of at least two different countries."
+result = "Proposition"
+takes = ["Entity"]
+verb = "involve"
+english = "{0} {verb} more than one country"
+
+[words.mestni]
+gloss = "local to (area served)"
+definition = "The service area of the first is confined to the place in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "serve"
+english = "{0} {verb} only {1}"
+
+[words.ranee]
+gloss = "earlier than (start time)"
+definition = "The first event begins before the second begins, whether or not the two events overlap."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "start"
+english = "{0} {verb} earlier than {1}"
+
+[words.dostat]
+gloss = "enough for (sufficient supply)"
+definition = "The available quantity in the first slot meets or exceeds the amount needed for the purpose in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} enough for {1}"
+
+[words.otkrita]
+gloss = "open (admitting visitors)"
+definition = "The establishment is admitting visitors at the time in question during its operating hours."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} open to visitors"
+
+[words.otvero]
+gloss = "open (passage clear)"
+definition = "The door, gate, or similar barrier is positioned to allow passage through the opening it controls."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} open"
+
+[words.simpli]
+gloss = "simpler than (fewer steps)"
+definition = "Under the same rules for counting steps, the first procedure has fewer required steps than the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "require"
+english = "{0} {verb} fewer steps than {1}"
+
+[words.yasno]
+gloss = "clear to (understood)"
+definition = "The second understands the intended meaning of the first and sees no unresolved ambiguity in it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} clear to {1}"
+
+[words.privita]
+gloss = "personal (about an individual)"
+definition = "The first concerns the second person’s private experiences, relationships, or domestic affairs."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "concern"
+english = "{0} {verb} the private life of {1}"
+
+[words.nizora]
+gloss = "shorter than (upright height)"
+definition = "The distance from base to top when upright is smaller for the first than for the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} shorter in height than {1}"
+
+[words.kratko]
+gloss = "shorter than (duration)"
+definition = "The first event occupies less time from beginning to end than the second event."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "last"
+english = "{0} {verb} less time than {1}"
+
+[words.blijni]
+gloss = "closer to (shorter distance)"
+definition = "The straight-line distance from the first to the third is smaller than the straight-line distance from the second to the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} closer than {1} to {2}"
+
+[words.globali]
+gloss = "global (worldwide reach)"
+definition = "The first operates in every inhabited region of the world through its own activities or distribution channels."
+result = "Proposition"
+takes = ["Entity"]
+verb = "operate"
+english = "{0} {verb} worldwide"
+
+[words.spesial]
+gloss = "special (reserved for one purpose)"
+definition = "The first has been set aside exclusively for the use or occasion specified in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} reserved for {1}"
+
+[words.pozje]
+gloss = "later than (start time)"
+definition = "The first event begins after the second begins, whether or not the second has already ended."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "start"
+english = "{0} {verb} later than {1}"
+
+[words.faktual]
+gloss = "true to the facts (account)"
+definition = "Every factual claim in the account agrees with the events or circumstances it describes, even if the account leaves out details."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} factually accurate"
+
+[words.legalni]
+gloss = "legal (permitted by law)"
+definition = "The legal framework in the second slot permits the action or practice in the first slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} legal under {1}"
+
+[words.privat]
+gloss = "private (invitation only)"
+definition = "Access to the event is limited to people whom its organizer has invited."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} by invitation only"
+
+[words.neverni]
+gloss = "wrong (answer)"
+definition = "The first attempts to answer the question in the second slot but contradicts a relevant fact or fails a stated condition of the question."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} an incorrect answer to {1}"
+
+[words.kompleks]
+gloss = "more complex than (more dependencies)"
+definition = "The first system contains more direct dependencies between its parts than the second does at the same level of description."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "have"
+english = "{0} {verb} more internal dependencies than {1}"
+
+[words.populyar]
+gloss = "popular with (liked by a majority)"
+definition = "More than half of the people in the group in the second slot have a favorable opinion of the first."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} popular with {1}"
+
+[words.efektiv]
+gloss = "effective against (problem)"
+definition = "When used as intended, the first demonstrably reduces the frequency or severity of the problem in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} effective against {1}"
+
+[words.uspesni]
+gloss = "successful (meeting all goals)"
+definition = "The undertaking has reached every goal specified as a condition of its success before it began."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} successful"
+
+[words.glube]
+gloss = "deeper than (water depth)"
+definition = "The greatest vertical distance between the surface and the bed of the first body of water exceeds that of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} deeper than {1}"
+
+[words.nezavisa]
+gloss = "independent of (decision authority)"
+definition = "The first has the authority to make its own decisions without needing approval from the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} independent of {1}"
+
+[words.otveten]
+gloss = "responsible for (assigned duty)"
+definition = "The first has the duty to ensure that the work in the second slot is carried out and must account for its outcome."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} responsible for {1}"
+
+[words.zakrita]
+gloss = "closed (outside visiting hours)"
+definition = "The establishment does not admit ordinary visitors at the time in question."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} closed to visitors"
+
+[words.zatvor]
+gloss = "closed (barrier in place)"
+definition = "The door, gate, or similar barrier covers the opening it controls and blocks passage through it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} shut"
+
+[words.akurat]
+gloss = "accurate (within tolerance)"
+definition = "The magnitude of the difference between the measured value and the reference value does not exceed the tolerance in the second slot."
+result = "Proposition"
+takes = ["Entity", "Measure"]
+verb = "be"
+english = "{0} {verb} accurate within {1}"
+
+[words.polza]
+gloss = "useful for (helps a person)"
+definition = "The first helps the second accomplish something that would otherwise take more effort or be beyond their reach."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} useful to {1}"
+
+[words.odobre]
+gloss = "official (formally endorsed)"
+definition = "The organization or authority in the second slot has formally declared its approval of the first in its own name."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} officially endorsed by {1}"
+
+[words.eviden]
+gloss = "obvious to (immediately apparent)"
+definition = "The person in the second slot recognizes the truth of the first proposition directly from the available evidence without further reasoning."
+result = "Proposition"
+takes = ["Proposition", "Entity"]
+verb = "be"
+english = "{0} {verb} obvious to {1}"
+
+[words.melko]
+gloss = "shallower than (water depth)"
+definition = "The greatest vertical distance from the water surface to the bed is smaller in the first body of water than in the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} shallower than {1}"
+
+[words.pravil]
+gloss = "correct (answer)"
+definition = "The first answers the question in the second slot in a way that satisfies its stated conditions and agrees with the relevant facts."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a correct answer to {1}"
+
+[words.slabera]
+gloss = "weaker than (physical force)"
+definition = "In the task in the third slot, the first can exert less maximum force than the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} able to exert less force than {1} in {2}"
+
+[words.starisa]
+gloss = "older than (age since birth)"
+definition = "More time has elapsed since the first was born than since the second was born."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} older than {1}"
+
+[words.podhodi]
+gloss = "suitable for (intended use)"
+definition = "The first has the properties needed to serve the purpose in the second slot under its expected conditions of use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} suitable for {1}"
+
+[words.tipika]
+gloss = "typical of (recurring local pattern)"
+definition = "The first is an example of a pattern that regularly recurs in the place named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} typical of {1}"
+
+[words.nelegal]
+gloss = "illegal (prohibited by law)"
+definition = "The law in the second slot expressly forbids the action or practice in the first slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} prohibited under {1}"
+
+[words.dostup]
+gloss = "accessible to (permission)"
+definition = "The person or group in the second slot has permission to access the information or resource in the first slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} accessible to {1}"
+
+[words.malsena]
+gloss = "invalid (no longer in force)"
+definition = "The first rule or agreement once had binding effect but has since expired or been revoked."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} no longer binding"

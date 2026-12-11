@@ -145,7 +145,7 @@ past with embedded time	Pre mi admeta ki pre mi ostavi kniga na Riga ku. Pre mi 
 age bounds	Na Mila minora 18. Na Vera senesa 18.	Mila is younger than 18. Vera is at least 18 years old.
 joint travel and boarding	Pre mi konvia tu stasion. Pre mi embarka na Tren-Sed. Pre mi disbarka na Tren-Sed.	I went with you to a station. I boarded Tren Sed as a passenger. I got off Tren Sed.
 east and west	Na Moskva orentava na Londra. Na Londra oksidava na Moskva.	Moskva lies east of Londra. Londra lies west of Moskva.
-building floors	Na Mila supreta na Vera na Aurora. Na Vera nizeta na Mila na Aurora.	Mila is on a higher floor of Aurora than Vera is. Vera is on a lower floor of Aurora than Mila is.
+building floors	Na Mila supreta na Vera na Aurora. Na Vera nizeta na Mila na Aurora.	Mila is on a higher floor of Aurora than Vera. Vera is on a lower floor of Aurora than Mila.
 Earth and Moon	Telura planeta. Selena lunara.	Earth is a Solar System planet. The Moon is a natural moon.
 speaking and conversation	Pre mi fabela na Systean. Pre mi parlare tu.	I spoke in Systean. I talked with you.
 two kinds of request	Pre mi prosita tu bilet. Pre mi rogata tu ki tu ajuta na Mila ku.	I asked you for a ticket. I asked you to act so that you help Mila.
@@ -250,3 +250,9 @@ hunger	Kes tu famen kesi? Mi famen forte.	How hungry do you feel? I feel very hu
 fatigue	Kes tu fati? Mi fati leto.	Do you feel tired? I feel slightly tired.
 sleepiness	Pre mi somni vasto. Mi bodro.	I felt extremely sleepy. I am awake.
 thirst	Kes pre tu tirst kesi? Pre mi tirst moder.	How thirsty did you feel? I felt moderately thirsty.
+floors and pronouns	Pre mi supreta tu na Aurora. Pre tu nizeta mi na Aurora.	I was on a higher floor of Aurora than you. You were on a lower floor of Aurora than me.
+personal priorities	Kes zdorova vajno tu? Zdorova vajno mi.	Is health important to you? Health is important to me.
+visitor access	Kes klinika otkrita? Klinika zakrita.	Is an outpatient clinic open to visitors? An outpatient clinic is closed to visitors.
+doors	Kes dvera otvero? Dvera zatvor.	Is a door open? A door is shut.
+age comparison	Mama mi starisa mi. Mi junora mama mi.	My mother is older than me. I am younger than my mother.
+duration and order	Lektsia ranee konserta. Konserta dolger lektsia.	A lecture starts earlier than a concert. A concert lasts longer than a lecture.
