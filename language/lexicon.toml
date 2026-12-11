@@ -27297,3 +27297,409 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "expire"
 english = "{0} {verb}"
+
+# Conditions, schedules and personal circumstances
+
+[words.aktivon]
+gloss = "on (powered)"
+definition = "The device is set to draw power for operation and is receiving that power."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} switched on"
+
+[words.avtonom]
+gloss = "self-employed"
+definition = "The person earns income by operating their own business or professional practice on their own account."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} self-employed"
+
+[words.otklut]
+gloss = "off (switched off)"
+definition = "The device's power control is in the off position, disabling its operating functions even if standby circuits still draw power."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} switched off"
+
+[words.glavni]
+gloss = "primary (first in priority)"
+definition = "The second gives the first sole precedence over every competing concern in the decision under discussion."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} the top priority for {1}"
+
+[words.opytni]
+gloss = "experienced in (practical background)"
+definition = "The first has personally carried out the activity in the second slot and gained familiarity with it through that work."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "have"
+past = "had"
+english = "{0} {verb} practical experience in {1}"
+
+[words.rarita]
+gloss = "less frequent than"
+definition = "The first occurs fewer times than the second within the same observation period."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "occur"
+past = "occurred"
+english = "{0} {verb} less often than {1}"
+
+[words.ispraven]
+gloss = "working (in operating condition)"
+definition = "The device can perform all its required functions under its specified operating conditions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in working order"
+
+[words.komplit]
+gloss = "complete (all required parts present)"
+definition = "The subject contains every item required by the specification for the set or work in question."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} complete"
+
+[words.frekvent]
+gloss = "more frequent than"
+definition = "The first occurs more times than the second within the same observation period."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "occur"
+past = "occurred"
+english = "{0} {verb} more often than {1}"
+
+[words.bazisna]
+gloss = "basic (prerequisite skill)"
+definition = "Mastering the first skill is required before someone can begin learning the activity in the second slot under the stated course plan."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a prerequisite for {1}"
+
+[words.tselni]
+gloss = "whole (all parts present)"
+definition = "The object retains all its original parts in their original connections, with none broken off or missing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} intact"
+
+[words.vakant]
+gloss = "vacant (job open)"
+definition = "The position exists, has no current holder and is open to be filled."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} vacant"
+
+[words.feymos]
+gloss = "well known among (widely recognized)"
+definition = "More than half the people in the group in the second slot can identify the first by name or appearance."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} known to most members of {1}"
+
+[words.relevant]
+gloss = "relevant to (bears on a question)"
+definition = "Taking the first into account can change how a person should answer or decide the matter in the second slot on the available evidence."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} relevant to {1}"
+
+[words.sovremen]
+gloss = "contemporary with (overlapping lives)"
+definition = "The lifetimes of the two people overlap for a nonzero period."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a contemporary of {1}"
+
+[words.tekusi]
+gloss = "current (latest in effect)"
+definition = "The document is the most recent version in force for its stated purpose at the time in question."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} current"
+
+[words.neobhod]
+gloss = "necessary for (required resource)"
+definition = "Without the first, the activity in the second slot cannot be carried out under the stated conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} necessary for {1}"
+
+[words.bednee]
+gloss = "poorer than (net wealth)"
+definition = "The value of the first person's assets minus debts is smaller than the second's at the same date and in the same currency."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "have"
+past = "had"
+english = "{0} {verb} less net wealth than {1}"
+
+[words.slishno]
+gloss = "audible to (can be heard)"
+definition = "The sound from the first reaches the second at a level the second can distinguish from the background noise."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} audible to {1}"
+
+[words.godovoy]
+gloss = "annual (once per calendar year)"
+definition = "The event is scheduled to take place once in each calendar year."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} annual"
+
+[words.favorit]
+gloss = "favorite of (among the most liked)"
+definition = "Among the alternatives under consideration, the second likes the first at least as much as every other option."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a favorite with {1}"
+
+[words.deyli]
+gloss = "daily (once per calendar day)"
+definition = "The event is scheduled once per local calendar day."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} daily"
+
+[words.normalen]
+gloss = "normal for (within usual range)"
+definition = "The first falls within the range of values documented as usual for the second under comparable conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} normal for {1}"
+
+[words.inostran]
+gloss = "foreign to (origin outside a country)"
+definition = "The first was produced or originated in a country other than the country in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "originate"
+english = "{0} {verb} outside {1}"
+
+[words.permana]
+gloss = "permanent (open-ended appointment)"
+definition = "The job is offered without a preset end date or a condition that ends it when a particular project finishes."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} permanent"
+
+[words.familiro]
+gloss = "familiar to (recognized from experience)"
+definition = "The second has encountered the first before and can recognize it from those encounters."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} familiar to {1}"
+
+[words.jenat]
+gloss = "married (current marital status)"
+definition = "The person has a spouse under the rules that govern recognition of the marriage."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} married"
+
+[words.ritmoven]
+gloss = "regular (even intervals)"
+definition = "Successive occurrences in the series start at equal intervals measured in the stated unit of time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} evenly spaced in time"
+
+[words.sloman]
+gloss = "broken (physical damage prevents use)"
+definition = "Physical damage prevents the object from performing its intended function."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} broken"
+
+[words.kvieter]
+gloss = "quieter than (sound level)"
+definition = "The sound from the first has a lower sound pressure level at the listener's position than the sound from the second under the same measurement conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} quieter than {1}"
+
+[words.bogatse]
+gloss = "wealthier than"
+definition = "The first has a higher total value of assets minus debts than the second at the same valuation date and in the same currency."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} wealthier than {1}"
+
+[words.formali]
+gloss = "formal (prescribed procedure)"
+definition = "The event follows an explicitly prescribed procedure for how participants conduct it and record its outcome."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} formal"
+
+[words.fiksir]
+gloss = "fixed (secured in place)"
+definition = "The object is attached to a support so that it cannot change position relative to that support during normal use."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} fixed in place"
+
+[words.obyazni]
+gloss = "binding on (obligatory)"
+definition = "The first is a rule or agreement whose terms the second is required to follow under the applicable system of rules."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} binding on {1}"
+
+[words.zanyat]
+gloss = "employed (paid work)"
+definition = "The person has a current agreement to work for an employer in return for pay, including periods of authorized leave."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} employed"
+
+[words.tempor]
+gloss = "temporary (limited term)"
+definition = "The arrangement is made on the understanding that it will end at a specified time or when an identified event occurs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} temporary"
+
+[words.neobik]
+gloss = "unusual for (outside usual range)"
+definition = "The first falls outside the range of values documented as usual for the second under comparable conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} unusual for {1}"
+
+[words.mensol]
+gloss = "monthly (once per calendar month)"
+definition = "The event is scheduled to take place once in each calendar month."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} monthly"
+
+[words.aksept]
+gloss = "acceptable to (meets requirements)"
+definition = "The first meets the minimum conditions the second has set for accepting it, whether or not the second chooses it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} acceptable to {1}"
+
+[words.prozra]
+gloss = "transparent (clear view through material)"
+definition = "The material transmits visible light with so little scattering that objects behind it can be seen with distinct outlines."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} transparent"
+
+[words.kvalif]
+gloss = "qualified for (meets criteria)"
+definition = "The first meets all the stated requirements of training, experience and certification for the position in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} qualified for {1}"
+
+[words.otstav]
+gloss = "retired (from paid work)"
+definition = "The person has left their regular working career with the intention of remaining outside it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} retired"
+
+[words.nedelni]
+gloss = "weekly (once per calendar week)"
+definition = "The event is scheduled once in each seven-day period from Monday through Sunday."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} weekly"
+
+[words.gromko]
+gloss = "louder than (sound level)"
+definition = "The sound from the first has a higher sound pressure level at the listener's position than the sound from the second under the same measurement conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} louder than {1}"
+
+[words.vidim]
+gloss = "visible to (can be seen)"
+definition = "Light from the first reaches the second in a way that lets the second distinguish it from its surroundings under the viewing conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} visible to {1}"
+
+[words.validen]
+gloss = "valid (authorization in force)"
+definition = "The document is recognized by the issuing authority for its intended use at the stated time and has neither expired nor been revoked."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} valid"
+
+[words.bezrab]
+gloss = "unemployed (seeking work)"
+definition = "The person has no paid work, is available to begin it and is actively seeking it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} unemployed"
+
+[words.vdoven]
+gloss = "widowed (current marital status)"
+definition = "The person's most recent marriage ended with their spouse's death and they have not married again."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} widowed"
+
+[words.razveden]
+gloss = "divorced (current marital status)"
+definition = "The person's most recent marriage ended by divorce and they have not married again."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} divorced"
+
+[words.neproz]
+gloss = "opaque (blocks visible light)"
+definition = "At its stated thickness the material blocks visible light from passing through it to a viewer on the other side."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} opaque"
