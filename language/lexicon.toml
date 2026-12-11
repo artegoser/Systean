@@ -24480,3 +24480,449 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "shave"
 english = "{0} {verb}"
+
+# Land, water, weather, and energy
+
+[words.flumen]
+gloss = "current (flow of water)"
+definition = "A sustained movement of water in a particular direction within a sea, river, lake, or other body of water."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a water current"
+plural = "water currents"
+
+[words.ruralia]
+gloss = "countryside (rural land)"
+definition = "Land outside towns and cities characterized by open areas, farms, and scattered settlements."
+result = "Entity"
+form = "value"
+english = "the countryside"
+
+[words.elekset]
+gloss = "power grid"
+definition = "A connected system of electrical lines and equipment that carries electricity from producers to consumers across a region."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a power grid"
+plural = "power grids"
+
+[words.vodoprov]
+gloss = "water supply (distribution system)"
+definition = "The connected pipes, pumps, and other equipment that deliver water from its source to a community or building."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a water supply system"
+plural = "water supply systems"
+
+[words.gornaya]
+gloss = "mountain range"
+definition = "A connected chain of mountains forming a distinct elongated region of high ground."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mountain range"
+plural = "mountain ranges"
+
+[words.landum]
+gloss = "land (dry surface)"
+definition = "The part of a planet’s solid surface that lies above the surrounding bodies of water, including continents and islands."
+result = "Entity"
+form = "value"
+english = "dry land"
+
+[words.berejna]
+gloss = "shore (water’s edge)"
+definition = "A strip of land along the edge of a lake or sea where water meets the land."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shore"
+plural = "shores"
+
+[words.rodnik]
+gloss = "spring (water source)"
+definition = "A place where groundwater flows naturally out of the ground onto the surface."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a natural spring"
+plural = "natural springs"
+
+[words.veterok]
+gloss = "breeze (light wind)"
+definition = "A light wind strong enough to be felt on exposed skin and move leaves while larger branches stay still."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a breeze"
+plural = "breezes"
+
+[words.rokum]
+gloss = "rock (loose piece)"
+definition = "A detached solid piece of naturally formed mineral material, considered as a single physical object."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rock"
+plural = "rocks"
+
+[words.neftum]
+roles = ["Liquid"]
+gloss = "oil (crude petroleum)"
+definition = "A naturally occurring liquid mixture of hydrocarbons extracted from underground deposits before refining."
+result = "Entity"
+form = "value"
+english = "crude oil"
+
+[words.pritok]
+gloss = "tributary (river feeding another)"
+definition = "A stream or river that flows into a larger watercourse instead of emptying directly into a lake or sea."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tributary"
+plural = "tributaries"
+
+[words.zvezda]
+gloss = "star (astronomical body)"
+definition = "A massive, self-gravitating body of hot gas or plasma that produces light and heat by nuclear fusion in its interior."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a star"
+plural = "stars"
+
+[words.gaznat]
+gloss = "natural gas (fuel)"
+definition = "A gaseous mixture found in underground deposits and consisting mainly of methane, extracted for use as a fuel or raw material."
+result = "Entity"
+form = "value"
+english = "natural gas"
+
+[words.volnera]
+gloss = "wave (moving water surface)"
+definition = "A rise and fall of the water surface that travels across a body of water, carrying energy from one location to another."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wave"
+plural = "waves"
+
+[words.kostafo]
+gloss = "coast (region beside the sea)"
+definition = "A region of land bordering a sea or ocean and extending inland beyond the immediate water’s edge."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a coast"
+plural = "coasts"
+
+[words.kanalum]
+gloss = "canal (constructed waterway)"
+definition = "A water channel built to carry boats or direct water between places."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a canal"
+plural = "canals"
+
+[words.zaliv]
+gloss = "bay (inlet)"
+definition = "A part of a sea or lake that extends into the land and is partly enclosed by it, with an opening to the larger body of water."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bay"
+plural = "bays"
+
+[words.atmosfera]
+gloss = "atmosphere (layer of gases)"
+definition = "The envelope of gases held around a planet or another celestial body by its gravity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an atmosphere"
+plural = "atmospheres"
+
+[words.solray]
+gloss = "sunlight (light from a sun)"
+definition = "Light emitted by the primary star of a planetary system, whether or not it reaches the surface of a planet."
+result = "Entity"
+form = "value"
+english = "sunlight"
+
+[words.temnota]
+gloss = "darkness (absence of visible light)"
+definition = "The condition of a place in which there is too little visible light for a person with ordinary vision to distinguish surrounding objects."
+result = "Entity"
+form = "value"
+english = "darkness"
+
+[words.uglen]
+gloss = "coal (fossil fuel)"
+definition = "A dark, carbon-rich rock formed from the remains of plants buried and compressed over long periods and used as a fuel."
+result = "Entity"
+form = "value"
+english = "coal"
+
+[words.landsa]
+gloss = "landscape (visible terrain)"
+definition = "The visible features of an area of land considered together as a view from a particular place."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a landscape"
+plural = "landscapes"
+
+[words.ravnina]
+gloss = "plain (level region)"
+definition = "An extensive area of land with little variation in elevation across its surface."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a plain"
+plural = "plains"
+
+[words.toplivo]
+gloss = "fuel (combustible material)"
+definition = "A material used to release useful heat by burning it, such as wood, coal, or gasoline."
+result = "Entity"
+form = "value"
+english = "fuel"
+
+[words.kosmos]
+gloss = "universe (physical totality)"
+definition = "All of space and time together with the matter and energy they contain."
+result = "Entity"
+form = "value"
+english = "the universe"
+
+[words.elektra]
+gloss = "electricity (energy supply)"
+definition = "Electrical energy supplied to a building, device, or other user through a circuit."
+result = "Entity"
+form = "value"
+english = "electricity"
+
+[words.pikora]
+gloss = "peak (mountain summit)"
+definition = "The highest point of a mountain or a distinct local summit along a mountain ridge."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mountain peak"
+plural = "mountain peaks"
+
+[words.molekul]
+gloss = "molecule"
+definition = "A distinct group of atoms held together by chemical bonds that acts as a unit in the substance it forms."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a molecule"
+plural = "molecules"
+
+[words.horizont]
+gloss = "horizon (apparent boundary)"
+definition = "The apparent line where the land or water meets the sky as seen by an observer."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a horizon"
+plural = "horizons"
+
+[words.zagryaz]
+gloss = "pollution (environmental contamination)"
+definition = "The presence of substances or forms of energy in the environment at levels that harm living things or interfere with ordinary use of the area."
+result = "Entity"
+form = "value"
+english = "pollution"
+
+[words.klifum]
+gloss = "cliff (steep rock face)"
+definition = "A high, very steep or vertical face of exposed rock or compacted earth separating two levels of ground."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cliff"
+plural = "cliffs"
+
+[words.sklona]
+gloss = "slope (hillside)"
+definition = "A stretch of inclined ground forming part of the side of a hill between its base and its summit."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hillside"
+plural = "hillsides"
+
+[words.parum]
+gloss = "water vapor"
+definition = "Water in its gaseous state, including the invisible water present in the air."
+result = "Entity"
+form = "value"
+english = "water vapor"
+
+[words.boloto]
+gloss = "swamp (wooded wetland)"
+definition = "A wetland where water covers or saturates the ground for long periods and trees or shrubs dominate the vegetation."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a swamp"
+plural = "swamps"
+
+[words.priliv]
+gloss = "tide (sea level cycle)"
+definition = "A recurring rise and fall of sea level caused by the gravitational influence of the Moon and the Sun on Earth’s oceans."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tide"
+plural = "tides"
+
+[words.fludin]
+gloss = "flood (water on normally dry land)"
+definition = "An event in which water spreads over and covers land that is normally above water."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flood"
+plural = "floods"
+
+[words.molnia]
+gloss = "lightning (electric discharge)"
+definition = "A sudden electrical discharge within a cloud, between clouds, or between a cloud and the ground, seen as a flash of light."
+result = "Entity"
+form = "value"
+english = "lightning"
+
+[words.orbita]
+gloss = "orbit (path around a body)"
+definition = "The curved path of a body moving around another body under their mutual gravitational attraction."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an orbit"
+plural = "orbits"
+
+[words.zemtris]
+gloss = "earthquake"
+definition = "An episode of ground shaking caused by a sudden release of energy within the solid Earth."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an earthquake"
+plural = "earthquakes"
+
+[words.iney]
+gloss = "frost (ice on a surface)"
+definition = "A thin deposit of ice crystals formed when water vapor in the air turns directly to ice on a cold surface."
+result = "Entity"
+form = "value"
+english = "frost"
+
+[words.pepel]
+gloss = "ash (residue of burning)"
+definition = "The loose powdery mineral residue left when combustible material such as wood has burned."
+result = "Entity"
+form = "value"
+english = "ash"
+
+[words.ekologia]
+gloss = "ecology (study of interactions)"
+definition = "The field of biology that studies relationships among organisms and between organisms and their physical surroundings."
+result = "Entity"
+form = "value"
+english = "ecology"
+
+[words.plamya]
+gloss = "flame"
+definition = "A visible region of hot reacting gases above or around material that is burning."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flame"
+plural = "flames"
+
+[words.materik]
+gloss = "mainland (relative to islands)"
+definition = "The principal continuous body of land in a region, considered in relation to its nearby islands."
+result = "Entity"
+form = "value"
+english = "the mainland"
+
+[words.plotina]
+gloss = "dam (water barrier)"
+definition = "A structure built across a river or other watercourse to hold back water and control its release."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dam"
+plural = "dams"
+
+[words.zasuha]
+gloss = "drought"
+definition = "A prolonged period of unusually low precipitation that leaves an area with less water than its usual needs require."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drought"
+plural = "droughts"
+
+[words.raduga]
+gloss = "rainbow"
+definition = "An arc of colors seen in the sky when light from the sun is refracted and reflected by water droplets in the air."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rainbow"
+plural = "rainbows"
+
+[words.vlaga]
+gloss = "humidity (water vapor content)"
+definition = "The amount of water vapor present in the air at a specified place and time."
+result = "Entity"
+form = "value"
+english = "humidity"
+
+[words.rosava]
+gloss = "dew"
+definition = "Drops of water that form on cool outdoor surfaces when water vapor in the surrounding air condenses on them."
+result = "Entity"
+form = "value"
+english = "dew"
