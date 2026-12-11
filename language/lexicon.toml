@@ -666,7 +666,8 @@ gloss = "repeat"
 definition = "Describes an activity consisting of exactly the stated number of occurrences of the event described in the first slot."
 result = "Activity"
 takes = ["Proposition", "Count"]
-english = "{0}, repeated {1} times"
+english = "{0}, repeated {1}"
+count_noun = ["time", "times"]
 
 [words.unk]
 unresolved = true
@@ -1854,7 +1855,8 @@ definition = "Make a reservation for the stated number of people on the specifie
 result = "Proposition"
 takes = ["Entity", "Count", "Entity"]
 verb = "reserve"
-english = "{0} {verb} seats for {1} on {2}"
+english = "{0} {verb} {1} on {2}"
+count_noun = ["seat", "seats"]
 
 [words.nuz]
 gloss = "need"
@@ -7690,7 +7692,8 @@ definition = "The first separates the second into the stated number of distinct 
 result = "Proposition"
 takes = ["Entity", "Entity", "Count"]
 verb = "divide"
-english = "{0} {verb} {1} into {2} parts"
+english = "{0} {verb} {1} into {2}"
+count_noun = ["part", "parts"]
 
 [words.kolekta]
 occurrence = true
@@ -8578,7 +8581,9 @@ result = "Proposition"
 takes = ["Entity", "Number", "Entity"]
 verb = "cost"
 past = "cost"
-english = "{0} {verb} {1} units of {2}"
+english = "{0} {verb} {1}"
+count_noun = ["unit", "units"]
+currency_slot = 2
 
 [words.refunda]
 occurrence = true
@@ -9989,7 +9994,8 @@ definition = "The first has completed at least as many calendar years since its 
 result = "Proposition"
 takes = ["Entity", "Count"]
 verb = "be"
-english = "{0} {verb} at least {1} years old"
+english = "{0} {verb} at least {1}"
+count_noun = ["year old", "years old"]
 
 [words.romana]
 gloss = "partner (romantic relationship)"
@@ -11807,7 +11813,8 @@ definition = "The first lowers the stated spending amount allocated in the secon
 result = "Proposition"
 takes = ["Entity", "Entity", "Number"]
 verb = "reduce"
-english = "{0} {verb} the amount in {1} by {2} units"
+english = "{0} {verb} the amount in {1} by {2}"
+count_noun = ["unit", "units"]
 
 [words.strega]
 occurrence = true
@@ -12084,8 +12091,9 @@ gloss = "end (bring an arranged meeting to a close)"
 definition = "The first officially brings the organized meeting in the second slot to its end."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "close"
-english = "{0} {verb} {1}"
+verb = "bring"
+english = "{0} {verb} {1} to a formal close"
+past = "brought"
 
 [words.pasav]
 occurrence = true
@@ -12829,6 +12837,7 @@ definition = "The currency issued under the monetary system of the United States
 result = "Entity"
 form = "value"
 english = "the US dollar"
+currency_unit = ["US dollar", "US dollars"]
 
 [words.euro]
 gloss = "euro (currency)"
@@ -12836,6 +12845,7 @@ definition = "The currency issued under the monetary system of the euro area, id
 result = "Entity"
 form = "value"
 english = "the euro"
+currency_unit = ["euro", "euros"]
 
 [words.rubla]
 gloss = "Russian ruble (currency)"
@@ -12843,6 +12853,7 @@ definition = "The currency issued under the monetary system of the Russian Feder
 result = "Entity"
 form = "value"
 english = "the Russian ruble"
+currency_unit = ["Russian ruble", "Russian rubles"]
 
 [words.sterlina]
 gloss = "pound sterling (currency)"
@@ -12850,6 +12861,7 @@ definition = "The currency issued under the monetary system of the United Kingdo
 result = "Entity"
 form = "value"
 english = "pound sterling"
+currency_unit = ["pound sterling", "pounds sterling"]
 
 [words.sentavo]
 dimension = "usd"

@@ -28,6 +28,36 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     }
     let mut remaining = word.english.as_str();
     let mut slots = vec![false; word.takes.len()];
+    if let Some(forms) = &word.count_noun
+        && (forms.iter().any(|form| form.trim().is_empty())
+            || word.form != Form::Frame
+            || word
+                .takes
+                .iter()
+                .filter(|kind| matches!(kind, Kind::Number | Kind::Count))
+                .count()
+                != 1
+            || matches!(word.takes.first(), Some(Kind::Number | Kind::Count)))
+    {
+        return Err(Error::new(format!("Invalid counted noun for `{root}`.")));
+    }
+    if let Some(index) = word.currency_slot {
+        if index == 0
+            || word.count_noun.is_none()
+            || word.takes.get(index) != Some(&Kind::Entity)
+            || word.verb.is_none()
+        {
+            return Err(Error::new(format!("Invalid unit source for `{root}`.")));
+        }
+        slots[index] = true;
+    }
+    if let Some(forms) = &word.currency_unit
+        && (forms.iter().any(|form| form.trim().is_empty())
+            || word.form != Form::Value
+            || word.result != Kind::Entity)
+    {
+        return Err(Error::new(format!("Invalid currency units for `{root}`.")));
+    }
     let mut verb = false;
     let mut unit = false;
     while let Some((head, tail)) = remaining.split_once('{') {
@@ -44,7 +74,8 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         } else if slot == "unit" {
             !std::mem::replace(&mut unit, true) && word.result == Kind::Measure
         } else if let Ok(index) = slot.parse::<usize>() {
-            slots.get_mut(index).map(|seen| *seen = true).is_some()
+            Some(index) != word.currency_slot
+                && slots.get_mut(index).map(|seen| *seen = true).is_some()
         } else {
             false
         };
@@ -328,7 +359,9 @@ impl Translator<'_> {
                                     .expect("only a final intensity may be omitted");
                                 return self.object(degree).text.into();
                             };
-                            if word.form == Form::Infix {
+                            if let Some(quantity) = self.counted(word, arguments, index, None) {
+                                quantity
+                            } else if word.form == Form::Infix {
                                 self.grouped_clause(arg, Mode::Statement)
                             } else {
                                 self.object(arg)
@@ -464,6 +497,48 @@ impl Translator<'_> {
             }
             context.render(argument, Mode::Statement)
         }
+    }
+
+    fn counted(
+        &self,
+        word: &Word,
+        args: &[Meaning],
+        index: usize,
+        gap: Option<usize>,
+    ) -> Option<Phrase> {
+        let forms = word.count_noun.as_ref()?;
+        if !matches!(word.takes[index], Kind::Number | Kind::Count) {
+            return None;
+        }
+        let number = &args[index];
+        let quantity =
+            if matches!(number, Meaning::QuestionValue { .. }) && self.query_label.is_none() {
+                Phrase::from("how many").tag(number)
+            } else {
+                self.object(number)
+            };
+        let form = usize::from(!singular_quantity(number));
+        let Some(unit) = word.currency_slot else {
+            return Some(phrase!(quantity, " ", &forms[form]));
+        };
+        if let Meaning::Word { root, .. } = &args[unit]
+            && let Some(names) = &self.language.word(root).currency_unit
+        {
+            return Some(phrase!(
+                quantity,
+                " ",
+                Phrase::from(&names[form]).tag(&args[unit])
+            ));
+        }
+        let prefix = phrase!(quantity, " ", &forms[form], " of");
+        Some(if gap == Some(unit) {
+            prefix
+        } else if matches!(&args[unit], Meaning::QuestionValue { .. }) && self.query_label.is_none()
+        {
+            phrase!(prefix, " ", Phrase::from("which currency").tag(&args[unit]))
+        } else {
+            phrase!(prefix, " ", self.object(&args[unit]))
+        })
     }
 
     fn can_inflect(&self, meaning: &Meaning) -> bool {
@@ -741,6 +816,8 @@ impl Translator<'_> {
             |index| {
                 if Some(index) == question_slot {
                     Phrase::default()
+                } else if let Some(quantity) = self.counted(word, args, index, question_slot) {
+                    quantity
                 } else if question_slot.is_some()
                     && let Some(value @ Meaning::QuestionValue { kind: Kind::Entity }) =
                         args.get(index)
@@ -878,7 +955,13 @@ impl Translator<'_> {
             ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
-            phrase!(self.render(&args[index], Mode::Statement), " ", clause)
+            let question = if word.currency_slot == Some(index) {
+                Phrase::from("which currency").tag(&args[index])
+            } else {
+                self.counted(word, args, index, question_slot)
+                    .unwrap_or_else(|| self.render(&args[index], Mode::Statement))
+            };
+            phrase!(question, " ", clause)
         } else {
             clause
         }

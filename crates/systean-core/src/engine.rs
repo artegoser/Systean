@@ -367,6 +367,12 @@ pub struct Word {
     #[serde(skip_serializing)]
     english: String,
     #[serde(default, skip_serializing)]
+    count_noun: Option<[String; 2]>,
+    #[serde(default, skip_serializing)]
+    currency_slot: Option<usize>,
+    #[serde(default, skip_serializing)]
+    currency_unit: Option<[String; 2]>,
+    #[serde(default, skip_serializing)]
     verb: Option<String>,
     #[serde(default, skip_serializing)]
     past: Option<String>,

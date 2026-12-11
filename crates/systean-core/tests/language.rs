@@ -198,6 +198,7 @@ fn common_nouns_fill_argument_slots_without_names() {
         )
     );
     for source in [
+        "Pre mi sahrani an fail an diskof.",
         "Fail in diskof va in arhiva.",
         "Fail set diskof",
         "Fail top mi vedi fail.",
@@ -340,6 +341,16 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("currency_slot = 2", "currency_slot = 1"),
+        LEXICON.replace("currency_slot = 2", "currency_slot = 50"),
+        LEXICON.replace(
+            "[words.vedi]",
+            "[words.vedi]\ncount_noun = [\"part\", \"parts\"]",
+        ),
+        LEXICON.replace(
+            "[words.vedi]",
+            "[words.vedi]\ncurrency_unit = [\"coin\", \"coins\"]",
+        ),
         LEXICON.replacen("dimension = \"length\"\n", "", 1),
         LEXICON.replace("[words.vedi]", "[words.vedi]\ndimension = \"mass\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nsame_dimension = true"),
@@ -812,6 +823,16 @@ fn inspection_tracks_reordering_repetition_and_split_translations() {
         String::from_utf16(&text.encode_utf16().collect::<Vec<_>>()[span.start..span.end]).unwrap()
     };
     for (source, expected) in [
+        (
+            "Kes bilet kosta kesi euro?",
+            vec![
+                ("Kes", vec!["does", "?"]),
+                ("bilet", vec!["a ticket"]),
+                ("kosta", vec!["cost"]),
+                ("kesi", vec!["How many"]),
+                ("euro", vec!["euros"]),
+            ],
+        ),
         (
             "Kes tu audi mi?",
             vec![

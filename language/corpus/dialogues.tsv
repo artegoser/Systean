@@ -39,9 +39,9 @@ introductions	Sal.	Hello.
 measurements	1 m	1 meter
 measurements	pent metr	5 meters
 measurements	2.5 km	2.5 kilometers
-travel	Na Delta-Transit reserva 24 na Aero-Ekspres aro 2028-02-29T08:30:00Z.	Delta Transit reserves seats for 24 on Aero Ekspres at 08:30 UTC on February 29, 2028.
-travel	Kes tu reserva 12 na Aero-Ekspres aro 2028-02-29?	Do you reserve seats for 12 on Aero Ekspres on February 29, 2028?
-travel	Me tu reserva 1 na Aero-Ekspres aro 2028-02-29!	Please reserve seats for 1 on Aero Ekspres on February 29, 2028.
+travel	Na Delta-Transit reserva 24 na Aero-Ekspres aro 2028-02-29T08:30:00Z.	Delta Transit reserves 24 seats on Aero Ekspres at 08:30 UTC on February 29, 2028.
+travel	Kes tu reserva 12 na Aero-Ekspres aro 2028-02-29?	Do you reserve 12 seats on Aero Ekspres on February 29, 2028?
+travel	Me tu reserva 1 na Aero-Ekspres aro 2028-02-29!	Please reserve 1 seat on Aero Ekspres on February 29, 2028.
 travel	Da tu jdi na Vera-Petrova!	Wait for Vera Petrova!
 travel	Mi jdi na Tren-Sed va na Vera-Petrova parti na Severnaya-Stasion.	I wait for Tren Sed and Vera Petrova leaves Severnaya Stasion.
 travel	Kes na Vera-Petrova mit kesi aro 2028-02-29T08:30:00Z?	Who or what does Vera Petrova meet at 08:30 UTC on February 29, 2028?
@@ -53,15 +53,15 @@ errands	Tu edi hleb va mi nuz voda.	You eat bread and I need water.
 errands	Mi ne pagi na Bilet-Dva.	I do not pay for Bilet Dva.
 inventory	Rov 12 ki ref bilet va ref in na Kasa ku.	Exactly 12 tickets are inside Kasa.
 inventory	Mini 2 ki ref bilet va na Vera-Petrova hab ref ku.	At least 2 tickets satisfy this condition: Vera Petrova has them.
-quantities	Na Vera-Petrova reserva dek uno dva na Aero-Ekspres.	Vera Petrova reserves seats for 12 on Aero Ekspres.
+quantities	Na Vera-Petrova reserva dek uno dva na Aero-Ekspres.	Vera Petrova reserves 12 seats on Aero Ekspres.
 measurements	2.75 l	2.75 liters
 messages	Na Vera-Petrova vestel “Я у входа 3.” na Lev-Sokolov aro 2028-02-29T08:30:00Z.	Vera Petrova sends “Я у входа 3.” to Lev Sokolov at 08:30 UTC on February 29, 2028.
 messages	Kes tu vestel kesi na Lev-Sokolov?	What do you send to Lev Sokolov?
 work	Kes tu rabot aro kesi?	When do you work?
 work	Mi rabot aro 2028-02-29 va tu ajuta mi.	(I work on February 29, 2028) and you help me.
 work	Me tu ajuta na Vera-Petrova.	Please help Vera Petrova.
-coordination	Ne ki na Niko-Rossi reserva 3 na Aero-Ekspres zo tu kupi na Bilet-Sed ku.	It is not true that (Niko Rossi reserves seats for 3 on Aero Ekspres or you buy Bilet Sed).
-coordination	Na Niko-Rossi reserva 3 na Aero-Ekspres aro 2028-02-29. Kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.	Niko Rossi reserves seats for 3 on Aero Ekspres on February 29, 2028. Correction: Niko Rossi reserves seats for 12 on Aero Ekspres on February 29, 2028.
+coordination	Ne ki na Niko-Rossi reserva 3 na Aero-Ekspres zo tu kupi na Bilet-Sed ku.	It is not true that (Niko Rossi reserves 3 seats on Aero Ekspres or you buy Bilet Sed).
+coordination	Na Niko-Rossi reserva 3 na Aero-Ekspres aro 2028-02-29. Kor na Niko-Rossi reserva 12 na Aero-Ekspres aro 2028-02-29.	Niko Rossi reserves 3 seats on Aero Ekspres on February 29, 2028. Correction: Niko Rossi reserves 12 seats on Aero Ekspres on February 29, 2028.
 editing	Da tu zamen “manda” kare “manda” ridikul!	Replace “manda” with another word because “manda” is ridiculous!
 editing	Lol.	Lol.
 editing	Ki mi skrib “manda” ku ridikul.	The fact that I write “manda” is ridiculous.
@@ -135,7 +135,7 @@ renting	Pre mi renta kvartira na Mila. Pre na Vera letara domo mi.	I rented an a
 book and booking	Pre mi kupi kniga. Pre mi bukara medik doman at 9:00.	I bought a book. I booked an appointment with a physician for tomorrow at 9:00.
 three senses of play	Na Mila luda. Pre na Mila sigrai gamek. Pre na Mila igrom kitara.	Mila plays freely. Mila played a game. Mila made music on a guitar.
 scanning and picnicking	Pre mi skana pismo. Pre mi piknika na Riva.	I scanned a letter into a digital image. I picnicked at Riva.
-service transactions	Bilet kosta 20 euro. Pre butika refunda dengi mi.	A ticket costs 20 units of the euro. A shop refunded money to me.
+service transactions	Bilet kosta 20 euro. Pre butika refunda dengi mi.	A ticket costs 20 euros. A shop refunded money to me.
 available and free	Mi libera doman at 9:00. Sito rezava mi. Bilet gratisa.	I am available for a new commitment in the time slot tomorrow at 9:00. A seat is available for me to reserve. A ticket is offered free of charge.
 arguments	Pre mi argura tu ki na Vera viv ku. Pre mi disputa tu tarifa.	I presented a case to you for the claim that Vera is alive. I argued with you about a rate.
 seasons by hemisphere	30 april 2026 vesnara na Moskva. 30 april 2026 osenia na Sidnei.	April 30, 2026 is in astronomical spring at Moskva. April 30, 2026 is in astronomical autumn at Sidnei.
@@ -201,3 +201,11 @@ paying in cash	Pre mi uplati nalitsa kassir. Pre mi poluts sdatska kassir.	I pai
 settling obligations	Pre mi rasplati sketa. Pre mi pogasi zaem.	I settled a bill in full. I paid off a loan.
 deposits	Pre mi kompara depozit zalogar.	I compared a bank deposit with a security deposit.
 account entries	Pre mi kompara pluskonto spisanie.	I compared a credit entry with a debit entry.
+closing a window and ending a meeting	Pre mi zakroi okno. Pre mi afinka sesiona.	I closed a window. I brought a meeting session to a formal close.
+prices	Bilet kosta 1 euro. Bilet kosta 2 dolaro. Bilet kosta 3 rubla. Bilet kosta 4 sterlina.	A ticket costs 1 euro. A ticket costs 2 US dollars. A ticket costs 3 Russian rubles. A ticket costs 4 pounds sterling.
+asking a price	Kes bilet kosta kesi euro?	How many euros does a ticket cost?
+asking about a currency	Kes bilet kosta kesi kesi?	How many units of which currency does a ticket cost?
+asking for a count	Kes tu reserva kesi na Aero-Ekspres?	How many seats do you reserve on Aero Ekspres?
+asking for portions	Kes tu divida hleb kesi?	How many parts do you divide bread into?
+age in years	Na Mila senesa 1. Na Vera senesa 2.	Mila is at least 1 year old. Vera is at least 2 years old.
+one unit	Pre mi sreza budjeta 1.	I reduced the amount in a budget by 1 unit.

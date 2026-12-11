@@ -718,6 +718,20 @@ fn named_entity_restrictions_and_quantifier_shorthand_agree() {
 fn english_preserves_number_agreement_and_query_gaps() {
     let language = Language::standard().unwrap();
     for (source, expected) in [
+        ("ki mi skokata ku rep 1", "I jump, repeated 1 time"),
+        ("ki mi skokata ku rep 2", "I jump, repeated 2 times"),
+        (
+            "bilet kosta 1 valyut",
+            "A ticket costs 1 unit of a currency.",
+        ),
+        (
+            "kes bilet kosta 2 kesi",
+            "Which currency does a ticket cost 2 units of?",
+        ),
+        (
+            "kes tu divida hleb kesi",
+            "How many parts do you divide bread into?",
+        ),
         ("mini 1 per viv", "At least 1 person is alive."),
         ("rov 3 per viv", "Exactly 3 people are alive."),
         (

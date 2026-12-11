@@ -67,6 +67,8 @@ A regular verb uses `takes` for the argument types in sentence order. For exampl
 
 For a unit with `result = "Measure"`, give its `dimension`, such as `"duration"` or `"length"`. Give a predicate the same `dimension` to require that kind of measurement in its measure slots. Use `same_dimension = true` when the measurements must be compatible with one another and the predicate accepts more than one dimension.
 
+If a number or count takes a noun in English, give its singular and plural forms in `count_noun`, as in `["seat", "seats"]`. The numeric placeholder then includes the noun. For a price, `currency_slot` gives the index of the argument supplying the currency. A currency word provides the two forms in `currency_unit`, as in `["euro", "euros"]`.
+
 Set `occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
 
 ```toml
