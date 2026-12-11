@@ -225,7 +225,11 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
     for row in rows(ROOTS) {
         let (root, source) = row.split_once('\t').unwrap();
         if language.words()[root].takes_degree() {
-            let bare = source.strip_suffix(" forte").unwrap();
+            let bare = source
+                .strip_suffix('.')
+                .unwrap_or(source)
+                .strip_suffix(" forte")
+                .unwrap_or_else(|| panic!("missing final forte in degree fixture for {root}"));
             let explicit = round_trip(&language, &format!("{bare} moder"));
             assert_eq!(round_trip(&language, bare), explicit, "{root}");
             assert_ne!(round_trip(&language, source), explicit, "{root}");
