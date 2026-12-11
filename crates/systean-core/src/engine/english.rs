@@ -784,12 +784,14 @@ impl Translator<'_> {
             let stated_intensity = args.get(word.takes.len() - 1);
             match stated_intensity.or(omitted_intensity).expect("intensity") {
                 value if self.language.has_marker(value, Marker::AnyIntensity) => {
-                    let intensity = if matches!(mode, Mode::Statement | Mode::Command) {
-                        "at some intensity"
-                    } else {
-                        "at any intensity"
-                    };
-                    degree_tail = phrase!(" ", Phrase::from(intensity).tag(value));
+                    if stated_intensity.is_some() {
+                        let intensity = if matches!(mode, Mode::Statement | Mode::Command) {
+                            "at some intensity"
+                        } else {
+                            "at any intensity"
+                        };
+                        degree_tail = phrase!(" ", Phrase::from(intensity).tag(value));
+                    }
                 }
                 value @ Meaning::Number { .. } => {
                     degree_tail = phrase!(" (intensity ", self.render(value, Mode::Statement), ")")

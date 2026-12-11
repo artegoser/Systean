@@ -920,9 +920,10 @@ impl Language {
         }
         let default_intensity = default_intensity
             .map(|root| {
-                if words.get(&root).is_some_and(|word| {
-                    word.result == Intensity && word.marker != Some(Marker::AnyIntensity)
-                }) {
+                if words
+                    .get(&root)
+                    .is_some_and(|word| word.result == Intensity)
+                {
                     Ok(Meaning::word(root, vec![]))
                 } else {
                     Err(Error::new(format!("Invalid default intensity `{root}`.")))
@@ -1164,19 +1165,6 @@ impl Language {
                 self.claim_key(fact, &mut Vec::new(), references)
             };
             self.fill_default_intensities(&mut key);
-            if let Some(&(sign, earlier)) = claims.get(&key)
-                && sign != positive
-            {
-                let mut error =
-                    Error::new("This sentence asserts a claim and its negation.".into())
-                        .with_guidance(
-                            "Conflicting claims",
-                            "One clause asserts what the other denies. Revise one of them.",
-                            [],
-                        );
-                error.related_spans = [earlier, location].into_iter().flatten().cloned().collect();
-                return Err(error);
-            }
             if positive
                 && let Meaning::Word { root, arguments } = &key
                 && self.word(root).marker == Some(Marker::Probability)
@@ -1196,9 +1184,49 @@ impl Language {
                 error.related_spans = [earlier, location].into_iter().flatten().cloned().collect();
                 return Err(error);
             }
-            claims.insert(key, (positive, location));
+            // A specific degree entails the presence of the feeling. A denial of
+            // that degree leaves other strengths possible.
+            let general = positive
+                .then(|| self.without_specific_degree(&key))
+                .flatten();
+            for key in std::iter::once(key).chain(general) {
+                if let Some(&(sign, earlier)) = claims.get(&key)
+                    && sign != positive
+                {
+                    let mut error =
+                        Error::new("This sentence asserts a claim and its negation.".into())
+                            .with_guidance(
+                                "Conflicting claims",
+                                "One clause asserts what the other denies. Revise one of them.",
+                                [],
+                            );
+                    error.related_spans =
+                        [earlier, location].into_iter().flatten().cloned().collect();
+                    return Err(error);
+                }
+                claims.insert(key, (positive, location));
+            }
         }
         Ok(())
+    }
+
+    fn without_specific_degree(&self, key: &Meaning) -> Option<Meaning> {
+        let Meaning::Word { root, arguments } = key else {
+            return None;
+        };
+        let word = self.word(root);
+        if word.marker == Some(Marker::TimeAnchor) {
+            let claim = self.without_specific_degree(&arguments[0])?;
+            return Some(Meaning::word(root, vec![claim, arguments[1].clone()]));
+        }
+        let (degree, rest) = arguments.split_last()?;
+        if !word.takes_degree() || self.has_marker(degree, Marker::AnyIntensity) {
+            return None;
+        }
+        let any = self.markers.get(&Marker::AnyIntensity)?;
+        let mut args = rest.to_vec();
+        args.push(Meaning::word(any, vec![]));
+        Some(Meaning::word(root, args))
     }
 
     fn claim_polarity<'m>(&self, mut claim: &'m Meaning) -> (&'m Meaning, bool) {

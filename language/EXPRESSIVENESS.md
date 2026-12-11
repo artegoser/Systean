@@ -138,7 +138,7 @@ In `Pre ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion ku.`, 
 
 Ordering is transitive for the same occurrences. In `Mi rabot dopo tu rabot va tu rabot dopo na Vera rabot.`, the two clauses can select different occurrences of your work. For example, you worked first and fourth, I worked second, and Vera worked third. Both clauses hold while `Mi rabot dopo na Vera rabot.` is false. A time anchor can distinguish occurrences at different times. [Executable countermodel](../scripts/audit-logic.py)
 
-`Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.` says there is a time before now when I meet you. The two uses of `ref` bind to the same temporal value. `Mi ne romat tu.` denies the default moderate degree. `Mi ne romat tu eni.` denies romantic attraction at every degree. Use a named degree when the same degree must be available to other predicates. Class declarations determine which slots can take the bound value.
+`Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.` says there is a time before now when I meet you. The two uses of `ref` bind to the same temporal value. `Mi ne romat tu.` and `Mi ne romat tu eni.` both deny romantic attraction at every degree. `Mi ne romat tu moder.` rules out only a moderate degree. Use a named degree when the same degree must be available to other predicates. Class declarations determine which slots can take the bound value.
 
 ### Measure what a listener recovers
 

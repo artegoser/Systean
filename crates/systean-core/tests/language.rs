@@ -319,7 +319,7 @@ fn changing_scope_strength_or_kind_changes_the_formal_meaning() {
 }
 
 #[test]
-fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
+fn omitted_degree_leaves_strength_open_across_feelings_and_scopes() {
     let language = Language::standard().unwrap();
     let mut covered = BTreeSet::new();
     for row in rows(ROOTS) {
@@ -330,9 +330,14 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
                 .unwrap_or(source)
                 .strip_suffix(" forte")
                 .unwrap_or_else(|| panic!("missing final forte in degree fixture for {root}"));
-            let explicit = round_trip(&language, &format!("{bare} moder"));
+            let explicit = round_trip(&language, &format!("{bare} eni"));
             assert_eq!(round_trip(&language, bare), explicit, "{root}");
             assert_ne!(round_trip(&language, source), explicit, "{root}");
+            assert_ne!(
+                round_trip(&language, &format!("{bare} moder")),
+                explicit,
+                "{root}"
+            );
             covered.insert(root);
         }
     }
@@ -345,21 +350,21 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
         }
     }
     for (bare, explicit) in [
-        ("Mi ne amori tu.", "Mi ne amori tu moder."),
-        ("Kes tu felis?", "Kes tu felis moder?"),
-        ("mi amori tu va tu viv", "mi amori tu moder va tu viv"),
-        ("mi amori tu aro nau", "mi amori tu moder aro nau"),
+        ("Mi ne amori tu.", "Mi ne amori tu eni."),
+        ("Kes tu felis?", "Kes tu felis eni?"),
+        ("mi amori tu va tu viv", "mi amori tu eni va tu viv"),
+        ("mi amori tu aro nau", "mi amori tu eni aro nau"),
         (
             "ne ki mi amori tu zo tu felis ku",
-            "ne ki mi amori tu moder zo tu felis moder ku",
+            "ne ki mi amori tu eni zo tu felis eni ku",
         ),
         (
             "mi satis ki tu felis ku forte",
-            "mi satis ki tu felis moder ku forte",
+            "mi satis ki tu felis eni ku forte",
         ),
         (
             "mi satis tu felis forte",
-            "mi satis ki tu felis forte ku moder",
+            "mi satis ki tu felis forte ku eni",
         ),
     ] {
         assert_eq!(
@@ -367,10 +372,7 @@ fn omitted_degree_matches_the_standard_across_feelings_and_scopes() {
             round_trip(&language, explicit),
             "{bare}"
         );
-        assert_eq!(
-            language.analyze(bare).unwrap().english,
-            language.analyze(explicit).unwrap().english
-        );
+        assert!(!language.analyze(bare).unwrap().english.contains("moderate"));
     }
     assert_ne!(
         round_trip(&language, "mi amori tu"),
@@ -441,10 +443,7 @@ fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
         LEXICON.replace("ke = \"kes\"", "ku = \"kes\""),
         LEXICON.replace("ke = \"kes\"", "me = \"kes\""),
         LEXICON.replace("ke = \"kes\"", "ke = \"dudo\""),
-        LEXICON.replace(
-            "default_intensity = \"moder\"",
-            "default_intensity = \"sol\"",
-        ),
+        LEXICON.replace("default_intensity = \"eni\"", "default_intensity = \"sol\""),
     ];
     for source in edits {
         assert!(Language::from_sources(ALPHABET, &source).is_err());
@@ -753,9 +752,15 @@ fn any_intensity_stays_inside_predicate_scope() {
     };
     assert_eq!(root, "amori");
     assert!(matches!(&arguments[2], Meaning::Word { root, .. } if root == "eni"));
-    assert_ne!(
+    assert_eq!(
         language.analyze(source).unwrap().meaning,
         round_trip(&language, "Mi ne amori tu.")
+    );
+    round_trip(&language, "Mi amori tu va mi ne amori tu moder.");
+    assert!(
+        language
+            .analyze("Mi amori tu va mi ne amori tu eni.")
+            .is_err()
     );
     assert_eq!(
         language.analyze("Kes tu romat mi eni?").unwrap().english,
@@ -950,7 +955,7 @@ fn inspection_tracks_reordering_repetition_and_split_translations() {
             vec![
                 ("Mi", vec!["I"]),
                 ("ne", vec!["do", "not"]),
-                ("amori", vec!["feel a moderate lasting attachment to"]),
+                ("amori", vec!["feel a lasting attachment to"]),
                 ("tu", vec!["you"]),
             ],
         ),
@@ -1141,12 +1146,20 @@ fn contradictory_assertions_report_both_claims() {
     let language = Language::standard().unwrap();
     for (source, claims) in [
         (
+            "Mi ne amori tu va mi amori tu forte.",
+            ["Mi ne amori tu", "mi amori tu forte"],
+        ),
+        (
+            "Mi amori tu 0.6 va mi ne amori tu eni.",
+            ["Mi amori tu 0.6", "mi ne amori tu eni"],
+        ),
+        (
             "Mi ne amori tu va mi amori tu.",
             ["Mi ne amori tu", "mi amori tu"],
         ),
         (
-            "Mi amori tu moder va tu mov va mi ne amori tu.",
-            ["Mi amori tu moder", "mi ne amori tu"],
+            "Mi amori tu eni va tu mov va mi ne amori tu.",
+            ["Mi amori tu eni", "mi ne amori tu"],
         ),
         (
             "Mi ne amori tu va ki tu mov va mi amori tu ku.",
@@ -1174,7 +1187,9 @@ fn contradictory_assertions_report_both_claims() {
         "Mi ne amori tu zo mi amori tu.",
         "Kes mi ne amori tu va mi amori tu?",
         "Ne ki mi ne amori tu va mi amori tu ku.",
-        "Mi ne amori tu va mi amori tu forte.",
+        "Mi ne amori tu moder va mi amori tu forte.",
+        "Mi ne amori tu va mi amori na Vera forte.",
+        "Mi ne amori tu va mi bel ki mi amori tu forte ku.",
         "Mi ne amori tu aro 2020-01-01 va mi amori tu aro 2020-01-02.",
         "Mi gov “Mi ne amori tu va mi amori tu.”.",
     ] {
@@ -1189,7 +1204,7 @@ fn contradiction_checks_use_resolved_discourse_referents() {
         "Na Vera rabot. Ela viv va na Vera ne viv.",
         "Mi vedi na Vera. Tara viv va na Vera ne viv.",
         "Na Vera vedi na Niko. Ela vedi tara va na Vera ne vedi na Niko.",
-        "Na Vera rabot. Ela amori tu va na Vera ne amori tu moder.",
+        "Na Vera rabot. Ela amori tu va na Vera ne amori tu eni.",
         "Mu na Vera per ki ref vedi mi ku. Ref na Vera rabot. Ela viv va ref na Vera ne viv.",
     ] {
         let spoken = source

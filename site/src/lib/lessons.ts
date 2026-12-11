@@ -204,7 +204,7 @@ const course: readonly Lesson[] = [
 	{
 		id: 'feelings',
 		title: 'Feelings and degree',
-		rule: 'Choose a word for the kind of feeling. The degree comes last and defaults to moder. Use leto for mild, forte for strong, or vasto for intense. The same default applies in a question or with ne.',
+		rule: 'Choose the feeling first. Leave the degree open or put it last. Use leto for mild, moder for moderate, forte for strong, or vasto for intense. With ne, omitting the degree denies the feeling at any strength.',
 		hint: 'Put the person feeling it first, then the feeling, its target, and any degree you want to state.',
 		vocabulary: ['amori', 'afek', 'romat', 'leto', 'moder', 'forte', 'vasto'],
 		examples: [simpleFeeling, 'Mi romat tu forte.'],

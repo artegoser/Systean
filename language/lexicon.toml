@@ -1,6 +1,6 @@
 # Systean words, argument order, and English phrasing.
 
-default_intensity = "moder"
+default_intensity = "eni"
 
 [written_aliases]
 ke = "kes"
@@ -988,7 +988,7 @@ definition = "The person feels warmth and fondness for the second participant."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {strength} affection for {1}"
+english = "{0} {verb} {degree} affection for {1}"
 
 [words.amori]
 gloss = "Love"
@@ -1380,7 +1380,7 @@ definition = "The physical or mental state of being sexually stimulated at the t
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {strength} level of sexual arousal"
+english = "{0} {verb} {degree} sexual arousal"
 
 [words.libid]
 gloss = "Baseline/persistent level of sexual drive"
@@ -1468,7 +1468,7 @@ definition = "The person feels a skin sensation that creates an urge to scratch.
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {strength} urge to scratch"
+english = "{0} {verb} {degree} itching"
 
 [words.verti]
 gloss = "Dizziness/vertigo sensation"
