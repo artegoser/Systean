@@ -26835,3 +26835,460 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "applaud"
 english = "{0} {verb} {1}"
+
+# Work, decisions and changes over time
+
+[words.grantira]
+occurrence = true
+gloss = "grant (give permission)"
+definition = "The first uses their authority to give the third the permission specified in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "grant"
+english = "{0} {verb} {1} to {2}"
+
+[words.endava]
+occurrence = true
+gloss = "end (come to a close)"
+definition = "An event reaches the point after which it no longer takes place, whether it has achieved its purpose or not."
+result = "Proposition"
+takes = ["Entity"]
+verb = "end"
+english = "{0} {verb}"
+
+[words.issledu]
+occurrence = true
+gloss = "research (conduct systematic inquiry)"
+definition = "The first gathers and evaluates evidence systematically to answer a question about the subject in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "research"
+english = "{0} {verb} {1}"
+
+[words.polovina]
+occurrence = true
+gloss = "halve (quantity)"
+definition = "A positive quantity falls to exactly half its initial value on the same scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "halve"
+english = "{0} {verb}"
+
+[words.sformi]
+occurrence = true
+gloss = "form (bring a group together)"
+definition = "The first brings people together as members of a new group with a common purpose."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "form"
+english = "{0} {verb} {1}"
+
+[words.proektir]
+occurrence = true
+gloss = "design (specify before production)"
+definition = "The first determines and records how the second is to be made and how it should function before production begins."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "design"
+english = "{0} {verb} {1}"
+
+[words.fokusa]
+occurrence = true
+gloss = "focus (direct attention)"
+definition = "The first deliberately gives the second their main attention while setting competing demands aside."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "focus"
+english = "{0} {verb} on {1}"
+
+[words.vidava]
+occurrence = true
+gloss = "issue (supply an official document)"
+definition = "The first officially supplies the document in the second slot to its named holder in the third."
+result = "Proposition"
+takes = ["Entity", "WrittenWork", "Entity"]
+verb = "issue"
+english = "{0} {verb} {1} to {2}"
+
+[words.finaliz]
+occurrence = true
+gloss = "finalize (settle details)"
+definition = "The first settles the outstanding details of the second so that its agreed form is ready for use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "finalize"
+english = "{0} {verb} {1}"
+
+[words.ensera]
+occurrence = true
+gloss = "ensure (make an outcome certain)"
+definition = "The first takes action sufficient under the stated conditions to make the outcome in the second slot certain."
+result = "Proposition"
+takes = ["Entity", "Proposition"]
+verb = "ensure"
+english = "{0} {verb} that {1}"
+
+[words.adresova]
+occurrence = true
+gloss = "address (work on a problem)"
+definition = "The first takes action aimed at removing or reducing the problem in the second slot, whether or not the action succeeds."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "tackle"
+english = "{0} {verb} {1}"
+
+[words.developa]
+occurrence = true
+gloss = "develop (bring to working form)"
+definition = "The first turns an initial concept for the second into a working version by building and testing successive versions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "develop"
+english = "{0} {verb} {1}"
+
+[words.impruv]
+occurrence = true
+gloss = "improve (change for the better)"
+definition = "The subject moves closer to meeting a stated standard of performance or condition than it did before."
+result = "Proposition"
+takes = ["Entity"]
+verb = "improve"
+english = "{0} {verb}"
+
+[words.enhansa]
+occurrence = true
+gloss = "improve (make better)"
+definition = "The first causes the second to meet a stated standard of performance or condition more closely than before."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "improve"
+english = "{0} {verb} {1}"
+
+[words.snijen]
+occurrence = true
+gloss = "fall (quantity decreases)"
+definition = "A measured quantity becomes smaller than its earlier value on the same scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb}"
+
+[words.opredeli]
+occurrence = true
+gloss = "determine (ascertain a value)"
+definition = "The first establishes a particular value for the quantity in the second slot by calculation or measurement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "determine"
+english = "{0} {verb} {1}"
+
+[words.rasten]
+occurrence = true
+gloss = "rise (quantity increases)"
+definition = "A measured quantity becomes greater than its earlier value on the same scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "rise"
+past = "rose"
+english = "{0} {verb}"
+
+[words.razrast]
+occurrence = true
+gloss = "grow (membership)"
+definition = "The number of members of a group increases over the period in question."
+result = "Proposition"
+takes = ["Entity"]
+verb = "grow"
+past = "grew"
+english = "{0} {verb} in membership"
+
+[words.nayti]
+occurrence = true
+gloss = "discover (previously unknown place)"
+definition = "The first encounters and identifies a place whose existence was previously unknown to the first."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "discover"
+english = "{0} {verb} {1}"
+
+[words.laksa]
+gloss = "lack (necessary resource)"
+definition = "The first has none of the resource in the second slot despite needing it for a particular purpose."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lack"
+english = "{0} {verb} {1}"
+
+[words.vigoda]
+occurrence = true
+gloss = "benefit from (gain an advantage)"
+definition = "The first gains an identifiable advantage as a result of the situation or activity in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "benefit"
+english = "{0} {verb} from {1}"
+
+[words.influa]
+occurrence = true
+gloss = "influence (affect a choice)"
+definition = "The first makes a difference to which option the second chooses through an opinion or example the second takes into account."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "influence"
+english = "{0} {verb} {1}"
+
+[words.udvoi]
+occurrence = true
+gloss = "double (quantity)"
+definition = "A positive quantity reaches exactly twice its initial value on the same scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "double"
+english = "{0} {verb}"
+
+[words.votari]
+occurrence = true
+gloss = "vote for (record support)"
+definition = "The first casts a vote in favor of the candidate or option in the second slot in a formal decision."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "vote"
+english = "{0} {verb} for {1}"
+
+[words.vorsen]
+occurrence = true
+gloss = "worsen (change for the worse)"
+definition = "The subject falls further short of a stated standard of performance or condition than it did before."
+result = "Proposition"
+takes = ["Entity"]
+verb = "worsen"
+english = "{0} {verb}"
+
+[words.sohrana]
+occurrence = true
+gloss = "preserve (keep in existence)"
+definition = "The first acts to keep the second in existence when it would otherwise be lost or destroyed."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "preserve"
+english = "{0} {verb} {1}"
+
+[words.obutsa]
+occurrence = true
+gloss = "train (teach a skill)"
+definition = "The first teaches the second to perform the skill in the third slot through guided practice."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "train"
+english = "{0} {verb} {1} in {2}"
+
+[words.rashiri]
+occurrence = true
+gloss = "spread (geographical range)"
+definition = "The subject comes to be present in additional geographic areas while remaining present in at least part of its former range."
+result = "Proposition"
+takes = ["Entity"]
+verb = "spread"
+past = "spread"
+english = "{0} {verb} to new areas"
+
+[words.eksplora]
+occurrence = true
+gloss = "explore (survey a place)"
+definition = "The first goes through an unfamiliar place to learn its layout and what it contains."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "explore"
+english = "{0} {verb} {1}"
+
+[words.povliyat]
+occurrence = true
+gloss = "affect (alter an outcome)"
+definition = "The presence or action of the first changes how the event or process in the second slot turns out."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "affect"
+english = "{0} {verb} the outcome of {1}"
+
+[words.naznatsi]
+occurrence = true
+gloss = "appoint (assign a post)"
+definition = "The first uses their authority to select the second to hold the post in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "appoint"
+english = "{0} {verb} {1} to {2}"
+
+[words.sledit]
+occurrence = true
+gloss = "monitor (observe over time)"
+definition = "The first checks the second repeatedly over time to detect changes in its state or behavior."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "monitor"
+english = "{0} {verb} {1}"
+
+[words.menyat]
+occurrence = true
+gloss = "vary (change over time)"
+definition = "A quantity takes at least two different values at different times during the period considered."
+result = "Proposition"
+takes = ["Entity"]
+verb = "vary"
+english = "{0} {verb}"
+
+[words.gotovsa]
+occurrence = true
+gloss = "prepare (make ready for an event)"
+definition = "The first takes steps in advance to be ready to participate in the event in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "prepare"
+english = "{0} {verb} for {1}"
+
+[words.evalua]
+occurrence = true
+gloss = "evaluate (judge against criteria)"
+definition = "The first judges how well the second meets a specified set of criteria by examining evidence of its properties or performance."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "evaluate"
+english = "{0} {verb} {1}"
+
+[words.vznosa]
+occurrence = true
+gloss = "contribute (give resources)"
+definition = "The first gives the resource in the second slot to help carry out the shared undertaking in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "contribute"
+english = "{0} {verb} {1} to {2}"
+
+[words.rastrati]
+occurrence = true
+gloss = "waste (use without benefit)"
+definition = "The first uses up the resource in the second slot without obtaining the intended benefit when the loss could have been avoided."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "waste"
+english = "{0} {verb} {1}"
+
+[words.limitir]
+occurrence = true
+gloss = "limit (impose a maximum)"
+definition = "The first sets an upper bound on the amount of the second that is permitted."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "set"
+past = "set"
+english = "{0} {verb} a limit on {1}"
+
+[words.vnedri]
+occurrence = true
+gloss = "implement (put a plan into effect)"
+definition = "The first puts the plan, policy or method in the second slot into actual operation."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "implement"
+english = "{0} {verb} {1}"
+
+[words.izklyut]
+occurrence = true
+gloss = "remove (take someone off a register)"
+definition = "The first cancels the entry for the person in the second slot in the register in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "remove"
+english = "{0} {verb} {1} from {2}"
+
+[words.ekspand]
+occurrence = true
+gloss = "expand (physical volume)"
+definition = "The volume occupied by the same body of material increases."
+result = "Proposition"
+takes = ["Entity"]
+verb = "expand"
+english = "{0} {verb}"
+
+[words.izbir]
+occurrence = true
+gloss = "elect (select by vote)"
+definition = "The voting body in the first slot chooses the second to hold an office through a vote."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "elect"
+english = "{0} {verb} {1}"
+
+[words.prodlit]
+occurrence = true
+gloss = "extend (valid period)"
+definition = "The first moves the end of the second's current period of validity to a later date without a break in coverage."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "extend"
+english = "{0} {verb} the validity of {1}"
+
+[words.prodleva]
+occurrence = true
+gloss = "extend (lengthen a physical object)"
+definition = "The first makes the object in the second slot longer along its main axis."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lengthen"
+english = "{0} {verb} {1}"
+
+[words.ukorot]
+occurrence = true
+gloss = "shorten (physical length)"
+definition = "The first reduces the length of the object in the second slot along its main axis."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "shorten"
+english = "{0} {verb} {1}"
+
+[words.sjima]
+occurrence = true
+gloss = "shrink (physical volume)"
+definition = "The volume occupied by the same body of material decreases."
+result = "Proposition"
+takes = ["Entity"]
+verb = "shrink"
+past = "shrank"
+english = "{0} {verb}"
+
+[words.izobreti]
+occurrence = true
+gloss = "invent (devise a new device)"
+definition = "The first devises an original working device in the second slot whose function or mechanism has no previously known example."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "invent"
+english = "{0} {verb} {1}"
+
+[words.renova]
+occurrence = true
+gloss = "renew (new term)"
+definition = "The first obtains a new term for the agreement or authorization in the second slot after its current term."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "renew"
+english = "{0} {verb} {1}"
+
+[words.koordin]
+occurrence = true
+gloss = "coordinate (align activities)"
+definition = "The first arranges the timing and responsibilities of several participants so their work on the second fits together."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "coordinate"
+english = "{0} {verb} {1}"
+
+[words.istekat]
+occurrence = true
+gloss = "expire (end of validity)"
+definition = "A document or authorization ceases to be valid because its specified period of validity has ended."
+result = "Proposition"
+takes = ["Entity"]
+verb = "expire"
+english = "{0} {verb}"
