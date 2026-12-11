@@ -683,7 +683,7 @@ fn english_preserves_what_a_counted_quantifier_ranges_over() {
     );
     assert_eq!(
         language.analyze(inner).unwrap().english,
-        "At most 1 person satisfies this condition: (that entity is alive and I work)."
+        "At most 1 person satisfies this condition: (that person is alive and I work)."
     );
 }
 
@@ -720,6 +720,21 @@ fn english_preserves_number_agreement_and_query_gaps() {
     for (source, expected) in [
         ("mini 1 per viv", "At least 1 person is alive."),
         ("rov 3 per viv", "Exactly 3 people are alive."),
+        (
+            "rov 2 per rebion",
+            "Exactly 2 people are children under 18.",
+        ),
+        ("rov 1 per rebion", "Exactly 1 person is a child under 18."),
+        (
+            "mu ki ref fail va mi vedi ref ku",
+            "At least one file satisfies this condition: I see that file.",
+        ),
+        ("mi vedi mi", "I see myself."),
+        ("kes tu vedi tu", "Do you see yourself?"),
+        ("ra per vedi ref", "Every person sees themselves."),
+        ("rov 2 per vedi ref", "Exactly 2 people see themselves."),
+        ("per vedi per", "A person sees a person."),
+        ("mi bel ki tu vedi mi ku", "I believe that you see me."),
         (
             "mu ki ref mov ku",
             "There is at least one entity for which that entity moves.",

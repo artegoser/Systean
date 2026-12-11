@@ -100,7 +100,7 @@ pub(super) fn translate(
     let result = Translator {
         language,
         references,
-        bound: "they",
+        bound: Bound::Singular("entity"),
         query_label: None,
         operator: None,
         tense: Tense::Present,
@@ -120,10 +120,27 @@ pub(super) fn translate(
     }
 }
 
+#[derive(Clone, Copy)]
+enum Bound<'a> {
+    Singular(&'a str),
+    Plural,
+    Named(&'a str),
+}
+
+impl Bound<'_> {
+    fn subject(self) -> Phrase {
+        match self {
+            Self::Singular(noun) => phrase!("that ", noun),
+            Self::Plural => "they".into(),
+            Self::Named(label) => label.into(),
+        }
+    }
+}
+
 struct Translator<'a> {
     language: &'a Language,
     references: &'a HashMap<Owner, ResolvedReference>,
-    bound: &'a str,
+    bound: Bound<'a>,
     query_label: Option<&'a str>,
     operator: Option<Owner>,
     tense: Tense,
@@ -175,7 +192,7 @@ impl Translator<'_> {
                 self.object(end).text
             )
             .into(),
-            Meaning::BoundEntity | Meaning::BoundValue { .. } => self.bound.into(),
+            Meaning::BoundEntity | Meaning::BoundValue { .. } => self.bound.subject(),
             Meaning::BoundReference { name, .. } | Meaning::DiscourseReference { name } => {
                 format_name(name, " ").into()
             }
@@ -429,7 +446,7 @@ impl Translator<'_> {
     fn object(&self, argument: &Meaning) -> Phrase {
         if self.language.has_marker(argument, Marker::Speaker) {
             Phrase::from("me").tag(argument)
-        } else if matches!(argument, Meaning::BoundEntity) && self.bound == "they" {
+        } else if matches!(argument, Meaning::BoundEntity) && matches!(self.bound, Bound::Plural) {
             Phrase::from("them").tag(argument)
         } else {
             let context = Translator {
@@ -633,10 +650,12 @@ impl Translator<'_> {
         };
         let plural_measure = matches!(&args[0], Meaning::Word { root, arguments }
             if self.language.word(root).result == Kind::Measure && !singular_quantity(&arguments[0]));
+        let plural_bound =
+            matches!(args[0], Meaning::BoundEntity) && matches!(self.bound, Bound::Plural);
         let person = if self.language.has_marker(&args[0], Marker::Speaker) {
             Person::First
         } else if self.language.has_marker(&args[0], Marker::Addressee)
-            || subject.text == "they"
+            || plural_bound
             || plural_measure
         {
             Person::SecondOrPlural
@@ -654,10 +673,13 @@ impl Translator<'_> {
             _ if matches!(person, Person::Third) => self.operator_text("does"),
             _ => self.operator_text("do"),
         };
-        let body = word
-            .english
-            .strip_prefix("{0} {verb}")
-            .expect("frame translation starts with subject and verb");
+        let body = if plural_bound && word.is_entity_class() {
+            word.plural.as_deref().expect("validated class plural")
+        } else {
+            word.english
+                .strip_prefix("{0} {verb}")
+                .expect("frame translation starts with subject and verb")
+        };
         let question_slot = if matches!(mode, Mode::Question | Mode::IndirectQuestion) {
             args.iter()
                 .position(|value| matches!(value, Meaning::QuestionValue { .. }))
@@ -736,6 +758,11 @@ impl Translator<'_> {
                                 && let Meaning::ClassEntity { root } = argument
                             {
                                 self.class_noun(root, Some("any")).tag(argument)
+                            } else if index != 0
+                                && argument == &args[0]
+                                && let Some(pronoun) = self.reflexive(argument)
+                            {
+                                Phrase::from(pronoun).tag(argument)
                             } else {
                                 self.object(argument)
                             }
@@ -857,6 +884,27 @@ impl Translator<'_> {
         }
     }
 
+    fn reflexive(&self, subject: &Meaning) -> Option<&'static str> {
+        if self.language.has_marker(subject, Marker::Speaker) {
+            Some("myself")
+        } else if self.language.has_marker(subject, Marker::Addressee) {
+            Some("yourself")
+        } else if matches!(
+            subject,
+            Meaning::BoundEntity
+                | Meaning::BoundReference {
+                    kind: Kind::Entity,
+                    ..
+                }
+                | Meaning::DiscourseReference { .. }
+                | Meaning::Name { .. }
+        ) {
+            Some("themselves")
+        } else {
+            None
+        }
+    }
+
     fn class_noun(&self, root: &str, determiner: Option<&str>) -> Phrase {
         let (article, noun) = self.language.word(root).class_noun().expect("entity noun");
         phrase!(determiner.unwrap_or(article), " ", noun)
@@ -930,7 +978,7 @@ impl Translator<'_> {
         {
             let label = format_name(name, " ");
             let context = Translator {
-                bound: &label,
+                bound: Bound::Named(&label),
                 ..*self
             };
             let label = Phrase::from(label.as_str()).tag(body);
@@ -987,8 +1035,14 @@ impl Translator<'_> {
             );
         }
         let plural = counted && !matches!(&args[0], Meaning::Number { exact } if exact == "1");
-        let bound = if plural { "they" } else { "that entity" };
-        let context = Translator { bound, ..*self };
+        let context = |noun| Translator {
+            bound: if plural {
+                Bound::Plural
+            } else {
+                Bound::Singular(noun)
+            },
+            ..*self
+        };
         let combiner = self.language.marker(if universal {
             Marker::Implication
         } else {
@@ -1004,16 +1058,15 @@ impl Translator<'_> {
             && let class = self.language.word(restriction)
             && let Some(plural_noun) = class.plural.as_deref()
         {
-            let noun = if plural {
-                plural_noun
-            } else {
-                class.class_noun().expect("validated class noun").1
-            };
+            let singular = class.class_noun().expect("validated class noun").1;
+            let context = context(singular);
+            let bound = context.bound.subject().text;
+            let noun = if plural { plural_noun } else { singular };
             let noun = Phrase::from(noun).tag(&arguments[0]);
             let predicate = context.grouped_clause(&arguments[1], Mode::Statement);
             if predicate
                 .text
-                .strip_prefix(bound)
+                .strip_prefix(&bound)
                 .is_some_and(|suffix| suffix.starts_with(' '))
             {
                 phrase!(quantifier, " ", noun, predicate.suffix(bound.len()))
@@ -1032,7 +1085,7 @@ impl Translator<'_> {
         } else if universal {
             phrase!(
                 "for every entity, ",
-                context.grouped_clause(body, Mode::Statement)
+                context("entity").grouped_clause(body, Mode::Statement)
             )
         } else {
             let (verb, noun) = if plural {
@@ -1044,7 +1097,7 @@ impl Translator<'_> {
                 format!("there {verb} "),
                 quantifier,
                 format!(" {noun} for which "),
-                context.grouped_clause(body, Mode::Statement)
+                context("entity").grouped_clause(body, Mode::Statement)
             )
         };
         self.qualify(text, mode)

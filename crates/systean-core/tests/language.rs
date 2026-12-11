@@ -797,7 +797,11 @@ fn inspection_tracks_reordering_repetition_and_split_translations() {
         ),
         (
             "Mi vedi mi.",
-            vec![("Mi", vec!["I"]), ("vedi", vec!["see"]), ("mi", vec!["me"])],
+            vec![
+                ("Mi", vec!["I"]),
+                ("vedi", vec!["see"]),
+                ("mi", vec!["myself"]),
+            ],
         ),
         (
             "Mi amori tu forte.",
