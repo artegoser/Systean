@@ -6,7 +6,7 @@ use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
-    if word.is_entity_class() && word.entity_noun().is_none() {
+    if word.result == Kind::Proposition && word.plural.is_some() && word.class_noun().is_none() {
         return Err(Error::new(format!(
             "The English class predicate for `{root}` needs a noun phrase after `{{0}} {{verb}}`, such as `a person`."
         )));
@@ -854,7 +854,7 @@ impl Translator<'_> {
     }
 
     fn class_noun(&self, root: &str, determiner: Option<&str>) -> Phrase {
-        let (article, noun) = self.language.word(root).entity_noun().expect("entity noun");
+        let (article, noun) = self.language.word(root).class_noun().expect("entity noun");
         phrase!(determiner.unwrap_or(article), " ", noun)
     }
 
@@ -931,7 +931,9 @@ impl Translator<'_> {
             };
             let label = Phrase::from(label.as_str()).tag(body);
             let class = restriction.as_deref().map(|root| self.language.word(root));
-            let noun = class.map_or("entity", |word| word.gloss.as_str());
+            let (article, noun) = class.map_or(("an", "entity"), |word| {
+                word.class_noun().expect("validated class noun")
+            });
             if word.marker == Some(Marker::Existential) && matches!(mode, Mode::Negative) {
                 return phrase!(
                     "there is ",
@@ -962,11 +964,6 @@ impl Translator<'_> {
                     )
                 }
             } else {
-                let article = if noun.starts_with(['a', 'e', 'i', 'o', 'u']) {
-                    "an"
-                } else {
-                    "a"
-                };
                 phrase!(
                     "there is ",
                     article,
@@ -1000,12 +997,13 @@ impl Translator<'_> {
                 arguments: subjects,
             } = &arguments[0]
             && subjects == &[Meaning::BoundEntity]
-            && let Some(plural_noun) = self.language.word(restriction).plural.as_ref()
+            && let class = self.language.word(restriction)
+            && let Some(plural_noun) = class.plural.as_deref()
         {
             let noun = if plural {
                 plural_noun
             } else {
-                &self.language.word(restriction).gloss
+                class.class_noun().expect("validated class noun").1
             };
             let noun = Phrase::from(noun).tag(&arguments[0]);
             let predicate = context.grouped_clause(&arguments[1], Mode::Statement);

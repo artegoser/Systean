@@ -362,7 +362,7 @@ impl Word {
             && self.plural.is_some()
     }
 
-    fn entity_noun(&self) -> Option<(&str, &str)> {
+    fn class_noun(&self) -> Option<(&str, &str)> {
         if self.verb.as_deref() != Some("be") {
             return None;
         }

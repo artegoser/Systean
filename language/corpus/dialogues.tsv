@@ -97,7 +97,7 @@ references	Na Vera vedi na Niko. Sal. Tara rabot.	Vera sees Niko. Hello. Niko wo
 event order	Pre ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion ku.	I left Severnaya Stasion after you arrived at Severnaya Stasion.
 event order	Pos ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion aro doman ku.	I will leave Severnaya Stasion after you arrive at Severnaya Stasion tomorrow.
 event order	Pos ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion aro yeri ku.	I will leave Severnaya Stasion after you arrived at Severnaya Stasion yesterday.
-time binding	Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.	There is a temporal value labeled Temo such that (Temo is before now and (I meet you at Temo)).
+time binding	Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.	There is a time value labeled Temo such that (Temo is before now and (I meet you at Temo)).
 degree binding	Ne mu na Grado grad ki mi romat tu ref na Grado ku.	There is no degree labeled Grado such that I feel a romantic attraction to you at an intensity of Grado.
 everyday senses	Pre mi skana pismo.	I scanned a letter into a digital image.
 everyday senses	Na A bukva.	A is a letter of an alphabet.
@@ -155,3 +155,7 @@ change of state and its cause	Pre voda friza. Pre mi frizara voda.	Water froze s
 past forms of physical actions	Pre mi zamota pakeva buma. Pre mi slipara leda. Pre mi strega na Mila.	I wrapped a parcel in paper. I slipped on ice. I trimmed the hair of Mila.
 meaning in a language	“Na Mira viv” signifara na Systean ki na Mira viv ku.	“Na Mira viv” means, in Systean, that Mira is alive.
 short durations	Videoa durata ki 1 minuta ku. Epizoda durata ki 20 minuta ku.	A video recording lasts for 1 minute. An episode lasts for 20 minutes.
+singular and plural counts	Rov 1 kniga in suma. Rov 2 kniga in korob.	Exactly 1 book is inside a bag. Exactly 2 books are inside a box.
+named book	Mu na Vera kniga ki mi vedi ref ku.	There is a book labeled Vera such that I see Vera.
+account type	Ne mu na Vero akonta ki mi hab ref ku.	There is no user account labeled Vero such that I have Vero.
+named university	Mu na Riva universita ki mi vedi ref ku.	There is a university labeled Riva such that I see Riva.
