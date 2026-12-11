@@ -130,11 +130,11 @@ For a given utterance context, a sentence should give the listener one clear com
 
 An assertion keeps its discourse effects under `top`, `fok`, `ver`, or a reason attached with `kare`. A positive named existential in the replacement supplied by `kor` or the explanation supplied by `klar` also introduces its label. The reason attached with `kare` explains why the assertion was made, so the English preview presents the reason separately from the assertion's content.
 
-The name marker carries information in speech. `Sol vedi mi.` says the contextually relevant system's primary star sees me, and `Na Sol vedi mi.` says a person or entity named Sol sees me. A shorter way to refer back can preserve that distinction at the introduction.
+The name marker carries information in speech. `Mi vedi sol.` means “I see the sun.” In `Mi vedi na Sol.` (“I see Sol”), the speaker sees someone or something named Sol. A shorter way to refer back can preserve that distinction at the introduction.
 
 ### Relate events and quantify over values
 
-In `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.`, I left the station after you arrived. `dopo` places the start of the departure strictly after the end of the arrival and leaves each clock time open. With repeated arrivals, qualify the intended one in the right clause, for example `tu ven na Stasion aro yeri at 8:30 utu+3`. A quantified time can also be reused in multiple clauses. `aft` compares the time values themselves. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
+In `Pre ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion ku.`, I left Severnaya Stasion after you arrived there. `dopo` places the start of the departure strictly after the end of the arrival and leaves each clock time open. With repeated arrivals, qualify the intended one in the right clause, for example `tu ven na Severnaya-Stasion aro yeri at 8:30 utu+3`. A quantified time can also be reused in multiple clauses. `aft` compares the time values themselves. [Events and temporal reference](https://plato.stanford.edu/entries/discourse-representation-theory/)
 
 Ordering is transitive for the same occurrences. In `Mi rabot dopo tu rabot va tu rabot dopo na Vera rabot.`, the two clauses can select different occurrences of your work. For example, you worked first and fourth, I worked second, and Vera worked third. Both clauses hold while `Mi rabot dopo na Vera rabot.` is false. A time anchor can distinguish occurrences at different times. [Executable countermodel](../scripts/audit-logic.py)
 

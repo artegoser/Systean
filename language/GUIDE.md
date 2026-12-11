@@ -3,6 +3,7 @@
 ## Grammar
 
 - A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Every required slot must be filled.
+- A common noun can fill a participant slot directly. `Pre mi sahrani fail diskof.` means “I saved a file to a storage disk.” In `Mi ne vedi fail.` (“I do not see any file”), the negation covers the whole claim. Repeating a noun leaves open whether the two mentions refer to the same thing. Use a label to refer back to a specific participant.
 - Within a `va` chain, a verb with an omitted subject inherits the preceding clause’s subject. `Na Vera vedi na Niko va rabot.` means “Vera sees Niko and works.” Start a new group with its own subject. In `Mi bel ki tu viv ku va mi rabot.`, the `ku` closes the belief before the speaker says they work. In `Mi bel ki tu viv va rabot ku.`, both claims are part of the belief.
 - `kes` introduces a question. Each `kesi` asks for the value of its typed slot. Ask for several slots of a predicate together with its time, as in `Kes kesi mit tu aro kesi?` (“Who or what meets you, and when?”). A reason introduced by `kare` leaves the question ending in `?`. `unk` describes something unknown to an explicit person. `asker` takes a grouped question as its second argument.
 - `kare` gives the speaker's reason for an utterance, including an assertion. `Na Vera viv kare tu rabot.` asserts that Vera is alive and gives your work as the reason for saying so.
@@ -17,7 +18,7 @@
 | --- | --- |
 | `Pre mi mit tu.` | I met you. |
 | `Pos mi mit tu.` | I will meet you. |
-| `Pre ki mi parti na Stasion dopo tu ven na Stasion ku.` | I left Stasion after you arrived at Stasion. |
+| `Pre ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion ku.` | I left Severnaya Stasion after you arrived at Severnaya Stasion. |
 | `Mi mit tu aro nau.` | I meet you now. |
 | `Mi mit tu aro doman at 8:30.` | I will meet you tomorrow at 8:30. |
 | `Mi mit tu aro doman at 8:30 utu+3.` | I will meet you tomorrow at 8:30 UTC+3. |

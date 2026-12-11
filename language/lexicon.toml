@@ -479,6 +479,7 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a language"
+plural = "languages"
 
 [words.gov]
 occurrence = true
@@ -2369,8 +2370,8 @@ definition = "A removable physical implement shaped to operate a matching lock w
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a lock key"
-plural = "lock keys"
+english = "{0} {verb} a key"
+plural = "keys"
 
 [words.kniga]
 gloss = "book (bound volume)"
@@ -2396,8 +2397,8 @@ definition = "A standalone document written to a particular person or organizati
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a letter of correspondence"
-plural = "letters of correspondence"
+english = "{0} {verb} a letter"
+plural = "letters"
 
 [words.bukva]
 gloss = "letter (alphabet)"
@@ -3237,7 +3238,7 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "break"
 past = "broke"
-english = "{0} {verb} the rule {1}"
+english = "{0} {verb} {1}"
 
 [words.zvonit]
 occurrence = true
@@ -3367,7 +3368,7 @@ definition = "The first takes part in the second, a game governed by its rules."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "play"
-english = "{0} {verb} the game {1}"
+english = "{0} {verb} {1}"
 
 [words.igrom]
 occurrence = true
@@ -3655,8 +3656,8 @@ definition = "An open-topped vessel designed to be held in the hand while a pers
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a drinking cup"
-plural = "drinking cups"
+english = "{0} {verb} a cup"
+plural = "cups"
 
 [words.kasrola]
 gloss = "saucepan"
@@ -3853,8 +3854,8 @@ definition = "A document or record that states an amount due from a customer for
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a bill for payment"
-plural = "bills for payment"
+english = "{0} {verb} a bill"
+plural = "bills"
 
 [words.skidka]
 gloss = "discount (price reduction)"
@@ -4514,8 +4515,8 @@ definition = "A planned assessment in which someone completes a fixed set of tas
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a formal exam"
-plural = "formal exams"
+english = "{0} {verb} an exam"
+plural = "exams"
 
 [words.homverk]
 gloss = "homework (assigned study)"
@@ -4845,8 +4846,8 @@ definition = "An ordered sequence of images presented as a single recorded work 
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a motion picture"
-plural = "motion pictures"
+english = "{0} {verb} a film"
+plural = "films"
 
 [words.foto]
 gloss = "photograph"
@@ -5034,8 +5035,8 @@ definition = "A stated requirement or restriction governing what participants ma
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a prescribed rule"
-plural = "prescribed rules"
+english = "{0} {verb} a rule"
+plural = "rules"
 
 [words.lege]
 gloss = "law (enforceable rule)"
@@ -5735,8 +5736,8 @@ definition = "An arrangement to meet a specified person or provider at a time ag
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a scheduled appointment"
-plural = "scheduled appointments"
+english = "{0} {verb} an appointment"
+plural = "appointments"
 
 [words.anniver]
 gloss = "anniversary of (recurring date)"
@@ -6392,7 +6393,7 @@ definition = "The first changes the measurable quantity named in the second slot
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "increase"
-english = "{0} {verb} the quantity {1}"
+english = "{0} {verb} {1}"
 
 [words.redusa]
 occurrence = true
@@ -6401,7 +6402,7 @@ definition = "The first changes the measurable quantity named in the second slot
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "reduce"
-english = "{0} {verb} the quantity {1}"
+english = "{0} {verb} {1}"
 
 [words.landar]
 occurrence = true
@@ -8202,8 +8203,8 @@ definition = "A person assigned authority to direct and review the work of speci
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a work supervisor"
-plural = "work supervisors"
+english = "{0} {verb} a supervisor"
+plural = "supervisors"
 
 [words.direktor]
 gloss = "director (organization head)"
@@ -8301,8 +8302,8 @@ definition = "A stated amount of money charged for each unit of a specified quan
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a price rate"
-plural = "price rates"
+english = "{0} {verb} a rate"
+plural = "rates"
 
 [words.budjeta]
 gloss = "budget (planned spending)"
@@ -8310,8 +8311,8 @@ definition = "A plan specifying how much money is available or may be spent for 
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a spending budget"
-plural = "spending budgets"
+english = "{0} {verb} a budget"
+plural = "budgets"
 
 [words.formular]
 gloss = "form (document to fill in)"
@@ -8319,8 +8320,8 @@ definition = "A document with labeled spaces prepared for entering specified pie
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a form to fill in"
-plural = "forms to fill in"
+english = "{0} {verb} a form"
+plural = "forms"
 
 [words.raporta]
 gloss = "report (account of observations)"
@@ -11081,8 +11082,8 @@ definition = "An activity a provider carries out for a recipient to meet an agre
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a provided service"
-plural = "provided services"
+english = "{0} {verb} a service"
+plural = "services"
 
 [words.ekserisa]
 gloss = "exercise (physical training activity)"
@@ -11191,7 +11192,7 @@ definition = "The first presents the prepared speech in the second slot aloud to
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "deliver"
-english = "{0} {verb} the address {1} to {2}"
+english = "{0} {verb} {1} to {2}"
 
 [words.altevoka]
 occurrence = true
@@ -12068,7 +12069,7 @@ definition = "The first officially brings the organized meeting in the second sl
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "close"
-english = "{0} {verb} the meeting {1}"
+english = "{0} {verb} {1}"
 
 [words.pasav]
 occurrence = true
@@ -12121,7 +12122,7 @@ definition = "The first is physically seated in the place designated by the seco
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "occupy"
-english = "{0} {verb} the seat {1}"
+english = "{0} {verb} {1}"
 
 [words.mestira]
 gloss = "fit (be able to fit inside)"

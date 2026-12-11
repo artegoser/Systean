@@ -94,64 +94,64 @@ conditions	Mi kupi hleb hip tu don voda mi.	If I bought bread, you would give wa
 coordination	Na Vera vedi na Niko va rabot.	Vera sees Niko and works.
 references	Mu na Neri per ki ref vedi mi ku. Sal. Ref na Neri rabot.	There is a person labeled Neri such that Neri sees me. Hello. Neri works.
 references	Na Vera vedi na Niko. Sal. Tara rabot.	Vera sees Niko. Hello. Niko works.
-event order	Pre ki mi parti na Stasion dopo tu ven na Stasion ku.	I left Stasion after you arrived at Stasion.
-event order	Pos ki mi parti na Stasion dopo tu ven na Stasion aro doman ku.	I will leave Stasion after you arrive at Stasion tomorrow.
-event order	Pos ki mi parti na Stasion dopo tu ven na Stasion aro yeri ku.	I will leave Stasion after you arrived at Stasion yesterday.
+event order	Pre ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion ku.	I left Severnaya Stasion after you arrived at Severnaya Stasion.
+event order	Pos ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion aro doman ku.	I will leave Severnaya Stasion after you arrive at Severnaya Stasion tomorrow.
+event order	Pos ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion aro yeri ku.	I will leave Severnaya Stasion after you arrived at Severnaya Stasion yesterday.
 time binding	Mu na Temo temp ki ref ante nau va mi mit tu aro ref ku.	There is a temporal value labeled Temo such that (Temo is before now and (I meet you at Temo)).
 degree binding	Ne mu na Grado grad ki mi romat tu ref na Grado ku.	There is no degree labeled Grado such that I feel a romantic attraction to you at an intensity of Grado.
-everyday senses	Na Kira pismo.	Kira is a letter of correspondence.
+everyday senses	Pre mi skana pismo.	I scanned a letter into a digital image.
 everyday senses	Na A bukva.	A is a letter of an alphabet.
 everyday senses	Na Riva banka.	Riva is a deposit-taking bank.
-everyday senses	Na Riva bereg.	Riva is a riverbank.
-everyday senses	Pre mi begi. Na Masina funkta.	I ran on foot. Masina is running.
-everyday senses	Pre mi parti na Stasion.	I left Stasion.
-everyday senses	Pre mi ostavi na Klara na Stasion.	I left Klara behind at Stasion.
-everyday senses	Pre mi ostan na Dvera.	I left Dvera unchanged.
-everyday senses	Pre mi prinesi na Paketa na Ofis.	I brought Paketa to Ofis.
-everyday senses	Pre mi privedi na Vera na Ofis.	I brought Vera along to Ofis.
-everyday senses	Pre mi lomit na Doska. Pre tu pauzat.	I broke Doska apart. You took a break.
-everyday senses	Pre mi vozvrat na Stasion. Pre mi vernuti na Klara tu.	I returned to Stasion. I gave Klara back to you.
+everyday senses	Pre mi ven bereg.	I arrived at a riverbank.
+everyday senses	Pre mi begi. Motora funkta.	I ran on foot. A motor is running.
+everyday senses	Pre mi parti stasion.	I left a station.
+everyday senses	Pre mi ostavi suma stasion.	I left a bag behind at a station.
+everyday senses	Pre mi ostan dvera.	I left a door unchanged.
+everyday senses	Pre mi prinesi pakeva ofis.	I brought a parcel to an office.
+everyday senses	Pre mi privedi na Vera ofis.	I brought Vera along to an office.
+everyday senses	Pre mi lomit tarelo. Pre tu pauzat.	I broke a plate apart. You took a break.
+everyday senses	Pre mi vozvrat stasion. Pre mi vernuti kniga tu.	I returned to a station. I gave a book back to you.
 age categories	Na Alina mladen. Na Pavel rebion. Na Vera adulto.	Alina is an infant under one year old. Pavel is a child under 18. Vera is an adult aged 18 or older.
-borrow and lend	Pre tu odloni na Zontik mi. Pre mi zaymi na Zontik tu.	You lent Zontik to me. I borrowed Zontik from you.
-bills and receipts	Na Mira sketa. Na Ruta kvitok.	Mira is a bill for payment. Ruta is a payment receipt.
-enter and exit	Pre mi intrai na Komnata. Pre mi vihodi na Komnata.	I entered Komnata. I exited Komnata.
+borrow and lend	Pre tu odloni zontik mi. Pre mi zaymi kniga tu.	You lent an umbrella to me. I borrowed a book from you.
+bills and receipts	Pre mi revisa sketa. Pre mi poluts kvitok tu.	I reviewed a bill. I received a payment receipt from you.
+enter and exit	Pre mi intrai komnata. Pre mi vihodi domo.	I entered a room. I exited a house.
 temperature	Kafe teplit mleko.	Coffee is warmer than milk.
 debt	Mi vosa dengi na Borka.	I owe Borka money.
-coat length	Na Noa palto.	Noa is a coat that reaches below the hips.
-outer garments	Na Noa palto. Na Mila jaket.	Noa is a coat that reaches below the hips. Mila is a jacket that ends at or above the hips.
+coat length	Mi nuz palto.	I need a coat that reaches below the hips.
+outer garments	Na Noa odeta palto. Na Mila odeta jaket.	Noa wears a coat that reaches below the hips. Mila wears a jacket that ends at or above the hips.
 school	Na Ravena universita. Na Vera studenta.	Ravena is a university. Vera is a higher education student.
 searching and finding	Pre mi serka na Klara. Pre mi faind na Klara.	I looked for Klara. I found the location of Klara.
-sending and receiving	Pre mi senda na Paketa tu. Pre tu poluts na Paketa mi.	I sent Paketa to you. You received Paketa from me.
+sending and receiving	Pre mi senda pakeva tu. Pre tu poluts pismo mi.	I sent a parcel to you. You received a letter from me.
 thanks and farewell	Gratsia. Gutbai.	Thank you. Goodbye.
 calendar categories	16 marte 2026 lunedi. 16 marte 2026 til 23 marte 2026 septa.	March 16, 2026 is a Monday. The period from 00:00 on March 16, 2026 to 00:00 on March 23, 2026 is a calendar week.
 birthday	Odi natali na Mila.	Today is the birthday of Mila.
-flight	Pre na Samolet liftof na Aeroport. Pre na Samolet landar na Riva.	Samolet took off from Aeroport. Samolet landed at Riva.
+flight	Pre na Aero-Ekspres liftof aeroport. Pre na Aero-Ekspres landar na Riva.	Aero Ekspres took off from an airport. Aero Ekspres landed at Riva.
 changes of state	Pre voda friza. Pre leda melti.	Water froze solid. Ice melted.
-directions	Na Lampa sinistra na Dvera na Stolik. Na Divan destra na Dvera na Stolik.	Lampa is to the left of Dvera as seen from Stolik. Divan is to the right of Dvera as seen from Stolik.
+directions	Lampa sinistra dvera stolik. Divan destra okno stula.	A lamp is to the left of a door as seen from a table. A sofa is to the right of a window as seen from a chair.
 quoted instruction	Pre mi obeya “Enter the office”.	I carried out the instruction “Enter the office”.
-choices	Mi preferi kafe teya. Pre mi rifusa na Tovar tu.	I prefer coffee over tea. I refused Tovar offered by you.
+choices	Mi preferi kafe teya. Pre mi rifusa tovar tu.	I prefer coffee over tea. I refused an item for sale offered by you.
 calendar age	Na Mila aetata 18.	Mila is aged 18.
-renting	Pre mi renta na Kvartira na Mila. Pre na Mila letara na Kvartira mi.	I rented Kvartira from Mila. Mila rented Kvartira out to me.
-book and booking	Na Rota kniga. Pre mi bukara na Medik doman at 9:00.	Rota is a book. I booked an appointment with Medik for tomorrow at 9:00.
-three senses of play	Na Mila luda. Pre na Mila sigrai na Saha. Pre na Mila igrom na Gitara.	Mila plays freely. Mila played the game Saha. Mila made music on Gitara.
-scanning and picnicking	Pre mi skana na Pismo. Pre mi piknika na Riva.	I scanned Pismo into a digital image. I picnicked at Riva.
-service transactions	Na Bilet kosta 20 na Euro. Pre na Butika refunda dengi mi.	Bilet costs 20 units of Euro. Butika refunded money to me.
-available and free	Mi libera doman at 9:00. Na Sito rezava mi. Na Bilet gratisa.	I am available for a new commitment in the time slot tomorrow at 9:00. Sito is available for me to reserve. Bilet is offered free of charge.
-arguments	Pre mi argura tu ki na Vera viv ku. Pre mi disputa tu na Tarifa.	I presented a case to you for the claim that Vera is alive. I argued with you about Tarifa.
+renting	Pre mi renta kvartira na Mila. Pre na Vera letara domo mi.	I rented an apartment from Mila. Vera rented a house out to me.
+book and booking	Pre mi kupi kniga. Pre mi bukara medik doman at 9:00.	I bought a book. I booked an appointment with a physician for tomorrow at 9:00.
+three senses of play	Na Mila luda. Pre na Mila sigrai gamek. Pre na Mila igrom kitara.	Mila plays freely. Mila played a game. Mila made music on a guitar.
+scanning and picnicking	Pre mi skana pismo. Pre mi piknika na Riva.	I scanned a letter into a digital image. I picnicked at Riva.
+service transactions	Bilet kosta 20 euro. Pre butika refunda dengi mi.	A ticket costs 20 units of the euro. A shop refunded money to me.
+available and free	Mi libera doman at 9:00. Sito rezava mi. Bilet gratisa.	I am available for a new commitment in the time slot tomorrow at 9:00. A seat is available for me to reserve. A ticket is offered free of charge.
+arguments	Pre mi argura tu ki na Vera viv ku. Pre mi disputa tu tarifa.	I presented a case to you for the claim that Vera is alive. I argued with you about a rate.
 seasons by hemisphere	30 april 2026 vesnara na Moskva. 30 april 2026 osenia na Sidnei.	April 30, 2026 is in astronomical spring at Moskva. April 30, 2026 is in astronomical autumn at Sidnei.
-duration	Na Konserta durata ki 2 hor ku. Na Pauza durata ki 15 minuta ku.	Konserta lasts for 2 hours. Pauza lasts for 15 minutes.
-possibility and impression	Na Regula posiba ki mi intrai na Ofis ku. Mi semna ki na Motora funkta ku.	Regula allows for the possibility that I enter Ofis. I have the impression that Motora is running.
-past with embedded time	Pre mi admeta ki mu na Buk kniga ki pre mi ostavi ref na Buk na Riga ku ku. Pre mi gratare tu ki pre tu ajuta mi ku.	I admitted that there is a book (bound volume) labeled Buk such that I left Buk behind at Riga. I thanked you because you helped me.
+duration	Konserta durata ki 2 hor ku. Lesona durata ki 45 minuta ku.	A concert lasts for 2 hours. A lesson lasts for 45 minutes.
+possibility and impression	Regula posiba ki mi intrai ofis ku. Mi semna ki motora funkta ku.	A rule allows for the possibility that I enter an office. I have the impression that a motor is running.
+past with embedded time	Pre mi admeta ki pre mi ostavi kniga na Riga ku. Pre mi gratare tu ki pre tu ajuta mi ku.	I admitted that I left a book behind at Riga. I thanked you because you helped me.
 age bounds	Na Mila minora 18. Na Vera senesa 18.	Mila is younger than 18. Vera is at least 18 years old.
-joint travel and boarding	Pre mi konvia tu na Stasion. Pre mi embarka na Tren. Pre mi disbarka na Tren.	I went with you to Stasion. I boarded Tren as a passenger. I got off Tren.
+joint travel and boarding	Pre mi konvia tu stasion. Pre mi embarka na Tren-Sed. Pre mi disbarka na Tren-Sed.	I went with you to a station. I boarded Tren Sed as a passenger. I got off Tren Sed.
 east and west	Na Moskva orentava na Londra. Na Londra oksidava na Moskva.	Moskva lies east of Londra. Londra lies west of Moskva.
-building floors	Na Mila supreta na Vera na Domo. Na Vera nizeta na Mila na Domo.	Mila is on a higher floor of Domo than Vera is. Vera is on a lower floor of Domo than Mila is.
+building floors	Na Mila supreta na Vera na Aurora. Na Vera nizeta na Mila na Aurora.	Mila is on a higher floor of Aurora than Vera is. Vera is on a lower floor of Aurora than Mila is.
 Earth and Moon	Telura planeta. Selena lunara.	Earth is a Solar System planet. The Moon is a natural moon.
 speaking and conversation	Pre mi fabela na Systean. Pre mi parlare tu.	I spoke in Systean. I talked with you.
-two kinds of request	Pre mi prosita tu na Bilet. Pre mi rogata tu ki tu ajuta na Mila ku.	I asked you for Bilet. I asked you to act so that you help Mila.
+two kinds of request	Pre mi prosita tu bilet. Pre mi rogata tu ki tu ajuta na Mila ku.	I asked you for a ticket. I asked you to act so that you help Mila.
 three senses of save	Pre mi sahrani fail diskof. Pre mi savia na Mila ognia. Pre mi erseta dengi viyaja.	I saved a file to a storage disk. I rescued Mila from fire. I set money aside for a trip.
-drawing and painting	Pre mi risova na Derevo na Bumaga. Pre mi depina na Domo na Planka. Pre mi pintura na Pintara na Dvera.	I drew Derevo on Bumaga. I painted an image of Domo on Planka. I applied a coat of Pintara to Dvera.
+drawing and painting	Pre mi risova derevo bumaga. Pre mi depina domo planka. Pre mi pintura pintalo dvera.	I drew a tree on a sheet of paper. I painted an image of a house on a shelf. I applied a coat of paint to a door.
 change of state and its cause	Pre voda friza. Pre mi frizara voda.	Water froze solid. I froze water solid.
-past forms of physical actions	Pre mi zamota na Pakeva buma. Pre mi slipara na Leda. Pre mi strega na Mila.	I wrapped Pakeva in paper. I slipped on Leda. I trimmed the hair of Mila.
+past forms of physical actions	Pre mi zamota pakeva buma. Pre mi slipara leda. Pre mi strega na Mila.	I wrapped a parcel in paper. I slipped on ice. I trimmed the hair of Mila.
 meaning in a language	“Na Mira viv” signifara na Systean ki na Mira viv ku.	“Na Mira viv” means, in Systean, that Mira is alive.
 short durations	Videoa durata ki 1 minuta ku. Epizoda durata ki 20 minuta ku.	A video recording lasts for 1 minute. An episode lasts for 20 minutes.
