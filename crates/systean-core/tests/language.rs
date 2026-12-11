@@ -157,6 +157,9 @@ fn entity_roles_follow_nouns_and_explicit_references() {
     let language = Language::standard().unwrap();
     for source in [
         "Pre mi sahrani fail diskof.",
+        "Mi bibe supat.",
+        "Mi edi supat.",
+        "Mu na Karo supat ki mi vedi ref ku. Mi edi ref na Karo.",
         "Pre mi sahrani foto fail.",
         "Pre mi sahrani dokuma na Nord.",
         "Pre mi sahrani vak diskof.",
@@ -419,6 +422,8 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nenglish_bare = \"vision\""),
+        LEXICON.replace("[words.mama]", "[words.mama]\nenglish_bare = \"mother\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nclass = true"),
         LEXICON.replace("[words.per]\nclass = true", "[words.per]"),
         LEXICON.replace("plural = \"people\"", "plural = \" \""),

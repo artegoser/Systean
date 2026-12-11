@@ -1831,6 +1831,7 @@ english = "{0} {verb} a pharmacy"
 plural = "pharmacies"
 
 [words.voda]
+roles = ["Liquid"]
 gloss = "water"
 definition = "The familiar liquid made of H₂O, considered as a substance."
 result = "Entity"
@@ -1838,6 +1839,7 @@ form = "value"
 english = "water"
 
 [words.hleb]
+roles = ["Food"]
 gloss = "bread"
 definition = "Food made by baking a dough based on flour."
 result = "Entity"
@@ -1885,7 +1887,7 @@ occurrence = true
 gloss = "drink"
 definition = "Take some of the stated liquid into the body by swallowing."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Liquid"]
 verb = "drink"
 english = "{0} {verb} {1}"
 
@@ -1894,7 +1896,7 @@ occurrence = true
 gloss = "eat"
 definition = "Take some of the stated food into the body by swallowing."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Food"]
 verb = "eat"
 english = "{0} {verb} {1}"
 
@@ -2872,6 +2874,7 @@ english = "{0} {verb} a fish"
 plural = "fish"
 
 [words.yablok]
+roles = ["Food"]
 class = true
 gloss = "apple"
 definition = "The edible fruit of a cultivated apple tree."
@@ -2882,6 +2885,7 @@ english = "{0} {verb} an apple"
 plural = "apples"
 
 [words.kartofel]
+roles = ["Food"]
 class = true
 gloss = "potato"
 definition = "An edible starchy tuber of the cultivated potato plant."
@@ -2892,6 +2896,7 @@ english = "{0} {verb} a potato"
 plural = "potatoes"
 
 [words.yatso]
+roles = ["Food"]
 class = true
 gloss = "egg (laid reproductive structure)"
 definition = "A structure laid by an animal that contains an ovum within a protective membrane or shell."
@@ -2902,6 +2907,7 @@ english = "{0} {verb} an egg"
 plural = "eggs"
 
 [words.limona]
+roles = ["Food"]
 class = true
 gloss = "lemon"
 definition = "The acidic citrus fruit of a lemon tree."
@@ -3073,6 +3079,7 @@ english = "{0} {verb} a heart"
 plural = "hearts"
 
 [words.mleko]
+roles = ["Liquid"]
 gloss = "milk (mammalian)"
 definition = "The nutrient-bearing secretion produced by the mammary glands of mammals."
 result = "Entity"
@@ -3080,6 +3087,7 @@ form = "value"
 english = "milk"
 
 [words.saharo]
+roles = ["Food"]
 gloss = "table sugar"
 definition = "Sucrose prepared for use as a sweetener in food or drink."
 result = "Entity"
@@ -3087,6 +3095,7 @@ form = "value"
 english = "table sugar"
 
 [words.solita]
+roles = ["Food"]
 gloss = "table salt"
 definition = "Sodium chloride prepared for use in food."
 result = "Entity"
@@ -3094,6 +3103,7 @@ form = "value"
 english = "table salt"
 
 [words.kafe]
+roles = ["Liquid"]
 gloss = "coffee (brewed drink)"
 definition = "The drink prepared by extracting flavor from roasted coffee seeds with water."
 result = "Entity"
@@ -3101,6 +3111,7 @@ form = "value"
 english = "coffee"
 
 [words.teya]
+roles = ["Liquid"]
 gloss = "tea (brewed drink)"
 definition = "The drink prepared by steeping leaves of Camellia sinensis in water."
 result = "Entity"
@@ -3108,6 +3119,7 @@ form = "value"
 english = "tea"
 
 [words.risen]
+roles = ["Food"]
 gloss = "rice grain"
 definition = "The edible grains of cultivated rice plants, considered as a food ingredient."
 result = "Entity"
@@ -3115,6 +3127,7 @@ form = "value"
 english = "rice"
 
 [words.masa]
+roles = ["Food"]
 gloss = "meat (animal muscle)"
 definition = "Animal muscle tissue considered as food."
 result = "Entity"
@@ -3122,6 +3135,7 @@ form = "value"
 english = "meat"
 
 [words.maslo]
+roles = ["Food"]
 gloss = "butter (dairy)"
 definition = "The dairy fat product made by churning cream."
 result = "Entity"
@@ -3129,6 +3143,7 @@ form = "value"
 english = "butter"
 
 [words.sirna]
+roles = ["Food"]
 gloss = "cheese"
 definition = "The food made by coagulating milk and processing the resulting curds."
 result = "Entity"
@@ -3178,6 +3193,7 @@ form = "value"
 english = "ice"
 
 [words.sangva]
+roles = ["Liquid"]
 gloss = "blood (circulating fluid)"
 definition = "The fluid that moves through an animal's circulatory vessels and carries substances such as nutrients, dissolved gases, and waste."
 result = "Entity"
@@ -3800,6 +3816,7 @@ english = "{0} {verb} a mirror"
 plural = "mirrors"
 
 [words.milo]
+roles = ["Liquid"]
 gloss = "soap (washing substance)"
 definition = "A cleaning material made from salts of fatty acids and used with water to remove dirt and grease."
 result = "Entity"
@@ -3807,6 +3824,7 @@ form = "value"
 english = "soap"
 
 [words.sampun]
+roles = ["Liquid"]
 gloss = "shampoo (cleaning product)"
 definition = "A cleaning preparation made to wash hair on the scalp."
 result = "Entity"
@@ -3866,6 +3884,8 @@ english = "{0} {verb} a refrigerator"
 plural = "refrigerators"
 
 [words.zavtrak]
+english_bare = "breakfast"
+roles = ["Food"]
 class = true
 gloss = "breakfast"
 definition = "The first meal a person eats after the sleep period that separates one waking day from the next."
@@ -3876,6 +3896,8 @@ english = "{0} {verb} a breakfast"
 plural = "breakfasts"
 
 [words.obeda]
+english_bare = "lunch"
+roles = ["Food"]
 class = true
 gloss = "lunch (midday meal)"
 definition = "A meal eaten in the middle part of the day, after breakfast when both are eaten."
@@ -3886,6 +3908,8 @@ english = "{0} {verb} a midday meal"
 plural = "midday meals"
 
 [words.ujina]
+english_bare = "dinner"
+roles = ["Food"]
 class = true
 gloss = "dinner (evening meal)"
 definition = "A meal eaten in the evening, after the midday meal when both are eaten."
@@ -3896,16 +3920,19 @@ english = "{0} {verb} an evening meal"
 plural = "evening meals"
 
 [words.supat]
+english_bare = "soup"
+roles = ["Food", "Liquid"]
 class = true
 gloss = "soup"
 definition = "A dish with an edible liquid as its main component, prepared by cooking or combining ingredients."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a soup"
-plural = "soups"
+english = "{0} {verb} a serving of soup"
+plural = "servings of soup"
 
 [words.salada]
+roles = ["Food"]
 class = true
 gloss = "salad"
 definition = "A dish assembled from separate pieces of food by mixing them and serving the mixture without cooking it as a whole."
@@ -3916,6 +3943,7 @@ english = "{0} {verb} a salad"
 plural = "salads"
 
 [words.banan]
+roles = ["Food"]
 class = true
 gloss = "banana"
 definition = "The elongated soft fruit of cultivated plants in the genus Musa, with a thick peel."
@@ -3926,6 +3954,7 @@ english = "{0} {verb} a banana"
 plural = "bananas"
 
 [words.morkov]
+roles = ["Food"]
 class = true
 gloss = "carrot"
 definition = "The edible taproot of the cultivated carrot plant."
@@ -3936,6 +3965,7 @@ english = "{0} {verb} a carrot"
 plural = "carrots"
 
 [words.tomata]
+roles = ["Food"]
 class = true
 gloss = "tomato"
 definition = "The fleshy fruit of Solanum lycopersicum, with internal chambers in which seeds can develop."
@@ -3946,6 +3976,7 @@ english = "{0} {verb} a tomato"
 plural = "tomatoes"
 
 [words.aguro]
+roles = ["Food"]
 class = true
 gloss = "cucumber"
 definition = "The edible fruit of Cucumis sativus, with thin skin and a crisp watery interior."
@@ -3956,6 +3987,7 @@ english = "{0} {verb} a cucumber"
 plural = "cucumbers"
 
 [words.lukova]
+roles = ["Food"]
 class = true
 gloss = "onion (bulb)"
 definition = "The edible bulb of Allium cepa, made of concentric fleshy layers."
@@ -3966,6 +3998,7 @@ english = "{0} {verb} an onion bulb"
 plural = "onion bulbs"
 
 [words.apelzin]
+roles = ["Food"]
 class = true
 gloss = "orange (fruit)"
 definition = "The round citrus fruit of a sweet orange tree, with a peel and segmented flesh."
@@ -3976,6 +4009,7 @@ english = "{0} {verb} an orange"
 plural = "oranges"
 
 [words.grusa]
+roles = ["Food"]
 class = true
 gloss = "pear"
 definition = "The edible fruit of a tree in the genus Pyrus."
@@ -3986,6 +4020,7 @@ english = "{0} {verb} a pear"
 plural = "pears"
 
 [words.piroga]
+roles = ["Food"]
 class = true
 gloss = "pie (baked dish)"
 definition = "A baked dish with a filling supported or enclosed by a pastry shell."
@@ -3996,6 +4031,7 @@ english = "{0} {verb} a pie"
 plural = "pies"
 
 [words.buterb]
+roles = ["Food"]
 class = true
 gloss = "sandwich"
 definition = "Food made of one or more pieces of bread with a filling or topping and meant to be eaten as a single portion."
@@ -4067,6 +4103,7 @@ form = "value"
 english = "money"
 
 [words.soka]
+roles = ["Liquid"]
 gloss = "fruit juice"
 definition = "The liquid obtained by pressing or otherwise extracting the fluid from fruit."
 result = "Entity"
@@ -4074,6 +4111,7 @@ form = "value"
 english = "fruit juice"
 
 [words.pivno]
+roles = ["Liquid"]
 gloss = "beer"
 definition = "An alcoholic beverage made by fermenting sugars extracted from cereal grains."
 result = "Entity"
@@ -4081,6 +4119,7 @@ form = "value"
 english = "beer"
 
 [words.vino]
+roles = ["Liquid"]
 gloss = "wine (grape beverage)"
 definition = "An alcoholic beverage obtained by fermenting the juice of grapes."
 result = "Entity"
@@ -4088,6 +4127,7 @@ form = "value"
 english = "wine"
 
 [words.muka]
+roles = ["Food"]
 gloss = "flour"
 definition = "A dry powder made by grinding cereal grains or other edible plant material for use in cooking."
 result = "Entity"
@@ -4095,6 +4135,7 @@ form = "value"
 english = "flour"
 
 [words.testo]
+roles = ["Food"]
 gloss = "dough"
 definition = "A pliable mass made by mixing flour with enough liquid for the mixture to be shaped."
 result = "Entity"
@@ -4102,6 +4143,7 @@ form = "value"
 english = "dough"
 
 [words.piper]
+roles = ["Food"]
 gloss = "black pepper (spice)"
 definition = "A spice made from dried unripe fruits of Piper nigrum, considered as a cooking ingredient."
 result = "Entity"
@@ -5063,6 +5105,7 @@ form = "value"
 english = "road traffic"
 
 [words.benzina]
+roles = ["Liquid"]
 gloss = "gasoline (fuel)"
 definition = "The liquid hydrocarbon fuel prepared for spark-ignition internal combustion engines."
 result = "Entity"
@@ -5805,7 +5848,7 @@ occurrence = true
 gloss = "spill (release a liquid unintentionally)"
 definition = "The first unintentionally causes the second, a liquid, to escape from where it was being held."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Liquid"]
 verb = "spill"
 past = "spilled"
 english = "{0} {verb} {1}"
@@ -5815,7 +5858,7 @@ occurrence = true
 gloss = "pour (cause liquid to flow)"
 definition = "The first intentionally makes the second, a liquid, flow into the receptacle named in the third slot."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Liquid", "Entity"]
 verb = "pour"
 english = "{0} {verb} {1} into {2}"
 
@@ -6475,6 +6518,7 @@ english = "{0} {verb} a bruise"
 plural = "bruises"
 
 [words.medisin]
+roles = ["Liquid"]
 class = true
 gloss = "medicine (therapeutic substance)"
 definition = "A substance prepared to prevent, relieve, or treat a disease or symptom when administered to a patient."
@@ -6715,6 +6759,7 @@ english = "{0} {verb} a fruit"
 plural = "fruits"
 
 [words.poyla]
+roles = ["Food"]
 gloss = "chicken (food)"
 definition = "Muscle tissue from a domestic chicken considered as food."
 result = "Entity"
@@ -6722,6 +6767,7 @@ form = "value"
 english = "chicken meat"
 
 [words.bif]
+roles = ["Food"]
 gloss = "beef"
 definition = "Muscle tissue from cattle considered as food."
 result = "Entity"
@@ -6729,6 +6775,7 @@ form = "value"
 english = "beef"
 
 [words.porka]
+roles = ["Food"]
 gloss = "pork"
 definition = "Muscle tissue from a domestic pig considered as food."
 result = "Entity"
@@ -8283,6 +8330,7 @@ english = "{0} {verb} {1} up for use"
 # Food, drink, and prepared dishes
 
 [words.fudara]
+roles = ["Food"]
 gloss = "food (edible nourishment)"
 definition = "Material that is prepared or selected to be eaten and to supply nourishment."
 result = "Entity"
@@ -8290,6 +8338,7 @@ form = "value"
 english = "food"
 
 [words.pomara]
+roles = ["Food"]
 class = true
 gloss = "fruit (produce eaten as fruit)"
 definition = "A part of a flowering plant harvested to be eaten for the sweet or tart flavor of its flesh or juice."
@@ -8300,6 +8349,7 @@ english = "{0} {verb} a fruit harvested for eating"
 plural = "fruits harvested for eating"
 
 [words.verdura]
+roles = ["Food"]
 class = true
 gloss = "vegetable (culinary ingredient)"
 definition = "An edible plant part prepared or sold as an ingredient in savory meals, including leaves, stems, roots, and fruits used in that role."
@@ -8310,6 +8360,7 @@ english = "{0} {verb} a vegetable"
 plural = "vegetables"
 
 [words.fraga]
+roles = ["Food"]
 class = true
 gloss = "strawberry"
 definition = "The fruit of a plant in the genus Fragaria, with seed-bearing structures on the outside of its fleshy surface."
@@ -8320,6 +8371,7 @@ english = "{0} {verb} a strawberry"
 plural = "strawberries"
 
 [words.frambu]
+roles = ["Food"]
 class = true
 gloss = "raspberry"
 definition = "An edible fruit of a bramble of the genus Rubus, made of clustered fleshy units that separate as one group from their central core when picked."
@@ -8330,6 +8382,7 @@ english = "{0} {verb} a raspberry"
 plural = "raspberries"
 
 [words.vinogra]
+roles = ["Food"]
 class = true
 gloss = "grape"
 definition = "An edible berry of a vine in the genus Vitis, borne in a cluster and containing juicy flesh inside a thin skin."
@@ -8340,6 +8393,7 @@ english = "{0} {verb} a grape"
 plural = "grapes"
 
 [words.pluma]
+roles = ["Food"]
 class = true
 gloss = "plum (European fruit)"
 definition = "The smooth-skinned fruit of Prunus domestica, with a single flattened hard pit surrounded by juicy flesh."
@@ -8350,6 +8404,7 @@ english = "{0} {verb} a European plum"
 plural = "European plums"
 
 [words.persika]
+roles = ["Food"]
 class = true
 gloss = "peach"
 definition = "The fleshy fruit of Prunus persica, with a single hard pit at its center."
@@ -8360,6 +8415,7 @@ english = "{0} {verb} a peach"
 plural = "peaches"
 
 [words.arbuzo]
+roles = ["Food"]
 class = true
 gloss = "watermelon"
 definition = "The fruit of Citrullus lanatus, with a firm outer rind enclosing watery flesh."
@@ -8370,26 +8426,29 @@ english = "{0} {verb} a watermelon"
 plural = "watermelons"
 
 [words.paprika]
+roles = ["Food"]
 class = true
 gloss = "sweet pepper (vegetable)"
 definition = "An edible fruit of a cultivar of Capsicum selected for sweet flesh and the absence of a burning sensation when eaten."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a sweet pepper fruit"
-plural = "sweet pepper fruits"
+english = "{0} {verb} a sweet pepper"
+plural = "sweet peppers"
 
 [words.kabesa]
+roles = ["Food"]
 class = true
 gloss = "cabbage"
 definition = "The compact head formed by the overlapping edible leaves of a head-forming cultivar of Brassica oleracea."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a cabbage head"
-plural = "cabbage heads"
+english = "{0} {verb} a head of cabbage"
+plural = "heads of cabbage"
 
 [words.saluta]
+roles = ["Food"]
 class = true
 gloss = "lettuce (leaf vegetable)"
 definition = "A cultivated plant of the species Lactuca sativa grown for its edible leaves."
@@ -8400,16 +8459,18 @@ english = "{0} {verb} a lettuce plant"
 plural = "lettuce plants"
 
 [words.fava]
+roles = ["Food"]
 class = true
 gloss = "bean (edible Phaseolus seed)"
 definition = "A mature edible seed from a cultivated pod-bearing legume of the genus Phaseolus, harvested separately from its pod."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a bean from a Phaseolus plant"
-plural = "beans from a Phaseolus plant"
+english = "{0} {verb} a bean"
+plural = "beans"
 
 [words.garosha]
+roles = ["Food"]
 class = true
 gloss = "pea (edible seed)"
 definition = "An edible seed of the plant Pisum sativum, whether collected green or dried for food."
@@ -8420,6 +8481,7 @@ english = "{0} {verb} a pea"
 plural = "peas"
 
 [words.mais]
+roles = ["Food"]
 class = true
 gloss = "corn kernel (maize)"
 definition = "One edible grain grown in rows on an ear of the maize plant."
@@ -8430,14 +8492,16 @@ english = "{0} {verb} a maize kernel"
 plural = "maize kernels"
 
 [words.limoda]
+english_bare = "lemonade"
+roles = ["Liquid"]
 class = true
 gloss = "lemonade (lemon drink)"
 definition = "A drink prepared by combining lemon juice, water, and a sweetener."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a lemonade drink"
-plural = "lemonade drinks"
+english = "{0} {verb} a serving of lemonade"
+plural = "servings of lemonade"
 
 [words.omleta]
 class = true
@@ -8450,6 +8514,7 @@ english = "{0} {verb} an omelet"
 plural = "omelets"
 
 [words.pizza]
+roles = ["Food"]
 class = true
 gloss = "pizza"
 definition = "A dish made by baking a flat layer of bread dough with ingredients placed on top."
@@ -8460,6 +8525,7 @@ english = "{0} {verb} a pizza"
 plural = "pizzas"
 
 [words.kasta]
+roles = ["Food"]
 class = true
 gloss = "cake (baked sweet food)"
 definition = "A sweet food baked from a batter that sets into a soft, self-supporting piece that can be sliced."
@@ -8470,6 +8536,7 @@ english = "{0} {verb} a cake"
 plural = "cakes"
 
 [words.biskota]
+roles = ["Food"]
 class = true
 gloss = "cookie (individual sweet pastry)"
 definition = "An individual sweet baked item made by shaping a small portion of dough and baking it separately."
@@ -8480,6 +8547,7 @@ english = "{0} {verb} a cookie"
 plural = "cookies"
 
 [words.palak]
+roles = ["Food"]
 class = true
 gloss = "pancake"
 definition = "A flat portion of food made by spreading batter on a hot cooking surface, letting it set, and turning it over to cook the other face."
@@ -8490,6 +8558,7 @@ english = "{0} {verb} a pancake"
 plural = "pancakes"
 
 [words.kandi]
+roles = ["Food"]
 class = true
 gloss = "piece of candy"
 definition = "An individual portion of a confection made principally from sugar or another sweetener and formed to be eaten in one or a few bites."
@@ -8500,6 +8569,7 @@ english = "{0} {verb} a piece of candy"
 plural = "pieces of candy"
 
 [words.prosha]
+roles = ["Food"]
 class = true
 gloss = "snack (small meal between meals)"
 definition = "A portion of food eaten between the meals on someone's daily schedule as a separate eating occasion."
@@ -8510,6 +8580,7 @@ english = "{0} {verb} a snack"
 plural = "snacks"
 
 [words.menuda]
+roles = ["Food"]
 class = true
 gloss = "meal (eating occasion)"
 definition = "A single occasion on which a person eats a serving of food as part of their day's eating schedule."
@@ -8520,6 +8591,7 @@ english = "{0} {verb} a meal"
 plural = "meals"
 
 [words.dezerta]
+roles = ["Food"]
 class = true
 gloss = "dessert (final sweet course)"
 definition = "A sweet dish served as the final course of a meal."
@@ -8530,6 +8602,7 @@ english = "{0} {verb} a dessert"
 plural = "desserts"
 
 [words.pastara]
+roles = ["Food"]
 gloss = "pasta (shaped dough food)"
 definition = "Food made of shaped portions of unleavened flour dough produced for cooking in a liquid."
 result = "Entity"
@@ -8537,6 +8610,7 @@ form = "value"
 english = "pasta"
 
 [words.sosira]
+roles = ["Food", "Liquid"]
 gloss = "sauce (prepared liquid accompaniment)"
 definition = "A liquid or soft mixture prepared to add flavor or moisture to another food."
 result = "Entity"
@@ -8544,6 +8618,7 @@ form = "value"
 english = "sauce"
 
 [words.mele]
+roles = ["Food", "Liquid"]
 gloss = "honey"
 definition = "A sweet substance that honeybees make from plant nectar or honeydew by processing it and storing it in comb cells."
 result = "Entity"
@@ -8551,6 +8626,7 @@ form = "value"
 english = "honey"
 
 [words.yegura]
+roles = ["Food", "Liquid"]
 gloss = "yogurt"
 definition = "Milk thickened and acidified by a culture of bacteria that ferment its sugars."
 result = "Entity"
@@ -8558,6 +8634,7 @@ form = "value"
 english = "yogurt"
 
 [words.kremma]
+roles = ["Food", "Liquid"]
 gloss = "cream (dairy liquid)"
 definition = "The liquid dairy part separated from milk and enriched in milk fat."
 result = "Entity"
@@ -8565,6 +8642,7 @@ form = "value"
 english = "dairy cream"
 
 [words.gelata]
+roles = ["Food"]
 gloss = "ice cream (frozen dairy dessert)"
 definition = "A frozen dessert made by churning sweetened milk, cream, or a mixture of the two as it freezes."
 result = "Entity"
@@ -8572,6 +8650,7 @@ form = "value"
 english = "dairy ice cream"
 
 [words.tsokolata]
+roles = ["Food"]
 gloss = "chocolate (with cocoa solids)"
 definition = "A confection made by combining cocoa solids with cocoa butter and cooling the processed mixture into a form for eating."
 result = "Entity"
@@ -8579,6 +8658,7 @@ form = "value"
 english = "chocolate containing cocoa solids"
 
 [words.melasa]
+roles = ["Food"]
 gloss = "jam (fruit preserve)"
 definition = "A spread made by cooking pieces or pulp of fruit with sugar until they form a thick mixture."
 result = "Entity"
@@ -8586,6 +8666,7 @@ form = "value"
 english = "fruit jam"
 
 [words.gazella]
+roles = ["Liquid"]
 gloss = "sparkling water (plain)"
 definition = "Plain drinking water containing dissolved carbon dioxide that can escape as bubbles when pressure on the water is released."
 result = "Entity"
@@ -8593,6 +8674,7 @@ form = "value"
 english = "plain sparkling water"
 
 [words.sodora]
+roles = ["Liquid"]
 gloss = "soft drink (sweetened and carbonated)"
 definition = "A prepared sweetened beverage containing dissolved carbon dioxide, made to be drunk without alcohol."
 result = "Entity"
@@ -8600,6 +8682,7 @@ form = "value"
 english = "sweetened soda"
 
 [words.vinagra]
+roles = ["Food", "Liquid"]
 gloss = "vinegar (food acid liquid)"
 definition = "A sour liquid used in food made by fermenting ethanol into acetic acid."
 result = "Entity"
@@ -8607,6 +8690,7 @@ form = "value"
 english = "vinegar"
 
 [words.olio]
+roles = ["Food", "Liquid"]
 gloss = "oil (edible fat)"
 definition = "An edible fat that is liquid at 20 °C and prepared to be poured as a cooking ingredient."
 result = "Entity"
@@ -8614,6 +8698,7 @@ form = "value"
 english = "cooking oil"
 
 [words.minsa]
+roles = ["Food"]
 gloss = "mince (ground meat)"
 definition = "Meat chopped or ground into pieces small enough to be spread and reshaped as a loose mass."
 result = "Entity"
@@ -8621,6 +8706,7 @@ form = "value"
 english = "ground meat"
 
 [words.pastaia]
+roles = ["Food", "Liquid"]
 gloss = "prepared food dressing"
 definition = "A fluid mixture made to coat the ingredients of a salad or another assembled dish when served."
 result = "Entity"
@@ -11667,6 +11753,7 @@ english = "{0} {verb} a mud mixture"
 plural = "mud mixtures"
 
 [words.venensa]
+roles = ["Liquid"]
 class = true
 gloss = "poison (harmful substance as exposure)"
 definition = "A substance capable of causing illness, injury, or death to an organism through its chemical action at a stated dose and route of exposure."
@@ -12631,7 +12718,7 @@ occurrence = true
 gloss = "rinse (remove residue with clean liquid)"
 definition = "The first passes the liquid in the third slot over the second to carry away residue left from a prior use or cleaning."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Entity", "Liquid"]
 verb = "rinse"
 english = "{0} {verb} {1} with {2}"
 
@@ -12640,7 +12727,7 @@ occurrence = true
 gloss = "soak (leave submerged to absorb liquid)"
 definition = "The first leaves the second immersed in the liquid in the third slot long enough for that liquid to penetrate the material."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Entity", "Liquid"]
 verb = "soak"
 english = "{0} {verb} {1} in {2}"
 
@@ -12667,7 +12754,7 @@ occurrence = true
 gloss = "reheat (heat previously hot food)"
 definition = "The first raises the temperature of the food in the second slot after it was previously heated and allowed to cool."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Food"]
 verb = "reheat"
 english = "{0} {verb} {1}"
 
@@ -12694,7 +12781,7 @@ occurrence = true
 gloss = "freeze (cause a liquid to solidify through cooling)"
 definition = "The first cools the liquid in the second slot until it becomes solid."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Liquid"]
 verb = "freeze"
 past = "froze"
 english = "{0} {verb} {1} solid"
@@ -12883,7 +12970,7 @@ occurrence = true
 gloss = "serve (supply a meal to a guest)"
 definition = "The first presents the prepared food named in the second slot to the person in the third for that person to eat."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "Food", "Entity"]
 verb = "serve"
 english = "{0} {verb} {1} to {2}"
 
@@ -13027,6 +13114,7 @@ english = "{0} {verb} a pigment"
 plural = "pigments"
 
 [words.pintalo]
+roles = ["Liquid"]
 gloss = "paint (surface coating material)"
 definition = "A liquid or spreadable coating material made to leave a solid film on a surface after application."
 result = "Entity"

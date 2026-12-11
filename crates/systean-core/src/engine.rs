@@ -107,6 +107,8 @@ impl std::error::Error for Error {}
 pub enum Kind {
     Any,
     Entity,
+    Food,
+    Liquid,
     DigitalContent,
     Storage,
     Money,
@@ -133,6 +135,8 @@ pub enum Kind {
 impl Kind {
     fn entity_role(self) -> Option<&'static str> {
         match self {
+            Self::Food => Some("food"),
+            Self::Liquid => Some("a liquid"),
             Self::DigitalContent => Some("digital content"),
             Self::Storage => Some("a digital storage location"),
             Self::Money => Some("money"),
@@ -403,6 +407,8 @@ pub struct Word {
     strength: Option<String>,
     #[serde(default, skip_serializing)]
     plural: Option<String>,
+    #[serde(default, skip_serializing)]
+    english_bare: Option<String>,
     #[serde(default, skip_serializing)]
     symbol: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

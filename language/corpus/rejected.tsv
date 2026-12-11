@@ -61,3 +61,8 @@ bound book as storage	Mu na Dara kniga ki mi sahrani fail ref ku.
 outer label as storage	Mu na Dara kniga ki mu na Fira fail ki mi sahrani ref ref na Dara ku ku.
 bound book as content in shorthand	Ra kniga sahrani ref diskof.
 bound book as content in full	Ra ki ref kniga imp ref sahrani ref diskof ku.
+drink needs a liquid	Mi bibe diskof.
+eat needs food	Mi edi kniga.
+pour needs a liquid	Mi pora hleb tsaska.
+serve needs food	Pre mi tavlera dengi na Vera.
+restricted reference needs a liquid	Mu na Daro diskof ki mi bibe ref ku.

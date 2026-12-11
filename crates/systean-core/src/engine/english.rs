@@ -17,6 +17,16 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
             "Only classes and units take an English plural, and each requires one: `{root}`."
         )));
     }
+    if let Some(bare) = &word.english_bare
+        && (!word.is_entity_class()
+            || word.is_relation()
+            || bare.trim().is_empty()
+            || bare.contains(['{', '}']))
+    {
+        return Err(Error::new(format!(
+            "Invalid English bare noun for `{root}`."
+        )));
+    }
     if word.class && word.class_noun().is_none() {
         return Err(Error::new(format!(
             "The English class predicate for `{root}` needs a noun phrase after `{{0}} {{verb}}`, such as `a person`."
@@ -446,6 +456,8 @@ impl Translator<'_> {
         }
         let label = match kind {
             Kind::Entity => "entity",
+            Kind::Food => "food",
+            Kind::Liquid => "liquid",
             Kind::DigitalContent => "item of digital content",
             Kind::Storage => "storage location",
             Kind::Money => "amount of money",
@@ -1037,6 +1049,12 @@ impl Translator<'_> {
             singular
         };
         let Some(owner) = args.first() else {
+            if let Some(bare) = &word.english_bare {
+                return match determiner {
+                    Some(det) => phrase!(det, " ", bare),
+                    None => bare.into(),
+                };
+            }
             return phrase!(determiner.unwrap_or(article), " ", noun);
         };
         let possessive = if self.language.has_marker(owner, Marker::Speaker) {
@@ -1255,6 +1273,7 @@ fn is_question_phrase(value: &Meaning) -> bool {
 fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
+        Kind::Food | Kind::Liquid => "what",
         Kind::DigitalContent => "what data",
         Kind::Storage => "which storage location",
         Kind::Money => "how much money",
