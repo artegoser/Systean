@@ -852,11 +852,7 @@ impl Parser<'_> {
             let [kind] = word.takes.as_slice() else {
                 return Err(self.error("A quantifier class must describe one value."));
             };
-            if word.form != Form::Frame
-                || word.result != Kind::Proposition
-                || word.plural.is_none()
-                || matches!(kind, Kind::Any | Kind::Utterance)
-            {
+            if !word.class {
                 return Err(self.error("Use a class predicate such as `per`, `temp`, or `grad`."));
             }
             self.pos += 1;

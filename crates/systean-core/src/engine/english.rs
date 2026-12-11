@@ -6,7 +6,18 @@ use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Kind, Language, Marker, Meaning, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
-    if word.result == Kind::Proposition && word.plural.is_some() && word.class_noun().is_none() {
+    if word.result != Kind::Measure && word.class != word.plural.is_some()
+        || word.class
+            && word
+                .plural
+                .as_ref()
+                .is_some_and(|plural| plural.trim().is_empty())
+    {
+        return Err(Error::new(format!(
+            "Only classes and units take an English plural, and each requires one: `{root}`."
+        )));
+    }
+    if word.class && word.class_noun().is_none() {
         return Err(Error::new(format!(
             "The English class predicate for `{root}` needs a noun phrase after `{{0}} {{verb}}`, such as `a person`."
         )));

@@ -381,6 +381,8 @@ pub struct Word {
     relative_to: Option<discourse::RelativeTarget>,
     #[serde(default)]
     pub takes: Vec<Kind>,
+    #[serde(default, skip_serializing)]
+    class: bool,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     roles: BTreeSet<Kind>,
     #[serde(default, skip_serializing)]
@@ -426,10 +428,7 @@ impl Word {
     }
 
     fn is_entity_class(&self) -> bool {
-        self.form == Form::Frame
-            && self.result == Kind::Proposition
-            && self.takes == [Kind::Entity]
-            && self.plural.is_some()
+        self.class && self.takes == [Kind::Entity]
     }
 
     fn class_noun(&self) -> Option<(&str, &str)> {
@@ -655,8 +654,7 @@ impl Language {
                 || word.unresolved
                     && (!matches!(word.form, Form::Value | Form::Prefix)
                         || word.result != Kind::Any)
-                || word.plural.is_some()
-                    && word.result != Kind::Measure
+                || word.class
                     && (word.form != Form::Frame
                         || !matches!(word.takes.as_slice(), [kind] if !matches!(kind, Any | Utterance))
                         || word.result != Kind::Proposition)

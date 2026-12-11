@@ -370,6 +370,10 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nclass = true"),
+        LEXICON.replace("[words.per]\nclass = true", "[words.per]"),
+        LEXICON.replace("plural = \"people\"", "plural = \" \""),
+        LEXICON.replace("plural = \"people\"", ""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nroles = [\"Storage\"]"),
         LEXICON.replace("[words.per]", "[words.per]\nroles = [\"Count\"]"),
         LEXICON.replace("[words.per]", "[words.per]\nroles = [\"UnknownRole\"]"),
