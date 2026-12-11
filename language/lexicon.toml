@@ -871,7 +871,7 @@ english = "to clarify, {0}"
 
 [words.felis]
 gloss = "Joy"
-definition = "A general positive affective state."
+definition = "The person feels joy, a pleasant state in which their present experience brings them delight."
 result = "Affect"
 takes = ["Entity", "Intensity"]
 verb = "be"
@@ -879,7 +879,7 @@ english = "{0} {verb} joyful"
 
 [words.satis]
 gloss = "Satisfaction"
-definition = "Positive response to an achieved or sufficient state. Its target is explicit propositional content."
+definition = "The person feels that the situation described in the second slot meets a need, expectation, or goal they had."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
 verb = "be"
@@ -887,15 +887,15 @@ english = "{0} {verb} satisfied that {1}"
 
 [words.seren]
 gloss = "Calm"
-definition = "Low affective tension."
+definition = "The person feels at ease, with little inner tension or agitation."
 result = "Affect"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} calm"
+english = "{0} {verb} {strength} sense of calm"
 
 [words.amuz]
 gloss = "Amusement"
-definition = "Pleasure from something perceived as funny or entertaining. Its target is explicit propositional content."
+definition = "The person finds the situation described in the second slot funny or entertaining and takes pleasure in it."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
 verb = "be"
@@ -903,15 +903,15 @@ english = "{0} {verb} amused that {1}"
 
 [words.entuz]
 gloss = "Excitement/enthusiasm"
-definition = "High-activation positive affect. Its target is explicit propositional content."
+definition = "The person feels a surge of pleasurable excitement about the situation described in the second slot."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} excitement about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} excitement about the fact that {1}"
 
 [words.inter]
 gloss = "Interest"
-definition = "Sustained affective engagement with an object/topic. Its target is an explicit entity."
+definition = "The person's attention stays engaged with the second participant because they find it rewarding to follow or explore."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "be"
@@ -919,7 +919,7 @@ english = "{0} {verb} interested in {1}"
 
 [words.kuri]
 gloss = "Curiosity"
-definition = "Motivation to obtain currently unknown information. Its target is an explicit entity."
+definition = "The person wants to discover something they do not yet know about the subject in the second slot."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "be"
@@ -927,7 +927,7 @@ english = "{0} {verb} curious about {1}"
 
 [words.esper]
 gloss = "Hope"
-definition = "Positive anticipation of a desired possible future outcome. Its target is explicit propositional content."
+definition = "The person wants the event described in the second slot to happen and believes that it still may happen."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
 verb = "hope"
@@ -935,7 +935,7 @@ english = "{0} {verb} that {1}"
 
 [words.relif]
 gloss = "Relief"
-definition = "Positive response to removal or reduction of a threat/burden. Its target is explicit propositional content."
+definition = "The person feels tension ease because the situation in the second slot removes or reduces a threat or burden."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
 verb = "be"
@@ -943,15 +943,15 @@ english = "{0} {verb} relieved that {1}"
 
 [words.grati]
 gloss = "Gratitude"
-definition = "Positive affect toward the source of a received benefit. Its target is an explicit entity."
+definition = "The person feels appreciative toward the second participant for a benefit they attribute to that participant."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} grateful to {1}"
+english = "{0} {verb} {degree} gratitude to {1}"
 
 [words.admir]
 gloss = "Admiration"
-definition = "Strong positive evaluation of another's qualities/actions. Its target is an explicit entity."
+definition = "The person regards the qualities or actions of the second participant as worthy of respect."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "admire"
@@ -959,23 +959,23 @@ english = "{0} {verb} {1}"
 
 [words.majes]
 gloss = "Awe"
-definition = "Affective response to exceptional scale, grandeur, or perceived magnitude. Its target is an explicit entity."
-result = "Affect"
-takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} awe toward {1}"
-
-[words.tenda]
-gloss = "Tenderness"
-definition = "Gentle caring positive affect. Its target is an explicit entity."
+definition = "The person feels wonder in response to the size, grandeur, or extraordinary qualities of the second participant."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} tenderness toward {1}"
+english = "{0} {verb} {degree} awe at {1}"
+
+[words.tenda]
+gloss = "Tenderness"
+definition = "The person feels gentle care for the second participant and a wish to treat them kindly."
+result = "Affect"
+takes = ["Entity", "Entity", "Intensity"]
+verb = "feel"
+english = "{0} {verb} {degree} tenderness toward {1}"
 
 [words.afek]
 gloss = "Affection"
-definition = "Feel warmth and fondness toward someone."
+definition = "The person feels warmth and fondness for the second participant."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
@@ -983,7 +983,7 @@ english = "{0} {verb} {strength} affection for {1}"
 
 [words.amori]
 gloss = "Love"
-definition = "Feel lasting closeness and care for someone."
+definition = "The person feels an enduring bond of closeness and care for the second participant that persists beyond their current interaction."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
@@ -991,7 +991,7 @@ english = "{0} {verb} {strength} lasting attachment to {1}"
 
 [words.simpat]
 gloss = "Liking/sympathy"
-definition = "Positive personal disposition toward another. Its target is an explicit entity."
+definition = "The person has a favorable personal feeling toward the second participant and enjoys their company."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "like"
@@ -999,15 +999,15 @@ english = "{0} {verb} {1}"
 
 [words.kompa]
 gloss = "Compassion"
-definition = "Affective concern for another's suffering. Its target is an explicit entity."
+definition = "The person feels concern for the suffering of the second participant and wants that suffering to ease."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} compassion for {1}"
+english = "{0} {verb} {degree} compassion for {1}"
 
 [words.piti]
 gloss = "Pity"
-definition = "Negative affect about another's adverse condition. Its target is an explicit entity."
+definition = "The person feels sorrow for the second participant because they regard that participant's circumstances as unfortunate."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "pity"
@@ -1015,7 +1015,7 @@ english = "{0} {verb} {1}"
 
 [words.empati]
 gloss = "Empathy"
-definition = "Affective experiencing/modeling of another's emotional state. Its target is an explicit entity."
+definition = "The person experiences an emotion in response to perceiving or imagining the second participant's feelings, mirroring what that participant feels."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "empathize"
@@ -1023,127 +1023,127 @@ english = "{0} {verb} with {1}"
 
 [words.prid]
 gloss = "Ordinary pride"
-definition = "Positive affect concerning an achievement/quality of self or an associated target. Its target is an explicit entity."
+definition = "The person takes pleasure in an achievement or quality of the second participant that they feel connected to."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} ordinary pride toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} pride in {1}"
 
 [words.trium]
 gloss = "Triumph"
-definition = "Positive response to victory or successful overcoming. Its target is an explicit entity."
+definition = "The person feels elated at the victory or the overcoming of a difficulty identified in the second slot."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} triumph toward {1}"
+verb = "feel"
+english = "{0} {verb} {strength} sense of triumph over {1}"
 
 [words.fidu]
 gloss = "Trust"
-definition = "Subjective readiness to rely on a specific agent/system. Its target is an explicit entity."
+definition = "The person feels able to rely on the second participant to act or perform as expected."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} trust toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} trust in {1}"
 
 [words.unita]
 gloss = "Belonging"
-definition = "Subjective experience of inclusion in a group/relationship. Its target is an explicit entity."
+definition = "The person feels accepted as part of the group identified in the second slot."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} belonging toward {1}"
+verb = "feel"
+english = "{0} {verb} {strength} sense of belonging to {1}"
 
 [words.sekur]
 gloss = "Felt safety"
-definition = "Subjective experience of absence of significant threat."
+definition = "The person feels protected from harm in their present circumstances, regardless of the actual level of danger."
 result = "Affect"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} felt safety"
+verb = "feel"
+english = "{0} {verb} {strength} sense of safety"
 
 [words.trist]
 gloss = "Sadness"
-definition = "General low-activation negative affect."
+definition = "The person feels unhappy and low in spirits."
 result = "Affect"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} sad"
+english = "{0} {verb} {degree} sadness"
 
 [words.grif]
 gloss = "Grief"
-definition = "Affective response to a significant loss. Its target is an explicit entity."
+definition = "The person feels sorrow over the loss of the person or thing in the second slot."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} grief toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} grief over the loss of {1}"
 
 [words.timor]
 gloss = "Fear"
-definition = "Response to a perceived threat. Its target is an explicit entity."
+definition = "The person feels fear because they perceive the second participant as a potential source of harm."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "be"
-english = "{0} {verb} afraid of {1}"
+verb = "feel"
+english = "{0} {verb} {degree} fear of {1}"
 
 [words.anks]
 gloss = "Anxiety"
-definition = "Negative anticipation of an uncertain threat."
+definition = "The person is uneasy about possible harm whose occurrence or nature is still uncertain."
 result = "Affect"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} anxious"
+english = "{0} {verb} {degree} anxiety"
 
 [words.dred]
 gloss = "Dread"
-definition = "Fear directed toward an anticipated future event. Its target is explicit propositional content."
+definition = "The person feels fear at the prospect of the specific event described in the second slot."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} dread about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} dread at the thought that {1}"
 
 [words.panik]
 gloss = "Panic"
-definition = "Acute high-intensity threat response with felt loss of control."
+definition = "A perceived immediate threat produces a sudden surge of fear and a feeling of losing control."
 result = "Affect"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} panic"
+verb = "feel"
+english = "{0} {verb} {strength} sense of panic"
 
 [words.furor]
 gloss = "Anger/wrath"
-definition = "Negative response to perceived harm or violation. Its target is an explicit entity."
+definition = "The person feels anger directed at the second participant in response to a perceived injury or violation."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} anger toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} anger toward {1}"
 
 [words.irit]
 gloss = "Irritation"
-definition = "Negative response to a recurring or obstructive nuisance. Its target is an explicit entity."
+definition = "The person is annoyed by the second participant because it repeatedly bothers them or gets in their way."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} irritation toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} irritation with {1}"
 
 [words.frus]
 gloss = "Frustration"
-definition = "Negative response to blockage of a goal. Its target is an explicit entity."
+definition = "The person feels thwarted because the second participant obstructs an effort to achieve a goal."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} frustration toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} frustration with {1}"
 
 [words.resent]
 gloss = "Resentment"
-definition = "Persistent negative response to perceived unfairness/wrong. Its target is an explicit entity."
+definition = "The person continues to feel anger toward the second participant over something they consider unfair."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} resentment toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} resentment toward {1}"
 
 [words.odio]
 gloss = "Hatred"
-definition = "Stable strong negative orientation toward a target. Its target is an explicit entity."
+definition = "The person has a lasting hostile attitude toward the second participant that goes beyond disliking a particular action."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "hate"
@@ -1151,175 +1151,175 @@ english = "{0} {verb} {1}"
 
 [words.avers]
 gloss = "Disgust/aversion"
-definition = "Immediate avoidance-oriented response to an unpleasant target. Its target is an explicit entity."
+definition = "The person feels repelled by the second participant and wants to avoid contact with it."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} disgust toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} disgust at {1}"
 
 [words.kontem]
 gloss = "Contempt"
-definition = "Negative social evaluation of a target as unworthy/inferior. Its target is an explicit entity."
+definition = "The person regards the second participant as beneath respect and feels disdain for them."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} contempt toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} contempt for {1}"
 
 [words.vergon]
 gloss = "Shame"
-definition = "Negative evaluation of the self."
+definition = "The person feels that a perceived failing reflects badly on who they are."
 result = "Affect"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} shame"
+verb = "feel"
+english = "{0} {verb} {degree} shame"
 
 [words.kulpa]
 gloss = "Guilt"
-definition = "Negative evaluation of one's own specific action/responsibility. Its target is explicit propositional content."
+definition = "The person feels responsible for doing or allowing something they consider wrong, as described in the second slot."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} guilt about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} guilt over the fact that {1}"
 
 [words.embar]
 gloss = "Embarrassment"
-definition = "Social discomfort caused by unwanted attention/error."
+definition = "The person feels socially uncomfortable because a mistake or unwanted attention has made them conspicuous."
 result = "Affect"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} embarrassment"
+verb = "feel"
+english = "{0} {verb} {degree} embarrassment"
 
 [words.humil]
 gloss = "Humiliation"
-definition = "Painful experience of imposed loss of status. Its target is an explicit entity."
+definition = "The person feels that the second participant has lowered their standing in the eyes of others against their will."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} humiliation toward {1}"
+verb = "feel"
+english = "{0} {verb} {strength} sense of humiliation at the hands of {1}"
 
 [words.regri]
 gloss = "Regret"
-definition = "Negative counterfactual evaluation of a past choice. Its target is explicit propositional content."
+definition = "The person wishes they had chosen differently in the past because they now judge the situation in the second slot to be worse than an alternative."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} regret about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} regret that {1}"
 
 [words.remor]
 gloss = "Remorse"
-definition = "Regret with responsibility for harm caused. Its target is explicit propositional content."
+definition = "The person feels sorrow and accepts responsibility for harm they caused in the situation described in the second slot."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} remorse about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} remorse over the fact that {1}"
 
 [words.disap]
 gloss = "Disappointment"
-definition = "Negative response to an unmet expectation. Its target is explicit propositional content."
+definition = "The person feels let down because the situation in the second slot falls short of what they expected or hoped for."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} disappointment about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} disappointment that {1}"
 
 [words.desol]
 gloss = "Despair"
-definition = "Experience that no available route to a desired outcome remains. Its target is explicit propositional content."
+definition = "The person feels that the situation in the second slot leaves them no way to reach a desired outcome."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} despair about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} despair that {1}"
 
 [words.lonel]
 gloss = "Loneliness"
-definition = "Experience of insufficient desired social connection."
+definition = "The person feels a painful gap between the social contact they have and the closeness they want."
 result = "Affect"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} lonely"
+english = "{0} {verb} {degree} loneliness"
 
 [words.envi]
 gloss = "Envy"
-definition = "Negative response to another possessing a desired good/state. Its target is an explicit entity."
+definition = "The person is unhappy about lacking an advantage, possession, or quality that the second participant has and that they want."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} envy toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} envy toward {1}"
 
 [words.jelos]
 gloss = "Jealousy"
-definition = "Perceived threat of losing a valued relationship to a rival/third party. Its target is an explicit entity."
+definition = "The person fears losing a valued relationship because they perceive the second participant as a rival for it."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} jealousy toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} jealousy toward {1}"
 
 [words.boren]
 gloss = "Boredom"
-definition = "Negative state of insufficient meaningful stimulation."
-result = "Affect"
-takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} boredom"
-
-[words.nemog]
-gloss = "Helplessness"
-definition = "Experience of lacking effective control/action capacity."
-result = "Affect"
-takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} helplessness"
-
-[words.stres]
-gloss = "Stress"
-definition = "Sustained tension under perceived demands."
+definition = "The person feels dissatisfied because their present activity fails to hold their attention or give them something meaningful to do."
 result = "Affect"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} stressed"
+english = "{0} {verb} {degree} boredom"
+
+[words.nemog]
+gloss = "Helplessness"
+definition = "The person feels unable to affect an outcome that matters to them, even if they try to intervene."
+result = "Affect"
+takes = ["Entity", "Intensity"]
+verb = "feel"
+english = "{0} {verb} {degree} helplessness"
+
+[words.stres]
+gloss = "Stress"
+definition = "The person feels sustained strain in response to demands they perceive as pressing."
+result = "Affect"
+takes = ["Entity", "Intensity"]
+verb = "feel"
+english = "{0} {verb} {degree} stress"
 
 [words.opres]
 gloss = "Overwhelm"
-definition = "Experience of demands exceeding available capacity."
+definition = "The person feels that the demands they face exceed what they can handle at once."
 result = "Affect"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} overwhelm"
+verb = "feel"
+english = "{0} {verb} {strength} sense of being overwhelmed"
 
 [words.surpri]
 gloss = "Surprise"
-definition = "Violation of expectation without built-in positive/negative valence. Its target is explicit propositional content."
+definition = "The situation described in the second slot differs from what the person expected and catches them off guard. It may be welcome or unwelcome."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} surprise about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} surprise that {1}"
 
 [words.nosta]
 gloss = "Nostalgia"
-definition = "Affective orientation toward a personally significant past. Its target is an explicit entity."
+definition = "The person feels a mixture of fondness and longing when recalling the second participant as part of their own past."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} nostalgia toward {1}"
+verb = "feel"
+english = "{0} {verb} {degree} nostalgia for {1}"
 
 [words.langu]
 gloss = "Longing"
-definition = "Affectively significant desire for an absent/inaccessible target. Its target is an explicit entity."
+definition = "The person wants to be with or have access to the second participant and feels its absence keenly."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} longing toward {1}"
+verb = "feel"
+english = "{0} {verb} {strength} longing for {1}"
 
 [words.konfi]
 gloss = "Confidence"
-definition = "High subjective confidence regarding an evaluation/outcome. Its target is explicit propositional content."
+definition = "The person feels sure that the situation described in the second slot holds or will come about."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} confidence about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {strength} sense of confidence that {1}"
 
 [words.dubia]
 gloss = "Doubt"
-definition = "Subjective uncertainty. Its target is explicit propositional content."
+definition = "The person questions whether the statement in the second slot is true."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
 verb = "doubt"
@@ -1327,31 +1327,31 @@ english = "{0} {verb} that {1}"
 
 [words.antik]
 gloss = "Anticipation"
-definition = "Affective response to an expected future event. Its target is explicit propositional content."
+definition = "The person feels the emotional tension of waiting for the event described in the second slot, which they expect to happen."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} anticipation about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {strength} sense of anticipation at the prospect that {1}"
 
 [words.avida]
 gloss = "Eagerness"
-definition = "High motivational readiness toward a desired action/outcome."
+definition = "The person feels ready and impatient to begin a desired activity or reach a desired outcome."
 result = "Affect"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} eagerness"
+verb = "feel"
+english = "{0} {verb} {degree} eagerness"
 
 [words.konfus]
 gloss = "Confusion"
-definition = "Inability to form a coherent understanding of the current situation. Its target is explicit propositional content."
+definition = "The person cannot make sense of how the situation in the second slot fits with what they already understand."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
-verb = "experience"
-english = "{0} {verb} confusion about the fact that {1}"
+verb = "feel"
+english = "{0} {verb} {degree} confusion about the fact that {1}"
 
 [words.romat]
 gloss = "Romantic attraction"
-definition = "Feel drawn to someone as a potential romantic partner."
+definition = "The person feels drawn to the second participant as a potential romantic partner."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "feel"
@@ -1359,7 +1359,7 @@ english = "{0} {verb} {strength} romantic attraction to {1}"
 
 [words.eros]
 gloss = "Sexual attraction toward an explicit target"
-definition = "Feel a desire for sexual contact with someone."
+definition = "The person wants sexual contact with the second participant."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 verb = "desire"
@@ -1383,179 +1383,179 @@ english = "{0} {verb} {strength} baseline sexual drive"
 
 [words.orgaz]
 gloss = "Orgasm as a distinct physiological event"
-definition = "Experience the physiological climax of sexual stimulation."
+definition = "The person experiences the brief physiological climax of sexual stimulation."
 result = "SubjectiveEvent"
 takes = ["Entity", "Intensity"]
 verb = "experience"
-english = "{0} {verb} orgasm as a distinct physiological event"
+english = "{0} {verb} {strength} climax during sexual stimulation"
 
 [words.hedon]
 gloss = "Subjective pleasure"
-definition = "Experience a sensation that feels good."
+definition = "The person experiences a sensation that they find pleasant."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} subjective pleasure"
+verb = "feel"
+english = "{0} {verb} {degree} pleasure"
 
 [words.komfor]
 gloss = "Bodily comfort"
-definition = "Feel physically at ease."
+definition = "The person feels physically at ease in their present position or surroundings."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} bodily comfort"
+verb = "feel"
+english = "{0} {verb} {strength} sense of physical comfort"
 
 [words.dolor]
 gloss = "Pain"
-definition = "Experience an unpleasant physical sensation such as aching, burning, or stinging."
+definition = "The person feels physical pain, such as an ache, a burning sensation, or a sting."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} pain"
+verb = "feel"
+english = "{0} {verb} {degree} pain"
 
 [words.nelag]
 gloss = "Physical discomfort"
-definition = "Feel physically ill at ease."
+definition = "The person feels bodily unease, such as pressure from an awkward position or clothing that fits poorly."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} physical discomfort"
+verb = "feel"
+english = "{0} {verb} {degree} physical discomfort"
 
 [words.famen]
 gloss = "Hunger"
-definition = "Feel the bodily need to eat."
+definition = "The person feels a bodily need to eat."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "be"
-english = "{0} {verb} hungry"
+verb = "feel"
+english = "{0} {verb} {degree} hunger"
 
 [words.tirst]
 gloss = "Thirst"
-definition = "Feel the bodily need to drink."
+definition = "The person feels a bodily need to drink."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "be"
-english = "{0} {verb} thirsty"
+verb = "feel"
+english = "{0} {verb} {degree} thirst"
 
 [words.satur]
 gloss = "Satiety/fullness"
-definition = "Feel sufficiently full after eating."
+definition = "After eating, the person feels sufficiently full that the urge to continue eating has subsided."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} satiety"
+verb = "feel"
+english = "{0} {verb} {strength} sense of fullness after eating"
 
 [words.nause]
 gloss = "Nausea"
-definition = "Feel as though you may vomit."
+definition = "The person feels as though they may vomit."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} nausea"
+verb = "feel"
+english = "{0} {verb} {degree} nausea"
 
 [words.prur]
 gloss = "Itch"
-definition = "Feel a skin sensation that creates an urge to scratch."
+definition = "The person feels a skin sensation that creates an urge to scratch."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} itch"
+verb = "feel"
+english = "{0} {verb} {strength} urge to scratch"
 
 [words.verti]
 gloss = "Dizziness/vertigo sensation"
-definition = "Feel unsteady or as if you or your surroundings are moving."
+definition = "The person feels unsteady or perceives an apparent movement of their body or surroundings while at rest."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} dizziness"
+verb = "feel"
+english = "{0} {verb} {degree} dizziness"
 
 [words.dispne]
 gloss = "Subjective shortness of breath/air hunger"
-definition = "Feel that breathing takes unusual effort or gives too little air."
+definition = "The person feels that breathing requires unusual effort or supplies too little air."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} subjective shortness of breath"
+verb = "feel"
+english = "{0} {verb} {degree} breathlessness"
 
 [words.fati]
 gloss = "Fatigue"
-definition = "Feel depleted after exertion or prolonged activity."
+definition = "The person feels depleted after effort or sustained activity."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} tired"
+english = "{0} {verb} {degree} fatigue"
 
 [words.somni]
 gloss = "Sleepiness"
-definition = "Feel the urge to fall asleep."
+definition = "The person feels an urge to fall asleep."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} drowsy"
+english = "{0} {verb} {degree} drowsiness"
 
 [words.vigir]
 gloss = "Alertness/wakeful vigor"
-definition = "Feel mentally awake and physically ready for activity."
+definition = "The person feels awake, attentive, and ready to respond to events around them."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} alertness"
+verb = "feel"
+english = "{0} {verb} {strength} sense of alertness"
 
 [words.frigi]
 gloss = "Subjective feeling of cold"
-definition = "Feel that your body or surroundings are too cool."
+definition = "The person feels uncomfortably cold, regardless of the measured temperature."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} subjective feeling of cold"
+verb = "feel"
+english = "{0} {verb} {strength} sensation of cold"
 
 [words.kalor]
 gloss = "Subjective feeling of heat"
-definition = "Feel that your body or surroundings are too warm."
+definition = "The person feels uncomfortably warm, regardless of the measured temperature."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} subjective feeling of heat"
+verb = "feel"
+english = "{0} {verb} {strength} sensation of heat"
 
 [words.superb]
 gloss = "Excessive pride/self-exaltation"
-definition = "Feel convinced of one’s own exaggerated importance or superiority."
+definition = "The person takes pride in a belief that their own importance or superiority is greater than the evidence warrants."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} excessive pride"
+verb = "feel"
+english = "{0} {verb} {strength} sense of superiority"
 
 [words.avari]
 gloss = "Greed"
-definition = "Drive to accumulate/appropriate goods."
+definition = "The person feels driven to acquire and keep more possessions than they can use or reasonably need."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} greed"
+verb = "feel"
+english = "{0} {verb} {strength} desire to hoard possessions"
 
 [words.lusta]
 gloss = "Lust"
-definition = "Strong sexual desire as a motivational state. Its target is an explicit entity."
+definition = "The person feels a sexual urge toward the second participant that presses them to seek gratification."
 result = "SubjectiveState"
 takes = ["Entity", "Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} lust toward {1}"
+verb = "feel"
+english = "{0} {verb} {strength} sexual urge toward {1}"
 
 [words.gula]
 gloss = "Gluttony"
-definition = "Excessive drive toward food consumption."
+definition = "The person feels driven to keep eating beyond the point of satisfying hunger."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} gluttony"
+verb = "feel"
+english = "{0} {verb} {strength} desire to eat beyond fullness"
 
 [words.leni]
 gloss = "Laziness/sloth"
-definition = "Persistent unwillingness to expend effort."
+definition = "The person experiences a persistent reluctance to make an effort even when they have the capacity to act."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
-verb = "experience"
-english = "{0} {verb} laziness"
+verb = "feel"
+english = "{0} {verb} {strength} reluctance to make an effort"
 
 [words.leto]
 gloss = "mildly"

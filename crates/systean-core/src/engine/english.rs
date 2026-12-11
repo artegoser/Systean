@@ -39,7 +39,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         let valid = if slot == "verb" {
             !std::mem::replace(&mut verb, true)
                 && word.verb.as_ref().is_some_and(|verb| !verb.is_empty())
-        } else if slot == "strength" {
+        } else if matches!(slot, "strength" | "degree") {
             word.takes_degree() && word.verb.is_some()
         } else if slot == "unit" {
             !std::mem::replace(&mut unit, true) && word.result == Kind::Measure
@@ -664,7 +664,7 @@ impl Translator<'_> {
         let mut degree_tail = Phrase::default();
         let mut queried_degree = None;
         let mut strength = Phrase::from("a");
-        let has_strength_phrase = body.contains("{strength}");
+        let has_strength_phrase = body.contains("{strength}") || body.contains("{degree}");
         let omitted_intensity = self.language.omitted_intensity(word, args.len());
         if word.takes_degree() {
             let stated_intensity = args.get(word.takes.len() - 1);
@@ -1089,15 +1089,25 @@ fn expand(template: &str, mut argument: impl FnMut(usize) -> Phrase, strength: P
     while let Some((head, tail)) = remaining.split_once('{') {
         let (slot, rest) = tail.split_once('}').expect("validated template");
         result.push(head);
-        if matches!(slot, "strength" | "unit") {
-            result.push(strength.clone());
-        } else {
-            let value = argument(slot.parse().expect("validated slot"));
-            if value.text.is_empty() && result.text.ends_with(' ') && rest.starts_with(' ') {
-                result.text.pop();
+        let value = match slot {
+            "strength" | "unit" => strength.clone(),
+            "degree" => {
+                // A mass noun takes the adjective alone ("strong anger").
+                let adjective = match strength.text.as_str() {
+                    "a" | "an" => "",
+                    phrase => phrase
+                        .strip_prefix("a ")
+                        .or_else(|| phrase.strip_prefix("an "))
+                        .unwrap_or(phrase),
+                };
+                strength.suffix(strength.text.len() - adjective.len())
             }
-            result.push(value);
+            _ => argument(slot.parse().expect("validated slot")),
+        };
+        if value.text.is_empty() && result.text.ends_with(' ') && rest.starts_with(' ') {
+            result.text.pop();
         }
+        result.push(value);
         remaining = rest;
     }
     result.push(remaining);
