@@ -134,7 +134,9 @@ fn check_time_scope(
 ) -> Result<u8, Error> {
     let allowed = viable_time_directions(allowed)?;
     let (root, arguments) = match node {
-        Meaning::Word { root, arguments } => (root, arguments),
+        Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } => {
+            (root, arguments)
+        }
         Meaning::Binding { body, .. } => {
             check_time_scope(language, body, ALL_TIMES, false)?;
             return Ok(allowed);
@@ -270,10 +272,15 @@ fn check_arguments(
                 language.check_entity_role(expected, class)?;
             }
         }
-        Meaning::ClassEntity { root } if !allows_class_entity => {
-            return Err(Error::new(format!(
-                "Use `{root}` directly as the subject or an argument of a predicate. Use a quantified label if you need to refer to the same entity in more than one place."
-            )));
+        Meaning::ClassEntity { root, arguments } => {
+            if !allows_class_entity {
+                return Err(Error::new(format!(
+                    "Use `{root}` directly as the subject or an argument of a predicate. Use a quantified label if you need to refer to the same entity in more than one place."
+                )));
+            }
+            for argument in arguments {
+                check_arguments(language, argument, Kind::Entity, true, numbers, scopes)?;
+            }
         }
         Meaning::Number { exact } => {
             let span = numbers.next().expect("a number has a source span");
@@ -456,7 +463,9 @@ impl Parser<'_> {
             self.word()
                 .and_then(|word| self.language.lookup(word))
                 .is_some_and(|(_, word)| {
-                    word.form == Form::Frame && word.takes.first() == Some(&Kind::Entity)
+                    word.form == Form::Frame
+                        && word.takes.first() == Some(&Kind::Entity)
+                        && !word.is_entity_class()
                 })
         });
         let (mut value, mut kind) = match seed {
@@ -464,6 +473,18 @@ impl Parser<'_> {
             None => self.atom(expected, outer)?,
         };
         let mut frame_used = false;
+        // After a conjunction a noun with its own predicate introduces a new subject.
+        // At a clause boundary the noun itself predicates a class of the shared subject.
+        if shares_subject
+            && let Some(subject) = subject
+            && let Meaning::ClassEntity { root, arguments } = &mut value
+            && self.at_frame_boundary(Kind::Proposition)
+        {
+            arguments.insert(0, subject.clone());
+            value = Meaning::word(std::mem::take(root), std::mem::take(arguments));
+            kind = Kind::Proposition;
+            frame_used = true;
+        }
         while let Some((root, rule)) = self.word().and_then(|token| self.language.lookup(token)) {
             if rule.form == Form::Frame
                 && !frame_used
@@ -554,7 +575,7 @@ impl Parser<'_> {
             return Err(self.expected_error(error, expected, Some(kind), start));
         }
         if expected.entity_role().is_some()
-            && let Meaning::ClassEntity { root } | Meaning::Word { root, .. } = &value
+            && let Meaning::ClassEntity { root, .. } | Meaning::Word { root, .. } = &value
         {
             self.language
                 .check_entity_role(expected, root)
@@ -753,7 +774,17 @@ impl Parser<'_> {
             ));
         };
         if rule.is_entity_class() {
-            return Ok((Meaning::ClassEntity { root: root.into() }, Kind::Entity));
+            let mut arguments = Vec::new();
+            for &kind in &rule.takes[1..] {
+                arguments.push(self.expression(kind, FRAME_POWER + 1, false)?.0);
+            }
+            return Ok((
+                Meaning::ClassEntity {
+                    root: root.into(),
+                    arguments,
+                },
+                Kind::Entity,
+            ));
         }
         let kind = if rule.result == Kind::Any {
             expected

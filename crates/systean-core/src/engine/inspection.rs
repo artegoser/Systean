@@ -83,6 +83,16 @@ fn map_nodes<'a>(
     if let Meaning::Binding { body, .. } = node {
         map_nodes(language, body, argument, positions);
     }
+    if let Meaning::ClassEntity { root, arguments } = node {
+        for (index, arg) in arguments.iter().enumerate() {
+            map_nodes(
+                language,
+                arg,
+                Some((root, index + 1, Kind::Entity)),
+                positions,
+            );
+        }
+    }
     let end = positions.len();
     positions
         .get_mut(&node.into())
@@ -134,7 +144,7 @@ pub(super) fn words(
             let is_name_marker = is_name && previous != Some(*owner);
             previous = Some(*owner);
             let lexical_root = match position.node {
-                Meaning::Word { root, .. } | Meaning::ClassEntity { root } if scope.is_none() => {
+                Meaning::Word { root, .. } | Meaning::ClassEntity { root, .. } if scope.is_none() => {
                     Some(root.as_str())
                 }
                 Meaning::Name { .. } if is_name_marker => Some(language.marker(Marker::Name)),
@@ -264,7 +274,7 @@ pub(super) fn words(
                 None
             };
             let operands = match position.node {
-                Meaning::Word { arguments, .. } if scope.is_none() && !arguments.is_empty() => {
+                Meaning::Word { arguments, .. } | Meaning::ClassEntity { arguments, .. } if scope.is_none() && !arguments.is_empty() => {
                     Some(
                         arguments
                             .iter()

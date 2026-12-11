@@ -189,7 +189,9 @@ impl Translator<'_> {
     fn render(&self, meaning: &Meaning, mode: Mode) -> Phrase {
         let rendered = match meaning {
             Meaning::Name { name } => format_name(name, " ").into(),
-            Meaning::ClassEntity { root } => self.class_noun(root, None),
+            Meaning::ClassEntity { root, arguments } => {
+                self.class_noun(self.language.word(root), arguments, None, false)
+            }
             Meaning::Text { text } if !text.contains(['“', '”']) => format!("“{text}”").into(),
             Meaning::Text { text } if !text.contains(['‘', '’']) => format!("‘{text}’").into(),
             Meaning::Text { text } => super::spelling::quote(text).into(),
@@ -481,10 +483,7 @@ impl Translator<'_> {
             matches!(&arguments[1], Meaning::QuestionValue { .. })
                 || self.has_direct_question_slot(&arguments[0])
         } else {
-            word.verb.is_some()
-                && arguments
-                    .iter()
-                    .any(|arg| matches!(arg, Meaning::QuestionValue { .. }))
+            word.verb.is_some() && arguments.iter().any(is_question_phrase)
         }
     }
 
@@ -719,10 +718,16 @@ impl Translator<'_> {
     }
 
     fn clause(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
-        let negative_subject =
-            matches!(mode, Mode::Negative) && matches!(&args[0], Meaning::ClassEntity { .. });
-        let subject = if negative_subject && let Meaning::ClassEntity { root } = &args[0] {
-            self.class_noun(root, Some("no")).tag(&args[0])
+        let negative_subject = matches!(mode, Mode::Negative)
+            && matches!(&args[0], Meaning::ClassEntity { arguments, .. } if arguments.is_empty());
+        let subject = if word.is_relation()
+            && matches!(args[0], Meaning::QuestionValue { .. })
+            && self.query_label.is_none()
+        {
+            Phrase::from("who").tag(&args[0])
+        } else if negative_subject && let Meaning::ClassEntity { root, arguments } = &args[0] {
+            self.class_noun(self.language.word(root), arguments, Some("no"), false)
+                .tag(&args[0])
         } else if let Meaning::Word { root, .. } = &args[0]
             && let result = self.language.word(root).result
             && result != Kind::Any
@@ -757,7 +762,7 @@ impl Translator<'_> {
             _ if matches!(person, Person::Third) => self.operator_text("does"),
             _ => self.operator_text("do"),
         };
-        let body = if plural_bound && word.is_entity_class() {
+        let body = if plural_bound && word.is_entity_class() && !word.is_relation() {
             word.plural.as_deref().expect("validated class plural")
         } else {
             word.english
@@ -765,8 +770,7 @@ impl Translator<'_> {
                 .expect("frame translation starts with subject and verb")
         };
         let question_slot = if matches!(mode, Mode::Question | Mode::IndirectQuestion) {
-            args.iter()
-                .position(|value| matches!(value, Meaning::QuestionValue { .. }))
+            args.iter().position(is_question_phrase)
         } else {
             None
         };
@@ -820,44 +824,60 @@ impl Translator<'_> {
                 }
             }
         }
-        let complement = expand(
-            body,
-            |index| {
-                if Some(index) == question_slot {
-                    Phrase::default()
-                } else if let Some(quantity) = self.counted(word, args, index, question_slot) {
-                    quantity
-                } else if question_slot.is_some()
-                    && let Some(value @ Meaning::QuestionValue { kind: Kind::Entity }) =
-                        args.get(index)
-                {
-                    Phrase::from("whom or what").tag(value)
-                } else {
-                    args.get(index).map_or_else(
-                        || {
-                            self.object(omitted_intensity.expect("intensity"))
-                                .text
-                                .into()
-                        },
-                        |argument| {
-                            if matches!(mode, Mode::Negative)
-                                && let Meaning::ClassEntity { root } = argument
-                            {
-                                self.class_noun(root, Some("any")).tag(argument)
-                            } else if index != 0
-                                && argument == &args[0]
-                                && let Some(pronoun) = self.reflexive(argument)
-                            {
-                                Phrase::from(pronoun).tag(argument)
-                            } else {
-                                self.object(argument)
-                            }
-                        },
-                    )
-                }
-            },
-            strength,
-        );
+        let complement = if word.is_relation()
+            && question_slot == Some(1)
+            && matches!(args[1], Meaning::QuestionValue { .. })
+        {
+            Phrase::default()
+        } else if word.is_relation() && question_slot != Some(1) {
+            phrase!(" ", self.class_noun(word, &args[1..], None, plural_bound))
+        } else {
+            expand(
+                body,
+                |index| {
+                    if Some(index) == question_slot {
+                        Phrase::default()
+                    } else if let Some(quantity) = self.counted(word, args, index, question_slot) {
+                        quantity
+                    } else if question_slot.is_some()
+                        && let Some(value @ Meaning::QuestionValue { kind: Kind::Entity }) =
+                            args.get(index)
+                    {
+                        Phrase::from("whom or what").tag(value)
+                    } else {
+                        args.get(index).map_or_else(
+                            || {
+                                self.object(omitted_intensity.expect("intensity"))
+                                    .text
+                                    .into()
+                            },
+                            |argument| {
+                                if matches!(mode, Mode::Negative)
+                                    && let Meaning::ClassEntity { root, arguments } = argument
+                                    && arguments.is_empty()
+                                {
+                                    self.class_noun(
+                                        self.language.word(root),
+                                        arguments,
+                                        Some("any"),
+                                        false,
+                                    )
+                                    .tag(argument)
+                                } else if index != 0
+                                    && argument == &args[0]
+                                    && let Some(pronoun) = self.reflexive(argument)
+                                {
+                                    Phrase::from(pronoun).tag(argument)
+                                } else {
+                                    self.object(argument)
+                                }
+                            },
+                        )
+                    }
+                },
+                strength,
+            )
+        };
         if let Some(value) = queried_degree
             && !complement
                 .marks
@@ -964,6 +984,13 @@ impl Translator<'_> {
             ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
+            if word.is_relation() && matches!(args[index], Meaning::QuestionValue { .. }) {
+                return phrase!(
+                    self.class_noun(word, &args[1..], None, plural_bound),
+                    " ",
+                    clause.trim_end()
+                );
+            }
             let question = self
                 .counted(word, args, index, question_slot)
                 .unwrap_or_else(|| self.render(&args[index], Mode::Statement));
@@ -994,9 +1021,34 @@ impl Translator<'_> {
         }
     }
 
-    fn class_noun(&self, root: &str, determiner: Option<&str>) -> Phrase {
-        let (article, noun) = self.language.word(root).class_noun().expect("entity noun");
-        phrase!(determiner.unwrap_or(article), " ", noun)
+    fn class_noun(
+        &self,
+        word: &Word,
+        args: &[Meaning],
+        determiner: Option<&str>,
+        plural: bool,
+    ) -> Phrase {
+        let (article, singular) = word.class_noun().expect("entity noun");
+        let noun = if plural {
+            word.plural.as_deref().expect("class plural")
+        } else {
+            singular
+        };
+        let Some(owner) = args.first() else {
+            return phrase!(determiner.unwrap_or(article), " ", noun);
+        };
+        let possessive = if self.language.has_marker(owner, Marker::Speaker) {
+            "my"
+        } else if self.language.has_marker(owner, Marker::Addressee) {
+            "your"
+        } else if matches!(owner, Meaning::BoundEntity) && matches!(self.bound, Bound::Plural) {
+            "their"
+        } else if matches!(owner, Meaning::QuestionValue { .. }) && self.query_label.is_none() {
+            "whose"
+        } else {
+            return phrase!(self.object(owner), "'s ", noun);
+        };
+        phrase!(Phrase::from(possessive).tag(owner), " ", noun)
     }
 
     fn coordination(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
@@ -1191,6 +1243,11 @@ impl Translator<'_> {
         };
         phrase!(self.operator_text(prefix), expression)
     }
+}
+
+fn is_question_phrase(value: &Meaning) -> bool {
+    matches!(value, Meaning::QuestionValue { .. })
+        || matches!(value, Meaning::ClassEntity { arguments, .. } if matches!(arguments.as_slice(), [Meaning::QuestionValue { .. }]))
 }
 
 fn question_word(kind: Kind) -> &'static str {

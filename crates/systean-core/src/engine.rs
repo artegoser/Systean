@@ -428,14 +428,24 @@ impl Word {
     }
 
     fn is_entity_class(&self) -> bool {
-        self.class && self.takes == [Kind::Entity]
+        self.class && self.takes.first() == Some(&Kind::Entity)
+    }
+
+    fn is_relation(&self) -> bool {
+        self.class && self.takes == [Kind::Entity, Kind::Entity]
     }
 
     fn class_noun(&self) -> Option<(&str, &str)> {
         if self.verb.as_deref() != Some("be") {
             return None;
         }
-        let (article, noun) = self.english.strip_prefix("{0} {verb} ")?.split_once(' ')?;
+        let body = self.english.strip_prefix("{0} {verb} ")?;
+        let body = if self.is_relation() {
+            body.strip_suffix(" of {1}")?
+        } else {
+            body
+        };
+        let (article, noun) = body.split_once(' ')?;
         (matches!(article, "a" | "an") && !noun.is_empty() && !noun.contains(['{', '}']))
             .then_some((article, noun))
     }
@@ -454,6 +464,8 @@ pub enum Meaning {
     /// An independent existential argument of its enclosing predicate, or a standalone noun phrase.
     ClassEntity {
         root: String,
+        #[serde(skip_serializing_if = "Vec::is_empty")]
+        arguments: Vec<Meaning>,
     },
     Text {
         text: String,
@@ -516,7 +528,9 @@ impl Meaning {
             while let Some(node) = stack.pop() {
                 match node {
                     Self::QuestionValue { kind } => return Some(*kind),
-                    Self::Word { root, arguments } if root != question => {
+                    Self::Word { root, arguments } | Self::ClassEntity { root, arguments }
+                        if root != question =>
+                    {
                         stack.extend(arguments.iter().rev());
                     }
                     Self::Binding { body, .. } => stack.push(body),
@@ -656,7 +670,8 @@ impl Language {
                         || word.result != Kind::Any)
                 || word.class
                     && (word.form != Form::Frame
-                        || !matches!(word.takes.as_slice(), [kind] if !matches!(kind, Any | Utterance))
+                        || !(word.is_relation()
+                            || matches!(word.takes.as_slice(), [kind] if !matches!(kind, Any | Utterance)))
                         || word.result != Kind::Proposition)
                 || word.form == Form::Quantifier
                     && !(word.takes == [Kind::Proposition]
@@ -1077,7 +1092,9 @@ impl Language {
         if let Meaning::Binding { body, .. } = meaning {
             self.fill_default_intensities(body);
         }
-        if let Meaning::Word { root, arguments } = meaning {
+        if let Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } =
+            meaning
+        {
             for argument in arguments.iter_mut() {
                 self.fill_default_intensities(argument);
             }
@@ -1215,7 +1232,7 @@ impl Language {
 
     fn has_unresolved_value(&self, node: &Meaning) -> bool {
         match node {
-            Meaning::Word { root, arguments } => {
+            Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } => {
                 self.word(root).unresolved
                     || arguments
                         .iter()
@@ -1240,6 +1257,13 @@ impl Language {
             return entity;
         }
         match claim {
+            Meaning::ClassEntity { root, arguments } => Meaning::ClassEntity {
+                root: root.clone(),
+                arguments: arguments
+                    .iter()
+                    .map(|arg| self.claim_key(arg, labels, references))
+                    .collect(),
+            },
             Meaning::Word { root, arguments } => {
                 let quantifier = self.word(root).form == Form::Quantifier;
                 let (arguments, anonymous_body) = match arguments.split_last() {

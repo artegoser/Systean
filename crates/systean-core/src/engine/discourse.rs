@@ -189,6 +189,12 @@ impl<'a> Discourse<'a> {
         if let Meaning::Binding { body, .. } = node {
             return self.visit(body, withdrawn, references);
         }
+        if let Meaning::ClassEntity { arguments, .. } = node {
+            for argument in arguments {
+                self.visit(argument, withdrawn, references)?;
+            }
+            return Ok(());
+        }
         if let Meaning::DiscourseReference { name } = node {
             let (reference, _) = self.labels.get(name).ok_or_else(|| {
                 Error::new(format!("No visible quantifier binds the label `{name}`."))
@@ -301,7 +307,7 @@ impl<'a> Discourse<'a> {
             return true;
         }
         match node {
-            Meaning::Word { arguments, .. } => arguments
+            Meaning::Word { arguments, .. } | Meaning::ClassEntity { arguments, .. } => arguments
                 .iter()
                 .any(|child| self.contains_value(child, value, references)),
             Meaning::Binding { body, .. } => self.contains_value(body, value, references),

@@ -2050,84 +2050,104 @@ english = "{0} {verb} a family"
 plural = "families"
 
 [words.roditel]
+class = true
 gloss = "parent of"
 definition = "The first is a biological or legally recognized parent of the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a parent of {1}"
+plural = "parents"
 
 [words.mama]
+class = true
 gloss = "mother of"
 definition = "The first is a woman who has a biological or legally recognized parental relationship to the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a mother of {1}"
+plural = "mothers"
 
 [words.otets]
+class = true
 gloss = "father of"
 definition = "The first is a man who has a biological or legally recognized parental relationship to the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a father of {1}"
+plural = "fathers"
 
 [words.filio]
+class = true
 gloss = "son of"
 definition = "The first is male and the second is a biological or legally recognized parent of the first."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a son of {1}"
+plural = "sons"
 
 [words.dotsa]
+class = true
 gloss = "daughter of"
 definition = "The first is female and the second is a biological or legally recognized parent of the first."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a daughter of {1}"
+plural = "daughters"
 
 [words.brato]
+class = true
 gloss = "brother of"
 definition = "The first is male, is a different individual from the second, and shares at least one biological or legally recognized parent with the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a brother of {1}"
+plural = "brothers"
 
 [words.sestra]
+class = true
 gloss = "sister of"
 definition = "The first is female, is a different individual from the second, and shares at least one biological or legally recognized parent with the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a sister of {1}"
+plural = "sisters"
 
 [words.kompan]
+class = true
 gloss = "friend of"
 definition = "The first and second are in a reciprocal personal relationship based on liking and companionship."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a friend of {1}"
+plural = "friends"
 
 [words.sosed]
+class = true
 gloss = "neighbor of (residence)"
 definition = "The first and second live in dwellings with a shared floor, wall, or property boundary, or with entrances directly opposite each other across the same hall or street."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} a residential neighbor of {1}"
+english = "{0} {verb} a neighbor of {1}"
+plural = "neighbors"
 
 [words.gosti]
+class = true
 gloss = "guest of (visitor)"
 definition = "The first is a visitor received by the second as host."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a guest of {1}"
+plural = "guests"
 
 [words.votsitel]
 class = true
@@ -4587,68 +4607,84 @@ english = "{0} {verb} lying down"
 # Family, school, and community
 
 [words.granpat]
+class = true
 gloss = "grandfather of"
 definition = "The first is male and is a parent of one of the second person's parents."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a grandfather of {1}"
+plural = "grandfathers"
 
 [words.granmam]
+class = true
 gloss = "grandmother of"
 definition = "The first is female and is a parent of one of the second person's parents."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a grandmother of {1}"
+plural = "grandmothers"
 
 [words.onklo]
+class = true
 gloss = "uncle of (parent's brother)"
 definition = "The first is male and is a sibling of a parent of the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} an uncle of {1} by parentage"
+english = "{0} {verb} an uncle of {1}"
+plural = "uncles"
 
 [words.tanta]
+class = true
 gloss = "aunt of (parent's sister)"
 definition = "The first is female and is a sibling of a parent of the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} an aunt of {1} by parentage"
+english = "{0} {verb} an aunt of {1}"
+plural = "aunts"
 
 [words.kuzen]
+class = true
 gloss = "first cousin of"
 definition = "The first and second are distinct people and a parent of the first is a sibling of a parent of the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a first cousin of {1}"
+plural = "first cousins"
 
 [words.espoza]
+class = true
 gloss = "wife of"
 definition = "The first is a woman married to the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a wife of {1}"
+plural = "wives"
 
 [words.hazbend]
+class = true
 gloss = "husband of"
 definition = "The first is a man married to the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} a husband of {1}"
+plural = "husbands"
 
 [words.soprug]
+class = true
 gloss = "spouse of"
 definition = "The first is in a marriage with the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} married to {1}"
+english = "{0} {verb} a spouse of {1}"
+plural = "spouses"
 
 [words.hostar]
 occurrence = true
@@ -10601,12 +10637,14 @@ verb = "gather"
 english = "{0} {verb} at {1}"
 
 [words.priatela]
+class = true
 gloss = "acquaintance (known person)"
 definition = "The first and second recognize one another from prior social interaction, with their relationship outside the circles of family and personal friendship."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} a social acquaintance of {1}"
+english = "{0} {verb} an acquaintance of {1}"
+plural = "acquaintances"
 
 [words.blizneta]
 class = true
@@ -10629,12 +10667,14 @@ english = "{0} {verb} a household"
 plural = "households"
 
 [words.rodbina]
+class = true
 gloss = "relative (family connection)"
 definition = "The first is connected to the second through direct descent, a shared ancestor within the recognized family, adoption, or a marriage linking their families."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} a family relative of {1}"
+english = "{0} {verb} a relative of {1}"
+plural = "relatives"
 
 [words.pitoma]
 class = true

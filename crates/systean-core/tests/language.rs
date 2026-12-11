@@ -90,11 +90,10 @@ fn root_examples_use_their_word_in_both_forms() {
 
 fn contains_root(meaning: &Meaning, expected: &str) -> bool {
     match meaning {
-        Meaning::Word { root, arguments } => {
+        Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } => {
             root == expected || arguments.iter().any(|term| contains_root(term, expected))
         }
         Meaning::Name { .. } => expected == "na",
-        Meaning::ClassEntity { root } => root == expected,
         Meaning::BoundEntity
         | Meaning::BoundReference { .. }
         | Meaning::BoundValue { .. }
@@ -180,6 +179,54 @@ fn entity_roles_follow_nouns_and_explicit_references() {
     let renamed = Language::from_sources(ALPHABET, &renamed).unwrap();
     round_trip(&renamed, "Pre mi salvari fail diskum.");
     assert!(renamed.analyze("Pre mi salvari dengi diskum.").is_err());
+}
+
+#[test]
+fn relationships_name_a_participant_without_changing_the_predicate() {
+    let language = Language::standard().unwrap();
+    for (source, english) in [
+        ("mama mi", "my mother"),
+        ("Mi mama tu.", "I am your mother."),
+        ("Mama mi patsient.", "My mother is a patient."),
+        ("Mi mama patsient.", "I am a patient's mother."),
+        ("Mi vedi brato mama tu.", "I see your mother's brother."),
+        ("Mi ne vedi mama tu.", "I do not see your mother."),
+        ("Mama mi ne rabot.", "My mother does not work."),
+        ("Mi rabot va mama mi rabot.", "I work and my mother works."),
+        ("Mi rabot va mama tu.", "I work and am your mother."),
+        (
+            "Mi rabot va patsient vedi mi.",
+            "I work and a patient sees me.",
+        ),
+        ("Kes mama kesi rabot?", "Whose mother works?"),
+        ("Kes tu vedi mama kesi?", "Whose mother do you see?"),
+        ("Kes tu mama kesi?", "Whose mother are you?"),
+        ("Kes kesi mama tu?", "Who is your mother?"),
+        ("Rov 2 per sestra tu.", "Exactly 2 people are your sisters."),
+    ] {
+        let (inspected, _) = document_round_trip(&language, source);
+        assert_eq!(inspected[0].analysis.english, english, "{source}");
+    }
+    let (parts, _) = document_round_trip(&language, "Mi vedi mama tu.");
+    assert_eq!(parts[0].words[2].operands, Some(vec![vec![3]]));
+    for source in [
+        "Na Vera rabot. Mi vedi mama ela.",
+        "Mu na Vera per ki mi vedi mama ref ku. Mi vedi sestra ref na Vera.",
+        "Mi vedi mama tu va mi ne vedi mama mi.",
+    ] {
+        document_round_trip(&language, source);
+    }
+    for source in [
+        "Mi vedi mama.",
+        "Mi vedi mi mama.",
+        "Mi vedi mama 3.",
+        "Mi sahrani fail mama tu.",
+        "Mi vedi mama tu va mi ne vedi mama tu.",
+        "Mi vedi mama ref na Vera.",
+        "Na Vera rabot. Mi vedi mama ela va mi ne vedi mama na Vera.",
+    ] {
+        assert!(language.inspect_text(source, false).is_err(), "{source}");
+    }
 }
 
 #[test]
