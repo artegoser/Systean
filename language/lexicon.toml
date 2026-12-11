@@ -3289,7 +3289,7 @@ english = "{0} {verb} the meaning of {1}"
 [words.tsitai]
 occurrence = true
 gloss = "read (interpret written text)"
-definition = "The first processes written symbols in the stated text to recover their words or meaning, whether silently or aloud."
+definition = "The first reads the exact sequence of written characters given in the second slot, either silently or aloud."
 result = "Proposition"
 takes = ["Entity", "Text"]
 verb = "read"
@@ -4932,12 +4932,12 @@ plural = "dictionaries"
 
 [words.artikul]
 gloss = "article (published text)"
-definition = "A standalone text on a particular subject published as one contribution in a larger periodical or information service."
+definition = "A self-contained piece of writing on a particular subject that appears as one contribution to a periodical or information service."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a published article"
-plural = "published articles"
+english = "{0} {verb} an article"
+plural = "articles"
 
 [words.mesaje]
 gloss = "message (communication)"
@@ -15515,3 +15515,655 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "untie"
 english = "{0} {verb} {1}"
+
+# Reading, communication, and digital actions
+
+[words.motay]
+occurrence = true
+gloss = "rewind (move playback earlier)"
+definition = "The first moves the current playback position in the second to an earlier point in the recording."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "rewind"
+past = "rewound"
+english = "{0} {verb} {1}"
+
+[words.zaversit]
+occurrence = true
+gloss = "hang up (end a call)"
+definition = "The first ends the phone connection through which they were speaking or listening."
+result = "Proposition"
+takes = ["Entity"]
+verb = "hang"
+past = "hung"
+english = "{0} {verb} up the phone"
+
+[words.videni]
+occurrence = true
+gloss = "view (inspect digital content)"
+definition = "The first deliberately looks at the content in the second slot as presented on an electronic display."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "view"
+english = "{0} {verb} {1} on screen"
+
+[words.potoka]
+occurrence = true
+gloss = "stream (play while receiving)"
+definition = "The first plays the audio or video in the second slot while its data arrive over a network, beginning playback before the complete item has arrived."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "stream"
+english = "{0} {verb} {1}"
+
+[words.logaut]
+occurrence = true
+gloss = "sign out (end an account session)"
+definition = "The first ends their active session for the account in the second slot, leaving the account in existence."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sign"
+english = "{0} {verb} out of {1}"
+
+[words.obrabi]
+occurrence = true
+gloss = "process (transform data)"
+definition = "The first applies a defined sequence of operations to input data in the second slot to obtain a result."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "process"
+english = "{0} {verb} {1}"
+
+[words.legita]
+occurrence = true
+gloss = "read (document or book)"
+definition = "The first reads the written content of a physical or digital work identified in the second slot, such as a book, article, or email."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "read"
+past = "read"
+english = "{0} {verb} {1}"
+
+[words.prelista]
+occurrence = true
+gloss = "look through (skim a publication)"
+definition = "The first reads selected parts of the second quickly to get an overview of its contents."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "skim"
+past = "skimmed"
+english = "{0} {verb} {1}"
+
+[words.otobra]
+occurrence = true
+gloss = "open (access digital content)"
+definition = "The first uses software to open a view in which the contents of a stored item can be inspected."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "open"
+english = "{0} {verb} {1} for viewing"
+
+[words.otklik]
+occurrence = true
+gloss = "respond (answer a communication)"
+definition = "The first communicates a response to the message or request in the second slot. The response itself is left unspecified."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "respond"
+english = "{0} {verb} to {1}"
+
+[words.otvetka]
+occurrence = true
+gloss = "answer (take a call)"
+definition = "The first accepts an incoming phone call and opens the live connection to the caller."
+result = "Proposition"
+takes = ["Entity"]
+verb = "answer"
+english = "{0} {verb} the phone"
+
+[words.pisala]
+occurrence = true
+gloss = "write to (correspond with)"
+definition = "The first addresses a written communication to the person or organization in the second slot and sends it to them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "write"
+english = "{0} {verb} to {1}"
+
+[words.restarta]
+occurrence = true
+gloss = "restart (reboot a device)"
+definition = "The first makes the device in the second slot end its current operating session and perform its startup sequence again."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "restart"
+english = "{0} {verb} {1}"
+
+[words.pokaza]
+occurrence = true
+gloss = "display (show content on a screen)"
+definition = "The device or program in the first slot makes the content in the second slot visible on a screen."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "display"
+english = "{0} {verb} {1}"
+
+[words.pereimen]
+occurrence = true
+gloss = "rename (change a stored name)"
+definition = "The first replaces the existing name of the stored item in the second slot with the exact text in the third slot while retaining the same item."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "rename"
+english = "{0} {verb} {1} to {2}"
+
+[words.onlayn]
+gloss = "online (connected to the Internet)"
+definition = "The device in the first slot has a working connection through which it can exchange data over the Internet."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} online"
+
+[words.zapusti]
+occurrence = true
+gloss = "run (start executing software)"
+definition = "The first starts execution of the computer program in the second slot on a computing device."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} {1}"
+
+[words.eksekuta]
+occurrence = true
+gloss = "run (execute instructions)"
+definition = "The computing system in the first slot carries out the instructions of the program in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "execute"
+english = "{0} {verb} {1}"
+
+[words.aksesira]
+occurrence = true
+gloss = "access (retrieve stored information)"
+definition = "The first successfully retrieves information from the electronic resource in the second slot for use, whether or not it is displayed."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "access"
+english = "{0} {verb} {1} electronically"
+
+[words.zaklad]
+occurrence = true
+gloss = "close (dismiss a digital view)"
+definition = "The first dismisses the active software view of the item in the second slot. The underlying item may remain stored."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "close"
+english = "{0} {verb} {1} on screen"
+
+[words.kvita]
+occurrence = true
+gloss = "quit (end a program)"
+definition = "The user in the first slot ends the running instance of the application in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "quit"
+past = "quit"
+english = "{0} {verb} {1}"
+
+[words.perezvon]
+occurrence = true
+gloss = "call back (return a phone call)"
+definition = "The first initiates a phone call to the second in response to an earlier call from that person."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "call"
+english = "{0} {verb} {1} back"
+
+[words.postira]
+occurrence = true
+gloss = "post (place content online)"
+definition = "The first makes the content in the second slot visible to the intended audience by placing it on the website or service in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "post"
+english = "{0} {verb} {1} on {2}"
+
+[words.poseti]
+occurrence = true
+gloss = "visit (access a website)"
+definition = "The first retrieves at least one page from the website in the second slot for viewing in a browser."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "visit"
+english = "{0} {verb} {1}"
+
+[words.peremesti]
+occurrence = true
+gloss = "move (relocate stored data)"
+definition = "The first transfers a stored item to the destination in the third slot so that the item is accessible there and no longer at its former location."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "move"
+english = "{0} {verb} {1} into {2}"
+
+[words.instalir]
+occurrence = true
+gloss = "install (software)"
+definition = "The first puts the software in the second slot on the system in the third slot and completes the setup needed for it to run there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "install"
+english = "{0} {verb} {1} on {2}"
+
+[words.poiska]
+occurrence = true
+gloss = "search (look up specific text)"
+definition = "The first searches the collection in the second slot for occurrences of the exact text given in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "search"
+english = "{0} {verb} {1} for {2}"
+
+[words.logina]
+occurrence = true
+gloss = "sign in (begin an account session)"
+definition = "The first establishes a session in which the service recognizes them as the user of the account in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sign"
+english = "{0} {verb} in to {1}"
+
+[words.peresila]
+occurrence = true
+gloss = "forward (relay a message)"
+definition = "The first takes a message they have received and sends it on to the third participant, preserving the original content as part of the new transmission."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "forward"
+english = "{0} {verb} {1} to {2}"
+
+[words.nabira]
+occurrence = true
+gloss = "type (use a keyboard)"
+definition = "The first uses a physical or on-screen keyboard to enter the characters given in the second slot in that order."
+result = "Proposition"
+takes = ["Entity", "Text"]
+verb = "type"
+english = "{0} {verb} {1}"
+
+[words.zapisa]
+occurrence = true
+gloss = "record (store a fact in a record)"
+definition = "The first enters the statement in the third slot into the record in the second so it can be consulted later."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "record"
+english = "{0} {verb} in {1} that {2}"
+
+[words.provera]
+occurrence = true
+gloss = "proofread (check writing)"
+definition = "The first reads a written work looking specifically for errors of spelling, grammar, punctuation, or layout."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "proofread"
+past = "proofread"
+english = "{0} {verb} {1}"
+
+[words.skrolira]
+occurrence = true
+gloss = "scroll (move through a view)"
+definition = "The first moves the visible portion of a digital page or document to bring another part into view without changing the content."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "scroll"
+english = "{0} {verb} through {1}"
+
+[words.zaryadi]
+occurrence = true
+gloss = "charge (restore battery energy)"
+definition = "The first supplies electrical energy to the rechargeable battery or battery-powered device in the second slot, increasing its stored energy."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "charge"
+english = "{0} {verb} {1}"
+
+[words.pereidi]
+occurrence = true
+gloss = "follow (activate a link)"
+definition = "The first activates the hyperlink in the second slot and reaches the resource or location it designates."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "follow"
+english = "{0} {verb} {1} to its destination"
+
+[words.maila]
+occurrence = true
+gloss = "email (send electronically)"
+definition = "The first sends the item in the second slot to the third through an electronic mail service."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "email"
+english = "{0} {verb} {1} to {2}"
+
+[words.otpisat]
+occurrence = true
+gloss = "unsubscribe (end a subscription)"
+definition = "The first cancels their arrangement to receive recurring issues, messages, or service from the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "unsubscribe"
+english = "{0} {verb} from {1}"
+
+[words.translira]
+occurrence = true
+gloss = "broadcast (transmit to an audience)"
+definition = "The first transmits the program or event in the second slot for simultaneous reception by an audience."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "broadcast"
+past = "broadcast"
+english = "{0} {verb} {1}"
+
+[words.bezseti]
+gloss = "offline (without an Internet connection)"
+definition = "The device in the first slot currently has no working connection to the Internet, even if it is connected to a local network."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} offline"
+
+[words.rezervi]
+occurrence = true
+gloss = "back up (make a recovery copy)"
+definition = "The first makes a separate copy of the second at the destination in the third slot specifically for use if the working copy is lost or damaged."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "make"
+english = "{0} {verb} a backup of {1} on {2}"
+
+[words.upomina]
+occurrence = true
+gloss = "cite (credit a source)"
+definition = "The first identifies the second as the source of information used in a statement or work."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cite"
+english = "{0} {verb} {1} as a source"
+
+[words.komentir]
+occurrence = true
+gloss = "comment on (give a remark)"
+definition = "The first offers a spoken or written observation about the subject in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "comment"
+english = "{0} {verb} on {1}"
+
+[words.klikni]
+occurrence = true
+gloss = "click (activate with a pointing device)"
+definition = "The first presses and releases a pointing-device button once while the pointer is over the target in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "click"
+english = "{0} {verb} on {1}"
+
+[words.selekta]
+occurrence = true
+gloss = "select (mark in an interface)"
+definition = "The first marks an item or range as the current target of an interface action. Selection alone leaves the content unchanged."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "select"
+english = "{0} {verb} {1} on screen"
+
+[words.zagruzi]
+occurrence = true
+gloss = "download (receive a remote copy)"
+definition = "The first transfers a copy of the digital item in the second slot from the remote source in the third to local storage."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "download"
+english = "{0} {verb} {1} from {2}"
+
+[words.isprava]
+occurrence = true
+gloss = "correct (remove an error)"
+definition = "The first changes a mistaken element identified in the second slot so that it agrees with the relevant facts or rules."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "correct"
+english = "{0} {verb} {1}"
+
+[words.inputa]
+occurrence = true
+gloss = "enter (input text)"
+definition = "The first supplies the exact text in the second slot as input to the field, form, or program named in the third."
+result = "Proposition"
+takes = ["Entity", "Text", "Entity"]
+verb = "enter"
+english = "{0} {verb} {1} into {2}"
+
+[words.enabla]
+occurrence = true
+gloss = "enable (turn on a feature)"
+definition = "The first changes a setting so that the previously disabled device or function in the second slot is available for use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "enable"
+english = "{0} {verb} {1}"
+
+[words.duplika]
+occurrence = true
+gloss = "copy (duplicate a file)"
+definition = "The first creates a second file with the same contents as the source file in the second slot at the destination in the third, leaving the source in place."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "copy"
+english = "{0} {verb} {1} to {2}"
+
+[words.buferi]
+occurrence = true
+gloss = "copy (place on the clipboard)"
+definition = "The first places a copy of the selected content on the system clipboard for later insertion while leaving the source intact."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "copy"
+english = "{0} {verb} {1} to the clipboard"
+
+[words.pausira]
+occurrence = true
+gloss = "pause (suspend playback)"
+definition = "The first stops playback of the recording in the second slot temporarily and retains the current position for resumption."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pause"
+english = "{0} {verb} playback of {1}"
+
+[words.obnovlya]
+occurrence = true
+gloss = "update (install a newer release)"
+definition = "The first replaces an installed software version with a later release of the same software."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "update"
+english = "{0} {verb} {1} to a newer version"
+
+[words.soedina]
+occurrence = true
+gloss = "connect (join a network)"
+definition = "The first establishes a working data connection between the device in the second slot and the network in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "connect"
+english = "{0} {verb} {1} to {2} for data exchange"
+
+[words.zapolni]
+occurrence = true
+gloss = "fill in (complete form fields)"
+definition = "The first enters the requested information in the designated spaces on the form in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fill"
+english = "{0} {verb} in {1}"
+
+[words.zaregisa]
+occurrence = true
+gloss = "sign up (create an account)"
+definition = "The first completes registration with the service in the second slot and obtains a new user account there."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sign"
+english = "{0} {verb} up for {1}"
+
+[words.raspeta]
+occurrence = true
+gloss = "print (produce a paper copy)"
+definition = "The first uses a printer to produce a paper copy of the document or image in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "print"
+english = "{0} {verb} a paper copy of {1}"
+
+[words.udalit]
+occurrence = true
+gloss = "uninstall (remove software)"
+definition = "The first removes the installed software in the second slot from the system in the third so it is no longer set up to run there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "uninstall"
+english = "{0} {verb} {1} from {2}"
+
+[words.izoleva]
+occurrence = true
+gloss = "unplug (disconnect from power)"
+definition = "The first removes the power plug of the device in the second slot from the outlet in the third, breaking that electrical connection."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "unplug"
+past = "unplugged"
+english = "{0} {verb} {1} from {2}"
+
+[words.restori]
+occurrence = true
+gloss = "restore (recover a stored version)"
+definition = "The first returns the second to a previously recorded state using the saved copy or record in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "restore"
+english = "{0} {verb} {1} from {2}"
+
+[words.tsitira]
+occurrence = true
+gloss = "quote (repeat exact wording)"
+definition = "The first reproduces the wording given in the third slot exactly as it appears in the source identified in the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "quote"
+english = "{0} {verb} {2} from {1}"
+
+[words.otkati]
+occurrence = true
+gloss = "undo (reverse an edit)"
+definition = "The first reverses the most recent reversible edit to the second, restoring the state that preceded that edit."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "undo"
+past = "undid"
+english = "{0} {verb} the last edit to {1}"
+
+[words.tapira]
+occurrence = true
+gloss = "tap (touchscreen input)"
+definition = "The first touches the screen target in the second slot briefly and lifts the finger or stylus without dragging it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "tap"
+past = "tapped"
+english = "{0} {verb} {1} on a touchscreen"
+
+[words.publikova]
+occurrence = true
+gloss = "publish (release a work to the public)"
+definition = "The first makes the work in the second slot available to its intended public as an authorized release."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "publish"
+english = "{0} {verb} {1}"
+
+[words.priloji]
+occurrence = true
+gloss = "attach (include a file)"
+definition = "The first adds the file in the second slot to the message in the third so the recipient can obtain it with that message."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "attach"
+english = "{0} {verb} {1} to {2}"
+
+[words.pasteva]
+occurrence = true
+gloss = "paste (insert clipboard content)"
+definition = "The first inserts a copy of the current clipboard content at the active insertion point in the destination named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "paste"
+english = "{0} {verb} the clipboard contents into {1}"
+
+[words.redakta]
+occurrence = true
+gloss = "edit (revise content)"
+definition = "The first makes deliberate changes to the content or organization of an existing document, image, or recording."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "edit"
+english = "{0} {verb} {1}"
+
+[words.peretaska]
+occurrence = true
+gloss = "drag (move an on-screen item)"
+definition = "The first keeps a digital item selected while moving a pointer and releases it at the destination in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "drag"
+past = "dragged"
+english = "{0} {verb} {1} to {2} on screen"
+
+[words.podkluti]
+occurrence = true
+gloss = "plug in (connect to power)"
+definition = "The first inserts the power plug of the device in the second slot into the outlet in the third to connect it to an electrical supply."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "plug"
+past = "plugged"
+english = "{0} {verb} {1} into {2}"
+
+[words.dezaktiva]
+occurrence = true
+gloss = "disable (turn off a feature)"
+definition = "The first changes a setting so the function or device in the second slot is no longer available for use until enabled again."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "disable"
+english = "{0} {verb} {1}"
+
+[words.razedini]
+occurrence = true
+gloss = "disconnect (end a network connection)"
+definition = "The first ends the active data connection between the device in the second slot and the network in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "disconnect"
+english = "{0} {verb} {1} from {2}"
+
+[words.uploda]
+occurrence = true
+gloss = "upload (send a local copy)"
+definition = "The first transfers a copy of the digital item in the second slot from local storage to the remote destination in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "upload"
+english = "{0} {verb} {1} to {2}"

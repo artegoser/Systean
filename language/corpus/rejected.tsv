@@ -35,3 +35,7 @@ quoted name in a destination slot	tu parti “Severnaya-Stasion”
 missing destination	mi reserva dek uno dva
 standalone intensity selector	eni
 invalid leap-day appointment	na Vera-Petrova mit na Lev-Sokolov aro 2027-02-29
+quoted text in a document slot	Pre mi legita “Sal”.
+document in a quoted text slot	Pre mi tsitai kniga.
+file copy without a destination	Pre mi duplika fail.
+omitted download source	Pre mi zagruzi fail.
