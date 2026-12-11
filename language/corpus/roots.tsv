@@ -518,8 +518,8 @@ paja	Pre mi smotri paja.
 paragraf	Pre mi revisa paragraf.
 diktionar	Pre mi kupi diktionar.
 artikul	Pre mi revisa artikul.
-mesaje	Pre mi senda mesaje tu.
-imeil	Pre mi senda imeil tu.
+mesaje	Pre mi maila mesaje tu.
+imeil	Pre mi peresila imeil tu.
 hedline	Pre mi revisa hedline.
 nuntia	Pre mi revisa nuntia.
 mapa	Pre mi smotri mapa.
@@ -1863,7 +1863,7 @@ fonema	Pre mi studira fonema.
 literata	Pre mi studira literata.
 istoka	Pre mi mensora istoka tu.
 stsena	Pre mi filmera stsena.
-preskorpus	Pre mi senda foto preskorpus.
+preskorpus	Pre mi maila foto preskorpus.
 oboruda	Pre mi kupi oboruda.
 aparut	Pre mi testar aparut.
 lingvika	Pre mi studira lingvika.
@@ -1909,7 +1909,7 @@ izdanie	Pre mi vibor izdanie.
 laborata	Pre mi intrai laborata.
 replika	Pre mi poluts replika tu.
 dansor	Pre mi vatsa dansor.
-redaktor	Pre mi senda dokuma redaktor.
+redaktor	Pre mi maila dokuma redaktor.
 adverta	Pre mi vedi adverta.
 filosofia	Pre mi studira filosofia.
 sertifa	Pre mi poluts sertifa skola.
@@ -1927,7 +1927,7 @@ format	Pre mi vibor format.
 himiya	Pre mi studira himiya.
 mudrost	Mi admir mudrost forte.
 biologia	Pre mi studira biologia.
-izdatel	Pre mi senda novela izdatel.
+izdatel	Pre mi maila novela izdatel.
 tsitato	Pre mi legita tsitato.
 rezkop	Pre mi sahrani rezkop diskof.
 pravopis	Pre mi isprava pravopis.
@@ -2063,7 +2063,7 @@ reklamir	Pre mi reklamir produkt.
 startap	Pre mi investira dengi startap.
 sdatska	Pre mi poluts sdatska kassir.
 izgotar	Pre mi vibor izgotar.
-sovdir	Pre mi senda raporta sovdir.
+sovdir	Pre mi maila raporta sovdir.
 promokod	Pre mi poluts promokod butika.
 finrisk	Pre mi revisa finrisk.
 sberkonto	Pre mi otkonti sberkonto banka.
@@ -2075,5 +2075,107 @@ zaimodat	Pre mi serka zaimodat.
 zaimnik	Pre mi zvonit zaimnik.
 filial	Pre mi ven filial.
 diler	Pre mi zvonit diler.
-tipmon	Pre mi don tipmon servitar.
 aktivum	Pre mi valyora aktivum.
+
+# People, relationships, and social life
+mirovia	Pre mi studira mirovia.
+prostir	Pre mi serka prostir.
+obraz	Pre mi deskriva obraz.
+publikum	Pre mi deskriva publikum.
+misel	Pre mi deskriva misel.
+deitus	Pre mi deskriva deitus.
+etnos	Pre mi studira etnos.
+vnimanie	Pre mi studira vnimanie.
+razum	Pre mi studira razum.
+status	Pre mi studira status.
+tsirkva	Pre mi vstupi tsirkva.
+otsered	Pre mi vedi otsered.
+vozrast	Pre mi kalkulir vozrast.
+membrast	Pre mi prosita asotsia membrast.
+sotsmot	Pre mi vstupi sotsmot.
+smerti	Pre mi registra smerti registo.
+institutsia	Pre mi studira institutsia.
+risk	Pre mi deskriva risk.
+profi	Pre mi serka profi.
+moralik	Pre mi studira moralik.
+majoritet	Pre mi deskriva majoritet.
+priroda	Pre mi studira priroda.
+spetsialist	Pre mi zvonit spetsialist.
+klass	Pre mi studira klass.
+envira	Pre mi deskriva envira.
+asotsia	Pre mi vstupi asotsia.
+zasita	Mi nuz zasita.
+lendlord	Pre mi renta domo lendlord.
+kupla	Pre mi invita kupla partida.
+bezopas	Mi nuz bezopas.
+norma	Pre mi studira norma.
+fides	Pre mi studira fides.
+straner	Pre mi mit straner.
+natsion	Pre mi studira natsion.
+rabotnik	Pre mi ajuta rabotnik.
+uvajen	Pre mi deskriva uvajen.
+sopernik	Pre mi vedi sopernik.
+patsient	Pre mi vizita patsient klinika.
+detstvo	Pre mi deskriva detstvo.
+identita	Pre mi deskriva identita.
+pokolena	Pre mi studira pokolena.
+gidar	Pre mi segira gidar.
+pleyer	Pre mi vatsa pleyer.
+vrag	Pre mi rekona vrag.
+rumeyt	Pre mi zvonit rumeyt.
+jurnalist	Pre mi parlare jurnalist.
+rodenie	Pre mi registra rodenie registo.
+kapitan	Pre mi parlare kapitan.
+timkap	Pre mi slusha timkap.
+privasi	Mi nuz privasi.
+injener	Pre mi kolabora injener proyeta.
+tolpa	Pre mi vedi tolpa.
+krizis	Pre mi deskriva krizis.
+podmaster	Pre mi salutaio podmaster.
+opasnost	Pre mi merkara opasnost.
+brakos	Pre mi deskriva brakos.
+ugroza	Pre mi audi ugroza.
+jertva	Pre mi ajuta jertva.
+sporin	Pre mi deskriva sporin.
+pamyat	Pre mi deskriva pamyat.
+ekspertan	Pre mi prosita ekspertan konseya.
+asistent	Pre mi asumi asistent.
+religia	Pre mi studira religia.
+intelekt	Pre mi studira intelekt.
+refari	Pre mi vedi refari.
+agent	Pre mi parlare agent.
+ubejden	Pre mi deskriva ubejden.
+talant	Pre mi merkara talant.
+sportfan	Pre mi mit sportfan.
+drujba	Pre mi deskriva drujba.
+pomolv	Pre mi selabra pomolv.
+reputatsia	Pre mi deskriva reputatsia.
+molitva	Pre mi audi molitva.
+minoritet	Pre mi deskriva minoritet.
+svadba	Pre mi asana svadba.
+kuhar	Pre mi ajuta kuhar.
+tseremonia	Pre mi asana tseremonia.
+atlet	Pre mi fotogra atlet.
+sekurgard	Pre mi zvonit sekurgard.
+svyatar	Pre mi slusha svyatar.
+vizitor	Pre mi salutaio vizitor.
+dizayner	Pre mi kolabora dizayner proyeta.
+bilder	Pre mi vedi bilder.
+funeral	Pre mi asana funeral.
+pilot	Pre mi slusha pilot.
+arhitekt	Pre mi parlare arhitekt.
+fantasia	Pre mi studira fantasia.
+razvod	Pre mi deskriva razvod.
+konsultant	Pre mi zvonit konsultant.
+obitsai	Pre mi deskriva obitsai.
+beyker	Pre mi poluts hleb beyker.
+razrabot	Pre mi maila raporta razrabot.
+souznik	Pre mi serka souznik.
+nevesta	Pre mi fotogra nevesta.
+vdova	Pre mi vizita vdova domo.
+bejenets	Pre mi ajuta bejenets.
+passer	Pre mi salutaio passer.
+jenih	Pre mi salutaio jenih.
+ritual	Pre mi vatsa ritual.
+migrant	Pre mi mit migrant.
+vdovets	Pre mi mit vdovets.

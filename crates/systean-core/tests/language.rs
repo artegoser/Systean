@@ -767,6 +767,11 @@ fn written_aliases_canonicalize_without_entering_spoken_grammar() {
     for (alias, canonical, old_speech) in [
         ("Ke tu audi mi?", "Kes tu audi mi?", "ke tu audi mi"),
         ("Tu mor.", "Tu morta.", "tu mor"),
+        (
+            "Mi don tipmon servitar.",
+            "Mi don gratuo servitar.",
+            "mi don tipmon servitar",
+        ),
     ] {
         let analysis = language.analyze(alias).unwrap();
         assert_eq!(analysis.written, canonical);

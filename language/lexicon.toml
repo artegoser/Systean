@@ -5,6 +5,7 @@ default_intensity = "moder"
 [written_aliases]
 ke = "kes"
 mor = "morta"
+tipmon = "gratuo"
 
 [syntax]
 group = ["ki", "ku"]
@@ -19617,16 +19618,6 @@ verb = "be"
 english = "{0} {verb} a dealer in goods"
 plural = "dealers in goods"
 
-[words.tipmon]
-class = true
-gloss = "tip (extra payment)"
-definition = "An extra sum a customer voluntarily gives a worker in recognition of the service received, beyond the amount required."
-result = "Proposition"
-takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a tip for service"
-plural = "tips for service"
-
 [words.aktivum]
 class = true
 gloss = "asset (financial resource)"
@@ -19636,3 +19627,967 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} an asset"
 plural = "assets"
+
+# People, relationships, and social life
+
+[words.mirovia]
+gloss = "world (human affairs)"
+definition = "Human societies and the relationships, events, and activities connecting them across Earth, considered as a whole."
+result = "Entity"
+form = "value"
+english = "human society worldwide"
+
+[words.prostir]
+gloss = "home (usual place of residence)"
+definition = "The place a person or household normally lives, including during temporary absences when they intend to return."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a home"
+plural = "homes"
+
+[words.obraz]
+gloss = "image (mental representation)"
+definition = "A visual experience produced by memory or imagination in the absence of the scene it represents."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mental image"
+plural = "mental images"
+
+[words.publikum]
+gloss = "public (general population)"
+definition = "The population of a community considered as a whole, including people who have no special role in the matter under discussion."
+result = "Entity"
+form = "value"
+english = "the general public"
+
+[words.misel]
+gloss = "thought (one mental occurrence)"
+definition = "An instance of a person bringing an idea or proposition to mind, whether deliberately or spontaneously."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a thought"
+plural = "thoughts"
+
+[words.deitus]
+gloss = "god (deity)"
+definition = "A being regarded as divine in a particular religious tradition and treated as an object of worship or reverence."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a deity"
+plural = "deities"
+
+[words.etnos]
+gloss = "ethnic group"
+definition = "A group whose members identify with one another through a belief in shared ancestry and a common cultural heritage."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ethnic group"
+plural = "ethnic groups"
+
+[words.vnimanie]
+gloss = "attention (mental focus)"
+definition = "The mental effort a person directs toward a particular object, task, or idea while giving other things less notice."
+result = "Entity"
+form = "value"
+english = "attention"
+
+[words.razum]
+gloss = "mind (mental faculties)"
+definition = "The faculties by which a person perceives, remembers, reasons, imagines, and experiences feelings, considered together."
+result = "Entity"
+form = "value"
+english = "the human mind"
+
+[words.status]
+gloss = "status (recognized social position)"
+definition = "A person's relative standing in a group as recognized by its members, with the expectations and privileges that accompany it."
+result = "Entity"
+form = "value"
+english = "social status"
+
+[words.tsirkva]
+gloss = "church (religious organization)"
+definition = "A body of Christian congregations or believers united by a common form of worship and a shared religious authority."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a Christian church organization"
+plural = "Christian church organizations"
+
+[words.otsered]
+gloss = "line (people waiting)"
+definition = "A group of people waiting to be served, admitted, or given a turn in an established order."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a queue"
+plural = "queues"
+
+[words.vozrast]
+gloss = "age (completed years since birth)"
+definition = "The number of whole years a person has lived by the stated date, counted from birth."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an age in years"
+plural = "ages in years"
+
+[words.membrast]
+gloss = "membership (belonging to a body)"
+definition = "The recognized status of belonging to an organization under its rules for admission and continued participation."
+result = "Entity"
+form = "value"
+english = "membership"
+
+[words.sotsmot]
+gloss = "movement (organized social effort)"
+definition = "A sustained collective effort by people who coordinate their actions to bring about or resist a particular social change."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a social movement"
+plural = "social movements"
+
+[words.smerti]
+gloss = "death (end of life)"
+definition = "The irreversible end of an individual organism’s life, considered as a single event."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a death"
+plural = "deaths"
+
+[words.institutsia]
+gloss = "institution (established social practice)"
+definition = "A stable arrangement of roles, rules, and practices through which a society organizes a recurring part of its collective life, such as marriage."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a social institution"
+plural = "social institutions"
+
+[words.risk]
+gloss = "risk (possibility of harm)"
+definition = "A possible adverse outcome of a particular choice or situation, considered together with the chance of that outcome occurring."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a risk"
+plural = "risks"
+
+[words.profi]
+gloss = "professional (paid practitioner)"
+definition = "A person who earns a living by practicing an occupation that requires specialized knowledge or training."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a professional"
+plural = "professionals"
+
+[words.moralik]
+gloss = "character (moral disposition)"
+definition = "The enduring dispositions that guide a person's choices about right and wrong, especially when those choices carry a cost."
+result = "Entity"
+form = "value"
+english = "moral character"
+
+[words.majoritet]
+gloss = "majority (more than half)"
+definition = "A group comprising more than half of the people in a specified population at the time of comparison."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a numerical majority"
+plural = "numerical majorities"
+
+[words.priroda]
+gloss = "nature (nonhuman world)"
+definition = "Living things, landscapes, and physical processes considered apart from the structures and institutions deliberately created by people."
+result = "Entity"
+form = "value"
+english = "the natural world"
+
+[words.spetsialist]
+gloss = "specialist (practitioner in one field)"
+definition = "A practitioner who concentrates on a particular branch of an occupation and has training or experience specific to it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a specialist"
+plural = "specialists"
+
+[words.klass]
+gloss = "class (social position)"
+definition = "A category of people occupying a similar position in a society's distribution of wealth, occupations, and social standing."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a social class"
+plural = "social classes"
+
+[words.envira]
+gloss = "environment (external conditions)"
+definition = "The physical, biological, and social conditions surrounding a specified organism or group that affect how it lives or functions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an environment"
+plural = "environments"
+
+[words.asotsia]
+gloss = "association (organized membership)"
+definition = "An organization people join voluntarily to pursue an identified shared interest or purpose together."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an association"
+plural = "associations"
+
+[words.zasita]
+gloss = "protection (prevention of harm)"
+definition = "Action or an arrangement intended to keep a specified danger from harming someone or something exposed to it."
+result = "Entity"
+form = "value"
+english = "protection from harm"
+
+[words.lendlord]
+gloss = "landlord (property lessor)"
+definition = "A person or organization entitled under a rental agreement to receive rent in exchange for another party's use of real estate."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a landlord"
+plural = "landlords"
+
+[words.kupla]
+gloss = "couple (romantic partners)"
+definition = "Two people considered together because they have an ongoing romantic relationship with one another."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a couple"
+plural = "couples"
+
+[words.bezopas]
+gloss = "safety (protection from a defined hazard)"
+definition = "A condition in which the risk of harm from the specified hazard stays within the stated acceptable limit for the people or things concerned."
+result = "Entity"
+form = "value"
+english = "safety"
+
+[words.norma]
+gloss = "norm (standard of behavior)"
+definition = "A shared expectation in a group about which forms of conduct are acceptable in a stated situation."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a social norm"
+plural = "social norms"
+
+[words.fides]
+gloss = "faith (religious trust)"
+definition = "A person's trust in the spiritual teachings or divine beings of a religion to which they are committed."
+result = "Entity"
+form = "value"
+english = "religious faith"
+
+[words.straner]
+gloss = "foreigner (nationality)"
+definition = "A person who holds citizenship of another country and does not hold citizenship of the country under discussion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a foreign national"
+plural = "foreign nationals"
+
+[words.natsion]
+gloss = "nation (shared peoplehood)"
+definition = "A community whose members identify as one people on the basis of shared history, culture, or political ties, whether or not they have a state of their own."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nation"
+plural = "nations"
+
+[words.rabotnik]
+gloss = "worker (person doing work)"
+definition = "A person who performs tasks to produce goods or provide services, whether working independently or under an employer."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a worker"
+plural = "workers"
+
+[words.uvajen]
+gloss = "respect (esteem for a person)"
+definition = "A lasting regard for another person’s judgment or conduct that leads one to take that person’s views seriously."
+result = "Entity"
+form = "value"
+english = "respect for another person"
+
+[words.sopernik]
+gloss = "rival (competitor for a goal)"
+definition = "A person or group competing with another for the same prize, position, or advantage."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rival"
+plural = "rivals"
+
+[words.patsient]
+gloss = "patient (recipient of care)"
+definition = "A person receiving assessment or treatment from a health professional for a health concern."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a patient"
+plural = "patients"
+
+[words.detstvo]
+gloss = "childhood (before age 18)"
+definition = "The part of a person's life from birth up to the eighteenth anniversary of birth."
+result = "Entity"
+form = "value"
+english = "childhood"
+
+[words.identita]
+gloss = "identity (who a person is)"
+definition = "The facts that establish which particular person someone is and distinguish them from other people in the relevant records or community."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a personal identity"
+plural = "personal identities"
+
+[words.pokolena]
+gloss = "generation (birth cohort)"
+definition = "People born within a stated span of years and considered together because they grew up during the same period."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a generation"
+plural = "generations"
+
+[words.gidar]
+gloss = "guide (tour leader)"
+definition = "A person who leads visitors along a route and explains the places and objects they encounter."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tour guide"
+plural = "tour guides"
+
+[words.pleyer]
+gloss = "player (participant in a game)"
+definition = "A person taking part in a game by making moves or performing actions allowed by its rules."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a player in a game"
+plural = "players in a game"
+
+[words.vrag]
+gloss = "enemy (opposing person or group)"
+definition = "A person or group actively seeking to harm or defeat another party in an ongoing conflict."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an enemy"
+plural = "enemies"
+
+[words.rumeyt]
+gloss = "roommate (shared bedroom)"
+definition = "A person who shares a bedroom with another person as part of their regular living arrangements."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a roommate"
+plural = "roommates"
+
+[words.jurnalist]
+gloss = "journalist"
+definition = "A person whose occupation is gathering, checking, or presenting information about matters of public interest for a news audience."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a journalist"
+plural = "journalists"
+
+[words.rodenie]
+gloss = "birth (live delivery)"
+definition = "The delivery of a child who shows signs of life after complete separation from the mother."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a live birth"
+plural = "live births"
+
+[words.kapitan]
+gloss = "captain (ship commander)"
+definition = "The person in overall command of a vessel, responsible for its operation, crew, and voyage."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ship captain"
+plural = "ship captains"
+
+[words.timkap]
+gloss = "captain (sports team)"
+definition = "A player designated to lead a team and represent its members during competition."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a team captain"
+plural = "team captains"
+
+[words.privasi]
+gloss = "privacy (control over personal access)"
+definition = "A person's ability to decide who can observe them, enter their personal space, or obtain information about them."
+result = "Entity"
+form = "value"
+english = "personal privacy"
+
+[words.injener]
+gloss = "engineer (technical profession)"
+definition = "A person who applies mathematics and science to design, test, or improve structures, machines, or technical systems."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an engineer"
+plural = "engineers"
+
+[words.tolpa]
+gloss = "crowd (people gathered together)"
+definition = "People gathered close together in one place in sufficient numbers to limit how individuals can move through the space."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a crowd"
+plural = "crowds"
+
+[words.krizis]
+gloss = "crisis (decisive disruption)"
+definition = "A disruption that threatens the continued functioning of a person, group, or system and requires decisions under severe time pressure."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a crisis"
+plural = "crises"
+
+[words.podmaster]
+gloss = "apprentice (learning a trade)"
+definition = "A person learning a trade through an agreed period of practical work under a skilled practitioner."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an apprentice"
+plural = "apprentices"
+
+[words.opasnost]
+gloss = "danger (source of harm)"
+definition = "A feature of a situation capable of causing harm to someone or something exposed to it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a danger"
+plural = "dangers"
+
+[words.brakos]
+gloss = "marriage (recognized union)"
+definition = "A union that gives the people in it the status of spouses under the law or customs of the community in question."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a marriage"
+plural = "marriages"
+
+[words.ugroza]
+gloss = "threat (stated intention to harm)"
+definition = "A communication expressing an intention to cause harm to a person or their interests, either unconditionally or if a stated condition is met."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a threat"
+plural = "threats"
+
+[words.jertva]
+gloss = "victim (person harmed)"
+definition = "A person who has suffered harm as a result of a particular event or another party's action."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a victim"
+plural = "victims"
+
+[words.sporin]
+gloss = "dispute (expressed disagreement)"
+definition = "An exchange in which parties maintain conflicting claims about a particular matter and each contests the other's position."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dispute"
+plural = "disputes"
+
+[words.pamyat]
+gloss = "memory (recollection)"
+definition = "The recollection a person retains of a particular experience, including details they can bring back to mind."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a personal memory"
+plural = "personal memories"
+
+[words.ekspertan]
+gloss = "expert (person with demonstrated expertise)"
+definition = "A person whose knowledge and skill in a particular field qualify them to make judgments that others in that field can rely on."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an expert"
+plural = "experts"
+
+[words.asistent]
+gloss = "assistant (person helping with work)"
+definition = "A person assigned to help another worker carry out that worker's duties."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an assistant"
+plural = "assistants"
+
+[words.religia]
+gloss = "religion (organized tradition)"
+definition = "A shared tradition of beliefs, practices, and obligations through which a community relates to what it regards as sacred."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a religion"
+plural = "religions"
+
+[words.intelekt]
+gloss = "intelligence (reasoning ability)"
+definition = "The capacity to learn from experience, reason about unfamiliar situations, and use what has been learned to solve new problems."
+result = "Entity"
+form = "value"
+english = "human intelligence"
+
+[words.refari]
+gloss = "referee (sports official)"
+definition = "An official who applies the rules during a sporting contest and decides how play proceeds after an incident."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a referee"
+plural = "referees"
+
+[words.agent]
+gloss = "agent (acts for a principal)"
+definition = "A person authorized by another party to act on that party's behalf within a specified scope."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an authorized agent"
+plural = "authorized agents"
+
+[words.ubejden]
+gloss = "belief (accepted proposition)"
+definition = "A proposition a person accepts as true, independently of whether it is true or how much evidence supports it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a belief"
+plural = "beliefs"
+
+[words.talant]
+gloss = "talent (aptitude)"
+definition = "A person's aptitude for a particular activity, shown by how readily they acquire or perform the skills it requires."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a talent"
+plural = "talents"
+
+[words.sportfan]
+gloss = "fan (supporter of a team)"
+definition = "A person who follows a particular sport or team and takes a sustained interest in its contests and results."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sports fan"
+plural = "sports fans"
+
+[words.drujba]
+gloss = "friendship (personal bond)"
+definition = "A lasting personal relationship in which two people enjoy one another's company and freely offer one another support."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a friendship"
+plural = "friendships"
+
+[words.pomolv]
+gloss = "engagement (promise to marry)"
+definition = "A mutual commitment to marry one another in the future, in force until the marriage or the withdrawal of that commitment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an engagement to marry"
+plural = "engagements to marry"
+
+[words.reputatsia]
+gloss = "reputation"
+definition = "A judgment about a person or organization shared among members of a specified community as a result of past conduct or reports of it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reputation"
+plural = "reputations"
+
+[words.molitva]
+gloss = "prayer (religious address)"
+definition = "An act of addressing a deity or other sacred being in words or thought to express gratitude, praise, or a request."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prayer"
+plural = "prayers"
+
+[words.minoritet]
+gloss = "minority (smaller part of a population)"
+definition = "A group comprising less than half of the people in a specified population at the time of comparison."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a numerical minority"
+plural = "numerical minorities"
+
+[words.svadba]
+gloss = "wedding (marriage ceremony)"
+definition = "The ceremony in which people publicly enter into marriage according to a particular legal or social tradition."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wedding"
+plural = "weddings"
+
+[words.kuhar]
+gloss = "cook (person preparing food)"
+definition = "A person whose regular duties include preparing meals for others by combining ingredients and heating food."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cook"
+plural = "cooks"
+
+[words.tseremonia]
+gloss = "ceremony (formal observance)"
+definition = "An organized occasion marked by prescribed acts that publicly recognize an event, status, or commitment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ceremony"
+plural = "ceremonies"
+
+[words.atlet]
+gloss = "athlete (competitive sport)"
+definition = "A person who trains and takes part in organized physical competitions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an athlete"
+plural = "athletes"
+
+[words.sekurgard]
+gloss = "security guard"
+definition = "A person assigned to watch over a place or property and respond to threats to its safety."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a security guard"
+plural = "security guards"
+
+[words.svyatar]
+gloss = "priest (ordained minister)"
+definition = "A religious official whose community entrusts them with conducting sacred rites and mediating between worshippers and the divine."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a priest"
+plural = "priests"
+
+[words.vizitor]
+gloss = "visitor (temporary presence)"
+definition = "A person temporarily present at a place to see someone, attend an event, or look around, with no intention of settling there."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a visitor"
+plural = "visitors"
+
+[words.dizayner]
+gloss = "designer (form and function)"
+definition = "A person who plans the form, appearance, or operation of something before it is made, as a job or creative practice."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a designer"
+plural = "designers"
+
+[words.bilder]
+gloss = "builder (construction worker)"
+definition = "A worker who performs physical tasks involved in putting up or altering buildings and other structures."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a construction worker"
+plural = "construction workers"
+
+[words.funeral]
+gloss = "funeral (ceremony)"
+definition = "A ceremony held after a person's death to honor that person and mark their departure from the community."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a funeral"
+plural = "funerals"
+
+[words.pilot]
+gloss = "pilot (aircraft operator)"
+definition = "A person responsible for controlling the flight of an aircraft."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an aircraft pilot"
+plural = "aircraft pilots"
+
+[words.arhitekt]
+gloss = "architect (building design)"
+definition = "A person whose profession is to design buildings and prepare the plans that guide their construction."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an architect"
+plural = "architects"
+
+[words.fantasia]
+gloss = "imagination (mental capacity)"
+definition = "The capacity to form mental representations of things or situations beyond what one is currently perceiving."
+result = "Entity"
+form = "value"
+english = "imagination"
+
+[words.razvod]
+gloss = "divorce (dissolution of marriage)"
+definition = "The formal act that ends a marriage while both spouses are living and leaves them no longer married to each other."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a divorce"
+plural = "divorces"
+
+[words.konsultant]
+gloss = "consultant (contracted specialist)"
+definition = "A specialist engaged by a client to investigate a particular problem and recommend or implement a solution."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a consultant"
+plural = "consultants"
+
+[words.obitsai]
+gloss = "custom (social practice)"
+definition = "A way of acting that members of a community regularly follow and expect of one another in a particular situation."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a social custom"
+plural = "social customs"
+
+[words.beyker]
+gloss = "baker"
+definition = "A person who makes bread or other baked goods as a trade."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a baker"
+plural = "bakers"
+
+[words.razrabot]
+gloss = "developer (software)"
+definition = "A person whose work includes designing, building, or maintaining software through successive versions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a software developer"
+plural = "software developers"
+
+[words.souznik]
+gloss = "ally (cooperating party)"
+definition = "A person or group committed to cooperating with another party in pursuit of a shared aim against opposition."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ally"
+plural = "allies"
+
+[words.nevesta]
+gloss = "bride"
+definition = "A woman considered in her role as one of the people entering a marriage at a particular wedding."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bride"
+plural = "brides"
+
+[words.vdova]
+gloss = "widow"
+definition = "A woman whose most recent marriage ended when her spouse died and who has not married again."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a widow"
+plural = "widows"
+
+[words.bejenets]
+gloss = "refugee (person fleeing danger)"
+definition = "A person who has crossed a national border to escape persecution, armed conflict, or a serious threat to life at home."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a refugee"
+plural = "refugees"
+
+[words.passer]
+gloss = "stranger (unknown person)"
+definition = "Someone whom a particular person has never met or otherwise come to know."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stranger"
+plural = "strangers"
+
+[words.jenih]
+gloss = "groom (marriage)"
+definition = "A man considered in his role as one of the people entering a marriage at a particular wedding."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bridegroom"
+plural = "bridegrooms"
+
+[words.ritual]
+gloss = "ritual (prescribed practice)"
+definition = "An action or sequence of actions performed according to a recognized pattern for its symbolic significance in a community."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ritual"
+plural = "rituals"
+
+[words.migrant]
+gloss = "migrant (change of residence)"
+definition = "A person who has moved away from their previous place of residence to live in a different area, within or across national borders."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a migrant"
+plural = "migrants"
+
+[words.vdovets]
+gloss = "widower"
+definition = "A man whose most recent marriage ended when his spouse died and who has not married again."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a widower"
+plural = "widowers"
