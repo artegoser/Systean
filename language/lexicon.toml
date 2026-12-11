@@ -8504,6 +8504,7 @@ english = "{0} {verb} a serving of lemonade"
 plural = "servings of lemonade"
 
 [words.omleta]
+roles = ["Food"]
 class = true
 gloss = "omelet"
 definition = "A cooked dish made by heating a layer of beaten eggs in a pan until it sets as one piece."
@@ -21096,3 +21097,565 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} an orphan"
 plural = "orphans"
+
+# Food, drinks, and kitchen equipment
+
+[words.jarba]
+gloss = "jar (wide-mouthed container)"
+definition = "A rigid container whose opening is nearly as wide as its body and can be sealed with a removable lid."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a jar"
+plural = "jars"
+
+[words.tinba]
+gloss = "can (sealed metal container)"
+definition = "A thin-walled metal container sealed after filling to preserve food until the container is opened."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a food can"
+plural = "food cans"
+
+[words.goblet]
+gloss = "glass (drinking vessel)"
+definition = "An open vessel made of glass, sized to be held in one hand while drinking directly from its rim."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drinking glass"
+plural = "drinking glasses"
+
+[words.teybag]
+gloss = "tea bag"
+definition = "A small porous packet of tea leaves meant to be immersed in water and then removed after brewing."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tea bag"
+plural = "tea bags"
+
+[words.napit]
+roles = ["Liquid"]
+gloss = "drink (beverage)"
+definition = "A liquid intended to be swallowed for refreshment, nourishment, or enjoyment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a beverage"
+plural = "beverages"
+
+[words.ribfil]
+roles = ["Food"]
+gloss = "fish (food)"
+definition = "Flesh from a fish prepared or sold for people to eat, with or without the skin and bones."
+result = "Entity"
+form = "value"
+english = "fish"
+
+[words.zapah]
+gloss = "smell (odor)"
+definition = "A quality of a substance or mixture that a person or animal can detect when airborne molecules reach the receptors in the nose."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an odor"
+plural = "odors"
+
+[words.vkus]
+gloss = "flavor (sensory impression)"
+definition = "The combined impression of taste, smell, and sensations in the mouth that a person experiences while eating or drinking something."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flavor"
+plural = "flavors"
+
+[words.dieta]
+gloss = "diet (usual pattern of eating)"
+definition = "The foods and drinks a person regularly consumes, considered together with the amounts and frequency of consumption."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a diet"
+plural = "diets"
+
+[words.alkohol]
+roles = ["Liquid"]
+gloss = "alcohol (ethanol)"
+definition = "The chemical compound with formula C₂H₅OH that is the intoxicating constituent of alcoholic beverages."
+result = "Entity"
+form = "value"
+english = "ethanol"
+
+[words.jirka]
+roles = ["Food"]
+gloss = "fat (dietary substance)"
+definition = "The portion of food consisting of fats and oils that supply energy when digested."
+result = "Entity"
+form = "value"
+english = "dietary fat"
+
+[words.portsia]
+roles = ["Food"]
+gloss = "portion (amount served)"
+definition = "An amount of food separated from a larger supply for one person to eat on a particular occasion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a portion of food"
+plural = "portions of food"
+
+[words.belok]
+roles = ["Food", "Liquid"]
+gloss = "egg white"
+definition = "The clear, protein-rich material that surrounds the yolk inside a bird’s egg and turns opaque when heated."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an egg white"
+plural = "egg whites"
+
+[words.jidkost]
+roles = ["Liquid"]
+gloss = "liquid (state of matter)"
+definition = "A substance that flows and takes the shape of the part of its container it occupies while retaining a nearly fixed volume at a given temperature and pressure."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a liquid"
+plural = "liquids"
+
+[words.zerno]
+roles = ["Food"]
+gloss = "grain (cereal kernel)"
+definition = "An individual dry kernel harvested from a cereal crop such as wheat, rice, or maize."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a grain of cereal"
+plural = "grains of cereal"
+
+[words.kushana]
+roles = ["Food"]
+gloss = "dish (prepared food)"
+definition = "Food prepared according to a particular method and served as a distinct part of a meal, regardless of the vessel used."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prepared dish"
+plural = "prepared dishes"
+
+[words.gribok]
+roles = ["Food"]
+gloss = "mushroom (food)"
+definition = "The fleshy fruiting body of a fungus of a kind gathered or grown for use as food."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an edible mushroom"
+plural = "edible mushrooms"
+
+[words.krujka]
+gloss = "mug"
+definition = "A deep, straight-sided drinking vessel with a handle and a flat base, commonly used for hot drinks."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mug"
+plural = "mugs"
+
+[words.poridj]
+roles = ["Food"]
+gloss = "porridge (cooked cereal)"
+definition = "A thick dish made by cooking grain or crushed cereal in water or milk until the grain softens and the liquid thickens."
+result = "Entity"
+form = "value"
+english = "porridge"
+
+[words.retsept]
+roles = ["DigitalContent"]
+gloss = "recipe (cooking instructions)"
+definition = "A set of instructions that specifies the ingredients, quantities, and steps needed to prepare a particular food or drink."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a recipe"
+plural = "recipes"
+
+[words.sosis]
+roles = ["Food"]
+gloss = "sausage"
+definition = "A portion of seasoned minced meat or a comparable filling formed into a long narrow shape, usually inside a casing."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sausage"
+plural = "sausages"
+
+[words.podnos]
+gloss = "tray (serving surface)"
+definition = "A flat, portable surface with a raised edge used to carry several dishes or drinks at once."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a serving tray"
+plural = "serving trays"
+
+[words.yagoda]
+roles = ["Food"]
+gloss = "berry (culinary fruit)"
+definition = "A small, fleshy fruit eaten whole in ordinary food preparation, including strawberries, raspberries, and blueberries."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a berry"
+plural = "berries"
+
+[words.ketel]
+gloss = "kettle (water heater)"
+definition = "A lidded vessel with a handle and a spout designed for heating water to boiling and pouring it out."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a kettle"
+plural = "kettles"
+
+[words.teypot]
+gloss = "teapot"
+definition = "A vessel with a lid, handle, and spout in which tea leaves steep in hot water before the tea is poured into cups."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a teapot"
+plural = "teapots"
+
+[words.nutka]
+roles = ["Food"]
+gloss = "nut (culinary kernel)"
+definition = "A small, firm, oil-rich seed or kernel eaten as a snack or ingredient, including foods such as almonds and peanuts."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an edible nut"
+plural = "edible nuts"
+
+[words.jeltok]
+roles = ["Food"]
+gloss = "egg yolk"
+definition = "The rounded, nutrient-rich part of an animal egg that supplies food to the developing embryo."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an egg yolk"
+plural = "egg yolks"
+
+# Cooking, eating, and sensory judgments
+
+[words.vkusno]
+gloss = "taste good to"
+definition = "The second person finds the flavor of the first pleasant while tasting it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "taste"
+english = "{0} {verb} good to {1}"
+
+[words.bukstol]
+occurrence = true
+gloss = "book (reserve a table)"
+definition = "The first arranges with the establishment in the third slot to keep the dining table in the second available for a particular visit."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "book"
+english = "{0} {verb} {1} at {2}"
+
+[words.goted]
+gloss = "ready to eat (preparation complete)"
+definition = "All steps needed to prepare the food for the intended meal have been completed, so it can be served and eaten now."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} ready to eat"
+
+[words.delisa]
+occurrence = true
+gloss = "share food with"
+definition = "The first gives the third some of the food in the second slot while keeping a portion to eat as well."
+result = "Proposition"
+takes = ["Entity", "Food", "Entity"]
+verb = "share"
+english = "{0} {verb} {1} with {2}"
+
+[words.ostro]
+gloss = "taste hot to (spices)"
+definition = "The second experiences a burning or stinging sensation in the mouth from pungent substances in the first, independently of its temperature."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "taste"
+english = "{0} {verb} spicy to {1}"
+
+[words.obsluji]
+occurrence = true
+gloss = "wait on (serve a customer at a table)"
+definition = "The first attends to the second as a server during a meal by taking an order or bringing what the second requested."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "wait"
+english = "{0} {verb} on {1}"
+
+[words.aroman]
+gloss = "smell pleasant to"
+definition = "The second experiences the odor given off by the first as pleasant."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "smell"
+english = "{0} {verb} pleasant to {1}"
+
+[words.sveji]
+gloss = "fresh (recently prepared food)"
+definition = "The food or drink has just been prepared for the current serving and has not been stored for a later meal."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} freshly prepared"
+
+[words.gotovi]
+occurrence = true
+gloss = "cook (prepare by heating)"
+definition = "The first uses heat to change the food in the second slot until it is in the intended state for eating."
+result = "Proposition"
+takes = ["Entity", "Food"]
+verb = "cook"
+english = "{0} {verb} {1}"
+
+[words.pahnet]
+gloss = "smell of (resemble an odor)"
+definition = "The first gives off an odor resembling the characteristic odor of the second, whether or not the second is present."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "smell"
+english = "{0} {verb} of {1}"
+
+[words.slatki]
+gloss = "taste sweet to"
+definition = "The second perceives in the first the taste characteristic of dissolved sugar, whatever substance produces it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "taste"
+english = "{0} {verb} sweet to {1}"
+
+[words.kormi]
+occurrence = true
+gloss = "feed (give food to eat)"
+definition = "The first gives the food named in the third slot to the second person or animal, who eats it with the first person’s help."
+result = "Proposition"
+takes = ["Entity", "Entity", "Food"]
+verb = "feed"
+past = "fed"
+english = "{0} {verb} {1} {2}"
+
+[words.vonya]
+gloss = "smell bad to"
+definition = "The second experiences the odor given off by the first as unpleasant."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "smell"
+english = "{0} {verb} bad to {1}"
+
+[words.gorki]
+gloss = "taste bitter to"
+definition = "The second perceives in the first the taste characteristic of unsweetened strong black coffee or quinine."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "taste"
+english = "{0} {verb} bitter to {1}"
+
+[words.syroi]
+gloss = "raw (uncooked food)"
+definition = "The food has undergone no cooking by heat since it was harvested or otherwise obtained."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} raw"
+
+[words.kusai]
+occurrence = true
+gloss = "bite (take a mouthful)"
+definition = "The first closes their teeth on part of the second, cutting into it to take a mouthful."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "bite"
+past = "bit"
+english = "{0} {verb} into {1}"
+
+[words.kipeti]
+gloss = "boil (liquid forms vapor bubbles)"
+definition = "Vapor bubbles form within the liquid and rise to its surface as it changes to gas throughout its volume."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} boiling"
+
+[words.varen]
+gloss = "cooked (heat prepared)"
+definition = "Heat has changed the food throughout to the degree intended for the finished dish."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} cooked"
+
+[words.pilova]
+occurrence = true
+gloss = "peel (remove skin)"
+definition = "The first removes the outer skin or rind of a fruit or vegetable while leaving most of the flesh intact."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "peel"
+english = "{0} {verb} {1}"
+
+[words.juvati]
+occurrence = true
+gloss = "chew"
+definition = "The first repeatedly presses the second between their teeth to break it down or soften it in the mouth."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "chew"
+english = "{0} {verb} {1}"
+
+[words.soleno]
+gloss = "taste salty to"
+definition = "The second perceives in the first the taste characteristic of table salt dissolved in water."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "taste"
+english = "{0} {verb} salty to {1}"
+
+[words.slaysi]
+occurrence = true
+gloss = "slice (cut food into thin pieces)"
+definition = "The first cuts the food into thin pieces with two approximately parallel faces."
+result = "Proposition"
+takes = ["Entity", "Food"]
+verb = "slice"
+english = "{0} {verb} {1}"
+
+[words.sipora]
+occurrence = true
+gloss = "sip"
+definition = "The first takes a small amount of the liquid in the second slot into the mouth and swallows it in one short drink."
+result = "Proposition"
+takes = ["Entity", "Liquid"]
+verb = "sip"
+past = "sipped"
+english = "{0} {verb} {1}"
+
+[words.kislak]
+gloss = "taste sour to"
+definition = "The second perceives in the first the acid taste characteristic of lemon juice."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "taste"
+english = "{0} {verb} sour to {1}"
+
+[words.glotni]
+occurrence = true
+gloss = "swallow (move down the throat)"
+definition = "The first moves the second from the mouth through the throat into the esophagus by swallowing."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "swallow"
+english = "{0} {verb} {1}"
+
+[words.vskipi]
+occurrence = true
+gloss = "bring to a boil"
+definition = "The first heats the liquid until bubbles of vapor form within it and rise to the surface."
+result = "Proposition"
+takes = ["Entity", "Liquid"]
+verb = "bring"
+past = "brought"
+english = "{0} {verb} {1} to a boil"
+
+[words.speli]
+gloss = "ripe (fruit)"
+definition = "The fruit has reached the stage of development at which its flavor, texture, and aroma are characteristic of the mature fruit."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} ripe"
+
+[words.zakus]
+occurrence = true
+gloss = "have a snack"
+definition = "The first eats a small amount of food between regular meals on one occasion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "have"
+english = "{0} {verb} a snack"
+
+[words.tserpa]
+occurrence = true
+gloss = "scoop (lift with a utensil)"
+definition = "The first lifts a portion of the second from the third by passing a curved utensil beneath it."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "scoop"
+english = "{0} {verb} {1} out of {2}"
+
+[words.gniloy]
+gloss = "spoiled (food deterioration)"
+definition = "Changes during storage or decay have made the food unfit for its intended use as something to eat."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} spoiled"
+
+[words.bruven]
+occurrence = true
+gloss = "brew (steep or extract a drink)"
+definition = "The first prepares the drink by passing hot water through ground material or letting the material steep in hot water to extract flavor."
+result = "Proposition"
+takes = ["Entity", "Liquid"]
+verb = "brew"
+english = "{0} {verb} {1}"
+
+[words.jedob]
+gloss = "edible for (suitable as food)"
+definition = "The first in its present state can serve as food for the second organism without harming it in an ordinary serving."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} edible for {1}"
+
+[words.mesiti]
+occurrence = true
+gloss = "knead (work dough)"
+definition = "The first repeatedly presses, folds, and stretches the dough to develop the desired texture."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "knead"
+english = "{0} {verb} {1}"
