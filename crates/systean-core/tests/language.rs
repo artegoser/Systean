@@ -131,6 +131,29 @@ fn incomplete_or_ill_typed_sentences_are_rejected() {
 }
 
 #[test]
+fn measurement_constraints_follow_the_unit_across_forms() {
+    let language = Language::standard().unwrap();
+    for source in [
+        "Ki 30 minuta ku dimidia ki 1 hor ku.",
+        "Ki 500 gram ku dimidia ki 1 kilogram ku.",
+        "Ki 1 metr ku dimidia ki 200 santimetr ku.",
+        "Voda temperat ki 5 selsia ku.",
+        "Konserta durata ki 2 h ku.",
+        "Kes konserta durata kesi?",
+        "Konserta durata vak.",
+        "Pre mi prognoza distansa ki 3 milia ku.",
+    ] {
+        round_trip(&language, source);
+    }
+    let error = language.analyze("Konserta durata ki 2 m ku.").unwrap_err();
+    assert!(error.detail().contains("duration") && error.detail().contains("length"));
+    let renamed = LEXICON.replace("[words.durata]", "[words.lasta]");
+    let renamed = Language::from_sources(ALPHABET, &renamed).unwrap();
+    round_trip(&renamed, "Konserta lasta ki 2 hor ku.");
+    assert!(renamed.analyze("Konserta lasta ki 2 metr ku.").is_err());
+}
+
+#[test]
 fn common_nouns_fill_argument_slots_without_names() {
     let language = Language::standard().unwrap();
     for (source, english) in [
@@ -317,6 +340,9 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replacen("dimension = \"length\"\n", "", 1),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\ndimension = \"mass\""),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nsame_dimension = true"),
         LEXICON.replace("question_value = \"kesi\"", "question_value = \"ku\""),
         LEXICON.replace("[words.audi]", "[words.vedi]"),
         LEXICON.replace("[words.afek]", "[words.afek]\nmarker = \"name\""),

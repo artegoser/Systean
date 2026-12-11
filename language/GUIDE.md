@@ -31,6 +31,10 @@ The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from tw
 
 Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify an offset, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A clock alone after `til` uses the start date. Give the end date explicitly when the window crosses midnight, as in `odi at 23:00 til doman at 1:00`. An endpoint given as a date starts at midnight. A clock reading without an offset denotes the matching local time or times, including both occurrences during a clock change. A slot that requires one instant takes `nau` or a clock reading with an explicit offset.
 
+## Measurements
+
+Put the number before its unit. Use `ki … ku` to group the measurement inside a sentence. In `Konserta durata ki 2 hor ku.` (“A concert lasts for 2 hours”), the unit must measure time. For a comparison like `Ki 30 minuta ku dimidia ki 1 hor ku.` (“30 minutes equal half an hour”), both sides must measure the same kind of quantity. Compare temperatures on the Kelvin scale and monetary amounts in the same currency. The parser checks unit compatibility. It does not evaluate the arithmetic.
+
 ## References across sentences
 
 `Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” `tara` refers to the prior clause’s single named counterpart. `ela` refers to the preceding sentence’s named subject, including a subject shared by every clause in a `va` chain. In `Na Vera vedi na Niko va rabot. Ela mov.`, Vera moves. Bare interjections such as `Sal.` preserve these targets.
@@ -60,6 +64,8 @@ The key in `[words]` is the word's spelling. The alphabet supplies one sound for
 Prioritize concepts used in ordinary conversation. Use English and Russian frequency lists to identify candidates, then compare how other languages divide their senses. For example, English *letter* can mean a written message (`pismo`) or a member of an alphabet (`bukva`). Give each sense its own root, definition, and English rendering. [Oxford 3000](https://www.oxfordlearnersdictionaries.com/about/oxford3000) · [Russian corpus frequencies](https://ssharoff.github.io/frqc/) · [Intercontinental Dictionary Series](https://concepticon.clld.org/contributions/Key-2016-1310)
 
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
+
+For a unit with `result = "Measure"`, give its `dimension`, such as `"duration"` or `"length"`. Give a predicate the same `dimension` to require that kind of measurement in its measure slots. Use `same_dimension = true` when the measurements must be compatible with one another and the predicate accepts more than one dimension.
 
 Set `occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
 

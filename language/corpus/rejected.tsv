@@ -39,3 +39,12 @@ quoted text in a document slot	Pre mi legita “Sal”.
 document in a quoted text slot	Pre mi tsitai kniga.
 file copy without a destination	Pre mi duplika fail.
 omitted download source	Pre mi zagruzi fail.
+length as time spent	Pre mi tempasa ki 2 metr ku proyeta.
+volume as elapsed time	Ki 2 litro ku elapsa.
+mass as event duration	Konserta durata ki 3 kilogram ku.
+duration as temperature	Voda temperat ki 5 hor ku.
+length as mass	Suma pesara ki 2 metr ku.
+mass as distance	Na Mila distala na Vera ki 4 gram ku.
+duration as volume	Butel kapasita ki 1 sek ku.
+incompatible quantities	Ki 2 metr ku dimidia ki 4 litro ku.
+different currencies	Ki 1 sentavo ku dimidia ki 2 sentima ku.

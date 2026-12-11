@@ -312,6 +312,40 @@ struct Lexicon {
     words: BTreeMap<String, Word>,
 }
 
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum Dimension {
+    Duration,
+    Length,
+    Mass,
+    Temperature,
+    Volume,
+    ElectricCurrent,
+    AmountOfSubstance,
+    LuminousIntensity,
+    Ratio,
+    Usd,
+    Eur,
+}
+
+impl fmt::Display for Dimension {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.write_str(match self {
+            Self::Duration => "duration",
+            Self::Length => "length",
+            Self::Mass => "mass",
+            Self::Temperature => "temperature",
+            Self::Volume => "volume",
+            Self::ElectricCurrent => "electric current",
+            Self::AmountOfSubstance => "amount of substance",
+            Self::LuminousIntensity => "luminous intensity",
+            Self::Ratio => "ratio",
+            Self::Usd => "US dollar amount",
+            Self::Eur => "euro amount",
+        })
+    }
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Word {
@@ -342,6 +376,10 @@ pub struct Word {
     plural: Option<String>,
     #[serde(default, skip_serializing)]
     symbol: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    dimension: Option<Dimension>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    same_dimension: bool,
     #[serde(default, skip_serializing)]
     occurrence: bool,
     #[serde(default, skip_serializing)]
@@ -589,10 +627,23 @@ impl Language {
             if word.result == Kind::Measure
                 && (word.form != Form::Frame
                     || word.takes != [Kind::Number]
+                    || word.dimension.is_none()
                     || word.plural.as_deref().is_none_or(str::is_empty))
             {
                 return Err(Error::new(format!(
-                    "An ordinary measurement word needs a number and a plural: `{root}`."
+                    "A measurement unit needs a number, a dimension and a plural: `{root}`."
+                )));
+            }
+            let measures = word
+                .takes
+                .iter()
+                .filter(|&&kind| kind == Kind::Measure)
+                .count();
+            if word.dimension.is_some() && word.result != Kind::Measure && measures == 0
+                || word.same_dimension && (word.dimension.is_some() || measures < 2)
+            {
+                return Err(Error::new(format!(
+                    "Invalid measurement constraint for `{root}`."
                 )));
             }
             english::validate_template(root, word)?;

@@ -1636,6 +1636,7 @@ takes = ["Proposition"]
 english = "in the future, {0}"
 
 [words.metr]
+dimension = "length"
 gloss = "meter"
 definition = "The SI base unit of length."
 result = "Measure"
@@ -1645,6 +1646,7 @@ plural = "meters"
 english = "{0} {unit}"
 
 [words.kilometr]
+dimension = "length"
 gloss = "kilometer"
 definition = "One thousand meters."
 result = "Measure"
@@ -1654,6 +1656,7 @@ plural = "kilometers"
 english = "{0} {unit}"
 
 [words.santimetr]
+dimension = "length"
 gloss = "centimeter"
 definition = "One hundredth of a meter."
 result = "Measure"
@@ -1663,6 +1666,7 @@ plural = "centimeters"
 english = "{0} {unit}"
 
 [words.sek]
+dimension = "duration"
 gloss = "second"
 definition = "The SI base unit of time."
 result = "Measure"
@@ -1672,6 +1676,7 @@ plural = "seconds"
 english = "{0} {unit}"
 
 [words.milisek]
+dimension = "duration"
 gloss = "millisecond"
 definition = "One thousandth of a second."
 result = "Measure"
@@ -1681,6 +1686,7 @@ plural = "milliseconds"
 english = "{0} {unit}"
 
 [words.hor]
+dimension = "duration"
 gloss = "hour"
 definition = "Three thousand six hundred seconds."
 result = "Measure"
@@ -1690,6 +1696,7 @@ plural = "hours"
 english = "{0} {unit}"
 
 [words.kilogram]
+dimension = "mass"
 gloss = "kilogram"
 definition = "The SI base unit of mass."
 result = "Measure"
@@ -1699,6 +1706,7 @@ plural = "kilograms"
 english = "{0} {unit}"
 
 [words.gram]
+dimension = "mass"
 gloss = "gram"
 definition = "One thousandth of a kilogram."
 result = "Measure"
@@ -1708,6 +1716,7 @@ plural = "grams"
 english = "{0} {unit}"
 
 [words.kelvin]
+dimension = "temperature"
 gloss = "kelvin"
 definition = "The SI base unit of thermodynamic temperature."
 result = "Measure"
@@ -1717,6 +1726,7 @@ plural = "kelvins"
 english = "{0} {unit}"
 
 [words.amper]
+dimension = "electric_current"
 gloss = "ampere"
 definition = "The SI base unit of electric current."
 result = "Measure"
@@ -1726,6 +1736,7 @@ plural = "amperes"
 english = "{0} {unit}"
 
 [words.mol]
+dimension = "amount_of_substance"
 gloss = "mole"
 definition = "The SI base unit of amount of substance."
 result = "Measure"
@@ -1734,6 +1745,7 @@ plural = "moles"
 english = "{0} {unit}"
 
 [words.kandela]
+dimension = "luminous_intensity"
 gloss = "candela"
 definition = "The SI base unit of luminous intensity."
 result = "Measure"
@@ -1950,6 +1962,7 @@ verb = "help"
 english = "{0} {verb} {1}"
 
 [words.litro]
+dimension = "volume"
 gloss = "liter"
 definition = "A unit of volume equal to one cubic decimeter."
 result = "Measure"
@@ -9148,6 +9161,7 @@ verb = "be"
 english = "{0} {verb} in evening civil twilight at {1}"
 
 [words.durata]
+dimension = "duration"
 gloss = "last (have a stated duration)"
 definition = "The elapsed time from the start to the end of the occurrence in the first slot equals the time measurement in the second slot."
 result = "Proposition"
@@ -9156,6 +9170,7 @@ verb = "last"
 english = "{0} {verb} for {1}"
 
 [words.minuta]
+dimension = "duration"
 gloss = "minute"
 definition = "A unit of elapsed time equal to sixty seconds."
 result = "Measure"
@@ -11508,6 +11523,7 @@ past = "spent"
 english = "{0} {verb} {1} on {2}"
 
 [words.tempasa]
+dimension = "duration"
 occurrence = true
 gloss = "spend (use time on an activity)"
 definition = "The first uses an amount of elapsed time equal to the measurement in the second slot carrying out the activity in the third."
@@ -12691,6 +12707,7 @@ verb = "be"
 english = "{0} {verb} colder than {1}"
 
 [words.temperat]
+dimension = "temperature"
 gloss = "be at a measured temperature"
 definition = "The first has the thermodynamic temperature denoted by the temperature reading in the second slot."
 result = "Proposition"
@@ -12699,6 +12716,7 @@ verb = "be"
 english = "{0} {verb} at a temperature of {1}"
 
 [words.pesara]
+dimension = "mass"
 gloss = "weigh (have a stated mass)"
 definition = "The mass of the first is equal to the mass measurement in the second slot."
 result = "Proposition"
@@ -12707,6 +12725,7 @@ verb = "weigh"
 english = "{0} {verb} {1}"
 
 [words.distala]
+dimension = "length"
 gloss = "be at a measured straight-line distance"
 definition = "The designated reference points of the first and second are separated by the length given in the third slot along a straight line."
 result = "Proposition"
@@ -12715,6 +12734,7 @@ verb = "be"
 english = "{0} {verb} {2} away from {1} in a straight line"
 
 [words.kapasita]
+dimension = "volume"
 gloss = "hold (have a stated container capacity)"
 definition = "The internal capacity of the container in the first slot is equal to the volume measurement in the second slot."
 result = "Proposition"
@@ -12732,14 +12752,16 @@ verb = "give"
 english = "{0} {verb} {2} when added to {1}"
 
 [words.dimidia]
+same_dimension = true
 gloss = "equal half of (one of two equal portions)"
-definition = "The first measurement is exactly half the second measurement when the two quantities are expressed in the same unit."
+definition = "The first quantity is exactly half the second when both are measured from the same absolute zero in a common unit. Temperature ratios use kelvins. Monetary amounts must use the same currency."
 result = "Proposition"
 takes = ["Measure", "Measure"]
 verb = "equal"
 english = "{0} {verb} one half of {1}"
 
 [words.selsia]
+dimension = "temperature"
 gloss = "degree Celsius"
 definition = "A degree on the temperature scale whose reading in degrees Celsius is the temperature in kelvins minus 273.15."
 result = "Measure"
@@ -12748,6 +12770,7 @@ plural = "degrees Celsius"
 english = "{0} {unit}"
 
 [words.milimetr]
+dimension = "length"
 gloss = "millimeter"
 definition = "A unit of length equal to one thousandth of a meter."
 result = "Measure"
@@ -12756,6 +12779,7 @@ plural = "millimeters"
 english = "{0} {unit}"
 
 [words.milia]
+dimension = "length"
 gloss = "statute mile"
 definition = "A unit of length equal to 1,609.344 meters."
 result = "Measure"
@@ -12764,6 +12788,7 @@ plural = "statute miles"
 english = "{0} {unit}"
 
 [words.futa]
+dimension = "length"
 gloss = "foot"
 definition = "A unit of length equal to 0.3048 meters."
 result = "Measure"
@@ -12772,6 +12797,7 @@ plural = "feet"
 english = "{0} {unit}"
 
 [words.untsa]
+dimension = "mass"
 gloss = "ounce"
 definition = "A unit of mass equal to one sixteenth of an avoirdupois pound."
 result = "Measure"
@@ -12780,6 +12806,7 @@ plural = "ounces"
 english = "{0} {unit}"
 
 [words.pundar]
+dimension = "mass"
 gloss = "pound"
 definition = "A unit of mass equal to 0.45359237 kilograms."
 result = "Measure"
@@ -12788,6 +12815,7 @@ plural = "pounds"
 english = "{0} {unit}"
 
 [words.prosento]
+dimension = "ratio"
 gloss = "percent"
 definition = "One part per hundred of a specified quantity."
 result = "Measure"
@@ -12824,6 +12852,7 @@ form = "value"
 english = "pound sterling"
 
 [words.sentavo]
+dimension = "usd"
 gloss = "US cent"
 definition = "A unit of monetary amount equal to one hundredth of a United States dollar."
 result = "Measure"
@@ -12832,6 +12861,7 @@ plural = "US cents"
 english = "{0} {unit}"
 
 [words.sentima]
+dimension = "eur"
 gloss = "euro cent"
 definition = "A unit of monetary amount equal to one hundredth of a euro."
 result = "Measure"
@@ -14736,6 +14766,7 @@ verb = "solve"
 english = "{0} {verb} {1}"
 
 [words.elapsa]
+dimension = "duration"
 occurrence = true
 gloss = "go by (time elapses)"
 definition = "The amount of time in the first slot elapses from the reference instant under discussion."

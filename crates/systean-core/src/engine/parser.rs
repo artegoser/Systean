@@ -210,7 +210,23 @@ fn check_arguments(
                     "`{root}` needs a position that determines its type."
                 )));
             }
+            let mut dimension = word.dimension;
             for (argument, &kind) in arguments.iter_mut().zip(&word.takes) {
+                if kind == Kind::Measure
+                    && let Meaning::Word { root: unit, .. } = argument
+                    && let Some(actual) = language.word(unit).dimension
+                {
+                    if let Some(expected) = dimension
+                        && actual != expected
+                    {
+                        return Err(Error::new(format!(
+                            "Wrong unit for `{root}`. Expected a measurement of {expected}, but `{unit}` gives a measurement of {actual}."
+                        )));
+                    }
+                    if word.same_dimension {
+                        dimension = Some(actual);
+                    }
+                }
                 let direct_entity = kind == Kind::Entity
                     && word.form == Form::Frame
                     && word.result.is_proposition();
