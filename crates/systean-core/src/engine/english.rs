@@ -458,6 +458,7 @@ impl Translator<'_> {
             Kind::Entity => "entity",
             Kind::Food => "food",
             Kind::Liquid => "liquid",
+            Kind::WrittenWork => "written work",
             Kind::DigitalContent => "item of digital content",
             Kind::Storage => "storage location",
             Kind::Money => "amount of money",
@@ -1273,7 +1274,7 @@ fn is_question_phrase(value: &Meaning) -> bool {
 fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
-        Kind::Food | Kind::Liquid => "what",
+        Kind::Food | Kind::Liquid | Kind::WrittenWork => "what",
         Kind::DigitalContent => "what data",
         Kind::Storage => "which storage location",
         Kind::Money => "how much money",

@@ -109,6 +109,7 @@ pub enum Kind {
     Entity,
     Food,
     Liquid,
+    WrittenWork,
     DigitalContent,
     Storage,
     Money,
@@ -137,6 +138,7 @@ impl Kind {
         match self {
             Self::Food => Some("food"),
             Self::Liquid => Some("a liquid"),
+            Self::WrittenWork => Some("a written work"),
             Self::DigitalContent => Some("digital content"),
             Self::Storage => Some("a digital storage location"),
             Self::Money => Some("money"),

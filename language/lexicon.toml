@@ -1801,6 +1801,7 @@ english = "{0} {verb} a train"
 plural = "trains"
 
 [words.bilet]
+roles = ["WrittenWork"]
 class = true
 gloss = "ticket"
 definition = "A document or digital record that grants admission or travel."
@@ -2462,6 +2463,7 @@ english = "{0} {verb} a key"
 plural = "keys"
 
 [words.kniga]
+roles = ["WrittenWork"]
 class = true
 gloss = "book (bound volume)"
 definition = "A physical volume made of pages fastened together along one edge."
@@ -2483,7 +2485,7 @@ plural = "sheets of paper"
 
 [words.pismo]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "letter (message)"
 definition = "A standalone document written to a particular person or organization in order to communicate a message to that recipient."
 result = "Proposition"
@@ -2493,6 +2495,7 @@ english = "{0} {verb} a letter"
 plural = "letters"
 
 [words.bukva]
+roles = ["WrittenWork"]
 class = true
 gloss = "letter (alphabet)"
 definition = "A member of an alphabet used as a basic written symbol."
@@ -2503,6 +2506,7 @@ english = "{0} {verb} a letter of an alphabet"
 plural = "letters of an alphabet"
 
 [words.slovo]
+roles = ["WrittenWork"]
 class = true
 gloss = "word (language unit)"
 definition = "A form with a conventional meaning or grammatical function that acts as one unit in a sentence."
@@ -2513,6 +2517,7 @@ english = "{0} {verb} a word"
 plural = "words"
 
 [words.fraza]
+roles = ["WrittenWork"]
 class = true
 gloss = "phrase (grammar)"
 definition = "A word or group of words functioning as one constituent within a larger grammatical structure."
@@ -2523,6 +2528,7 @@ english = "{0} {verb} a grammatical phrase"
 plural = "grammatical phrases"
 
 [words.sentensa]
+roles = ["WrittenWork"]
 class = true
 gloss = "sentence (grammar)"
 definition = "A grammatical unit that forms a complete statement, question, command, or other standalone utterance."
@@ -2634,6 +2640,7 @@ english = "{0} {verb} a restaurant"
 plural = "restaurants"
 
 [words.jurnal]
+roles = ["WrittenWork"]
 class = true
 gloss = "magazine (periodical)"
 definition = "A periodical publication containing articles or images prepared for a general or specialized readership."
@@ -2928,6 +2935,7 @@ english = "{0} {verb} a seat"
 plural = "seats"
 
 [words.meni]
+roles = ["WrittenWork"]
 class = true
 gloss = "menu (food list)"
 definition = "A list of foods or drinks available to order from a food-service provider."
@@ -4054,7 +4062,7 @@ plural = "coins"
 
 [words.banknota]
 class = true
-roles = ["Money"]
+roles = ["Money", "WrittenWork"]
 gloss = "banknote"
 definition = "A printed sheet issued by a monetary authority or authorized bank and made for use as money at its marked value."
 result = "Proposition"
@@ -4064,6 +4072,7 @@ english = "{0} {verb} a banknote"
 plural = "banknotes"
 
 [words.kvitok]
+roles = ["WrittenWork"]
 class = true
 gloss = "receipt (proof of payment)"
 definition = "A record issued by a payee that confirms receipt of a specified payment."
@@ -4074,6 +4083,7 @@ english = "{0} {verb} a payment receipt"
 plural = "payment receipts"
 
 [words.sketa]
+roles = ["WrittenWork"]
 class = true
 gloss = "bill (request for payment)"
 definition = "A document or record that states an amount due from a customer for specified goods or services."
@@ -4928,6 +4938,7 @@ english = "{0} {verb} a resident"
 plural = "residents"
 
 [words.adressa]
+roles = ["WrittenWork"]
 class = true
 gloss = "address (delivery location)"
 definition = "A set of location details used to identify where mail or goods are to be delivered."
@@ -5135,6 +5146,7 @@ english = "{0} {verb} a clock"
 plural = "clocks"
 
 [words.kalendar]
+roles = ["WrittenWork"]
 class = true
 gloss = "calendar (date representation)"
 definition = "A representation that locates dates within a named system of days, months, or years."
@@ -5179,7 +5191,7 @@ plural = "storage disks"
 
 [words.fail]
 class = true
-roles = ["DigitalContent", "Storage"]
+roles = ["DigitalContent", "Storage", "WrittenWork"]
 gloss = "file (stored data)"
 definition = "A separately addressable unit of stored data that a computing system handles as one item."
 result = "Proposition"
@@ -5189,6 +5201,7 @@ english = "{0} {verb} a file"
 plural = "files"
 
 [words.notbuk]
+roles = ["WrittenWork"]
 class = true
 gloss = "notebook (bound blank pages)"
 definition = "A bound set of blank or ruled sheets prepared for someone to write notes on."
@@ -5219,6 +5232,7 @@ english = "{0} {verb} a pencil"
 plural = "pencils"
 
 [words.paja]
+roles = ["WrittenWork"]
 class = true
 gloss = "page (document surface)"
 definition = "One face of a sheet in a document, or its electronic counterpart, used as one unit in the document's sequence."
@@ -5229,6 +5243,7 @@ english = "{0} {verb} a page"
 plural = "pages"
 
 [words.paragraf]
+roles = ["WrittenWork"]
 class = true
 gloss = "paragraph"
 definition = "A continuous block of writing set apart from adjacent blocks by indentation, spacing, or another visible boundary."
@@ -5239,6 +5254,7 @@ english = "{0} {verb} a paragraph"
 plural = "paragraphs"
 
 [words.diktionar]
+roles = ["WrittenWork"]
 class = true
 gloss = "dictionary"
 definition = "A reference work organized into entries for written or spoken forms that gives information about their meanings or uses."
@@ -5250,7 +5266,7 @@ plural = "dictionaries"
 
 [words.artikul]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "article (published text)"
 definition = "A self-contained piece of writing on a particular subject that appears as one contribution to a periodical or information service."
 result = "Proposition"
@@ -5261,7 +5277,7 @@ plural = "articles"
 
 [words.mesaje]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "message (communication)"
 definition = "Content prepared by a sender to convey information to a recipient in a particular act of communication."
 result = "Proposition"
@@ -5272,7 +5288,7 @@ plural = "messages"
 
 [words.imeil]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "email (individual message)"
 definition = "A written message sent to an address using an electronic mail system."
 result = "Proposition"
@@ -5282,6 +5298,7 @@ english = "{0} {verb} an email message"
 plural = "email messages"
 
 [words.hedline]
+roles = ["WrittenWork"]
 class = true
 gloss = "headline"
 definition = "A line displayed above a news item to identify or summarize it for readers."
@@ -5292,6 +5309,7 @@ english = "{0} {verb} a headline"
 plural = "headlines"
 
 [words.nuntia]
+roles = ["WrittenWork"]
 class = true
 gloss = "news item"
 definition = "A report published or broadcast to inform an audience about a recent event."
@@ -5303,7 +5321,7 @@ plural = "news items"
 
 [words.mapa]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "map (geographic representation)"
 definition = "A graphical representation that shows the relative positions of selected features of a geographic area."
 result = "Proposition"
@@ -5323,6 +5341,7 @@ english = "{0} {verb} a plan"
 plural = "plans"
 
 [words.orario]
+roles = ["WrittenWork"]
 class = true
 gloss = "schedule (list of times)"
 definition = "A record assigning times or time windows to named activities."
@@ -5333,6 +5352,7 @@ english = "{0} {verb} a schedule"
 plural = "schedules"
 
 [words.strateja]
+roles = ["WrittenWork"]
 class = true
 gloss = "strategy (choice policy)"
 definition = "A rule or set of rules for choosing actions in response to possible situations in order to achieve an objective."
@@ -5363,6 +5383,7 @@ english = "{0} {verb} a pair"
 plural = "pairs"
 
 [words.regula]
+roles = ["WrittenWork"]
 class = true
 gloss = "rule (prescribed requirement)"
 definition = "A stated requirement or restriction governing what participants may do in an activity or system."
@@ -5373,6 +5394,7 @@ english = "{0} {verb} a rule"
 plural = "rules"
 
 [words.lege]
+roles = ["WrittenWork"]
 class = true
 gloss = "law (enforceable rule)"
 definition = "A rule of conduct or procedure recognized and enforceable as part of a jurisdiction's legal system."
@@ -7260,6 +7282,7 @@ english = "{0} {verb} an envelope"
 plural = "envelopes"
 
 [words.etika]
+roles = ["WrittenWork"]
 class = true
 gloss = "label (identification on an object)"
 definition = "A piece of writing attached to or printed on an object to identify it or give information about it."
@@ -7607,6 +7630,7 @@ english = "{0} {verb} a parcel"
 plural = "parcels"
 
 [words.paspor]
+roles = ["WrittenWork"]
 class = true
 gloss = "passport"
 definition = "A document issued by a national authority to identify a holder and establish a nationality for international travel."
@@ -7627,6 +7651,7 @@ english = "{0} {verb} an identification card"
 plural = "identification cards"
 
 [words.bilana]
+roles = ["WrittenWork"]
 class = true
 gloss = "billboard"
 definition = "An outdoor display surface set up to show advertisements to people passing on a road or public path."
@@ -7960,7 +7985,7 @@ plural = "balconies"
 
 [words.arhiva]
 class = true
-roles = ["DigitalContent", "Storage"]
+roles = ["DigitalContent", "Storage", "WrittenWork"]
 gloss = "archive (preserved records)"
 definition = "A collection of records kept together for long-term preservation and later consultation."
 result = "Proposition"
@@ -8147,7 +8172,7 @@ occurrence = true
 gloss = "sign (authenticate with a signature)"
 definition = "The first adds their identifying mark to the specified document to certify its origin or record their assent."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "WrittenWork"]
 verb = "sign"
 english = "{0} {verb} {1}"
 
@@ -8827,6 +8852,7 @@ english = "{0} {verb} an offer to provide something"
 plural = "offers to provide something"
 
 [words.kontrakta]
+roles = ["WrittenWork"]
 class = true
 gloss = "contract (binding agreement)"
 definition = "An agreement under which two or more identified parties undertake obligations recognized by a legal system."
@@ -8912,7 +8938,7 @@ plural = "budgets"
 
 [words.formular]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "form (document to fill in)"
 definition = "A document with labeled spaces prepared for entering specified pieces of information."
 result = "Proposition"
@@ -8923,7 +8949,7 @@ plural = "forms"
 
 [words.raporta]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "report (account of observations)"
 definition = "A document or spoken account that presents findings or observations to an audience."
 result = "Proposition"
@@ -8953,6 +8979,7 @@ english = "{0} {verb} a staff group"
 plural = "staff groups"
 
 [words.lisensa]
+roles = ["WrittenWork"]
 class = true
 gloss = "license (authorization document)"
 definition = "A record issued by an authority documenting that an identified holder has permission to carry out a specified activity."
@@ -8963,6 +8990,7 @@ english = "{0} {verb} a license"
 plural = "licenses"
 
 [words.registo]
+roles = ["WrittenWork"]
 class = true
 gloss = "register (official list)"
 definition = "A maintained list that an organization uses to record individual people, items, or events under a specified procedure."
@@ -8974,7 +9002,7 @@ plural = "official registers"
 
 [words.dosiera]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "case file (collected records)"
 definition = "A collection of documents kept together to record the handling of one identified matter."
 result = "Proposition"
@@ -8995,7 +9023,7 @@ plural = "checkout counters"
 
 [words.rekorda]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "record (stored account of a fact)"
 definition = "A set of information saved as evidence of a specified event, transaction, or state of affairs."
 result = "Proposition"
@@ -9930,6 +9958,7 @@ english = "{0} {verb} a subject under discussion"
 plural = "subjects under discussion"
 
 [words.dialoga]
+roles = ["WrittenWork"]
 class = true
 gloss = "dialogue (exchange of utterances)"
 definition = "An exchange between at least two participants who take turns contributing spoken or written utterances to one interaction."
@@ -10100,6 +10129,7 @@ english = "{0} {verb} a linguistic meaning"
 plural = "linguistic meanings"
 
 [words.detsiza]
+roles = ["WrittenWork"]
 class = true
 gloss = "definition (statement of a sense)"
 definition = "A statement specifying the sense assigned to an expression and the conditions under which it applies."
@@ -10120,6 +10150,7 @@ english = "{0} {verb} an instance of assistance"
 plural = "instances of assistance"
 
 [words.notisa]
+roles = ["WrittenWork"]
 class = true
 gloss = "notice (posted information)"
 definition = "A statement placed where its intended recipients can read it and learn a specific announcement, instruction, or warning."
@@ -10130,6 +10161,7 @@ english = "{0} {verb} a posted notice"
 plural = "posted notices"
 
 [words.anonsa]
+roles = ["WrittenWork"]
 class = true
 gloss = "announcement (addressed to a group)"
 definition = "A message issued to a group to give its members information about a specified event, decision, or change."
@@ -10150,6 +10182,7 @@ english = "{0} {verb} an online post"
 plural = "online posts"
 
 [words.bloga]
+roles = ["WrittenWork"]
 class = true
 gloss = "blog (series of public entries)"
 definition = "A public website or section of a website that presents a recurring series of dated posts under one title."
@@ -10231,7 +10264,7 @@ plural = "deliberate actions"
 
 [words.novela]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "novel (fictional book-length narrative)"
 definition = "An extended fictional story written in prose and organized as one complete work for reading."
 result = "Proposition"
@@ -10242,7 +10275,7 @@ plural = "novels"
 
 [words.rakonto]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "story (account of connected events)"
 definition = "An account presenting a connected sequence of events involving participants in a setting, whether those events are factual or fictional."
 result = "Proposition"
@@ -10252,6 +10285,7 @@ english = "{0} {verb} a story"
 plural = "stories"
 
 [words.titula]
+roles = ["WrittenWork"]
 class = true
 gloss = "title (name of a work)"
 definition = "A name assigned to a creative, scholarly, or published work to identify that work."
@@ -10262,6 +10296,7 @@ english = "{0} {verb} a title of a work"
 plural = "titles of works"
 
 [words.kapitro]
+roles = ["WrittenWork"]
 class = true
 gloss = "chapter (division of a work)"
 definition = "One of the named or numbered main divisions of a book-length work."
@@ -10282,6 +10317,7 @@ english = "{0} {verb} a fictional character"
 plural = "fictional characters"
 
 [words.humora]
+roles = ["WrittenWork"]
 class = true
 gloss = "joke (attempt at humor)"
 definition = "A brief utterance, story, or performance shaped to amuse its audience through a humorous interpretation or outcome."
@@ -10313,7 +10349,7 @@ plural = "concerts"
 
 [words.prezentio]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "presentation (prepared communication)"
 definition = "A spoken or visual communication prepared to explain a subject to a particular audience at a planned occasion."
 result = "Proposition"
@@ -11789,6 +11825,7 @@ form = "value"
 english = "the Moon"
 
 [words.mapamun]
+roles = ["WrittenWork"]
 class = true
 gloss = "world map (whole Earth)"
 definition = "A flat geographic representation designed to show Earth's whole surface in one map or a coordinated set of map panels."
@@ -11799,6 +11836,7 @@ english = "{0} {verb} a world map"
 plural = "world maps"
 
 [words.meteora]
+roles = ["WrittenWork"]
 class = true
 gloss = "weather forecast (prediction of conditions)"
 definition = "A statement predicting the state of the atmosphere for a specified place and future time."
@@ -13738,7 +13776,7 @@ plural = "calculators"
 
 [words.programa]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "program (computer instructions)"
 definition = "A set of instructions represented in a form that a computer can execute to perform a defined task."
 result = "Proposition"
@@ -13809,7 +13847,7 @@ english = "the Internet"
 
 [words.vebsaida]
 class = true
-roles = ["DigitalContent", "Storage"]
+roles = ["DigitalContent", "Storage", "WrittenWork"]
 gloss = "website (collection of web pages)"
 definition = "A collection of web pages operated as one publication or service under a common organizational address or identity."
 result = "Proposition"
@@ -13820,7 +13858,7 @@ plural = "websites"
 
 [words.vebpaja]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "web page (individual web document)"
 definition = "One document made available at a web address for viewing in a web browser."
 result = "Proposition"
@@ -13842,7 +13880,7 @@ plural = "web browsers"
 
 [words.hiperla]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "link (interactive reference)"
 definition = "An interactive reference in a document that sends a viewer to the resource or document location it identifies."
 result = "Proposition"
@@ -13853,7 +13891,7 @@ plural = "hyperlinks"
 
 [words.pasvorda]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "password (secret text credential)"
 definition = "A secret sequence of characters that a user presents to a system as evidence of identity when requesting access."
 result = "Proposition"
@@ -13885,7 +13923,7 @@ plural = "avatars"
 
 [words.profila]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "profile (display of user details)"
 definition = "A set of account details organized for viewing as a description of a user within a service."
 result = "Proposition"
@@ -13907,7 +13945,7 @@ plural = "file folders"
 
 [words.datora]
 class = true
-roles = ["DigitalContent", "Storage"]
+roles = ["DigitalContent", "Storage", "WrittenWork"]
 gloss = "database (structured records)"
 definition = "An organized collection of data stored with an explicit structure that supports retrieval and updates by a computer program."
 result = "Proposition"
@@ -13917,7 +13955,7 @@ english = "{0} {verb} a database"
 plural = "databases"
 
 [words.dataia]
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "data (recorded information for processing)"
 definition = "Information represented as recorded values in a form that can be stored, transmitted, or processed."
 result = "Entity"
@@ -13926,7 +13964,7 @@ english = "data"
 
 [words.dokuma]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "document (recorded work unit)"
 definition = "A bounded unit of recorded text, images, or other information made to be read, viewed, or consulted as one work or record."
 result = "Proposition"
@@ -13937,7 +13975,7 @@ plural = "documents"
 
 [words.grafika]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "chart (graphic presentation of data)"
 definition = "A graphic that represents specified information through visual marks arranged according to a defined relationship or scale."
 result = "Proposition"
@@ -13948,7 +13986,7 @@ plural = "charts"
 
 [words.tabula]
 class = true
-roles = ["DigitalContent", "Storage"]
+roles = ["DigitalContent", "Storage", "WrittenWork"]
 gloss = "table (data in rows and columns)"
 definition = "An arrangement of values in rows and columns where position identifies the category or record associated with each value."
 result = "Proposition"
@@ -13959,7 +13997,7 @@ plural = "data tables"
 
 [words.kolumna]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "column (vertical data group)"
 definition = "A vertical series of entries at the same horizontal position within a table."
 result = "Proposition"
@@ -13970,7 +14008,7 @@ plural = "table columns"
 
 [words.stroka]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "row (horizontal data group)"
 definition = "A horizontal series of entries at the same vertical position within a table."
 result = "Proposition"
@@ -14023,7 +14061,7 @@ plural = "software updates"
 
 [words.seriala]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "series (ordered works or installments)"
 definition = "A sequence of related works, issues, or installments intended to be identified together under one title or presentation."
 result = "Proposition"
@@ -14210,7 +14248,7 @@ plural = "comedies"
 
 [words.dramata]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "drama (work enacted by performers)"
 definition = "A written or performed work that presents events through participants' actions and utterances enacted for an audience."
 result = "Proposition"
@@ -14231,6 +14269,7 @@ english = "{0} {verb} a collage"
 plural = "collages"
 
 [words.plakata]
+roles = ["WrittenWork"]
 class = true
 gloss = "poster (large public notice sheet)"
 definition = "A large flat sheet made to display an image or message when mounted for viewing from a distance."
@@ -15186,6 +15225,7 @@ english = "{0} {verb} a choice"
 plural = "choices"
 
 [words.dogovor]
+roles = ["WrittenWork"]
 class = true
 gloss = "treaty (agreement between states)"
 definition = "A formal written agreement between states or other subjects of international law intended to create obligations under international law."
@@ -15256,6 +15296,7 @@ english = "{0} {verb} an election"
 plural = "elections"
 
 [words.soglas]
+roles = ["WrittenWork"]
 class = true
 gloss = "agreement (mutual commitment)"
 definition = "An arrangement to which all identified parties have given their assent concerning what each will do or accept."
@@ -15486,6 +15527,7 @@ english = "{0} {verb} a verdict"
 plural = "verdicts"
 
 [words.balota]
+roles = ["WrittenWork"]
 class = true
 gloss = "ballot (voting form)"
 definition = "A paper or electronic form on which a voter marks a choice in a particular vote."
@@ -16612,7 +16654,7 @@ occurrence = true
 gloss = "read (document or book)"
 definition = "The first reads the written content of a physical or digital work identified in the second slot, such as a book, article, or email."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "WrittenWork"]
 verb = "read"
 past = "read"
 english = "{0} {verb} {1}"
@@ -16840,7 +16882,7 @@ occurrence = true
 gloss = "proofread (check writing)"
 definition = "The first reads a written work looking specifically for errors of spelling, grammar, punctuation, or layout."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "WrittenWork"]
 verb = "proofread"
 past = "proofread"
 english = "{0} {verb} {1}"
@@ -16877,7 +16919,7 @@ occurrence = true
 gloss = "email (send electronically)"
 definition = "The first sends the item in the second slot to the third through an electronic mail service."
 result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+takes = ["Entity", "DigitalContent", "Entity"]
 verb = "email"
 english = "{0} {verb} {1} to {2}"
 
@@ -17003,7 +17045,7 @@ occurrence = true
 gloss = "copy (place on the clipboard)"
 definition = "The first places a copy of the selected content on the system clipboard for later insertion while leaving the source intact."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "DigitalContent"]
 verb = "copy"
 english = "{0} {verb} {1} to the clipboard"
 
@@ -17204,7 +17246,7 @@ english = "{0} {verb} {1} to {2}"
 # Education, media, and technology
 
 [words.informa]
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "information (content conveyed)"
 definition = "Content that tells a recipient something about a subject, independently of the words, symbols, or medium used to convey it."
 result = "Entity"
@@ -17212,6 +17254,7 @@ form = "value"
 english = "information"
 
 [words.sovpad]
+roles = ["WrittenWork"]
 class = true
 gloss = "result (search match)"
 definition = "One item returned by a search system because it matches the query under the system's selection rules."
@@ -17249,6 +17292,7 @@ english = "{0} {verb} a machine"
 plural = "machines"
 
 [words.tsifra]
+roles = ["WrittenWork"]
 class = true
 gloss = "digit (written number symbol)"
 definition = "A single numeral symbol used to express one place in the positional notation of a specified number system."
@@ -17284,7 +17328,7 @@ english = "history"
 
 [words.letopis]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "history (recorded sequence of events)"
 definition = "A connected account that records past events concerning a particular person, place, or subject in their temporal order."
 result = "Proposition"
@@ -17295,7 +17339,7 @@ plural = "historical accounts"
 
 [words.tekstbuk]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "textbook"
 definition = "A book organized to teach the material of a specified course or subject in a planned sequence."
 result = "Proposition"
@@ -17349,6 +17393,7 @@ form = "value"
 english = "technology"
 
 [words.izutsena]
+roles = ["WrittenWork"]
 class = true
 gloss = "study (one investigation)"
 definition = "One organized investigation with a stated question, a method for gathering or analyzing evidence, and a record of the findings."
@@ -17359,6 +17404,7 @@ english = "{0} {verb} a research study"
 plural = "research studies"
 
 [words.novosti]
+roles = ["WrittenWork"]
 gloss = "news (reports of recent events)"
 definition = "Reports made available to an audience about recent events considered to be of public interest, taken together."
 result = "Entity"
@@ -17438,7 +17484,7 @@ english = "science"
 
 [words.dizain]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "design (specification of form and function)"
 definition = "A plan describing the intended form, arrangement, and operation of something to be made."
 result = "Proposition"
@@ -17485,6 +17531,7 @@ form = "value"
 english = "skills training"
 
 [words.parola]
+roles = ["WrittenWork"]
 class = true
 gloss = "speech (public address)"
 definition = "A prepared or improvised extended spoken address delivered by one person to an audience on a particular occasion."
@@ -17505,6 +17552,7 @@ english = "{0} {verb} an academic term"
 plural = "academic terms"
 
 [words.termin]
+roles = ["WrittenWork"]
 class = true
 gloss = "term (specialized word or expression)"
 definition = "A word or fixed expression used by a particular field to designate a defined concept."
@@ -17516,7 +17564,7 @@ plural = "technical terms"
 
 [words.adresel]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "email address"
 definition = "A destination identifier used by an electronic mail system to route messages to a particular mailbox."
 result = "Proposition"
@@ -17544,7 +17592,7 @@ plural = "input fields"
 
 [words.nomeris]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "issue (one periodical installment)"
 definition = "A dated or numbered installment of a periodical published as a unit under its recurring title."
 result = "Proposition"
@@ -17564,6 +17612,7 @@ english = "{0} {verb} a school subject"
 plural = "school subjects"
 
 [words.gazeta]
+roles = ["WrittenWork"]
 class = true
 gloss = "newspaper (individual issue)"
 definition = "One issue of a regularly published collection of news reports, commentary, and other material intended for a general readership."
@@ -17575,7 +17624,7 @@ plural = "newspapers"
 
 [words.adresnik]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "contact (address book entry)"
 definition = "A record kept in an address book that associates an individual or organization with details for reaching them."
 result = "Proposition"
@@ -17632,7 +17681,7 @@ english = "{0} {verb} a scientist"
 plural = "scientists"
 
 [words.kontent]
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "content (message substance)"
 definition = "The ideas, facts, or impressions conveyed by a work or message, considered apart from the medium and layout used to present them."
 result = "Entity"
@@ -17667,6 +17716,7 @@ form = "value"
 english = "economics"
 
 [words.otsenka]
+roles = ["WrittenWork"]
 class = true
 gloss = "grade (assessment result)"
 definition = "A mark on a stated grading scale that records an assessment of a learner's performance on a particular piece of work or course."
@@ -17692,6 +17742,7 @@ form = "value"
 english = "computer memory"
 
 [words.komand]
+roles = ["WrittenWork"]
 class = true
 gloss = "command (computer instruction)"
 definition = "An instruction submitted to a computing system in a form it recognizes as a request to perform a specific operation."
@@ -17742,6 +17793,7 @@ english = "{0} {verb} a phoneme"
 plural = "phonemes"
 
 [words.literata]
+roles = ["WrittenWork"]
 gloss = "literature (creative writing)"
 definition = "Written works considered together for their imaginative or artistic use of language, including poetry, fiction, and drama."
 result = "Entity"
@@ -17759,6 +17811,7 @@ english = "{0} {verb} an information source"
 plural = "information sources"
 
 [words.stsena]
+roles = ["WrittenWork"]
 class = true
 gloss = "scene (part of a story)"
 definition = "A portion of a narrative or performance presented as one continuous sequence of action in a particular setting."
@@ -17867,6 +17920,7 @@ english = "{0} {verb} a punctuation mark"
 plural = "punctuation marks"
 
 [words.oblozka]
+roles = ["WrittenWork"]
 class = true
 gloss = "cover (outer part of a book)"
 definition = "The protective outer part of a bound book that encloses its pages and forms its front, back, and spine."
@@ -17908,7 +17962,7 @@ plural = "collections"
 
 [words.zaproso]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "query (request for information from a system)"
 definition = "A set of words or conditions supplied to a search system to specify which items it should retrieve."
 result = "Proposition"
@@ -17918,6 +17972,7 @@ english = "{0} {verb} a search query"
 plural = "search queries"
 
 [words.aserta]
+roles = ["WrittenWork"]
 class = true
 gloss = "statement (assertion made)"
 definition = "An utterance or written passage presented by its author as an assertion that something is true."
@@ -17949,6 +18004,7 @@ english = "{0} {verb} an image"
 plural = "images"
 
 [words.znakora]
+roles = ["WrittenWork"]
 class = true
 gloss = "character (written symbol)"
 definition = "One unit of a writing system, such as a letter, digit, or punctuation mark, considered independently of its particular printed or handwritten shape."
@@ -17988,7 +18044,7 @@ plural = "theories"
 
 [words.versiya]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "version (distinct state of a work)"
 definition = "A particular state of a work or product distinguished from other states by changes in its contents or design."
 result = "Proposition"
@@ -18020,7 +18076,7 @@ plural = "traditions"
 
 [words.kodigo]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "code (representation system)"
 definition = "A convention that maps elements of one set to symbols or sequences of symbols so that the original information can be represented in another form."
 result = "Proposition"
@@ -18051,6 +18107,7 @@ english = "{0} {verb} a brand"
 plural = "brands"
 
 [words.notifika]
+roles = ["WrittenWork"]
 class = true
 gloss = "notice (automatic alert)"
 definition = "A message a system generates to draw a user's attention to an event or change that meets a specified condition."
@@ -18149,7 +18206,7 @@ plural = "graduates"
 
 [words.logent]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "entry (item in a log)"
 definition = "A single item entered in a running log to record an event or change at a particular time."
 result = "Proposition"
@@ -18170,7 +18227,7 @@ plural = "experiments"
 
 [words.perevod]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "translation (translated work)"
 definition = "A text or spoken rendering that conveys the content of an identified original in another language."
 result = "Proposition"
@@ -18180,6 +18237,7 @@ english = "{0} {verb} a translation"
 plural = "translations"
 
 [words.izdanie]
+roles = ["WrittenWork"]
 class = true
 gloss = "edition (published version)"
 definition = "A version of a published work distinguished by a particular revision, arrangement, or presentation of its contents."
@@ -18201,7 +18259,7 @@ plural = "laboratories"
 
 [words.replika]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "copy (reproduction)"
 definition = "A reproduction made from an existing work or record to preserve its content in a separate physical or digital form."
 result = "Proposition"
@@ -18232,7 +18290,7 @@ plural = "editors"
 
 [words.adverta]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "advertisement (promotional message)"
 definition = "A public message intended to persuade an audience to choose a particular product, service, or offer."
 result = "Proposition"
@@ -18250,7 +18308,7 @@ english = "philosophy"
 
 [words.sertifa]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "certificate (attestation document)"
 definition = "A document issued by an identified authority to confirm that a specified fact, status, or achievement has been verified."
 result = "Proposition"
@@ -18260,6 +18318,7 @@ english = "{0} {verb} a certificate"
 plural = "certificates"
 
 [words.simvol]
+roles = ["WrittenWork"]
 class = true
 gloss = "symbol (conventional sign)"
 definition = "A perceptible sign used by convention to stand for a particular object, idea, or relation within a system."
@@ -18288,7 +18347,7 @@ plural = "measurements"
 
 [words.poema]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "poem"
 definition = "A verbal work arranged to make patterns of sound, rhythm, imagery, or line structure central to its effect."
 result = "Proposition"
@@ -18329,6 +18388,7 @@ english = "{0} {verb} a research sample"
 plural = "research samples"
 
 [words.mailpost]
+roles = ["WrittenWork"]
 gloss = "mail (physical correspondence)"
 definition = "Letters and parcels collected for delivery through a postal service, considered together."
 result = "Entity"
@@ -18336,6 +18396,7 @@ form = "value"
 english = "postal mail"
 
 [words.lektsia]
+roles = ["WrittenWork"]
 class = true
 gloss = "lecture (instructional talk)"
 definition = "An extended spoken presentation in which a speaker explains a subject to an audience for instruction."
@@ -18396,7 +18457,7 @@ plural = "publishers"
 
 [words.tsitato]
 class = true
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "quotation (reproduced words)"
 definition = "A sequence of words reproduced from an identified utterance or work and presented as the wording of that source."
 result = "Proposition"
@@ -18464,6 +18525,7 @@ english = "{0} {verb} a hypothesis"
 plural = "hypotheses"
 
 [words.diploma]
+roles = ["WrittenWork"]
 class = true
 gloss = "diploma (qualification document)"
 definition = "A document issued by an educational institution certifying that its holder has completed a specified program of study or earned a qualification."
@@ -18484,6 +18546,7 @@ english = "{0} {verb} a spoken accent"
 plural = "spoken accents"
 
 [words.mesajera]
+roles = ["WrittenWork"]
 class = true
 gloss = "chat (text conversation)"
 definition = "A conversation in which participants exchange short written messages through a shared digital channel in near real time."
@@ -18563,6 +18626,7 @@ english = "{0} {verb} a donation"
 plural = "donations"
 
 [words.zakaz]
+roles = ["WrittenWork"]
 class = true
 gloss = "order (request to a seller)"
 definition = "A buyer's instruction to a supplier identifying the goods or services to provide and the terms on which the buyer requests them."
@@ -18637,6 +18701,7 @@ form = "value"
 english = "interest on borrowed money"
 
 [words.polis]
+roles = ["WrittenWork"]
 class = true
 gloss = "policy (insurance document)"
 definition = "A document setting out who and what an insurer covers, the risks included, and the terms under which it pays a claim."
@@ -18697,6 +18762,7 @@ english = "{0} {verb} an expense"
 plural = "expenses"
 
 [words.inventura]
+roles = ["WrittenWork"]
 class = true
 gloss = "inventory (itemized list)"
 definition = "An itemized record of the goods or equipment held at a particular place or by a particular organization at a stated time."
@@ -18707,6 +18773,7 @@ english = "{0} {verb} an inventory"
 plural = "inventories"
 
 [words.sdelka]
+roles = ["WrittenWork"]
 class = true
 gloss = "deal (commercial agreement)"
 definition = "An agreement between parties that sets the terms on which they will exchange money, goods, or services in a particular transaction."
@@ -18912,6 +18979,7 @@ english = "{0} {verb} a fund"
 plural = "funds"
 
 [words.kvitans]
+roles = ["WrittenWork"]
 class = true
 gloss = "statement (periodic bank record)"
 definition = "A report from a bank listing transactions on an account during a stated period and its opening and closing balances."
@@ -19245,6 +19313,7 @@ english = "{0} {verb} an hourly wage"
 plural = "hourly wages"
 
 [words.varanti]
+roles = ["WrittenWork"]
 class = true
 gloss = "warranty (promise about a product)"
 definition = "A supplier's commitment to provide a stated remedy if a product fails to meet specified conditions during a defined period."
@@ -19641,6 +19710,7 @@ english = "{0} {verb} a board of directors"
 plural = "boards of directors"
 
 [words.promokod]
+roles = ["WrittenWork"]
 class = true
 gloss = "coupon (discount voucher)"
 definition = "A voucher that entitles its holder to a specified price reduction when the purchase meets the conditions printed or encoded on it."
@@ -20437,6 +20507,7 @@ english = "{0} {verb} a reputation"
 plural = "reputations"
 
 [words.molitva]
+roles = ["WrittenWork"]
 gloss = "prayer (religious address)"
 definition = "An act of addressing a deity or other sacred being in words or thought to express gratitude, praise, or a request."
 class = true
@@ -21290,7 +21361,7 @@ form = "value"
 english = "porridge"
 
 [words.retsept]
-roles = ["DigitalContent"]
+roles = ["DigitalContent", "WrittenWork"]
 gloss = "recipe (cooking instructions)"
 definition = "A set of instructions that specifies the ingredients, quantities, and steps needed to prepare a particular food or drink."
 class = true
