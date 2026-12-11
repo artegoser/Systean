@@ -209,7 +209,7 @@ mol	2 mol
 kandela	2 kandela
 sal	Sal.
 avto	Pre mi kupi avto.
-stasion	Pre mi peshom stasion.
+stasion	Pre mi peskom stasion.
 tren	Mi jdi tren.
 bilet	Mi nuz bilet.
 butika	Mi poydi butika.
@@ -2388,7 +2388,7 @@ ojog	Pre medik merkara ojog.
 preskrip	Pre mi poluts preskrip medik.
 doza	Pre mi lekami doza.
 skoraya	Pre mi vedi skoraya.
-koshmar	Pre mi deskriva koshmar.
+nokmar	Pre mi deskriva nokmar.
 hirurg	Pre mi parlare hirurg.
 terapist	Pre mi parlare terapist.
 dentist	Pre mi zvonit dentist.
@@ -2458,7 +2458,7 @@ maluma	Velo maluma avto.
 dalsi	Klinika dalsi gostin skola.
 internas	Soglas internas.
 mestni	Klinika mestni na Riga.
-ranee	Lektsia ranee konserta.
+raney	Lektsia raney konserta.
 dostat	Dengi dostat viyaja.
 otkrita	Klinika otkrita.
 otvero	Dvera otvero.
@@ -2522,7 +2522,7 @@ insayt	Mi nuz insayt.
 zvuk	Pre mi audi zvuk.
 vliyan	Pre mi studira vliyan.
 davlen	Pre mi medira davlen.
-otvetstvo	Pre mi studira otvetstvo.
+otvetnost	Pre mi studira otvetnost.
 reaktsia	Pre mi merkara reaktsia.
 losum	Pre mi deskriva losum.
 element	Pre mi deskriva element.
@@ -2543,7 +2543,7 @@ minusar	Pre mi merkara minusar.
 dozvol	Mi nuz dozvol.
 ojidan	Pre mi deskriva ojidan.
 nameren	Pre mi deskriva nameren.
-eksplana	Mi nuz eksplana.
+poyasna	Mi nuz poyasna.
 dokaz	Pre mi legita dokaz.
 motiv	Pre mi deskriva motiv.
 prioritet	Pre mi deskriva prioritet.
@@ -2600,7 +2600,7 @@ asura	Pre mi asura tu ki mi zdravi ku.
 obvini	Pre mi obvini tu krimena.
 kritika	Pre mi kritika planar.
 oskorbi	Pre mi oskorbi tu.
-instruk	Pre nastav instruk mi metodo.
+direkti	Pre nastav direkti mi metodo.
 
 # Body, appearance, and perception
 vidoma	Pre mi deskriva vidoma.
@@ -2709,10 +2709,10 @@ vlaga	Pre mi medira vlaga.
 rosava	Pre mi merkara rosava.
 
 # Journeys, movement, and water
-peshom	Pre mi peshom ofis.
+peskom	Pre mi peskom ofis.
 poydi	Pre mi poydi skola.
 domova	Pre mi domova.
-pryamo	Pre mi pryamo.
+priamo	Pre mi priamo.
 taksiya	Pre mi taksiya aeroport.
 prihod	Pre tu prihod ofis.
 begom	Pre mi begom stasion.
@@ -2786,7 +2786,7 @@ urbok	Pre mi vedi urbok.
 reysa	Pre mi propusti reysa.
 porten	Pre mi poydi porten.
 kargo	Pre mi transporta kargo stasion.
-parkspot	Pre mi serka parkspot.
+parkmesto	Pre mi serka parkmesto.
 pasajna	Pre mi intrai pasajna.
 zonav	Pre mi studira zonav.
 turizm	Pre mi studira turizm.
@@ -2807,7 +2807,7 @@ vestibul	Pre mi intrai vestibul.
 avialin	Pre mi vibor avialin.
 krosput	Pre mi presni krosput.
 bagaj	Pre mi nosi bagaj.
-pesher	Pre mi vedi pesher.
+pedron	Pre mi vedi pedron.
 pristan	Pre mi vedi pristan.
 rampol	Pre mi vedi rampol.
 pendlar	Pre mi vedi pendlar.
@@ -2822,7 +2822,7 @@ deputat	Pre mi vedi deputat.
 alyans	Pre mi studira alyans.
 armia	Pre mi studira armia.
 bilpro	Pre mi legita bilpro.
-narushen	Pre mi vedi narushen.
+violen	Pre mi vedi violen.
 respublik	Pre mi studira respublik.
 sivilan	Pre mi vedi sivilan.
 yustis	Pre mi studira yustis.
@@ -2858,7 +2858,7 @@ posol	Pre mi vedi posol.
 embasi	Pre mi studira embasi.
 petis	Pre mi signa petis.
 istets	Pre mi vedi istets.
-grajdanstvo	Pre mi studira grajdanstvo.
+sivitas	Pre mi studira sivitas.
 uznik	Pre mi vedi uznik.
 novosel	Pre mi vedi novosel.
 monarh	Pre mi vedi monarh.
@@ -2881,7 +2881,7 @@ ravnigra	Pre mi vedi ravnigra.
 zritel	Pre mi vedi zritel.
 futbol	Pre mi sigrai futbol.
 matser	Pre mi vinna matser.
-muzinst	Pre mi vibor muzinst.
+muzano	Pre mi vibor muzano.
 trofey	Pre mi vedi trofey.
 fiksion	Pre mi legita fiksion.
 vineron	Pre mi vedi vineron.
@@ -2946,8 +2946,8 @@ votari	Pre mi votari kandidat.
 vorsen	Pre zdorova vorsen.
 sohrana	Pre mi sohrana hramen.
 obutsa	Pre mi obutsa tu tenis.
-rashiri	Pre bolezna rashiri.
-eksplora	Pre mi eksplora goroda.
+spreda	Pre bolezna spreda.
+razveda	Pre mi razveda goroda.
 povliyat	Pre vetra povliyat gonka.
 naznatsi	Pre mi naznatsi tu joba.
 sledit	Pre mi sledit spros.
@@ -2958,7 +2958,7 @@ vznosa	Pre mi vznosa dengi proyeta.
 rastrati	Pre mi rastrati vremya.
 limitir	Pre mi limitir budjeta.
 vnedri	Pre mi vnedri planar.
-izklyut	Pre mi izklyut tu registo.
+deregist	Pre mi deregist tu registo.
 ekspand	Pre vozduh ekspand.
 izbir	Pre komitet izbir prezider.
 prodlit	Pre mi prodlit bilet.
@@ -2975,7 +2975,7 @@ aktivon	Komputer aktivon.
 avtonom	Mi avtonom.
 otklut	Komputer otklut.
 glavni	Zdorova glavni mi.
-opytni	Mi opytni virobot.
+opiten	Mi opiten virobot.
 rarita	Eksamen rarita trening.
 ispraven	Avto ispraven.
 komplit	Raporta komplit.
@@ -2988,8 +2988,8 @@ relevant	Dokuma relevant iskava.
 sovremen	Na Vera sovremen na Ivan.
 tekusi	Orario tekusi.
 neobhod	Voda neobhod virobot.
-bednee	Mi bednee tu.
-slishno	Tren slishno mi.
+bedney	Mi bedney tu.
+audibel	Tren audibel mi.
 godovoy	Festega godovoy.
 favorit	Na Vera favorit publikum.
 deyli	Trening deyli.
@@ -3032,7 +3032,7 @@ totalis	Pre mi opredeli totalis.
 potensial	Pre mi studira potensial.
 ekzekut	Pre mi mit ekzekut.
 razbor	Pre mi legita razbor.
-liderstvo	Pre mi studira liderstvo.
+lideria	Pre mi studira lideria.
 figura	Pre mi vedi figura.
 skoljurn	Pre mi legita skoljurn.
 spirit	Pre mi deskriva spirit.
@@ -3061,14 +3061,14 @@ fakultet	Pre mi vstupi fakultet.
 akademia	Pre mi vstupi akademia.
 yadro	Pre mi studira yadro.
 bizpara	Pre mi deskriva bizpara.
-instrument	Mi nuz instrument.
+tulok	Mi nuz tulok.
 medved	Pre mi vedi medved.
 distrib	Pre mi studira distrib.
 tihina	Mi nuz tihina.
 kontrib	Pre mi deskriva kontrib.
 dekaden	Pre mi studira dekaden.
 aspekt	Pre mi deskriva aspekt.
-krylo	Pre mi vedi krylo.
+krila	Pre mi vedi krila.
 kapnet	Pre mi opredeli kapnet.
 nujda	Pre mi studira nujda.
 tsepka	Pre mi vedi tsepka.

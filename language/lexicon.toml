@@ -22166,7 +22166,7 @@ verb = "be"
 english = "{0} {verb} an ambulance"
 plural = "ambulances"
 
-[words.koshmar]
+[words.nokmar]
 gloss = "nightmare (frightening dream)"
 definition = "A dream that causes intense fear or distress in the person having it."
 class = true
@@ -22773,7 +22773,7 @@ takes = ["Entity", "Entity"]
 verb = "serve"
 english = "{0} {verb} only {1}"
 
-[words.ranee]
+[words.raney]
 gloss = "earlier than (start time)"
 definition = "The first event begins before the second begins, whether or not the two events overlap."
 result = "Proposition"
@@ -23284,7 +23284,7 @@ result = "Entity"
 form = "value"
 english = "pressure"
 
-[words.otvetstvo]
+[words.otvetnost]
 gloss = "responsibility (accountability)"
 definition = "The obligation to explain and justify one’s decisions and actions to someone entitled to evaluate them."
 result = "Entity"
@@ -23484,7 +23484,7 @@ verb = "be"
 english = "{0} {verb} an intention"
 plural = "intentions"
 
-[words.eksplana]
+[words.poyasna]
 roles = ["WrittenWork", "DigitalContent"]
 gloss = "explanation (account of why)"
 definition = "An account that connects an observed fact or event to the reasons or processes that produced it."
@@ -23996,7 +23996,7 @@ takes = ["Entity", "Entity"]
 verb = "insult"
 english = "{0} {verb} {1}"
 
-[words.instruk]
+[words.direkti]
 occurrence = true
 gloss = "instruct (give directions)"
 definition = "The first gives the second practical directions on how to carry out the activity in the third slot."
@@ -24935,7 +24935,7 @@ english = "dew"
 
 # Journeys, movement, and water
 
-[words.peshom]
+[words.peskom]
 occurrence = true
 gloss = "walk to (reach on foot)"
 definition = "The first makes the journey to the second place entirely on foot at a walking pace."
@@ -24964,7 +24964,7 @@ verb = "go"
 past = "went"
 english = "{0} {verb} home"
 
-[words.pryamo]
+[words.priamo]
 occurrence = true
 gloss = "go straight (continue forward)"
 definition = "The first proceeds forward without turning left or right at the decision point under discussion."
@@ -25645,7 +25645,7 @@ result = "Entity"
 form = "value"
 english = "cargo"
 
-[words.parkspot]
+[words.parkmesto]
 gloss = "parking space"
 definition = "A section of ground designated for parking one vehicle at a time."
 class = true
@@ -25849,7 +25849,7 @@ result = "Entity"
 form = "value"
 english = "luggage"
 
-[words.pesher]
+[words.pedron]
 gloss = "pedestrian"
 definition = "A person traveling on foot along or across a road or path."
 class = true
@@ -25986,7 +25986,7 @@ verb = "be"
 english = "{0} {verb} a legislative bill"
 plural = "legislative bills"
 
-[words.narushen]
+[words.violen]
 gloss = "violation (breach of a rule)"
 definition = "An act or omission that fails to meet a requirement imposed by an applicable rule."
 class = true
@@ -26319,7 +26319,7 @@ verb = "be"
 english = "{0} {verb} a plaintiff"
 plural = "plaintiffs"
 
-[words.grajdanstvo]
+[words.sivitas]
 gloss = "citizenship (legal status)"
 definition = "The legal status of membership in a state with the rights and duties that its laws attach to that membership."
 result = "Entity"
@@ -26523,7 +26523,7 @@ verb = "be"
 english = "{0} {verb} a match"
 plural = "matches"
 
-[words.muzinst]
+[words.muzano]
 gloss = "musical instrument"
 definition = "A device made or adapted for a performer to produce and control sounds as music."
 class = true
@@ -27088,7 +27088,7 @@ takes = ["Entity", "Entity", "Entity"]
 verb = "train"
 english = "{0} {verb} {1} in {2}"
 
-[words.rashiri]
+[words.spreda]
 occurrence = true
 gloss = "spread (geographical range)"
 definition = "The subject comes to be present in additional geographic areas while remaining present in at least part of its former range."
@@ -27098,7 +27098,7 @@ verb = "spread"
 past = "spread"
 english = "{0} {verb} to new areas"
 
-[words.eksplora]
+[words.razveda]
 occurrence = true
 gloss = "explore (survey a place)"
 definition = "The first goes through an unfamiliar place to learn its layout and what it contains."
@@ -27198,7 +27198,7 @@ takes = ["Entity", "Entity"]
 verb = "implement"
 english = "{0} {verb} {1}"
 
-[words.izklyut]
+[words.deregist]
 occurrence = true
 gloss = "remove (take someone off a register)"
 definition = "The first cancels the entry for the person in the second slot in the register in the third slot."
@@ -27332,7 +27332,7 @@ takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} the top priority for {1}"
 
-[words.opytni]
+[words.opiten]
 gloss = "experienced in (practical background)"
 definition = "The first has personally carried out the activity in the second slot and gained familiarity with it through that work."
 result = "Proposition"
@@ -27439,7 +27439,7 @@ takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} necessary for {1}"
 
-[words.bednee]
+[words.bedney]
 gloss = "poorer than (net wealth)"
 definition = "The value of the first person's assets minus debts is smaller than the second's at the same date and in the same currency."
 result = "Proposition"
@@ -27448,7 +27448,7 @@ verb = "have"
 past = "had"
 english = "{0} {verb} less net wealth than {1}"
 
-[words.slishno]
+[words.audibel]
 gloss = "audible to (can be heard)"
 definition = "The sound from the first reaches the second at a level the second can distinguish from the background noise."
 result = "Proposition"
@@ -27789,7 +27789,7 @@ verb = "be"
 english = "{0} {verb} a written assessment"
 plural = "written assessments"
 
-[words.liderstvo]
+[words.lideria]
 gloss = "leadership (directing a group)"
 definition = "The activity of setting a direction for a group and guiding its members in pursuing their shared goals."
 result = "Entity"
@@ -28069,7 +28069,7 @@ verb = "be"
 english = "{0} {verb} a business partnership"
 plural = "business partnerships"
 
-[words.instrument]
+[words.tulok]
 gloss = "tool (handheld implement)"
 definition = "An implement a person holds and moves by hand to apply force or guide movement in a practical task."
 class = true
@@ -28136,7 +28136,7 @@ verb = "be"
 english = "{0} {verb} an aspect"
 plural = "aspects"
 
-[words.krylo]
+[words.krila]
 gloss = "wing (bird)"
 definition = "One of a bird's paired feathered forelimbs, which provides lift and thrust during flight in species that fly."
 class = true

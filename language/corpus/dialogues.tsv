@@ -256,10 +256,10 @@ personal priorities	Kes zdorova vajno tu? Zdorova vajno mi.	Is health important 
 visitor access	Kes klinika otkrita? Klinika zakrita.	Is an outpatient clinic open to visitors? An outpatient clinic is closed to visitors.
 doors	Kes dvera otvero? Dvera zatvor.	Is a door open? A door is shut.
 age comparison	Mama mi starisa mi. Mi junora mama mi.	My mother is older than me. I am younger than my mother.
-duration and order	Lektsia ranee konserta. Konserta dolger lektsia.	A lecture starts earlier than a concert. A concert lasts longer than a lecture.
+duration and order	Lektsia raney konserta. Konserta dolger lektsia.	A lecture starts earlier than a concert. A concert lasts longer than a lecture.
 permission to enter	Kes tu nuz dozvol? Mi nuz akses.	Do you need permission? I need permission to enter.
 weighing options	Pre mi merkara advanta. Pre mi merkara minusar.	I noticed an advantage. I noticed a drawback.
-asking for time	Mi nuz vremya. Mi nuz eksplana.	I need time. I need an explanation.
+asking for time	Mi nuz vremya. Mi nuz poyasna.	I need time. I need an explanation.
 reviewing a claim	Pre mi legita dokaz. Pre mi revisa itoga.	I read a proof. I reviewed a conclusion.
 a sound and a voice	Pre mi audi zvuk. Pre mi audi golos.	I heard a sound. I heard a voice.
 intention and attempt	Mi intenda ki mi bilda domo ku. Pre mi traia ki mi otper dvera ku.	I intend to build a house. I tried to unlock a door.
@@ -271,7 +271,7 @@ use of a tool	Pre mi useva klaver ki mi otper dvera ku. Dvera otvero.	I used a k
 entry requirement	Regula trebova ki mi pagi bilet ku. Mi nuz bilet.	A rule requires me to pay for a ticket. I need a ticket.
 expected arrival	Mi espara ki tu ven ofis ku. Mi espara ki pos tu ven ofis ku.	I expect you to arrive at an office. I expect that you will arrive at an office.
 believing a person or a claim	Mi verit tu. Mi bel ki tu rabot ku.	I believe you. I believe that you work.
-a question and its answer	Pre mi sprosit tu ki kes tu nuz eksplana ku. Mi nuz eksplana.	I asked you whether you need an explanation. I need an explanation.
+a question and its answer	Pre mi sprosit tu ki kes tu nuz poyasna ku. Mi nuz poyasna.	I asked you whether you need an explanation. I need an explanation.
 quoted words and information	Pre mi raskaz “Sal” tu. Pre mi izvesti tu ki mi bodro ku.	I told you “Sal”. I told you that I am awake.
 asking for advice	Pre mi obsudi proyeta tu. Pre mi sprovet mama mi proyeta.	I discussed a project with you. I asked my mother for advice about a project.
 saying something twice	Pre mi gov “Sal”. Pre mi povtori “Sal”.	I said “Sal”. I repeated “Sal”.
@@ -293,12 +293,12 @@ stars and sunlight	Pre mi vedi zvezda. Pre mi medira solray.	I saw a star. I mea
 the coast	Pre mi vedi berejna. Pre mi vedi volnera.	I saw a shore. I saw a wave.
 weather and a photograph	Pre mi vedi raduga. Pre mi fotogra raduga.	I saw a rainbow. I photographed a rainbow.
 getting home	Mi desea domova. Pre mi taksiya stasion.	I want to go home. I took a taxi to a station.
-getting around	Pre mi sverni. Pre mi pryamo. Pre mi pravora.	I turned left. I went straight ahead. I turned right.
-the journey and the destination	Pre mi peshom ofis. Pre mi domova.	I walked to an office. I went home.
+getting around	Pre mi sverni. Pre mi priamo. Pre mi pravora.	I turned left. I went straight ahead. I turned right.
+the journey and the destination	Pre mi peskom ofis. Pre mi domova.	I walked to an office. I went home.
 a walk	Kes tu desea gulyat? Mi desea gulyat.	Do you want to go for a walk? I want to go for a walk.
 water in motion	Kes kesi tekuva? Voda tekuva.	What is flowing? Water is flowing.
 dripping water	Kes voda kapati? Voda ne kapati.	Is water dripping? Water is not dripping.
-getting to the ferry	Pre mi peshom pristan. Pre mi uspeti feribo.	I walked to a pier. I caught a ferry in time.
+getting to the ferry	Pre mi peskom pristan. Pre mi uspeti feribo.	I walked to a pier. I caught a ferry in time.
 at the airport	Kes pre tu serka bagaj? Pre mi serka bagaj.	Did you look for luggage? I looked for luggage.
 city traffic	Pre mi vedi trafblok. Pre mi propusti reysa.	I saw a traffic jam. I missed a flight.
 by tram	Kes pre tu jdi tramva? Pre mi jdi tramva.	Did you wait for a tram? I waited for a tram.
@@ -321,7 +321,7 @@ renewal	Pre lisensa istekat. Pre mi renova lisensa.	A license expired. I renewed
 improving a method	Mi desea enhansa metodo. Mi laksa vremya.	I want to improve a method. I lack time.
 a new plan	Pre mi evalua planar. Pre mi vnedri planar.	I evaluated a plan. I implemented a plan.
 at an election	Kes pre tu votari kandidat? Pre mi votari kandidat.	Did you vote for a candidate? I voted for a candidate.
-a city trip	Pre mi eksplora goroda. Pre mi fotogra goroda.	I explored a city. I photographed a city.
+a city trip	Pre mi razveda goroda. Pre mi fotogra goroda.	I explored a city. I photographed a city.
 clubs and skills	Rov 2 kluba otmir. Rov 2 navika vajno mi.	Exactly 2 clubs are open to the public. Exactly 2 skills are important to me.
 an audience question	Kes pre tu enjora konserta kesi? Pre mi enjora konserta forte.	How much did you enjoy a concert? I enjoyed a concert very much.
 personal liking	Kes tu simpat mi kesi? Mi simpat tu forte.	How much do you like me? I like you very much.
@@ -336,4 +336,4 @@ a research question	Kes pre tu legita rispaper? Pre mi legita intro.	Did you rea
 a break	Kes tu nuz pereriv? Mi nuz tihina.	Do you need a brief pause? I need silence.
 a discovery	Pre mi deskriva diskaver. Pre mi publikova rispaper.	I described a discovery. I published a research paper.
 a secret	Kes pre tu mensora tayna mi? Pre mi mensora tayna tu.	Did you mention a secret to me? I mentioned a secret to you.
-a hand tool	Kes tu nuz instrument? Mi nuz instrument.	Do you need a hand tool? I need a hand tool.
+a hand tool	Kes tu nuz tulok? Mi nuz tulok.	Do you need a hand tool? I need a hand tool.
