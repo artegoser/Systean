@@ -10574,12 +10574,14 @@ english = "{0} {verb} at least {1}"
 count_noun = ["year old", "years old"]
 
 [words.romana]
+class = true
 gloss = "partner (romantic relationship)"
 definition = "The first and second knowingly share an ongoing personal relationship that both acknowledge as romantic."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} in a romantic relationship with {1}"
+english = "{0} {verb} a romantic partner of {1}"
+plural = "romantic partners"
 
 [words.nupta]
 occurrence = true
@@ -20631,3 +20633,378 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a widower"
 plural = "widowers"
+
+# Family, care, and personal relationships
+
+[words.sovmest]
+gloss = "live with (share a home)"
+definition = "The first and second regularly occupy the same dwelling as their home at the time in question."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "live"
+english = "{0} {verb} with {1}"
+
+[words.rodom]
+gloss = "be native to (place of birth)"
+definition = "The second is the place where the first person was born, regardless of where that person was raised or now lives."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a native of {1}"
+
+[words.detan]
+class = true
+gloss = "child of (parentage at any age)"
+definition = "The second person is a biological or legally recognized parent of the first, whatever the first person’s current age."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a child of {1}"
+plural = "children"
+
+[words.obespet]
+gloss = "support (provide living expenses)"
+definition = "The first regularly supplies money or pays expenses that cover the second person’s basic living needs."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "support"
+english = "{0} {verb} {1} financially"
+
+[words.zabotisa]
+gloss = "care for (meet personal needs)"
+definition = "The first takes responsibility for meeting the second person’s day-to-day needs, such as meals, hygiene, and help with movement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "care"
+english = "{0} {verb} for {1}"
+
+[words.nesem]
+gloss = "unmarried (current marital status)"
+definition = "The person has no spouse at the time in question, regardless of any earlier marriage."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} unmarried"
+
+[words.predloj]
+occurrence = true
+gloss = "propose marriage to"
+definition = "The first asks the second to marry them, leaving the second person free to accept or decline."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "propose"
+english = "{0} {verb} marriage to {1}"
+
+[words.znakomsa]
+occurrence = true
+gloss = "meet (first introduction)"
+definition = "The first and second interact directly for the first time and become aware of one another as particular individuals."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "meet"
+past = "met"
+english = "{0} {verb} {1} for the first time"
+
+[words.siblin]
+class = true
+gloss = "sibling of"
+definition = "The two people are distinct and have at least one biological or legally recognized parent in common."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a sibling of {1}"
+plural = "siblings"
+
+[words.hafsib]
+class = true
+gloss = "half-sibling of"
+definition = "The two people have exactly one biological parent in common and different other biological parents."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a half-sibling of {1}"
+plural = "half-siblings"
+
+[words.timmet]
+class = true
+gloss = "teammate of"
+definition = "The two people play for the same team in a specified sport or competitive game."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a teammate of {1}"
+plural = "teammates"
+
+[words.vstretsa]
+gloss = "date (see romantically)"
+definition = "The two people regularly spend time together by mutual agreement to explore or develop a romantic relationship."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "date"
+english = "{0} {verb} {1}"
+
+[words.svidanka]
+occurrence = true
+gloss = "go on a date with"
+definition = "The first and second spend a particular occasion together by prior agreement to explore or enjoy a romantic connection."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "go"
+english = "{0} {verb} on a date with {1}"
+
+[words.podruji]
+occurrence = true
+gloss = "become friends with"
+definition = "The two people establish a mutual personal friendship where they previously had none."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "become"
+past = "became"
+english = "{0} {verb} friends with {1}"
+
+[words.rastiti]
+occurrence = true
+gloss = "grow up in (spend childhood)"
+definition = "The first spends the greater part of childhood living in the place named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "grow"
+past = "grew"
+english = "{0} {verb} up in {1}"
+
+[words.rasstata]
+occurrence = true
+gloss = "break up (end a romantic relationship)"
+definition = "The first ends an ongoing romantic relationship with the second by communicating that decision to them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "break"
+past = "broke"
+english = "{0} {verb} up with {1}"
+
+[words.prismotri]
+occurrence = true
+gloss = "look after (supervise temporarily)"
+definition = "The first temporarily watches over the second person and is responsible for that person’s safety during a particular period."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "look"
+english = "{0} {verb} after {1}"
+
+[words.skutsa]
+gloss = "miss (long for an absent person)"
+definition = "The first feels the absence of the second person and wants to be with them again."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "long"
+english = "{0} {verb} to see {1} again"
+
+[words.rojden]
+occurrence = true
+gloss = "be born (live birth)"
+definition = "The first comes into the world alive at the end of a pregnancy. The time of the event is the time of birth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} born"
+
+[words.vospita]
+gloss = "raise (bring up a child)"
+definition = "The first takes continuing responsibility for the second person’s care, learning, and conduct while the second is growing up."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "raise"
+english = "{0} {verb} {1}"
+
+[words.soritsa]
+occurrence = true
+gloss = "quarrel with"
+definition = "The first and second exchange angry words over a matter on which they disagree."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "quarrel"
+past = "quarreled"
+english = "{0} {verb} with {1}"
+
+[words.obruts]
+gloss = "engaged to (promised marriage)"
+definition = "The first and second have made a mutual commitment to marry one another, and that commitment is still in force."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} engaged to {1}"
+
+[words.zavisim]
+class = true
+gloss = "dependent of (financial support)"
+definition = "The first person relies on the second to meet the basic costs of housing, food, and other necessities of life."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a financial dependent of {1}"
+plural = "financial dependents"
+
+[words.uteshi]
+occurrence = true
+gloss = "comfort (give emotional support)"
+definition = "The first acts to ease another person’s distress through reassurance, sympathetic words, or supportive company."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "comfort"
+english = "{0} {verb} {1}"
+
+[words.granrod]
+class = true
+gloss = "grandparent of"
+definition = "The first person is a parent of one of the second person’s parents. Each link may be biological or legally recognized."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a grandparent of {1}"
+plural = "grandparents"
+
+[words.vnuko]
+class = true
+gloss = "grandchild of"
+definition = "One of the first person’s parents is a child of the second person, counting both biological and legally recognized parenthood."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a grandchild of {1}"
+plural = "grandchildren"
+
+[words.granson]
+class = true
+gloss = "grandson of"
+definition = "The first person is male and one of his biological or legally recognized parents is a child of the second person."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a grandson of {1}"
+plural = "grandsons"
+
+[words.usinovi]
+occurrence = true
+gloss = "adopt (become a legal parent)"
+definition = "A completed adoption establishes the first person as a legal parent of the second, regardless of the second person’s age."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "adopt"
+english = "{0} {verb} {1}"
+
+[words.podopek]
+class = true
+gloss = "ward of (guardianship)"
+definition = "The second person is authorized and required to make personal decisions for the first under a legal guardianship arrangement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a ward of {1}"
+plural = "wards"
+
+[words.predok]
+class = true
+gloss = "ancestor of (biological descent)"
+definition = "The first person precedes the second in a direct line of biological parenthood, with one or more parent-to-child links between them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} an ancestor of {1}"
+plural = "ancestors"
+
+[words.berema]
+gloss = "pregnant (carrying a developing offspring)"
+definition = "The first is carrying a developing embryo or fetus in the uterus at the time in question."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} pregnant"
+
+[words.opekun]
+class = true
+gloss = "legal guardian of"
+definition = "The first person holds legal authority and a duty to make personal decisions for the second under a guardianship arrangement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a legal guardian of {1}"
+plural = "legal guardians"
+
+[words.blizpar]
+class = true
+gloss = "twin of"
+definition = "The two people are the two distinct children born from the same pregnancy, which produced exactly two offspring."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a twin of {1}"
+plural = "twins"
+
+[words.potomik]
+class = true
+gloss = "descendant of (biological descent)"
+definition = "A chain of one or more biological parent-to-child links leads from the second person to the first."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a descendant of {1}"
+plural = "descendants"
+
+[words.grandota]
+class = true
+gloss = "granddaughter of"
+definition = "The first person is female and one of her biological or legally recognized parents is a child of the second person."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a granddaughter of {1}"
+plural = "granddaughters"
+
+[words.pozdrav]
+occurrence = true
+gloss = "congratulate (acknowledge a success)"
+definition = "The first tells the second that they are pleased about an achievement or happy event in the second person’s life."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "congratulate"
+english = "{0} {verb} {1}"
+
+[words.nefu]
+class = true
+gloss = "nephew of (sibling’s son)"
+definition = "The first is a son of a sibling of the second, counting both biological and legally recognized parenthood."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a nephew of {1}"
+plural = "nephews"
+
+[words.miritsa]
+occurrence = true
+gloss = "make up with (end a quarrel)"
+definition = "After a quarrel, the first and second agree to end their dispute and resume friendly relations."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} up with {1}"
+
+[words.nisa]
+class = true
+gloss = "niece of (sibling’s daughter)"
+definition = "The first is a daughter of a sibling of the second, counting both biological and legally recognized parenthood."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a niece of {1}"
+plural = "nieces"
+
+[words.sirota]
+class = true
+gloss = "orphan (both parents deceased before age 18)"
+definition = "A person under the age of 18 whose two parents have both died."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an orphan"
+plural = "orphans"
