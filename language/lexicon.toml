@@ -41,7 +41,7 @@ english = "the sun"
 [words.ref]
 marker = "reference"
 gloss = "reference"
-definition = "The entity introduced by the innermost enclosing quantifier."
+definition = "Refers to the value bound by the innermost enclosing quantifier. With a label, it refers to the value introduced under that label in the current scope or earlier in the discourse."
 result = "Any"
 form = "value"
 english = "the referent"
@@ -49,7 +49,7 @@ english = "the referent"
 [words.ela]
 relative_to = "topic"
 gloss = "the previous topic"
-definition = "Refers to the preceding sentence's explicit named topic or its shared named subject."
+definition = "Refers to the named topic of the preceding sentence or, in the absence of such a topic, to the named subject shared by its clauses. An intervening greeting leaves that reference available."
 result = "Entity"
 form = "value"
 english = "the previous topic"
@@ -57,7 +57,7 @@ english = "the previous topic"
 [words.tara]
 relative_to = "other"
 gloss = "the other participant"
-definition = "Refers to the single named participant besides the subject of the preceding clause."
+definition = "Refers to the named counterpart in the preceding clause when exactly one entity slot follows its subject and that slot identifies a named participant. An intervening greeting leaves that reference available."
 result = "Entity"
 form = "value"
 english = "the other participant"
@@ -90,7 +90,7 @@ english = "{0}"
 [words.kes]
 marker = "question"
 gloss = "question"
-definition = "Asks whether a statement is true or asks for the value marked by kesi."
+definition = "Introduces a question. Without a question slot it asks whether the statement holds. With one or more occurrences of kesi it asks which values fill those slots."
 result = "Utterance"
 form = "utterance"
 takes = ["Proposition"]
@@ -108,7 +108,7 @@ english = "it is false that {0}"
 [words.va]
 marker = "conjunction"
 gloss = "and"
-definition = "Both statements hold."
+definition = "The combined statement is true exactly when both statements are true."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
@@ -118,7 +118,7 @@ english = "{0} and {1}"
 [words.zo]
 marker = "disjunction"
 gloss = "or"
-definition = "At least one of the joined statements holds."
+definition = "The combined statement is true when either or both of the joined statements are true."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
@@ -128,7 +128,7 @@ english = "{0} or {1}"
 [words.ra]
 marker = "universal"
 gloss = "every"
-definition = "The claim holds for each member of the stated class."
+definition = "The claim holds for every value in the specified class. If the class has no members, the statement is true."
 result = "Proposition"
 form = "quantifier"
 takes = ["Proposition"]
@@ -137,7 +137,7 @@ english = "everyone who {0}"
 [words.mu]
 marker = "existential"
 gloss = "some"
-definition = "The claim holds for one or more members of the stated class."
+definition = "At least one value in the specified class satisfies the claim. Other values may satisfy it as well."
 result = "Proposition"
 form = "quantifier"
 takes = ["Proposition"]
@@ -146,7 +146,7 @@ english = "someone who {0}"
 [words.da]
 marker = "command"
 gloss = "command"
-definition = "Instructs the addressee to carry out the stated action."
+definition = "Directs the addressee to bring about the stated outcome."
 result = "Utterance"
 form = "utterance"
 takes = ["Proposition"]
@@ -155,7 +155,7 @@ english = "make sure that {0}"
 [words.me]
 marker = "request"
 gloss = "request"
-definition = "Asks the addressee to carry out the stated action."
+definition = "Politely asks the addressee to bring about the stated outcome."
 result = "Utterance"
 form = "utterance"
 takes = ["Proposition"]
@@ -191,7 +191,7 @@ english = "{0} {verb} a place"
 [words.obj]
 plural = "physical objects"
 gloss = "physical object"
-definition = "The entity is a material thing."
+definition = "A material thing considered as a single unit with a physical extent and location."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -200,7 +200,7 @@ english = "{0} {verb} a physical object"
 [words.vedi]
 occurrence = true
 gloss = "see"
-definition = "Perceive an entity by sight."
+definition = "Light reaching the eyes of the first participant produces a visual perception of the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "see"
@@ -209,7 +209,7 @@ english = "{0} {verb} {1}"
 [words.audi]
 occurrence = true
 gloss = "hear"
-definition = "Perceive sound from the stated source."
+definition = "The first participant perceives sound originating from the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "hear"
@@ -218,7 +218,7 @@ english = "{0} {verb} {1}"
 [words.mov]
 occurrence = true
 gloss = "move"
-definition = "Physical movement of one entity, without encoding a destination."
+definition = "The position of the body changes over time in the reference frame being used."
 result = "Proposition"
 takes = ["Entity"]
 verb = "move"
@@ -227,7 +227,7 @@ english = "{0} {verb}"
 [words.ven]
 occurrence = true
 gloss = "arrive at"
-definition = "Arrival of a moving entity at an explicitly stated target."
+definition = "The first participant reaches the destination specified by the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "arrive"
@@ -236,7 +236,7 @@ english = "{0} {verb} at {1}"
 [words.vad]
 occurrence = true
 gloss = "move toward"
-definition = "Directed movement of an entity toward an explicitly stated destination."
+definition = "The first participant moves in the direction of the second. The movement may end before the destination is reached."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "go"
@@ -245,7 +245,7 @@ english = "{0} {verb} toward {1}"
 [words.don]
 occurrence = true
 gloss = "give"
-definition = "Intentional transfer of one item from an explicit giver to an explicit recipient."
+definition = "The first participant intentionally transfers possession of the second to the third, who receives it."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "give"
@@ -254,7 +254,7 @@ english = "{0} {verb} {1} to {2}"
 [words.ten]
 occurrence = true
 gloss = "hold"
-definition = "Physical holding relation between a holder and the held entity."
+definition = "The first participant keeps the second in place through physical contact that supports or grips it."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "hold"
@@ -262,7 +262,7 @@ english = "{0} {verb} {1}"
 
 [words.hab]
 gloss = "possess"
-definition = "Possession relation between an explicit possessor and possessed entity."
+definition = "The first participant has the second in their possession, whether or not they are physically holding it at the time."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "have"
@@ -271,7 +271,7 @@ english = "{0} {verb} {1}"
 [words.fak]
 occurrence = true
 gloss = "create"
-definition = "Intentional creation in which an explicit creator brings an explicit product into existence."
+definition = "The first participant deliberately produces the second, which comes into existence as a result of that action."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "make"
@@ -296,7 +296,7 @@ english = "{0} {verb}"
 
 [words.nov]
 gloss = "new"
-definition = "The entity is recent by the stated standard."
+definition = "The time since the first came into existence falls within the range classified as recent by the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -304,7 +304,7 @@ english = "{0} {verb} new by {1}"
 
 [words.vet]
 gloss = "old"
-definition = "The entity has existed a long time by the stated standard."
+definition = "The time since the first came into existence falls within the range classified as old by the second."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -312,7 +312,7 @@ english = "{0} {verb} old by {1}"
 
 [words.bon]
 gloss = "good"
-definition = "Positive evaluation of a value by an explicitly supplied criterion."
+definition = "The first receives a favorable assessment when evaluated using the criterion in the second slot."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -320,7 +320,7 @@ english = "{0} {verb} good by {1}"
 
 [words.mal]
 gloss = "bad"
-definition = "Negative evaluation of a value by an explicitly supplied criterion."
+definition = "The first receives an unfavorable assessment when evaluated using the criterion in the second slot."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -329,7 +329,7 @@ english = "{0} {verb} bad by {1}"
 [words.ver]
 marker = "truth"
 gloss = "true"
-definition = "Explicitly affirms the proposition. This has the same truth conditions as asserting the proposition itself."
+definition = "Affirms that the statement in its scope is true. The result has the same truth value as that statement."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -338,7 +338,7 @@ english = "it is true that {0}"
 [words.fal]
 marker = "falsity"
 gloss = "false"
-definition = "Explicitly declares the proposition false. This has the same truth conditions as logical negation."
+definition = "Asserts that the statement in its scope is false. The result is true exactly when that statement is false."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -346,7 +346,7 @@ english = "it is false that {0}"
 
 [words.sim]
 gloss = "similar"
-definition = "Similarity between two explicit values along one explicitly supplied comparison dimension."
+definition = "The values of the first two things on the dimension specified by the third are close enough to meet the comparison standard in use."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
@@ -354,7 +354,7 @@ english = "{0} {verb} similar to {1} in {2}"
 
 [words.dif]
 gloss = "different"
-definition = "Difference between two explicit values along one explicitly supplied comparison dimension."
+definition = "The first two things have different values for the property specified by the third."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "differ"
@@ -362,7 +362,7 @@ english = "{0} {verb} from {1} in {2}"
 
 [words.par]
 gloss = "equal"
-definition = "Equality between two explicit values along one explicitly supplied comparison dimension."
+definition = "The first two things have equal values for the property specified by the third."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
@@ -370,7 +370,7 @@ english = "{0} {verb} equal to {1} in {2}"
 
 [words.mag]
 gloss = "greater than"
-definition = "The left value is greater than the right value along one explicitly supplied comparison dimension."
+definition = "The value of the first on the scale specified by the third is strictly greater than the value of the second on that scale."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
@@ -378,7 +378,7 @@ english = "{0} {verb} greater than {1} in {2}"
 
 [words.min]
 gloss = "less than"
-definition = "The left value is less than the right value along one explicitly supplied comparison dimension."
+definition = "The value of the first on the scale specified by the third is strictly less than the value of the second on that scale."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
@@ -386,7 +386,7 @@ english = "{0} {verb} less than {1} in {2}"
 
 [words.in]
 gloss = "inside"
-definition = "Spatial relation in which one value is inside an explicit container."
+definition = "The first occupies a position within the interior of the second, which supplies the enclosing boundary."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -394,7 +394,7 @@ english = "{0} {verb} inside {1}"
 
 [words.sur]
 gloss = "above"
-definition = "Spatial relation in which one value is above an explicit reference entity."
+definition = "The first is higher than the second along the local vertical axis. The statement leaves their horizontal separation open."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -402,7 +402,7 @@ english = "{0} {verb} above {1}"
 
 [words.sub]
 gloss = "below"
-definition = "Spatial relation in which one value is below an explicit reference entity."
+definition = "The first is lower than the second along the local vertical axis. The statement leaves their horizontal separation open."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -410,7 +410,7 @@ english = "{0} {verb} below {1}"
 
 [words.prok]
 gloss = "near"
-definition = "Spatial nearness relative to both an explicit reference entity and an explicit distance standard."
+definition = "The distance between the first two places or objects falls within the range that the third specifies as near."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
@@ -418,7 +418,7 @@ english = "{0} {verb} near {1} by the standard of {2}"
 
 [words.dist]
 gloss = "far"
-definition = "Spatial farness relative to both an explicit reference entity and an explicit distance standard."
+definition = "The distance between the first two places or objects falls within the range that the third specifies as far."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
@@ -426,7 +426,7 @@ english = "{0} {verb} far from {1} by the standard of {2}"
 
 [words.zna]
 gloss = "know"
-definition = "Knowledge relation between an explicit knower and explicit propositional content."
+definition = "The first participant accepts the statement in the second slot on the basis of reliable information, and the statement is true."
 result = "Proposition"
 takes = ["Entity", "Proposition"]
 verb = "know"
@@ -434,7 +434,7 @@ english = "{0} {verb} that {1}"
 
 [words.bel]
 gloss = "believe"
-definition = "Belief relation between an explicit believer and explicit propositional content."
+definition = "The first participant accepts the statement in the second slot as true. The statement may in fact be false."
 result = "Proposition"
 takes = ["Entity", "Proposition"]
 verb = "believe"
@@ -442,7 +442,7 @@ english = "{0} {verb} that {1}"
 
 [words.mem]
 gloss = "remember"
-definition = "Remembering relation between an explicit rememberer and explicit propositional content."
+definition = "The first participant can recall the fact in the second slot from a previous experience or from information acquired earlier."
 result = "Proposition"
 takes = ["Entity", "Proposition"]
 verb = "remember"
@@ -450,7 +450,7 @@ english = "{0} {verb} that {1}"
 
 [words.dum]
 gloss = "think"
-definition = "Thinking or considering relation between an explicit thinker and explicit propositional content."
+definition = "The statement in the second slot expresses the first participant's current judgment about what is true. That judgment may be tentative."
 result = "Proposition"
 takes = ["Entity", "Proposition"]
 verb = "think"
@@ -484,7 +484,7 @@ plural = "languages"
 [words.gov]
 occurrence = true
 gloss = "say"
-definition = "Speech or utterance by an explicit speaker of explicit textual content."
+definition = "The first participant speaks the words given in the second slot aloud."
 result = "Proposition"
 takes = ["Entity", "Text"]
 verb = "say"
@@ -493,7 +493,7 @@ english = "{0} {verb} {1}"
 [words.skrib]
 occurrence = true
 gloss = "write"
-definition = "Writing or symbolic encoding by an explicit writer of explicit textual content."
+definition = "The first participant records the text given in the second slot as written symbols on a physical or digital medium."
 result = "Proposition"
 takes = ["Entity", "Text"]
 verb = "write"
@@ -502,7 +502,7 @@ english = "{0} {verb} {1}"
 [words.asker]
 occurrence = true
 gloss = "ask"
-definition = "Ask the question given in the second argument."
+definition = "The first participant poses the question in the second slot to obtain an answer."
 result = "Proposition"
 takes = ["Entity", "Utterance"]
 verb = "ask"
@@ -511,7 +511,7 @@ english = "{0} {verb} {1}"
 [words.nau]
 marker = "now"
 gloss = "now"
-definition = "The current instant supplied by the explicit runtime context; no clock value is guessed from text."
+definition = "The instant at which the current utterance is made."
 result = "Instant"
 form = "value"
 english = "now"
@@ -558,7 +558,7 @@ english = "the day after tomorrow"
 
 [words.ante]
 gloss = "before"
-definition = "Both time values identify instants, and every instant in the first is earlier than every instant in the second."
+definition = "Each time denotes at least one instant. Every instant denoted by the first time is earlier than every instant denoted by the second."
 result = "Proposition"
 takes = ["Temporal", "Temporal"]
 verb = "be"
@@ -566,7 +566,7 @@ english = "{0} {verb} before {1}"
 
 [words.aft]
 gloss = "after in time"
-definition = "Both time values identify instants, and every instant in the first is later than every instant in the second."
+definition = "Each time denotes at least one instant. Every instant denoted by the first time is later than every instant denoted by the second."
 result = "Proposition"
 takes = ["Temporal", "Temporal"]
 verb = "be"
@@ -585,7 +585,7 @@ english = "{0} after {1}"
 [words.grad]
 gloss = "degree"
 plural = "degrees"
-definition = "A point on an intensity scale."
+definition = "A value specifying how strongly a particular feeling or bodily sensation is experienced."
 result = "Proposition"
 takes = ["Intensity"]
 verb = "be"
@@ -602,7 +602,7 @@ english = "{0} {verb} within {1}"
 [words.temp]
 gloss = "temporal value"
 plural = "temporal values"
-definition = "An explicit temporal value: an instant, interval, calendar date, or time of day."
+definition = "A value that identifies when something occurs, such as an instant, interval, calendar date, or time of day."
 result = "Proposition"
 takes = ["Temporal"]
 verb = "be"
@@ -611,7 +611,7 @@ english = "{0} {verb} a time value"
 [words.sta]
 occurrence = true
 gloss = "start"
-definition = "Starts one explicit occurrence target; the parser does not infer whether that target exists or actually begins."
+definition = "Marks the point at which the described occurrence begins."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -620,7 +620,7 @@ english = "the following begins: {0}"
 [words.stop]
 occurrence = true
 gloss = "stop"
-definition = "Ceases one explicit occurrence or activity target without implying that it can never recur."
+definition = "Marks the point at which the described occurrence ceases, whether or not it reached completion."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -629,7 +629,7 @@ english = "the following stops: {0}"
 [words.dur]
 occurrence = true
 gloss = "continue"
-definition = "Continues one explicit occurrence or activity target."
+definition = "The described occurrence was already in progress and remains in progress across the time in question."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -638,7 +638,7 @@ english = "the following continues: {0}"
 [words.fin]
 occurrence = true
 gloss = "finish"
-definition = "Finishes one explicit occurrence target; completion is distinct from generic cessation."
+definition = "The described occurrence reaches its intended or defining endpoint."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -647,7 +647,7 @@ english = "the following finishes: {0}"
 [words.rup]
 occurrence = true
 gloss = "interrupt"
-definition = "Interrupts one explicit occurrence target without asserting completion."
+definition = "The described occurrence breaks off before completion. Whether it resumes later is left open."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -655,15 +655,15 @@ english = "the following is interrupted: {0}"
 
 [words.reg]
 gloss = "habitual"
-definition = "Constructs a habitual or recurrent activity from one explicit occurrence target."
+definition = "Describes a recurring activity whose individual occurrences each satisfy the stated description."
 result = "Activity"
 form = "prefix"
 takes = ["Proposition"]
-english = "the recurring activity of {0}"
+english = "a recurring activity in which {0}"
 
 [words.rep]
 gloss = "repeat"
-definition = "Constructs an explicitly counted repeated activity from one explicit occurrence target."
+definition = "Describes an activity consisting of exactly the stated number of occurrences of the event described in the first slot."
 result = "Activity"
 takes = ["Proposition", "Count"]
 english = "{0}, repeated {1} times"
@@ -671,7 +671,7 @@ english = "{0}, repeated {1} times"
 [words.unk]
 unresolved = true
 gloss = "unknown to"
-definition = "A typed value explicitly unknown to the stated knower. Each use leaves its identity open independently."
+definition = "The person specified after this word does not know which value fills this slot. Each occurrence leaves the value open independently."
 result = "Any"
 form = "prefix"
 takes = ["Entity"]
@@ -680,7 +680,7 @@ english = "something unknown to {0}"
 [words.vak]
 unresolved = true
 gloss = "unspecified"
-definition = "A typed value deliberately left unspecified. Each use leaves its identity open independently."
+definition = "The speaker leaves the value of this slot unspecified. Separate uses can stand for different values."
 result = "Any"
 form = "value"
 english = "something unspecified"
@@ -688,14 +688,14 @@ english = "something unspecified"
 [words.hid]
 unresolved = true
 gloss = "withheld"
-definition = "A typed value intentionally withheld. Each use leaves its identity open independently."
+definition = "The speaker deliberately withholds the identity of the value that fills this slot. Separate uses can stand for different values."
 result = "Any"
 form = "value"
 english = "something deliberately withheld"
 
 [words.rov]
 gloss = "exactly"
-definition = "The number of members of the stated class that satisfy the claim equals the given count."
+definition = "Exactly the stated number of distinct members of the class satisfy the claim."
 result = "Proposition"
 form = "quantifier"
 takes = ["Count", "Proposition"]
@@ -703,7 +703,7 @@ english = "exactly {0} entities for which {1}"
 
 [words.mini]
 gloss = "at least"
-definition = "The number of members that satisfy the claim reaches or exceeds the given count."
+definition = "The number of distinct members of the class that satisfy the claim is greater than or equal to the stated number."
 result = "Proposition"
 form = "quantifier"
 takes = ["Count", "Proposition"]
@@ -711,7 +711,7 @@ english = "at least {0} entities for which {1}"
 
 [words.maks]
 gloss = "at most"
-definition = "The number of members that satisfy the claim stays within the given limit."
+definition = "The number of distinct members of the class that satisfy the claim is less than or equal to the stated number."
 result = "Proposition"
 form = "quantifier"
 takes = ["Count", "Proposition"]
@@ -727,7 +727,7 @@ english = "the set containing {0} and {1}"
 
 [words.list]
 gloss = "list"
-definition = "An ordered collection in which the first entity precedes the second."
+definition = "An ordered pair of entries. The first argument occupies the first position and the second occupies the second position, even when both refer to the same thing."
 result = "Entity"
 takes = ["Entity", "Entity"]
 english = "the list containing {0} followed by {1}"
@@ -741,7 +741,7 @@ english = "the group consisting of {0} and {1}"
 
 [words.kol]
 gloss = "collectively"
-definition = "Marks propositional content for collective interpretation without changing its semantic roles."
+definition = "Applies the description to the participants acting together as a single group."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -749,7 +749,7 @@ english = "as a group, {0}"
 
 [words.dis]
 gloss = "distributively"
-definition = "Marks propositional content for distributive interpretation without changing its semantic roles."
+definition = "Applies the description separately to each member of the group."
 result = "Proposition"
 form = "prefix"
 takes = ["Proposition"]
@@ -757,7 +757,7 @@ english = "individually, {0}"
 
 [words.aso]
 gloss = "associated with"
-definition = "States an explicitly underspecified association between two entities without guessing a more specific relation."
+definition = "The two participants are associated in the context under discussion. The statement leaves the nature of the connection open."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
@@ -766,7 +766,7 @@ english = "{0} {verb} associated with {1}"
 [words.imp]
 marker = "implication"
 gloss = "if"
-definition = "Material/logical implication between explicit propositional condition and consequence."
+definition = "The combined statement is false exactly when the first statement is true and the second is false. It is true in all other cases."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
@@ -776,7 +776,7 @@ english = "if {0}, then {1}"
 [words.hip]
 marker = "counterfactual"
 gloss = "counterfactually if"
-definition = "Counterfactual causal relation between an explicit antecedent and consequence; distinct from material implication."
+definition = "In the hypothetical situation where the first condition held, it would cause the outcome stated in the second clause."
 result = "Proposition"
 form = "infix"
 takes = ["Proposition", "Proposition"]
@@ -785,17 +785,17 @@ english = "if it were the case that {0}, it would follow that {1}"
 
 [words.tip]
 gloss = "typical"
-definition = "States that the usual value of a measure in a given domain meets a numeric standard."
+definition = "For the group or domain in the first slot, the typical value of the measure specified in the second meets the numeric standard in the third."
 result = "Proposition"
 takes = ["Entity", "Entity", "Number"]
 english = "for {0}, the typical value of {1} meets the standard {2}"
 
 [words.stat]
 gloss = "statistical"
-definition = "Assigns a numeric value to a measure for a given group or domain."
+definition = "For the group or domain in the first slot, the statistic specified in the second has the numerical value in the third."
 result = "Proposition"
 takes = ["Entity", "Entity", "Number"]
-english = "for {0}, the statistic {1} has the value {2}"
+english = "for {0}, {1} has a recorded value of {2}"
 
 [words.prob]
 marker = "probability"
@@ -809,15 +809,15 @@ english = "the probability that {0} is {1}"
 
 [words.frek]
 gloss = "frequency"
-definition = "Explicit frequency claim about an activity under an explicit measure and numeric value."
+definition = "The activity in the first slot occurs at the rate in the third slot, using the counting interval and measurement method specified by the second."
 result = "Proposition"
 takes = ["Activity", "Entity", "Number"]
-english = "the frequency of {0}, measured by {1}, is {2}"
+english = "{0} has a frequency of {2} as measured by {1}"
 
 [words.emo]
 marker = "expression"
 gloss = "express"
-definition = "Explicitly expresses one declared subjective state; it never infers affect from prosody or changes the state's literal content."
+definition = "The speaker explicitly expresses the feeling or sensation described in the following clause at the stated degree."
 result = "Utterance"
 form = "utterance"
 takes = ["SubjectiveExperience"]
@@ -826,7 +826,7 @@ english = "I express this feeling: {0}"
 [words.fok]
 marker = "focus"
 gloss = "focus"
-definition = "Marks an explicit semantic value already present in propositional content as focus without reordering or changing its semantic role."
+definition = "Highlights a participant or value already present in the following statement as the part the speaker wants the listener to distinguish."
 result = "Utterance"
 form = "utterance_infix"
 takes = ["Any", "Proposition"]
@@ -836,7 +836,7 @@ english = "with emphasis on {0}: {1}"
 [words.top]
 marker = "topic"
 gloss = "topic"
-definition = "Marks an explicit semantic value already present in propositional content as topic without changing semantic roles or quantifier scope."
+definition = "Identifies a participant or value in the following statement as the subject of discussion. Its role in the statement stays the same."
 result = "Utterance"
 form = "utterance_infix"
 takes = ["Any", "Proposition"]
