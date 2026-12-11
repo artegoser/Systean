@@ -1941,3 +1941,139 @@ mesajera	Pre mi utsastva mesajera.
 logotip	Pre mi risova logotip bumaga.
 gramatika	Pre mi studira gramatika.
 geografia	Pre mi studira geografia.
+
+# Business, trade, and personal finance
+biznes	Pre mi studira biznes.
+predprin	Pre mi mit predprin.
+dotatsia	Pre mi poluts dotatsia agentura.
+donar	Pre mi poluts donar kompania.
+zakaz	Pre mi otmeni zakaz.
+valyut	Pre mi vibor valyut.
+market	Pre mi studira market.
+virobot	Pre mi studira virobot.
+upravlen	Pre mi studira upravlen.
+industri	Pre mi studira industri.
+tsennost	Pre mi kalkulir tsennost.
+zaempro	Pre mi uplati zaempro zaimodat.
+polis	Pre mi legita polis.
+zarplata	Pre mi poluts zarplata emplor.
+viplata	Pre mi poluts viplata emplor.
+aktsioner	Pre mi mit aktsioner.
+aktsia	Pre mi kupi aktsia.
+ekspens	Pre mi kompara ekspens inkom.
+inventura	Pre mi updata inventura.
+sdelka	Pre mi apreva sdelka.
+seripak	Pre mi revisa seripak.
+torgov	Pre mi studira torgov.
+optom	Pre mi studira optom.
+nalog	Pre mi kalkulir nalog.
+produkt	Pre mi testar produkt.
+obmenkurs	Pre mi revisa obmenkurs.
+stavka	Pre mi kalkulir stavka.
+ekonos	Pre mi studira ekonos.
+insura	Mi nuz insura.
+investits	Pre mi apreva investits.
+investor	Pre mi serka investor.
+prodaktiva	Pre mi studira prodaktiva.
+tranzakt	Pre mi revisa tranzakt.
+kredit	Pre mi revisa kredit.
+pluskonto	Pre mi kompara pluskonto spisanie.
+ubitok	Pre mi kalkulir ubitok.
+saplei	Pre mi kompara saplei spros.
+inkom	Pre mi kalkulir inkom.
+menedjer	Pre mi mit menedjer.
+posobie	Pre mi poluts posobie agentura.
+fond	Pre mi serka fond.
+kvitans	Pre mi legita kvitans.
+spros	Pre mi revisa spros.
+funding	Pre mi serka funding.
+sklad	Pre mi intrai sklad.
+postavnik	Pre mi vibor postavnik.
+balans	Pre mi kalkulir balans.
+pokupka	Pre mi apreva pokupka.
+prodaja	Pre mi revisa prodaja.
+rasprod	Pre mi organiza rasprod.
+roznitsa	Pre mi studira roznitsa.
+stokar	Pre mi revisa stokar.
+dolg	Mi hab dolg.
+nalitsa	Pre mi utaka nalitsa konto.
+klientel	Pre mi mit klientel.
+kreditka	Pre mi aplikar banka kreditka.
+debitka	Pre mi poluts debitka banka.
+peikarta	Pre mi vibor peikarta.
+vladel	Pre mi zvonit vladel.
+finansi	Pre mi studira finansi.
+platej	Pre mi poluts platej tu.
+refand	Pre mi poluts refand butika.
+grant	Pre mi aplikar instituta grant.
+zaem	Pre mi aplikar banka zaem.
+ipoteka	Pre mi aplikar banka ipoteka.
+virutska	Pre mi kalkulir virutska.
+potrebit	Pre mi mit potrebit.
+resurs	Mi nuz resurs.
+perevodka	Pre mi apreva perevodka.
+pribil	Pre mi kalkulir pribil.
+dostavka	Pre mi jdi dostavka.
+servisbor	Pre mi uplati servisbor banka.
+depozit	Pre mi revisa depozit.
+avans	Pre mi poluts avans klient.
+horstav	Pre mi kalkulir horstav.
+varanti	Pre mi legita varanti.
+pension	Pre mi poluts pension fond.
+arenda	Pre mi poluts arenda tu.
+sberej	Pre mi investira sberej kompania.
+eksport	Pre mi deskriva eksport.
+vendor	Pre mi zvonit vendor.
+zalogar	Pre mi poluts zalogar tu.
+import	Pre mi kupi import.
+spisanie	Pre mi revisa spisanie.
+
+# Paying, borrowing, and doing business
+izgotovi	Pre fabrika izgotovi mehanizm.
+primenit	Pre mi primenit skidka.
+ssuda	Pre mi ssuda dengi tu.
+donativa	Pre mi donativa dengi skola.
+otkonti	Pre mi otkonti konto banka.
+zakonti	Pre mi zakonti konto.
+predlag	Pre mi predlag sumona domo.
+uplati	Pre mi uplati nalog govena.
+rasplati	Pre mi rasplati sketa.
+pogasi	Pre mi pogasi zaem.
+valyora	Pre mi valyora domo.
+torgui	Kompania torgui zolota.
+oblagai	Pre govena oblagai inkom.
+strahova	Pre mi strahova domo ognia.
+billira	Pre mi billira klient servisa.
+zaimova	Pre mi zaimova dengi banka.
+sekonomi	Pre mi sekonomi dengi bilet.
+finansova	Pre mi finansova proyeta.
+sobrat	Pre mi sobrat dengi skola.
+otgruzi	Pre mi otgruzi oboruda klient.
+snabdi	Pre mi snabdi sklad oboruda.
+raspredeli	Pre mi raspredeli funding proyeta.
+perevela	Pre mi perevela dengi peikonto sberkonto.
+pologatsa	Mi pologatsa tu.
+kalkulir	Pre mi kalkulir pribil.
+investira	Pre mi investira dengi kompania.
+eksportir	Pre kompania eksportir stalna na Kanada.
+importir	Pre kompania importir kafe na Brazilia.
+reklamir	Pre mi reklamir produkt.
+
+# Bank accounts, retail, and business roles
+startap	Pre mi investira dengi startap.
+sdatska	Pre mi poluts sdatska kassir.
+izgotar	Pre mi vibor izgotar.
+sovdir	Pre mi senda raporta sovdir.
+promokod	Pre mi poluts promokod butika.
+finrisk	Pre mi revisa finrisk.
+sberkonto	Pre mi otkonti sberkonto banka.
+peikonto	Pre mi utaka nalitsa peikonto.
+buhgalter	Pre mi mit buhgalter.
+kassir	Pre mi uplati nalitsa kassir.
+kasreg	Pre mi remont kasreg.
+zaimodat	Pre mi serka zaimodat.
+zaimnik	Pre mi zvonit zaimnik.
+filial	Pre mi ven filial.
+diler	Pre mi zvonit diler.
+tipmon	Pre mi don tipmon servitar.
+aktivum	Pre mi valyora aktivum.

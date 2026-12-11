@@ -17354,3 +17354,1137 @@ definition = "The study of how places, physical features, people, and activities
 result = "Entity"
 form = "value"
 english = "geography"
+
+# Business, trade, and personal finance
+
+[words.biznes]
+gloss = "business (commercial activity)"
+definition = "The activity of providing goods or services to customers in return for payment, considered across individual transactions."
+result = "Entity"
+form = "value"
+english = "business activity"
+
+[words.predprin]
+gloss = "entrepreneur"
+definition = "A person who starts and organizes a business venture and bears financial risk in pursuing it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an entrepreneur"
+plural = "entrepreneurs"
+
+[words.dotatsia]
+gloss = "subsidy"
+definition = "Financial support provided by a public authority to reduce the cost of a specified activity, product, or service for the intended beneficiaries."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a subsidy"
+plural = "subsidies"
+
+[words.donar]
+gloss = "donation"
+definition = "Money or goods voluntarily given to support a person or cause without payment or goods being due in return."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a donation"
+plural = "donations"
+
+[words.zakaz]
+gloss = "order (request to a seller)"
+definition = "A buyer's instruction to a supplier identifying the goods or services to provide and the terms on which the buyer requests them."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a purchase order"
+plural = "purchase orders"
+
+[words.valyut]
+gloss = "currency (monetary system)"
+definition = "A system of money identified by its unit of account and used as a means of payment within a particular economy or group of economies."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a currency"
+plural = "currencies"
+
+[words.market]
+gloss = "market (buyers and sellers)"
+definition = "The buyers and sellers able to trade a particular good or service under a shared set of trading conditions, wherever they meet."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trading market"
+plural = "trading markets"
+
+[words.virobot]
+gloss = "production (making goods)"
+definition = "The activity of turning materials or components into usable goods through labor, machinery, or both."
+result = "Entity"
+form = "value"
+english = "the production of goods"
+
+[words.upravlen]
+gloss = "management (activity)"
+definition = "The work of deciding how an organization will use its people and resources, directing operations, and reviewing the results."
+result = "Entity"
+form = "value"
+english = "management"
+
+[words.industri]
+gloss = "industry (branch of production)"
+definition = "The businesses that produce a particular type of good or provide a particular type of service, considered together."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an industry"
+plural = "industries"
+
+[words.tsennost]
+gloss = "value (estimated sale price)"
+definition = "The estimated price for which a particular asset could be exchanged between willing parties in its market at a specified time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a market value"
+plural = "market values"
+
+[words.zaempro]
+gloss = "interest (payment for use of money)"
+definition = "Money owed to a lender for the use of borrowed funds over a period, in addition to the amount borrowed."
+result = "Entity"
+form = "value"
+english = "interest on borrowed money"
+
+[words.polis]
+gloss = "policy (insurance document)"
+definition = "A document setting out who and what an insurer covers, the risks included, and the terms under which it pays a claim."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an insurance policy"
+plural = "insurance policies"
+
+[words.zarplata]
+gloss = "pay (compensation for work)"
+definition = "Money due to a worker for services performed under an employment agreement, before deductions."
+result = "Entity"
+form = "value"
+english = "pay for work"
+
+[words.viplata]
+gloss = "paycheck (individual wage payment)"
+definition = "One payment of earnings made to a worker for a specified pay period after applicable deductions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a paycheck"
+plural = "paychecks"
+
+[words.aktsioner]
+gloss = "shareholder"
+definition = "A person or organization that owns one or more shares in a particular company."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shareholder"
+plural = "shareholders"
+
+[words.aktsia]
+gloss = "share (unit of company ownership)"
+definition = "One of the units into which ownership of a company is divided, carrying the rights assigned to its class."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a share in a company"
+plural = "shares in a company"
+
+[words.ekspens]
+gloss = "cost (expense incurred)"
+definition = "An amount spent or owed for goods or services used in carrying out a particular activity during a stated period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an expense"
+plural = "expenses"
+
+[words.inventura]
+gloss = "inventory (itemized list)"
+definition = "An itemized record of the goods or equipment held at a particular place or by a particular organization at a stated time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an inventory"
+plural = "inventories"
+
+[words.sdelka]
+gloss = "deal (commercial agreement)"
+definition = "An agreement between parties that sets the terms on which they will exchange money, goods, or services in a particular transaction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a business deal"
+plural = "business deals"
+
+[words.seripak]
+gloss = "batch (goods made together)"
+definition = "A group of items made in the same production run and tracked together as one unit."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a production batch"
+plural = "production batches"
+
+[words.torgov]
+gloss = "trade (commercial exchange)"
+definition = "The activity of exchanging goods or services between people or organizations in return for money or other goods and services."
+result = "Entity"
+form = "value"
+english = "trade"
+
+[words.optom]
+gloss = "wholesale"
+definition = "The sale of goods to businesses or institutions for resale or for use in their own operations."
+result = "Entity"
+form = "value"
+english = "wholesale trade"
+
+[words.nalog]
+gloss = "tax (compulsory public charge)"
+definition = "A compulsory payment imposed by a public authority under law to finance public spending, independent of any specific service supplied to the payer."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tax"
+plural = "taxes"
+
+[words.produkt]
+gloss = "product (type offered to customers)"
+definition = "A distinct type of good or service developed and offered to customers under a common specification."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a product"
+plural = "products"
+
+[words.obmenkurs]
+gloss = "exchange rate"
+definition = "The amount of one currency given for a unit of another currency in an exchange at a particular time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an exchange rate"
+plural = "exchange rates"
+
+[words.stavka]
+gloss = "interest rate"
+definition = "The amount of interest charged or earned during a stated period, expressed as a fraction of the sum on which it is calculated."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an interest rate"
+plural = "interest rates"
+
+[words.ekonos]
+gloss = "economy (system of production and exchange)"
+definition = "The interconnected activities through which a population produces, distributes, exchanges, and consumes goods and services."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an economy"
+plural = "economies"
+
+[words.insura]
+gloss = "insurance (risk coverage)"
+definition = "Protection provided under a contract in which one party agrees, in return for payment, to compensate another for specified losses."
+result = "Entity"
+form = "value"
+english = "insurance coverage"
+
+[words.investits]
+gloss = "investment (committed asset)"
+definition = "Money or another asset committed to an undertaking with the expectation of a future financial return and the possibility of loss."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an investment"
+plural = "investments"
+
+[words.investor]
+gloss = "investor"
+definition = "A person or organization that commits money or other assets in expectation of a financial return and accepts the risk of loss."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an investor"
+plural = "investors"
+
+[words.prodaktiva]
+gloss = "capital (assets for production)"
+definition = "Assets held for use in producing goods or providing services over time, including buildings, equipment, and tools."
+result = "Entity"
+form = "value"
+english = "productive capital"
+
+[words.tranzakt]
+gloss = "transaction (financial exchange)"
+definition = "A single completed exchange or transfer that changes the amounts owed or held by the parties involved."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a financial transaction"
+plural = "financial transactions"
+
+[words.kredit]
+gloss = "credit (available borrowing)"
+definition = "The amount a lender currently permits a borrower to draw under a credit agreement after accounting for what is already in use."
+result = "Entity"
+form = "value"
+english = "available credit"
+
+[words.pluskonto]
+gloss = "credit (account entry)"
+definition = "An entry recording a sum added to the balance of a customer's deposit account."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a credit entry"
+plural = "credit entries"
+
+[words.ubitok]
+gloss = "loss (financial shortfall)"
+definition = "The amount by which expenses exceed the corresponding revenue for a specified activity and period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a financial loss"
+plural = "financial losses"
+
+[words.saplei]
+gloss = "supply (economic quantity)"
+definition = "The quantity of a good or service that sellers are willing and able to offer at a specified price during a stated period."
+result = "Entity"
+form = "value"
+english = "market supply"
+
+[words.inkom]
+gloss = "income (money received)"
+definition = "Money received by a person or household during a specified period from work, property, investments, or transfers, excluding borrowed money."
+result = "Entity"
+form = "value"
+english = "income"
+
+[words.menedjer]
+gloss = "manager (person responsible for operations)"
+definition = "A person authorized to direct the work and use of resources of an organization or one of its units."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a manager"
+plural = "managers"
+
+[words.posobie]
+gloss = "benefit (public payment)"
+definition = "A payment from a public program to someone who meets its eligibility conditions for financial support."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a benefit payment"
+plural = "benefit payments"
+
+[words.fond]
+gloss = "fund (earmarked money)"
+definition = "A pool of money set aside and administered for a particular purpose under specified rules."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fund"
+plural = "funds"
+
+[words.kvitans]
+gloss = "statement (periodic bank record)"
+definition = "A report from a bank listing transactions on an account during a stated period and its opening and closing balances."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bank statement"
+plural = "bank statements"
+
+[words.spros]
+gloss = "demand (economic quantity)"
+definition = "The quantity of a good or service that buyers are willing and able to purchase at a specified price during a stated period."
+result = "Entity"
+form = "value"
+english = "market demand"
+
+[words.funding]
+gloss = "funding (money provided)"
+definition = "Money made available to a person or organization to pay for a particular undertaking or activity."
+result = "Entity"
+form = "value"
+english = "funding"
+
+[words.sklad]
+gloss = "warehouse"
+definition = "A building used to store goods between their receipt or production and their dispatch for sale or use."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a warehouse"
+plural = "warehouses"
+
+[words.postavnik]
+gloss = "supplier"
+definition = "A person or organization that provides goods or services to another party under a supply arrangement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a supplier"
+plural = "suppliers"
+
+[words.balans]
+gloss = "balance (amount in an account)"
+definition = "The amount held in an account or owed on it after all entries up to a stated point have been applied."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an account balance"
+plural = "account balances"
+
+[words.pokupka]
+gloss = "purchase (act of buying)"
+definition = "A transaction in which a buyer acquires goods or services for an agreed price, viewed from the buyer's side."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a purchase"
+plural = "purchases"
+
+[words.prodaja]
+gloss = "sale (completed exchange)"
+definition = "A transaction in which a seller supplies goods or services to a buyer for an agreed price, viewed from the seller's side."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sale"
+plural = "sales"
+
+[words.rasprod]
+gloss = "sale (temporary price reduction)"
+definition = "An announced period during which a seller offers specified merchandise below its usual selling price."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sale at reduced prices"
+plural = "sales at reduced prices"
+
+[words.roznitsa]
+gloss = "retail"
+definition = "The sale of goods directly to the people who will use them for personal or household purposes."
+result = "Entity"
+form = "value"
+english = "retail trade"
+
+[words.stokar]
+gloss = "stock (goods on hand)"
+definition = "Goods a business currently holds for sale or for use in production, considered together at a specified time."
+result = "Entity"
+form = "value"
+english = "stock on hand"
+
+[words.dolg]
+gloss = "debt (amount owed)"
+definition = "A sum of money that one party is obliged to pay to another and that remains outstanding at the time in question."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a debt"
+plural = "debts"
+
+[words.nalitsa]
+gloss = "cash (physical money)"
+definition = "Money in the form of banknotes and coins that can be handed directly to another person in payment."
+result = "Entity"
+form = "value"
+english = "cash"
+
+[words.klientel]
+gloss = "client (recipient of professional services)"
+definition = "A person or organization that engages a professional to provide advice or perform work on its behalf."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a client of a professional"
+plural = "clients of a professional"
+
+[words.kreditka]
+gloss = "credit card"
+definition = "A payment card that lets its holder charge purchases to a borrowing account for later repayment to the issuer."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a credit card"
+plural = "credit cards"
+
+[words.debitka]
+gloss = "debit card"
+definition = "A payment card that draws the amount of a purchase directly from the holder's linked payment account."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a debit card"
+plural = "debit cards"
+
+[words.peikarta]
+gloss = "payment card"
+definition = "A physical or digital credential issued to authorize payments using a linked account or stored balance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a payment card"
+plural = "payment cards"
+
+[words.vladel]
+gloss = "owner (holder of property rights)"
+definition = "A person or organization with legal title to a particular item of property, either alone or jointly with others."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an owner"
+plural = "owners"
+
+[words.finansi]
+gloss = "finance (management of money)"
+definition = "The practice of raising, managing, and allocating money over time while accounting for risk and expected returns."
+result = "Entity"
+form = "value"
+english = "finance"
+
+[words.platej]
+gloss = "payment (transfer of money)"
+definition = "A transfer of money from one party to another toward the settlement of an obligation or the price of something supplied."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a payment"
+plural = "payments"
+
+[words.refand]
+gloss = "refund (money returned)"
+definition = "Money returned to a payer to reverse all or part of a previous charge."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a refund"
+plural = "refunds"
+
+[words.grant]
+gloss = "grant (financial award)"
+definition = "Money awarded for a specified purpose under terms that allow the recipient to keep it if the conditions are met."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a grant"
+plural = "grants"
+
+[words.zaem]
+gloss = "loan (repayable sum)"
+definition = "A sum of money provided on the condition that the recipient repay the lender over time or on demand."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a loan"
+plural = "loans"
+
+[words.ipoteka]
+gloss = "mortgage loan"
+definition = "A loan secured by a right over specified real estate that the lender can exercise under the agreement if the borrower fails to repay."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mortgage loan"
+plural = "mortgage loans"
+
+[words.virutska]
+gloss = "revenue (business receipts)"
+definition = "The amount a business earns from selling goods or services in a specified period before expenses are deducted."
+result = "Entity"
+form = "value"
+english = "sales revenue"
+
+[words.potrebit]
+gloss = "consumer (end user)"
+definition = "A person who obtains goods or services for personal use or household use, with no intention of reselling them."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a consumer"
+plural = "consumers"
+
+[words.resurs]
+gloss = "resource (available means)"
+definition = "Something available to a person or group that can be used to carry out a specified activity or meet a need."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a resource"
+plural = "resources"
+
+[words.perevodka]
+gloss = "transfer (between accounts)"
+definition = "A movement of money from one account to another carried out by financial institutions on a payment instruction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bank transfer"
+plural = "bank transfers"
+
+[words.pribil]
+gloss = "profit (financial surplus)"
+definition = "The positive difference remaining when all expenses counted for an activity and period are subtracted from the corresponding revenue."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a profit"
+plural = "profits"
+
+[words.dostavka]
+gloss = "delivery (completed handover)"
+definition = "One occasion on which goods sent to a destination are handed over there or left at the agreed delivery point."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a delivery"
+plural = "deliveries"
+
+[words.servisbor]
+gloss = "fee (service charge)"
+definition = "A charge made for providing a particular service, stated separately from the price of any goods involved."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a service fee"
+plural = "service fees"
+
+[words.depozit]
+gloss = "deposit (money placed in an account)"
+definition = "A sum of money placed with a bank and credited to an account on terms governing when it can be withdrawn."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bank deposit"
+plural = "bank deposits"
+
+[words.avans]
+gloss = "advance (early payment)"
+definition = "Money paid toward an agreed total before the work, delivery, or regular payment date to which it relates."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an advance payment"
+plural = "advance payments"
+
+[words.horstav]
+gloss = "wage (hourly rate)"
+definition = "The amount of pay agreed for each hour of a person's work, before deductions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an hourly wage"
+plural = "hourly wages"
+
+[words.varanti]
+gloss = "warranty (promise about a product)"
+definition = "A supplier's commitment to provide a stated remedy if a product fails to meet specified conditions during a defined period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a product warranty"
+plural = "product warranties"
+
+[words.pension]
+gloss = "pension (retirement income)"
+definition = "A recurring payment made to a person under a retirement plan once the plan's eligibility conditions are satisfied."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a retirement pension"
+plural = "retirement pensions"
+
+[words.arenda]
+gloss = "rent (payment)"
+definition = "An amount paid for the right to occupy property or use an item belonging to someone else for an agreed period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rent payment"
+plural = "rent payments"
+
+[words.sberej]
+gloss = "savings (money set aside)"
+definition = "The portion of previous income a person has kept for later use instead of spending it."
+result = "Entity"
+form = "value"
+english = "saved money"
+
+[words.eksport]
+gloss = "export (outgoing goods)"
+definition = "An item sold or supplied from one country to a recipient in another, viewed from the country of origin."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an export"
+plural = "exports"
+
+[words.vendor]
+gloss = "seller (party to a sale)"
+definition = "The party that transfers a good or provides a service to a buyer in return for an agreed price."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a seller"
+plural = "sellers"
+
+[words.zalogar]
+gloss = "deposit (security for an obligation)"
+definition = "Money held by one party as protection against damage or failure to meet an obligation and returnable to the extent it is unused."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a security deposit"
+plural = "security deposits"
+
+[words.import]
+gloss = "import (incoming goods)"
+definition = "An item brought into a country from another country for sale or use, viewed from the receiving country."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an import"
+plural = "imports"
+
+[words.spisanie]
+gloss = "debit (account entry)"
+definition = "An entry recording a sum deducted from the balance of a customer's deposit account."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a debit entry"
+plural = "debit entries"
+
+# Paying, borrowing, and doing business
+
+[words.izgotovi]
+occurrence = true
+gloss = "manufacture (make goods for supply)"
+definition = "The first makes the item in the second slot through an organized production process intended to supply goods for use or sale."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "manufacture"
+english = "{0} {verb} {1}"
+
+[words.primenit]
+occurrence = true
+gloss = "redeem (use a discount)"
+definition = "The first uses the price reduction in the second slot to lower the amount due on a purchase."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "apply"
+english = "{0} {verb} {1} to a purchase"
+
+[words.ssuda]
+occurrence = true
+gloss = "lend (advance money)"
+definition = "The first provides the money in the second slot to the third, who agrees to repay an equivalent sum on the agreed terms."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "lend"
+past = "lent"
+english = "{0} {verb} {1} to {2} under a loan agreement"
+
+[words.donativa]
+occurrence = true
+gloss = "donate (give without compensation)"
+definition = "The first voluntarily transfers the money or property in the second slot to the recipient in the third to support that recipient or its work, without expecting anything in return."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "donate"
+english = "{0} {verb} {1} to {2}"
+
+[words.otkonti]
+occurrence = true
+gloss = "open (establish an account)"
+definition = "The first establishes the account in the second slot with the provider in the third so it can be used for transactions."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "open"
+english = "{0} {verb} {1} with {2}"
+
+[words.zakonti]
+occurrence = true
+gloss = "close (terminate an account)"
+definition = "The first terminates the account in the second slot so that it can no longer be used for new transactions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "close"
+english = "{0} {verb} {1} permanently"
+
+[words.predlag]
+occurrence = true
+gloss = "bid (offer a price)"
+definition = "The first offers the sum in the second slot as a bid to buy the item in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "bid"
+past = "bid"
+english = "{0} {verb} {1} for {2}"
+
+[words.uplati]
+occurrence = true
+gloss = "pay (money to a recipient)"
+definition = "The first transfers the amount in the second slot to the recipient in the third to meet a payment obligation."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "pay"
+english = "{0} {verb} {1} to {2}"
+
+[words.rasplati]
+occurrence = true
+gloss = "settle (pay a bill in full)"
+definition = "The first pays all of the outstanding amount shown on the bill or account in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "settle"
+english = "{0} {verb} {1} in full"
+
+[words.pogasi]
+occurrence = true
+gloss = "repay (clear a debt)"
+definition = "The first repays the entire outstanding balance of the debt in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pay"
+english = "{0} {verb} off {1}"
+
+[words.valyora]
+occurrence = true
+gloss = "value (estimate a sale price)"
+definition = "The first estimates the price that a willing buyer would pay for the property in the second slot under current market conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "estimate"
+english = "{0} {verb} the market value of {1}"
+
+[words.torgui]
+gloss = "trade (buy and sell commercially)"
+definition = "The first regularly buys and sells the kind of goods or assets in the second slot as a business activity."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "trade"
+english = "{0} {verb} in {1}"
+
+[words.oblagai]
+occurrence = true
+gloss = "tax (impose a levy)"
+definition = "The first uses public authority to impose a compulsory charge on the income, goods, or activity in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "tax"
+english = "{0} {verb} {1}"
+
+[words.strahova]
+occurrence = true
+gloss = "insure (obtain coverage)"
+definition = "The first arranges coverage that provides compensation if the property in the second slot suffers loss from the risk in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "insure"
+english = "{0} {verb} {1} against {2}"
+
+[words.billira]
+occurrence = true
+gloss = "bill (send a request for payment)"
+definition = "The first issues a request to the second for payment for the goods or services in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "bill"
+english = "{0} {verb} {1} for {2}"
+
+[words.zaimova]
+occurrence = true
+gloss = "borrow (receive money on loan)"
+definition = "The first receives the money in the second slot from the third on the condition of repaying an equivalent amount under agreed terms."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "borrow"
+english = "{0} {verb} {1} from {2} under a loan agreement"
+
+[words.sekonomi]
+occurrence = true
+gloss = "save (reduce spending)"
+definition = "The first spends less on the purchase in the third slot than the comparison price by the monetary amount in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "save"
+english = "{0} {verb} {1} on {2}"
+
+[words.finansova]
+occurrence = true
+gloss = "fund (provide money for an undertaking)"
+definition = "The first provides money specifically to cover some or all of the costs of the undertaking in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fund"
+english = "{0} {verb} {1}"
+
+[words.sobrat]
+occurrence = true
+gloss = "raise (obtain funds for a purpose)"
+definition = "The first obtains the money in the second slot from contributors to support the purpose in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "raise"
+english = "{0} {verb} {1} for {2}"
+
+[words.otgruzi]
+occurrence = true
+gloss = "ship (dispatch goods)"
+definition = "The first hands the goods in the second slot to a carrier for transport to the recipient or destination in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "ship"
+past = "shipped"
+english = "{0} {verb} {1} to {2}"
+
+[words.snabdi]
+occurrence = true
+gloss = "stock (put goods into storage)"
+definition = "The first places a supply of the goods in the third slot in the location in the second so they are available for later use or sale."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "stock"
+english = "{0} {verb} {1} with {2}"
+
+[words.raspredeli]
+occurrence = true
+gloss = "allocate (assign resources)"
+definition = "The first sets aside the resources in the second slot for the exclusive use of the recipient or activity in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "allocate"
+english = "{0} {verb} {1} to {2}"
+
+[words.perevela]
+occurrence = true
+gloss = "transfer (move money between accounts)"
+definition = "The first moves the funds in the second slot from the source account in the third to the destination account in the fourth."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity", "Entity"]
+verb = "transfer"
+past = "transferred"
+english = "{0} {verb} {1} from {2} to {3}"
+
+[words.pologatsa]
+gloss = "rely on (count on someone's help)"
+definition = "The first proceeds on the expectation that the second will give help if needed in the situation at hand."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "rely"
+english = "{0} {verb} on {1} for support"
+
+[words.kalkulir]
+occurrence = true
+gloss = "calculate (obtain a numerical result)"
+definition = "The first applies a sequence of numerical operations to known quantities to obtain the value of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "calculate"
+english = "{0} {verb} {1}"
+
+[words.investira]
+occurrence = true
+gloss = "invest (commit money for a return)"
+definition = "The first commits the money or assets in the second slot to the undertaking in the third in expectation of financial gain, accepting the risk of loss."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "invest"
+english = "{0} {verb} {1} in {2}"
+
+[words.eksportir]
+occurrence = true
+gloss = "export (send goods abroad)"
+definition = "The first sends goods in the second slot out of the country where they are held to the country in the third for sale or use there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "export"
+english = "{0} {verb} {1} to {2}"
+
+[words.importir]
+occurrence = true
+gloss = "import (bring goods from abroad)"
+definition = "The first brings goods in the second slot into the receiving country for sale or use from the country in the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "import"
+english = "{0} {verb} {1} from {2}"
+
+[words.reklamir]
+occurrence = true
+gloss = "advertise (promote to an audience)"
+definition = "The first presents a public message intended to persuade potential customers to choose the product or service in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "advertise"
+english = "{0} {verb} {1}"
+
+# Bank accounts, retail, and business roles
+
+[words.startap]
+gloss = "startup (new business)"
+definition = "A newly operating business still testing how to attract customers and earn enough from its offering to sustain its operations."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a startup company"
+plural = "startup companies"
+
+[words.sdatska]
+gloss = "change (money returned)"
+definition = "Money returned to a customer because the amount of cash handed over exceeded the price due."
+result = "Entity"
+form = "value"
+english = "change in cash"
+
+[words.izgotar]
+gloss = "manufacturer"
+definition = "A person or organization that makes goods for supply to other parties through an organized production process."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a manufacturer"
+plural = "manufacturers"
+
+[words.sovdir]
+gloss = "board (governing body)"
+definition = "A group appointed or elected to oversee an organization's management and make decisions reserved for it by that organization's governing rules."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a board of directors"
+plural = "boards of directors"
+
+[words.promokod]
+gloss = "coupon (discount voucher)"
+definition = "A voucher that entitles its holder to a specified price reduction when the purchase meets the conditions printed or encoded on it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a discount coupon"
+plural = "discount coupons"
+
+[words.finrisk]
+gloss = "risk (possibility of financial loss)"
+definition = "Exposure to the possibility of losing money or assets because the outcome of an undertaking is uncertain."
+result = "Entity"
+form = "value"
+english = "financial risk"
+
+[words.sberkonto]
+gloss = "savings account"
+definition = "A bank account intended for keeping money for future use and governed by the bank's terms for savings deposits and withdrawals."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a savings account"
+plural = "savings accounts"
+
+[words.peikonto]
+gloss = "checking account"
+definition = "A bank account designed for frequent everyday payments, withdrawals, and incoming transfers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a checking account"
+plural = "checking accounts"
+
+[words.buhgalter]
+gloss = "accountant"
+definition = "A person whose work is to maintain financial records and prepare or examine statements of income, expenses, assets, and liabilities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an accountant"
+plural = "accountants"
+
+[words.kassir]
+gloss = "cashier (at a point of sale)"
+definition = "A worker who takes payment from customers and records their purchases at a store or other sales counter."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cashier"
+plural = "cashiers"
+
+[words.kasreg]
+gloss = "cash register"
+definition = "A device that records sales and payments at a checkout and calculates how much the customer owes."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cash register"
+plural = "cash registers"
+
+[words.zaimodat]
+gloss = "lender"
+definition = "A person or organization that provides money to another party under an agreement requiring repayment."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lender"
+plural = "lenders"
+
+[words.zaimnik]
+gloss = "borrower (money)"
+definition = "A person or organization that receives money under a loan agreement and must repay it under the agreed terms."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a borrower of money"
+plural = "borrowers of money"
+
+[words.filial]
+gloss = "branch (local office)"
+definition = "An operating location of an organization that serves a local area under the authority of the main office."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a branch office"
+plural = "branch offices"
+
+[words.diler]
+gloss = "dealer (commercial reseller)"
+definition = "A trader who buys goods of a particular type for resale on their own account."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dealer in goods"
+plural = "dealers in goods"
+
+[words.tipmon]
+gloss = "tip (extra payment)"
+definition = "An extra sum a customer voluntarily gives a worker in recognition of the service received, beyond the amount required."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tip for service"
+plural = "tips for service"
+
+[words.aktivum]
+gloss = "asset (financial resource)"
+definition = "A resource that a person or organization controls and can use to earn income, settle an obligation, or obtain other economic benefits."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an asset"
+plural = "assets"
