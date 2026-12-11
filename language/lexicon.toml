@@ -16167,3 +16167,1190 @@ result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "upload"
 english = "{0} {verb} {1} to {2}"
+
+# Education, media, and technology
+
+[words.informa]
+gloss = "information (content conveyed)"
+definition = "Content that tells a recipient something about a subject, independently of the words, symbols, or medium used to convey it."
+result = "Entity"
+form = "value"
+english = "information"
+
+[words.sovpad]
+gloss = "result (search match)"
+definition = "One item returned by a search system because it matches the query under the system's selection rules."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a search result"
+plural = "search results"
+
+[words.risertsa]
+gloss = "research (systematic study)"
+definition = "Systematic work undertaken to answer a question or produce new knowledge by gathering and examining evidence."
+result = "Entity"
+form = "value"
+english = "research"
+
+[words.issledar]
+gloss = "researcher"
+definition = "A person engaged in a systematic investigation to answer a defined question or develop new knowledge."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a researcher"
+plural = "researchers"
+
+[words.mehanizm]
+gloss = "machine (mechanical device)"
+definition = "A device whose parts transmit or transform energy through controlled mechanical motion to perform work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a machine"
+plural = "machines"
+
+[words.tsifra]
+gloss = "digit (written number symbol)"
+definition = "A single numeral symbol used to express one place in the positional notation of a specified number system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a digit"
+plural = "digits"
+
+[words.opita]
+gloss = "experience (acquired familiarity)"
+definition = "Familiarity with a kind of work or situation gained by having personally carried it out or lived through it."
+result = "Entity"
+form = "value"
+english = "practical experience"
+
+[words.perejiva]
+gloss = "experience (an event lived through)"
+definition = "An event as lived through by a particular person, including how that person perceived and felt it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a personal experience"
+plural = "personal experiences"
+
+[words.istoriya]
+gloss = "history (study of the past)"
+definition = "The study of human events in the past through the examination and interpretation of surviving evidence."
+result = "Entity"
+form = "value"
+english = "history"
+
+[words.letopis]
+gloss = "history (recorded sequence of events)"
+definition = "A connected account that records past events concerning a particular person, place, or subject in their temporal order."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a historical account"
+plural = "historical accounts"
+
+[words.tekstbuk]
+gloss = "textbook"
+definition = "A book organized to teach the material of a specified course or subject in a planned sequence."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a textbook"
+plural = "textbooks"
+
+[words.peredatsa]
+gloss = "program (broadcast work)"
+definition = "A named unit of audio or video content produced for presentation to an audience as a scheduled broadcast."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a broadcast program"
+plural = "broadcast programs"
+
+[words.eduka]
+gloss = "education (organized learning)"
+definition = "The organized process by which learners acquire knowledge, skills, and ways of reasoning through instruction and practice."
+result = "Entity"
+form = "value"
+english = "education"
+
+[words.muzikant]
+gloss = "musician"
+definition = "A person who performs or composes music as a regular practice, whether professionally or for recreation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a musician"
+plural = "musicians"
+
+[words.kompozitor]
+gloss = "composer (music)"
+definition = "A person who creates original musical works by arranging pitches, rhythms, and other sound elements."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a composer"
+plural = "composers"
+
+[words.tehnika]
+gloss = "technology (applied methods)"
+definition = "Methods and tools developed by applying knowledge to practical tasks, considered together in a stated domain."
+result = "Entity"
+form = "value"
+english = "technology"
+
+[words.izutsena]
+gloss = "study (one investigation)"
+definition = "One organized investigation with a stated question, a method for gathering or analyzing evidence, and a record of the findings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a research study"
+plural = "research studies"
+
+[words.novosti]
+gloss = "news (reports of recent events)"
+definition = "Reports made available to an audience about recent events considered to be of public interest, taken together."
+result = "Entity"
+form = "value"
+english = "the news"
+
+[words.kursplan]
+gloss = "curriculum (program of study)"
+definition = "The subjects, objectives, and required learning activities prescribed for a particular educational program."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a curriculum"
+plural = "curricula"
+
+[words.akterol]
+gloss = "role (part played by an actor)"
+definition = "The part of a particular character assigned to a performer within a dramatic work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an acting role"
+plural = "acting roles"
+
+[words.funktsia]
+gloss = "role (function within a group)"
+definition = "A set of duties and expected behaviors attached to a position within a group, independent of which person fills it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a group role"
+plural = "group roles"
+
+[words.koledj]
+gloss = "college (higher education institution)"
+definition = "An institution that provides education beyond secondary school and has the official status of a college in its education system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a college"
+plural = "colleges"
+
+[words.iskustvo]
+gloss = "art (creative practice)"
+definition = "The practice of shaping forms, sounds, movements, or language to express ideas or create an aesthetic experience."
+result = "Entity"
+form = "value"
+english = "art"
+
+[words.artvork]
+gloss = "artwork (individual work)"
+definition = "An individual creation intended to be experienced for its expressive or aesthetic qualities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a work of art"
+plural = "works of art"
+
+[words.massmedia]
+gloss = "media (channels of public communication)"
+definition = "The organizations and channels through which news and other material are distributed to a large public audience."
+result = "Entity"
+form = "value"
+english = "the mass media"
+
+[words.nauka]
+gloss = "science (systematic inquiry)"
+definition = "The practice of explaining observable phenomena by developing ideas that can be tested against evidence others can examine."
+result = "Entity"
+form = "value"
+english = "science"
+
+[words.dizain]
+gloss = "design (specification of form and function)"
+definition = "A plan describing the intended form, arrangement, and operation of something to be made."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a design"
+plural = "designs"
+
+[words.rejisor]
+gloss = "director (film or stage)"
+definition = "The person who guides performances and makes the main creative decisions about how a film or stage production is presented."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a production director"
+plural = "production directors"
+
+[words.zvonka]
+gloss = "call (phone session)"
+definition = "One attempt to establish a live voice connection by telephone, including any resulting conversation until the connection ends."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a phone call"
+plural = "phone calls"
+
+[words.kultura]
+gloss = "culture (shared practices)"
+definition = "The learned customs, beliefs, forms of expression, and social practices that a community passes on to its members."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a culture"
+plural = "cultures"
+
+[words.trening]
+gloss = "training (instruction for a skill)"
+definition = "Instruction and guided practice directed at learning how to perform a defined task to a stated standard."
+result = "Entity"
+form = "value"
+english = "skills training"
+
+[words.parola]
+gloss = "speech (public address)"
+definition = "A prepared or improvised extended spoken address delivered by one person to an audience on a particular occasion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a speech"
+plural = "speeches"
+
+[words.termisa]
+gloss = "term (academic period)"
+definition = "One of the main divisions of an academic year during which an institution schedules teaching and assessment."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an academic term"
+plural = "academic terms"
+
+[words.termin]
+gloss = "term (specialized word or expression)"
+definition = "A word or fixed expression used by a particular field to designate a defined concept."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a technical term"
+plural = "technical terms"
+
+[words.adresel]
+gloss = "email address"
+definition = "A destination identifier used by an electronic mail system to route messages to a particular mailbox."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an email address"
+plural = "email addresses"
+
+[words.utsoba]
+gloss = "learning (acquisition through study)"
+definition = "A lasting change in what a person knows or can do that results from study, instruction, or experience."
+result = "Entity"
+form = "value"
+english = "learning"
+
+[words.inputfeld]
+gloss = "field (place for an input)"
+definition = "A designated area in a form or interface where a user supplies one named item of information."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an input field"
+plural = "input fields"
+
+[words.nomeris]
+gloss = "issue (one periodical installment)"
+definition = "A dated or numbered installment of a periodical published as a unit under its recurring title."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a periodical issue"
+plural = "periodical issues"
+
+[words.predmet]
+gloss = "subject (area of study)"
+definition = "A distinct area of knowledge or skill taught as a unit in a school's curriculum."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a school subject"
+plural = "school subjects"
+
+[words.gazeta]
+gloss = "newspaper (individual issue)"
+definition = "One issue of a regularly published collection of news reports, commentary, and other material intended for a general readership."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a newspaper"
+plural = "newspapers"
+
+[words.adresnik]
+gloss = "contact (address book entry)"
+definition = "A record kept in an address book that associates an individual or organization with details for reaching them."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a contact entry"
+plural = "contact entries"
+
+[words.praktika]
+gloss = "practice (skill rehearsal)"
+definition = "A period set aside for repeating a skill or activity to improve future performance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a practice session"
+plural = "practice sessions"
+
+[words.spektakl]
+gloss = "performance (live presentation)"
+definition = "One occasion on which performers present a work or act to an audience as it takes place."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a live performance"
+plural = "live performances"
+
+[words.estrada]
+gloss = "stage (performance platform)"
+definition = "A defined platform or floor area where performers present a work in view of an audience."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stage"
+plural = "stages"
+
+[words.znaniya]
+gloss = "knowledge (what a person knows)"
+definition = "Facts and relationships that a person has learned and can recall or apply."
+result = "Entity"
+form = "value"
+english = "knowledge"
+
+[words.naukov]
+gloss = "scientist"
+definition = "A person who conducts systematic investigations to develop or test explanations using observations that can be independently examined."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scientist"
+plural = "scientists"
+
+[words.kontent]
+gloss = "content (message substance)"
+definition = "The ideas, facts, or impressions conveyed by a work or message, considered apart from the medium and layout used to present them."
+result = "Entity"
+form = "value"
+english = "content"
+
+[words.akademgrad]
+gloss = "degree (academic qualification)"
+definition = "A qualification formally conferred by a higher education institution after a student satisfies the requirements of a specified academic program."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an academic degree"
+plural = "academic degrees"
+
+[words.analiza]
+gloss = "analysis (systematic examination)"
+definition = "An examination that separates a subject into features or parts and traces the relationships needed to answer a stated question."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an analysis"
+plural = "analyses"
+
+[words.ekonomika]
+gloss = "economics (discipline)"
+definition = "The field that studies how people and institutions allocate scarce resources among competing uses."
+result = "Entity"
+form = "value"
+english = "economics"
+
+[words.otsenka]
+gloss = "grade (assessment result)"
+definition = "A mark on a stated grading scale that records an assessment of a learner's performance on a particular piece of work or course."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a grade"
+plural = "grades"
+
+[words.softvera]
+gloss = "software (programs collectively)"
+definition = "Computer programs and the associated files used to direct a computer's operation, considered together."
+result = "Entity"
+form = "value"
+english = "software"
+
+[words.ramem]
+gloss = "memory (computer working storage)"
+definition = "The working storage a computer uses to hold instructions and data for direct access by its processor while programs run."
+result = "Entity"
+form = "value"
+english = "computer memory"
+
+[words.komand]
+gloss = "command (computer instruction)"
+definition = "An instruction submitted to a computing system in a form it recognizes as a request to perform a specific operation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a computer command"
+plural = "computer commands"
+
+[words.original]
+gloss = "original (source instance)"
+definition = "The particular work or record from which a specified copy or adaptation was made."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an original"
+plural = "originals"
+
+[words.slogum]
+gloss = "syllable (speech unit)"
+definition = "A unit of pronunciation organized around a single sound peak, usually a vowel, together with the surrounding sounds assigned to that peak."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a syllable"
+plural = "syllables"
+
+[words.glasna]
+gloss = "vowel (speech sound)"
+definition = "A speech sound at the center of a syllable, made with the mouth open enough for air to flow through without audible friction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vowel sound"
+plural = "vowel sounds"
+
+[words.fonema]
+gloss = "phoneme (contrastive sound unit)"
+definition = "A sound unit in a particular language that can distinguish one word from another when substituted in the same position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a phoneme"
+plural = "phonemes"
+
+[words.literata]
+gloss = "literature (creative writing)"
+definition = "Written works considered together for their imaginative or artistic use of language, including poetry, fiction, and drama."
+result = "Entity"
+form = "value"
+english = "literature"
+
+[words.istoka]
+gloss = "source (origin of information)"
+definition = "A person, document, or other identifiable origin from which a particular item of information was obtained."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an information source"
+plural = "information sources"
+
+[words.stsena]
+gloss = "scene (part of a story)"
+definition = "A portion of a narrative or performance presented as one continuous sequence of action in a particular setting."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scene"
+plural = "scenes"
+
+[words.preskorpus]
+gloss = "press (journalists collectively)"
+definition = "Journalists and news publishers considered collectively in their work of gathering and reporting news."
+result = "Entity"
+form = "value"
+english = "the press"
+
+[words.oboruda]
+gloss = "equipment (tools for an activity)"
+definition = "The tools, devices, and supplies kept together for carrying out a particular activity."
+result = "Entity"
+form = "value"
+english = "equipment"
+
+[words.aparut]
+gloss = "hardware (computer components)"
+definition = "The physical components of a computing system, including the devices used for input, processing, storage, and output."
+result = "Entity"
+form = "value"
+english = "computer hardware"
+
+[words.lingvika]
+gloss = "linguistics"
+definition = "The systematic study of human languages, including their sounds, structure, meanings, use, and development."
+result = "Entity"
+form = "value"
+english = "linguistics"
+
+[words.leksika]
+gloss = "vocabulary (set of words)"
+definition = "The set of words available in a particular language, field of use, or person's command of a language at a given time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vocabulary"
+plural = "vocabularies"
+
+[words.dialekt]
+gloss = "dialect (language variety)"
+definition = "A variety of a language distinguished by patterns of vocabulary, grammar, and pronunciation shared by a community of speakers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dialect"
+plural = "dialects"
+
+[words.sredna]
+gloss = "average (arithmetic mean)"
+definition = "The sum of a nonempty finite collection of numerical values divided by the number of values, counting each occurrence."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an arithmetic mean"
+plural = "arithmetic means"
+
+[words.stilara]
+gloss = "style (distinctive manner of expression)"
+definition = "A recognizable pattern of choices in the way a person or group creates, presents, or performs a work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a style"
+plural = "styles"
+
+[words.stihor]
+gloss = "poet"
+definition = "A person who writes poems as a creative practice."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a poet"
+plural = "poets"
+
+[words.vipusk]
+gloss = "release (publication event)"
+definition = "The event at which a completed work or product is first made available to its intended public in a specified version."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a public release"
+plural = "public releases"
+
+[words.punktir]
+gloss = "punctuation mark"
+definition = "A written sign used to indicate the structure or boundaries of a text, the force of an utterance, or the relationship between parts of an expression."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a punctuation mark"
+plural = "punctuation marks"
+
+[words.oblozka]
+gloss = "cover (outer part of a book)"
+definition = "The protective outer part of a bound book that encloses its pages and forms its front, back, and spine."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a book cover"
+plural = "book covers"
+
+[words.kampus]
+gloss = "campus (institution grounds)"
+definition = "A connected area of land and buildings used together as the main facilities of an educational institution at one location."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a campus"
+plural = "campuses"
+
+[words.profesor]
+gloss = "professor (academic rank)"
+definition = "A member of the academic staff of a higher education institution who holds the formal rank of professor in that system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a professor"
+plural = "professors"
+
+[words.koleksia]
+gloss = "collection (assembled items)"
+definition = "A set of items deliberately brought together and kept as one body because they share a theme or serve a specified purpose."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a collection"
+plural = "collections"
+
+[words.zaproso]
+gloss = "query (request for information from a system)"
+definition = "A set of words or conditions supplied to a search system to specify which items it should retrieve."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a search query"
+plural = "search queries"
+
+[words.aserta]
+gloss = "statement (assertion made)"
+definition = "An utterance or written passage presented by its author as an assertion that something is true."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a statement"
+plural = "statements"
+
+[words.kampaina]
+gloss = "campaign (coordinated effort)"
+definition = "A coordinated series of public actions intended to influence a specified audience toward a single stated goal."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a campaign"
+plural = "campaigns"
+
+[words.piktera]
+gloss = "image (visual representation)"
+definition = "A visible arrangement of colors or marks that presents a likeness, scene, or design on a surface or display."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an image"
+plural = "images"
+
+[words.znakora]
+gloss = "character (written symbol)"
+definition = "One unit of a writing system, such as a letter, digit, or punctuation mark, considered independently of its particular printed or handwritten shape."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a written character"
+plural = "written characters"
+
+[words.alboma]
+gloss = "album (music release)"
+definition = "A set of musical recordings issued together as one named release in an intended sequence."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an album"
+plural = "albums"
+
+[words.televid]
+gloss = "television (broadcast medium)"
+definition = "The medium of distributing programs of moving images and accompanying sound for viewing on receiving devices."
+result = "Entity"
+form = "value"
+english = "television"
+
+[words.teoria]
+gloss = "theory (explanatory framework)"
+definition = "A connected set of principles intended to explain a class of observations and support predictions about related cases."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a theory"
+plural = "theories"
+
+[words.versiya]
+gloss = "version (distinct state of a work)"
+definition = "A particular state of a work or product distinguished from other states by changes in its contents or design."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a version"
+plural = "versions"
+
+[words.audiotrek]
+gloss = "track (individual recording)"
+definition = "One separately identifiable recording or segment of recorded sound that can be selected for playback as a unit."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an audio track"
+plural = "audio tracks"
+
+[words.traditsia]
+gloss = "tradition (transmitted practice)"
+definition = "A practice passed on within a community across generations and maintained because members recognize it as inherited."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tradition"
+plural = "traditions"
+
+[words.kodigo]
+gloss = "code (representation system)"
+definition = "A convention that maps elements of one set to symbols or sequences of symbols so that the original information can be represented in another form."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a code"
+plural = "codes"
+
+[words.setinga]
+gloss = "setting (configurable value)"
+definition = "A value a user or system can change to control one aspect of a device's or program's behavior."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a setting"
+plural = "settings"
+
+[words.brendmark]
+gloss = "brand (commercial identity)"
+definition = "A commercial identity expressed through a name or other distinctive signs that allow buyers to recognize a provider's offerings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a brand"
+plural = "brands"
+
+[words.notifika]
+gloss = "notice (automatic alert)"
+definition = "A message a system generates to draw a user's attention to an event or change that meets a specified condition."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a notification"
+plural = "notifications"
+
+[words.radiofon]
+gloss = "radio (broadcast medium)"
+definition = "The medium of transmitting sound programs to an audience using radio waves."
+result = "Entity"
+form = "value"
+english = "radio"
+
+[words.aparata]
+gloss = "device (engineered object)"
+definition = "A physical object designed to perform a specified practical function through the arrangement and operation of its parts."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a device"
+plural = "devices"
+
+[words.polzov]
+gloss = "user (of a system)"
+definition = "A person who operates a particular device, program, or service to carry out a task."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a user"
+plural = "users"
+
+[words.reporter]
+gloss = "reporter"
+definition = "A person whose work is to gather firsthand information about events and prepare accounts for a news audience."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reporter"
+plural = "reporters"
+
+[words.zadatsa]
+gloss = "exercise (learning task)"
+definition = "A task designed to let a learner practice or demonstrate a particular piece of knowledge or skill."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a learning exercise"
+plural = "learning exercises"
+
+[words.bibliar]
+gloss = "library (collection)"
+definition = "A collection of books and other recorded works organized so that users can find and consult individual items."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a library collection"
+plural = "library collections"
+
+[words.tutor]
+gloss = "tutor (individual instructor)"
+definition = "A person who gives a learner or small group individualized instruction in a subject."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tutor"
+plural = "tutors"
+
+[words.vistava]
+gloss = "exhibition (public display)"
+definition = "An organized public showing of selected objects or works at a venue for a defined period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an exhibition"
+plural = "exhibitions"
+
+[words.graduan]
+gloss = "graduate (person)"
+definition = "A person who has completed the stated program of study and received the qualification awarded for it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a graduate"
+plural = "graduates"
+
+[words.logent]
+gloss = "entry (item in a log)"
+definition = "A single item entered in a running log to record an event or change at a particular time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a log entry"
+plural = "log entries"
+
+[words.eksperiment]
+gloss = "experiment (controlled test)"
+definition = "A planned test in which a condition is deliberately varied and the resulting observations are compared to assess its effect."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an experiment"
+plural = "experiments"
+
+[words.perevod]
+gloss = "translation (translated work)"
+definition = "A text or spoken rendering that conveys the content of an identified original in another language."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a translation"
+plural = "translations"
+
+[words.izdanie]
+gloss = "edition (published version)"
+definition = "A version of a published work distinguished by a particular revision, arrangement, or presentation of its contents."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an edition"
+plural = "editions"
+
+[words.laborata]
+gloss = "laboratory (testing facility)"
+definition = "A space equipped for controlled observation, testing, or measurement as part of scientific or technical work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a laboratory"
+plural = "laboratories"
+
+[words.replika]
+gloss = "copy (reproduction)"
+definition = "A reproduction made from an existing work or record to preserve its content in a separate physical or digital form."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a copy"
+plural = "copies"
+
+[words.dansor]
+gloss = "dancer"
+definition = "A person who performs dances as a practiced activity or role."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dancer"
+plural = "dancers"
+
+[words.redaktor]
+gloss = "editor (person)"
+definition = "A person responsible for reviewing and revising the content of works before publication or release."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an editor"
+plural = "editors"
+
+[words.adverta]
+gloss = "advertisement (promotional message)"
+definition = "A public message intended to persuade an audience to choose a particular product, service, or offer."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an advertisement"
+plural = "advertisements"
+
+[words.filosofia]
+gloss = "philosophy (discipline)"
+definition = "The discipline that examines fundamental questions about reality, knowledge, reasoning, and value by developing and evaluating arguments."
+result = "Entity"
+form = "value"
+english = "philosophy"
+
+[words.sertifa]
+gloss = "certificate (attestation document)"
+definition = "A document issued by an identified authority to confirm that a specified fact, status, or achievement has been verified."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a certificate"
+plural = "certificates"
+
+[words.simvol]
+gloss = "symbol (conventional sign)"
+definition = "A perceptible sign used by convention to stand for a particular object, idea, or relation within a system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a symbol"
+plural = "symbols"
+
+[words.psihologia]
+gloss = "psychology (discipline)"
+definition = "The discipline that studies mental processes and behavior through systematic observation, measurement, and analysis."
+result = "Entity"
+form = "value"
+english = "psychology"
+
+[words.izmer]
+gloss = "measurement (recorded result)"
+definition = "A value obtained by comparing a specified property with a reference unit under stated measurement conditions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a measurement"
+plural = "measurements"
+
+[words.poema]
+gloss = "poem"
+definition = "A verbal work arranged to make patterns of sound, rhythm, imagery, or line structure central to its effect."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a poem"
+plural = "poems"
+
+[words.vokalist]
+gloss = "singer"
+definition = "A performer who uses the voice as a musical instrument to produce melodies with or without words."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a singer"
+plural = "singers"
+
+[words.stipendia]
+gloss = "scholarship (study award)"
+definition = "Financial support awarded to a student to cover educational costs under stated eligibility conditions without an ordinary obligation to repay it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scholarship"
+plural = "scholarships"
+
+[words.viborka]
+gloss = "sample (subset under study)"
+definition = "A subset selected from a defined population for observation in order to draw conclusions about that population."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a research sample"
+plural = "research samples"
+
+[words.mailpost]
+gloss = "mail (physical correspondence)"
+definition = "Letters and parcels collected for delivery through a postal service, considered together."
+result = "Entity"
+form = "value"
+english = "postal mail"
+
+[words.lektsia]
+gloss = "lecture (instructional talk)"
+definition = "An extended spoken presentation in which a speaker explains a subject to an audience for instruction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lecture"
+plural = "lectures"
+
+[words.fizika]
+gloss = "physics"
+definition = "The science that studies matter, energy, motion, and the interactions governing physical systems."
+result = "Entity"
+form = "value"
+english = "physics"
+
+[words.format]
+gloss = "format (file structure)"
+definition = "A specification for how the contents of a file are organized and encoded so software can interpret them."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a file format"
+plural = "file formats"
+
+[words.himiya]
+gloss = "chemistry"
+definition = "The science of the composition and properties of substances and the reactions by which they change into other substances."
+result = "Entity"
+form = "value"
+english = "chemistry"
+
+[words.mudrost]
+gloss = "wisdom (sound practical judgment)"
+definition = "The capacity to draw on experience to judge what matters in a situation and choose a course of action with due regard for its consequences."
+result = "Entity"
+form = "value"
+english = "wisdom"
+
+[words.biologia]
+gloss = "biology"
+definition = "The science of living organisms, their structures, life processes, origins, and interactions with one another and their surroundings."
+result = "Entity"
+form = "value"
+english = "biology"
+
+[words.izdatel]
+gloss = "publisher (issuing organization)"
+definition = "An organization that takes responsibility for preparing works for public release and issuing them under its name."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a publisher"
+plural = "publishers"
+
+[words.tsitato]
+gloss = "quotation (reproduced words)"
+definition = "A sequence of words reproduced from an identified utterance or work and presented as the wording of that source."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a quotation"
+plural = "quotations"
+
+[words.rezkop]
+gloss = "backup (recovery copy)"
+definition = "A separate stored copy of data kept so the data can be restored if the working version is damaged or lost."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a backup copy"
+plural = "backup copies"
+
+[words.pravopis]
+gloss = "spelling (written form)"
+definition = "The ordered sequence of letters used to represent a particular word in writing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spelling"
+plural = "spellings"
+
+[words.matemat]
+gloss = "mathematics"
+definition = "The field of study concerned with numbers, structures, shapes, and relationships established by reasoning from defined assumptions."
+result = "Entity"
+form = "value"
+english = "mathematics"
+
+[words.eksponat]
+gloss = "exhibit (displayed object)"
+definition = "A single object or group of related objects presented as one item in an exhibition."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an exhibit"
+plural = "exhibits"
+
+[words.seminar]
+gloss = "seminar (discussion class)"
+definition = "A teaching session in which participants examine a topic through guided discussion, often after preparing material in advance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a seminar"
+plural = "seminars"
+
+[words.gipoteza]
+gloss = "hypothesis (testable claim)"
+definition = "A proposed explanation or prediction stated precisely enough that specified observations could count against it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hypothesis"
+plural = "hypotheses"
+
+[words.diploma]
+gloss = "diploma (qualification document)"
+definition = "A document issued by an educational institution certifying that its holder has completed a specified program of study or earned a qualification."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a diploma"
+plural = "diplomas"
+
+[words.aktsent]
+gloss = "accent (pattern of pronunciation)"
+definition = "A recurring pattern in the way a person pronounces a language that listeners associate with a particular region or speech community."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spoken accent"
+plural = "spoken accents"
+
+[words.mesajera]
+gloss = "chat (text conversation)"
+definition = "A conversation in which participants exchange short written messages through a shared digital channel in near real time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a text chat"
+plural = "text chats"
+
+[words.logotip]
+gloss = "logo"
+definition = "A graphic design used consistently as an identifying mark for a particular organization, product, or service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a logo"
+plural = "logos"
+
+[words.gramatika]
+gloss = "grammar (rules of a language)"
+definition = "The system of rules by which a particular language forms words and combines them into meaningful expressions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a grammar"
+plural = "grammars"
+
+[words.geografia]
+gloss = "geography"
+definition = "The study of how places, physical features, people, and activities are distributed over Earth's surface and how those distributions relate."
+result = "Entity"
+form = "value"
+english = "geography"
