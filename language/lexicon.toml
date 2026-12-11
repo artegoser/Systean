@@ -27703,3 +27703,479 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} opaque"
+
+# Time, research and public life
+
+[words.senturi]
+gloss = "century (numbered calendar period)"
+definition = "One of the successive blocks of one hundred calendar years counted from year one, with the first block ending in year one hundred."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a century"
+plural = "centuries"
+
+[words.defekt]
+gloss = "fault (equipment defect)"
+definition = "A flaw in a device or one of its parts that makes it operate incorrectly under conditions it was designed to handle."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fault"
+plural = "faults"
+
+[words.materiya]
+gloss = "matter (physical substance)"
+definition = "Physical substance that has mass and occupies space, whether it occurs as a solid, liquid, gas or plasma."
+result = "Entity"
+form = "value"
+english = "matter"
+
+[words.rispaper]
+roles = ["WrittenWork"]
+gloss = "paper (scholarly article)"
+definition = "A written work that presents a research question, the methods or arguments used to investigate it and the resulting findings."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a research paper"
+plural = "research papers"
+
+[words.vesom]
+gloss = "importance (influence on a decision)"
+definition = "The weight a consideration carries in determining which option a person chooses when deciding among alternatives."
+result = "Entity"
+form = "value"
+english = "importance in a decision"
+
+[words.totalis]
+gloss = "total (sum)"
+definition = "The single amount obtained by adding together all the quantities in a specified collection expressed in the same unit."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a total"
+plural = "totals"
+
+[words.potensial]
+gloss = "potential (capacity for development)"
+definition = "The capacity a person or system already has to acquire new abilities under favorable conditions."
+result = "Entity"
+form = "value"
+english = "potential for development"
+
+[words.ekzekut]
+gloss = "executive (senior manager)"
+definition = "A manager authorized to make decisions about the strategy and resources of an organization as a whole or one of its principal divisions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a senior executive"
+plural = "senior executives"
+
+[words.razbor]
+roles = ["WrittenWork"]
+gloss = "assessment (written evaluation)"
+definition = "A document recording a judgment of how well someone or something meets stated criteria and the evidence for that judgment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a written assessment"
+plural = "written assessments"
+
+[words.liderstvo]
+gloss = "leadership (directing a group)"
+definition = "The activity of setting a direction for a group and guiding its members in pursuing their shared goals."
+result = "Entity"
+form = "value"
+english = "leadership"
+
+[words.figura]
+gloss = "figure (illustration in a work)"
+definition = "A separately labeled illustration, chart or diagram presented as a unit in a written work."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a figure in a publication"
+plural = "figures in a publication"
+
+[words.skoljurn]
+roles = ["WrittenWork"]
+gloss = "journal (academic periodical)"
+definition = "A periodical that publishes scholarly articles and research findings for readers in a particular field of study."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an academic journal"
+plural = "academic journals"
+
+[words.spirit]
+gloss = "spirit (nonphysical being)"
+definition = "A being described in a belief or story as able to think and act without having a material body."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spirit"
+plural = "spirits"
+
+[words.otsut]
+gloss = "absence (failure to attend)"
+definition = "An occasion on which a person expected at a particular place or event is away from it during the required time."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an absence"
+plural = "absences"
+
+[words.jelanie]
+gloss = "wish (desired outcome)"
+definition = "An outcome someone would like to see come about whether or not they expect it to happen or intend to act on it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wish"
+plural = "wishes"
+
+[words.reforma]
+gloss = "reform (institutional change)"
+definition = "A deliberate change to the rules or structure of an existing institution intended to improve how it works."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reform"
+plural = "reforms"
+
+[words.fundam]
+gloss = "foundation (structural base)"
+definition = "The lowest load-bearing part of a structure that transfers its weight to the ground beneath it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a building foundation"
+plural = "building foundations"
+
+[words.dobrofond]
+gloss = "foundation (charitable organization)"
+definition = "An organization that uses an endowment or donated funds to support activities serving a declared charitable purpose."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a charitable foundation"
+plural = "charitable foundations"
+
+[words.estate]
+gloss = "estate (property left at death)"
+definition = "The assets and debts a person leaves at death, considered together for settlement and distribution."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an estate"
+plural = "estates"
+
+[words.variata]
+gloss = "variety (diversity within a set)"
+definition = "The extent to which the members of a collection differ in kind from one another."
+result = "Entity"
+form = "value"
+english = "variety"
+
+[words.propors]
+gloss = "proportion (part of a total)"
+definition = "The ratio of the amount in a specified part to the nonzero total of which it is a part, measured in the same units."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a proportion"
+plural = "proportions"
+
+[words.missia]
+gloss = "mission (assigned undertaking)"
+definition = "A specific undertaking entrusted to a person or team by an organization to achieve an identified objective on its behalf."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mission"
+plural = "missions"
+
+[words.ekosekt]
+gloss = "sector (economic division)"
+definition = "One of the broad divisions of an economy that groups industries by their role in production, such as extracting resources or processing them into goods."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an economic sector"
+plural = "economic sectors"
+
+[words.faktora]
+gloss = "factor (contributing condition)"
+definition = "A condition whose presence or value changes the probability or magnitude of a particular outcome."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a contributing factor"
+plural = "contributing factors"
+
+[words.diskaver]
+gloss = "discovery (new finding)"
+definition = "A fact or phenomenon brought to light through observation or inquiry and previously unknown to the community concerned."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a discovery"
+plural = "discoveries"
+
+[words.prezens]
+gloss = "presence (physical attendance)"
+definition = "The condition of being bodily located at a specified place at the time in question."
+result = "Entity"
+form = "value"
+english = "physical presence"
+
+[words.uzora]
+gloss = "pattern (recurring arrangement)"
+definition = "An arrangement of elements that recurs in the same order or spatial relationship in at least two parts of a set of observations."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pattern"
+plural = "patterns"
+
+[words.intro]
+roles = ["WrittenWork"]
+gloss = "introduction (opening of a work)"
+definition = "The opening section of a work that presents its subject, purpose and scope before the main discussion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an introduction"
+plural = "introductions"
+
+[words.kvartal]
+gloss = "quarter (calendar year)"
+definition = "One of the four three-month periods of a calendar year beginning in January, April, July or October."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a calendar quarter"
+plural = "calendar quarters"
+
+[words.priznak]
+gloss = "feature (distinguishing trait)"
+definition = "An observable property used to distinguish one subject from other members of the same comparison group."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a distinctive feature"
+plural = "distinctive features"
+
+[words.tayna]
+gloss = "secret (withheld information)"
+definition = "Information known to someone who deliberately keeps it from a specified person or group."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a secret"
+plural = "secrets"
+
+[words.kontrast]
+gloss = "contrast (difference in brightness)"
+definition = "The difference in apparent brightness between adjacent regions of an image that makes their boundary visible."
+result = "Entity"
+form = "value"
+english = "visual contrast"
+
+[words.novator]
+gloss = "innovation (new practice in use)"
+definition = "A new product or method that has been put into actual use in a particular field or community."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an innovation"
+plural = "innovations"
+
+[words.fonova]
+gloss = "background (visual field)"
+definition = "The part of a scene that appears behind the main subject from the viewer's position."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a background"
+plural = "backgrounds"
+
+[words.fakultet]
+gloss = "faculty (teaching staff)"
+definition = "The teaching and research staff of a university considered together as one body."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a university faculty"
+plural = "university faculties"
+
+[words.akademia]
+gloss = "academy (scholarly society)"
+definition = "An organization of elected members who advance study and exchange knowledge in the sciences, arts or humanities."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an academy"
+plural = "academies"
+
+[words.yadro]
+gloss = "core (central interior)"
+definition = "The innermost region of a layered body, enclosed on all sides by the surrounding layers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a core"
+plural = "cores"
+
+[words.bizpara]
+gloss = "partnership (business arrangement)"
+definition = "An arrangement in which two or more parties run a business together and share its profits and losses under agreed terms."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a business partnership"
+plural = "business partnerships"
+
+[words.instrument]
+gloss = "tool (handheld implement)"
+definition = "An implement a person holds and moves by hand to apply force or guide movement in a practical task."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hand tool"
+plural = "hand tools"
+
+[words.medved]
+gloss = "bear (animal)"
+definition = "A mammal of the family Ursidae, whose members have a short tail and walk on the soles of their feet."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bear"
+plural = "bears"
+
+[words.distrib]
+gloss = "distribution (statistical)"
+definition = "A description assigning frequencies or probabilities to the possible values or ranges of a variable."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a statistical distribution"
+plural = "statistical distributions"
+
+[words.tihina]
+gloss = "silence (no audible sound)"
+definition = "The absence of any sound a given listener can hear at the place and time under discussion."
+result = "Entity"
+form = "value"
+english = "silence"
+
+[words.kontrib]
+gloss = "contribution (resource given)"
+definition = "An amount of money, time or material supplied by one participant toward the cost or work of a shared undertaking."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a contribution"
+plural = "contributions"
+
+[words.dekaden]
+gloss = "decade (numbered calendar period)"
+definition = "A block of ten consecutive calendar years whose first year ends in zero and last year ends in nine."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a decade"
+plural = "decades"
+
+[words.aspekt]
+gloss = "aspect (one side of a topic)"
+definition = "One way of considering a subject that singles out a particular set of its properties or consequences for attention."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an aspect"
+plural = "aspects"
+
+[words.krylo]
+gloss = "wing (bird)"
+definition = "One of a bird's paired feathered forelimbs, which provides lift and thrust during flight in species that fly."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bird wing"
+plural = "bird wings"
+
+[words.kapnet]
+gloss = "wealth (net assets)"
+definition = "The total value of the assets someone owns minus the value of their debts at the same time and in the same currency."
+result = "Entity"
+form = "value"
+english = "net wealth"
+
+[words.nujda]
+gloss = "poverty (income below a threshold)"
+definition = "The condition of living in a household whose income falls below a stated poverty threshold for its size, location and period."
+result = "Entity"
+form = "value"
+english = "income poverty"
+
+[words.tsepka]
+gloss = "chain (linked rings)"
+definition = "A series of interlocking rings that can bend at the joints while transmitting a pulling force along its length."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chain"
+plural = "chains"
+
+[words.pereriv]
+gloss = "pause (short interruption)"
+definition = "A brief interval during which an activity pauses and can resume at the same point without repeating a step."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a brief pause"
+plural = "brief pauses"
