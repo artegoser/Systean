@@ -25396,3 +25396,490 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "overflow"
 english = "{0} {verb}"
+
+# City streets and passenger transport
+
+[words.destina]
+gloss = "destination (travel)"
+definition = "A place a traveler or vehicle intends to reach at the end of a journey."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a destination"
+plural = "destinations"
+
+[words.stroydom]
+gloss = "construction site"
+definition = "A work area set aside for putting up, extending or rebuilding a structure."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a construction site"
+plural = "construction sites"
+
+[words.ulilam]
+gloss = "streetlight"
+definition = "An outdoor lamp installed to light a road or footpath after dark."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a streetlight"
+plural = "streetlights"
+
+[words.zalum]
+gloss = "hall (assembly room)"
+definition = "A room laid out to accommodate an audience for meetings, ceremonies or performances."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an assembly hall"
+plural = "assembly halls"
+
+[words.dvorek]
+gloss = "courtyard"
+definition = "An open space enclosed on at least three sides by walls or buildings and accessible from them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a courtyard"
+plural = "courtyards"
+
+[words.munihol]
+gloss = "town hall"
+definition = "A building where a municipal government conducts its official business and holds its meetings."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a town hall"
+plural = "town halls"
+
+[words.remserv]
+gloss = "repair shop"
+definition = "A place of business where customers bring damaged or faulty items for repair."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a repair shop"
+plural = "repair shops"
+
+[words.ekskur]
+gloss = "guided tour"
+definition = "An organized visit during which a guide leads visitors around a place and explains what they see."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a guided tour"
+plural = "guided tours"
+
+[words.znaka]
+gloss = "road sign"
+definition = "A fixed display beside or above a road that gives road users directions, warnings or rules."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a road sign"
+plural = "road signs"
+
+[words.vehikul]
+gloss = "vehicle (conveyance)"
+definition = "A movable device designed to carry people or goods from place to place over land, through water or through the air."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vehicle"
+plural = "vehicles"
+
+[words.tranzit]
+gloss = "public transport"
+definition = "Passenger services open to the public that run shared vehicles along established routes with designated stops."
+result = "Entity"
+form = "value"
+english = "public transport"
+
+[words.metren]
+gloss = "metro train"
+definition = "A passenger train operating on a city's dedicated rapid transit railway."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a metro train"
+plural = "metro trains"
+
+[words.hramen]
+gloss = "place of worship (building)"
+definition = "A building set aside by a religious community for its members to gather for prayer or ritual."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a place of worship"
+plural = "places of worship"
+
+[words.infranet]
+gloss = "infrastructure (physical systems)"
+definition = "The fixed structures and networks that supply a community with transport, water, energy, waste disposal or communication services."
+result = "Entity"
+form = "value"
+english = "infrastructure"
+
+[words.metrol]
+gloss = "metro (urban railway)"
+definition = "An urban passenger railway that runs frequent trains on tracks reserved for it and separated from street traffic."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a metro system"
+plural = "metro systems"
+
+[words.svetofor]
+gloss = "traffic light"
+definition = "A signal that uses changing colored lights to tell road users when to stop or proceed."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a traffic light"
+plural = "traffic lights"
+
+[words.trafblok]
+gloss = "traffic jam"
+definition = "A buildup of road vehicles in which those ahead force those behind to stop or move in short bursts."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a traffic jam"
+plural = "traffic jams"
+
+[words.molsen]
+gloss = "shopping mall"
+definition = "A complex of retail stores linked by shared indoor walkways and managed as one property."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shopping mall"
+plural = "shopping malls"
+
+[words.polosa]
+gloss = "lane (road traffic)"
+definition = "A lengthwise strip of roadway marked or designated for a single line of moving vehicles."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a traffic lane"
+plural = "traffic lanes"
+
+[words.monum]
+gloss = "monument (commemorative structure)"
+definition = "A lasting structure erected in a public place to keep the memory of a person, group or event alive."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a monument"
+plural = "monuments"
+
+[words.furgon]
+gloss = "van (cargo vehicle)"
+definition = "A road vehicle with an enclosed cargo compartment behind the driving seats under a single continuous roof."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cargo van"
+plural = "cargo vans"
+
+[words.urbok]
+gloss = "city block"
+definition = "A continuous tract of urban land bounded on all sides by streets and containing no through street."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a city block"
+plural = "city blocks"
+
+[words.reysa]
+gloss = "flight (air service)"
+definition = "One journey offered by an air carrier from takeoff at one airport to landing at the next."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flight"
+plural = "flights"
+
+[words.porten]
+gloss = "port (shipping facility)"
+definition = "A facility on navigable water equipped for ships to load or unload cargo or passengers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a port"
+plural = "ports"
+
+[words.kargo]
+gloss = "cargo (goods in transit)"
+definition = "Goods carried as a shipment by a vehicle, excluding the personal baggage of its passengers."
+result = "Entity"
+form = "value"
+english = "cargo"
+
+[words.parkspot]
+gloss = "parking space"
+definition = "A section of ground designated for parking one vehicle at a time."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a parking space"
+plural = "parking spaces"
+
+[words.pasajna]
+gloss = "passage (walkway through a building)"
+definition = "A walkable space that connects two openings through the interior of a structure."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a passageway"
+plural = "passageways"
+
+[words.zonav]
+gloss = "time zone"
+definition = "A geographic area whose clocks follow the same rules for the local time and its seasonal changes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a time zone"
+plural = "time zones"
+
+[words.turizm]
+gloss = "tourism (activity)"
+definition = "Travel for leisure that includes a temporary stay outside the traveler's usual surroundings."
+result = "Entity"
+form = "value"
+english = "tourism"
+
+[words.taver]
+gloss = "tower (structure)"
+definition = "An upright structure taller than it is wide at its base, built to support a platform, equipment or occupied floors high above the ground."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tower"
+plural = "towers"
+
+[words.rezorta]
+gloss = "resort (holiday complex)"
+definition = "A place run as a single establishment that offers both lodging and recreational facilities to vacationers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a holiday resort"
+plural = "holiday resorts"
+
+[words.fareta]
+gloss = "fare (transport charge)"
+definition = "The price a passenger is charged for transport on a particular journey."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fare"
+plural = "fares"
+
+[words.lavka]
+gloss = "bench (seat)"
+definition = "A long seat with a continuous sitting surface intended for two or more people side by side."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bench"
+plural = "benches"
+
+[words.hostel]
+gloss = "hostel (shared lodging)"
+definition = "A lodging establishment where travelers can rent individual beds in rooms shared with other guests."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hostel"
+plural = "hostels"
+
+[words.garaj]
+gloss = "garage (vehicle storage)"
+definition = "An enclosed building or room intended for parking motor vehicles under cover."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a garage"
+plural = "garages"
+
+[words.terminal]
+gloss = "airport terminal"
+definition = "An airport building through which passengers pass between ground transport and their flights."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an airport terminal"
+plural = "airport terminals"
+
+[words.tunel]
+gloss = "tunnel (transport)"
+definition = "An enclosed passage excavated or built through earth or rock or beneath a body of water to carry a route."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tunnel"
+plural = "tunnels"
+
+[words.tramva]
+gloss = "tram (street railway vehicle)"
+definition = "A passenger rail vehicle built to run on tracks laid along city streets."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tram"
+plural = "trams"
+
+[words.trotuar]
+gloss = "sidewalk"
+definition = "A path reserved for people on foot alongside a road and separated from its vehicle lanes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sidewalk"
+plural = "sidewalks"
+
+[words.mototsikl]
+gloss = "motorcycle"
+definition = "A motor vehicle with two wheels in line, steered with handlebars and designed for a rider who sits astride it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a motorcycle"
+plural = "motorcycles"
+
+[words.feribo]
+gloss = "ferry (vessel)"
+definition = "A vessel that regularly carries passengers or vehicles across water between fixed landing points."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ferry"
+plural = "ferries"
+
+[words.turven]
+gloss = "traveler (person on a journey)"
+definition = "A person on a journey from one place to another, whatever the purpose of the trip."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a traveler"
+plural = "travelers"
+
+[words.vestibul]
+gloss = "lobby (entrance hall)"
+definition = "An entrance hall inside a building where people can wait or reach other rooms."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lobby"
+plural = "lobbies"
+
+[words.avialin]
+gloss = "airline"
+definition = "A company that transports passengers or cargo by aircraft for payment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an airline"
+plural = "airlines"
+
+[words.krosput]
+gloss = "intersection (roads)"
+definition = "A place where two or more roads meet at the same level and traffic can move from one to another."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an intersection"
+plural = "intersections"
+
+[words.bagaj]
+gloss = "luggage"
+definition = "The bags and cases a traveler takes on a journey together with their contents."
+result = "Entity"
+form = "value"
+english = "luggage"
+
+[words.pesher]
+gloss = "pedestrian"
+definition = "A person traveling on foot along or across a road or path."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pedestrian"
+plural = "pedestrians"
+
+[words.pristan]
+gloss = "pier (landing structure)"
+definition = "A structure extending from shore over water where vessels can take on or discharge passengers or goods."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pier"
+plural = "piers"
+
+[words.rampol]
+gloss = "runway (aviation)"
+definition = "A prepared strip of ground at an airfield where aircraft take off and land."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a runway"
+plural = "runways"
+
+[words.pendlar]
+gloss = "commuter"
+definition = "A person who regularly travels between home and a separate place of work or study."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a commuter"
+plural = "commuters"
