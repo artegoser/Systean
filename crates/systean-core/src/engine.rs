@@ -412,6 +412,8 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     strength: Option<String>,
     #[serde(default, skip_serializing)]
+    adverb: Option<String>,
+    #[serde(default, skip_serializing)]
     plural: Option<String>,
     #[serde(default, skip_serializing)]
     english_bare: Option<String>,
@@ -674,6 +676,10 @@ impl Language {
             }
             if word.result == Kind::Intensity
                 && (word.form != Form::Value || word.strength.as_deref().is_none_or(str::is_empty))
+                || word
+                    .adverb
+                    .as_ref()
+                    .is_some_and(|text| word.result != Kind::Intensity || text.trim().is_empty())
                 || word.occurrence
                     && (!matches!(word.form, Form::Frame | Form::Prefix)
                         || word.result != Kind::Proposition)

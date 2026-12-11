@@ -86,6 +86,13 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         let valid = if slot == "verb" {
             !std::mem::replace(&mut verb, true)
                 && word.verb.as_ref().is_some_and(|verb| !verb.is_empty())
+        } else if slot == "adverb" {
+            word.takes_degree()
+                && word.verb.is_some()
+                && word.takes.len() == 2
+                && word.english.starts_with("{0} {verb} {adverb} ")
+                && !rest.trim().is_empty()
+                && !rest.contains('{')
         } else if matches!(slot, "strength" | "degree") {
             word.takes_degree() && word.verb.is_some()
         } else if slot == "unit" {
@@ -792,7 +799,12 @@ impl Translator<'_> {
         let mut preverb = Phrase::default();
         let mut degree_tail = Phrase::default();
         let mut queried_degree = None;
-        let mut strength = Phrase::from("a");
+        let adjective = body.strip_prefix(" {adverb} ");
+        let mut strength = if adjective.is_some() {
+            Phrase::default()
+        } else {
+            Phrase::from("a")
+        };
         let has_strength_phrase = body.contains("{strength}") || body.contains("{degree}");
         let omitted_intensity = self.language.omitted_intensity(word, args.len());
         if word.takes_degree() {
@@ -816,7 +828,9 @@ impl Translator<'_> {
                     if self.language.word(root).result == Kind::Intensity =>
                 {
                     let level = self.language.word(root);
-                    let mut degree = if has_strength_phrase {
+                    let mut degree = if adjective.is_some() {
+                        Phrase::from(level.adverb.as_deref().unwrap_or(&level.english))
+                    } else if has_strength_phrase {
                         Phrase::from(
                             level
                                 .strength
@@ -829,7 +843,7 @@ impl Translator<'_> {
                     if stated_intensity.is_some() {
                         degree = degree.tag(value);
                     }
-                    if has_strength_phrase {
+                    if has_strength_phrase || adjective.is_some() {
                         strength = degree;
                     } else {
                         preverb = phrase!(degree, " ");
@@ -872,6 +886,8 @@ impl Translator<'_> {
                                 if matches!(mode, Mode::Negative)
                                     && let Meaning::ClassEntity { root, arguments } = argument
                                     && arguments.is_empty()
+                                    && (negative_subject
+                                        || self.language.word(root).english_bare.is_some())
                                 {
                                     self.class_noun(
                                         self.language.word(root),
@@ -910,7 +926,13 @@ impl Translator<'_> {
                 degree_tail = phrase!(" at ", Phrase::from(label).tag(value));
             }
         }
-        let transformed = complement.trim_end();
+        // Front the adjective along with the degree in “How cold do you feel?”
+        let fronted = adjective.filter(|_| question_slot == Some(1));
+        let transformed = if fronted.is_some() {
+            Phrase::default()
+        } else {
+            complement.trim_end()
+        };
         let inflection_mode = if negative_subject
             || question_slot == Some(0)
             || matches!(mode, Mode::IndirectQuestion)
@@ -1001,6 +1023,15 @@ impl Translator<'_> {
             ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
+            if let Some(adjective) = fronted {
+                return phrase!(
+                    Phrase::from("how").tag(&args[index]),
+                    " ",
+                    adjective,
+                    " ",
+                    clause.trim_end()
+                );
+            }
             if word.is_relation() && matches!(args[index], Meaning::QuestionValue { .. }) {
                 return phrase!(
                     self.class_noun(word, &args[1..], None, plural_bound),
@@ -1321,7 +1352,7 @@ fn expand(template: &str, mut argument: impl FnMut(usize) -> Phrase, strength: P
         let (slot, rest) = tail.split_once('}').expect("validated template");
         result.push(head);
         let value = match slot {
-            "strength" | "unit" => strength.clone(),
+            "strength" | "unit" | "adverb" => strength.clone(),
             "degree" => {
                 // A mass noun takes the adjective alone ("strong anger").
                 let adjective = match strength.text.as_str() {

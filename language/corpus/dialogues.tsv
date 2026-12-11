@@ -167,7 +167,7 @@ kinds of agreement	Pre mi signa soglas. Pre mi signa kontrakta. Pre prezident si
 intensity with mass nouns	Pre mi grati tu vasto. Mi furor tu leto.	I felt intense gratitude to you. I feel mild anger toward you.
 asking about intensity	Kes tu furor mi kesi?	How strongly do you feel anger toward me?
 negated intensity	Mi ne furor tu eni.	I do not feel anger toward you at any intensity.
-numeric and unspecified intensity	Mi trist 0.8. Mi fati.	I feel sadness (intensity 0.8). I feel fatigue.
+numeric and unspecified intensity	Mi trist 0.8. Mi fati.	I feel sadness (intensity 0.8). I feel tired.
 three senses of know	Mi zna ki na Vera rabot ku. Mi znakom na Vera. Mi orientir na Riga.	I know that Vera works. I know Vera personally. I know the layout of Riga.
 job and project	Mi rabot. Mi trudisa kompania. Pre mi truda proyeta.	I work. I work for a company. I worked on a project.
 changes of posture	Pre na Mila prisadi. Na Mila sidet. Pre na Mila vstani. Na Mila stoyat.	Mila sat down. Mila is seated. Mila stood up. Mila is standing.
@@ -224,7 +224,7 @@ family at work	Mama mi rabot. Mi vedi mama tu.	My mother works. I see your mothe
 family question	Kes tu vedi mama kesi? Mi vedi mama na Vera.	Whose mother do you see? I see Vera's mother.
 family gift	Pre mi don kniga sestra mi.	I gave a book to my sister.
 family branches	Mi vedi brato mama tu. Mi vedi sestra otets mi.	I see your mother's brother. I see my father's sister.
-open strength	Mi afek tu. Mi prur.	I feel affection for you. I feel itching.
+open strength	Mi afek tu. Mi prur.	I feel affection for you. I feel itchy.
 age and parentage	Detan mi adulto. Na Mila rebion.	My child is an adult aged 18 or older. Mila is a child under 18.
 care at home	Mi sovmest siblin mi. Mi zabotisa mama mi.	I live with my sibling. I care for my mother.
 sibling question	Kes tu vedi siblin kesi? Mi vedi siblin na Vera.	Whose sibling do you see? I see Vera's sibling.
@@ -245,3 +245,8 @@ medical visit	Pre medik osmira mi. Pre mi poluts preskrip medik.	A physician gav
 taking medication	Kes pre tu lekami kesi? Pre mi lekami pilula.	What medicine did you take? I took a pill.
 after a nap	Pre mi dremat. Mi bodro.	I took a nap. I am awake.
 dreaming	Pre mi zasni. Pre mi snitsa mama mi.	I fell asleep. I dreamed about my mother.
+cold and illness	Mi frigi. Mi ne boleyu prostuda.	I feel cold. I do not have a cold.
+hunger	Kes tu famen kesi? Mi famen forte.	How hungry do you feel? I feel very hungry.
+fatigue	Kes tu fati? Mi fati leto.	Do you feel tired? I feel slightly tired.
+sleepiness	Pre mi somni vasto. Mi bodro.	I felt extremely sleepy. I am awake.
+thirst	Kes pre tu tirst kesi? Pre mi tirst moder.	How thirsty did you feel? I felt moderately thirsty.

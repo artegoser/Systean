@@ -256,7 +256,8 @@ fn common_nouns_fill_argument_slots_without_names() {
             "I set money aside for a trip.",
         ),
         ("Fail ne in diskof.", "No file is inside any storage disk."),
-        ("Mi ne vedi fail.", "I do not see any file."),
+        ("Mi ne vedi fail.", "I do not see a file."),
+        ("Mi ne boleyu prostuda.", "I do not have a cold."),
         ("Na Fail in diskof.", "Fail is inside a storage disk."),
         (
             "Kes tu sahrani kesi diskof?",

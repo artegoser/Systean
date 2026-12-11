@@ -1412,7 +1412,7 @@ definition = "The person feels physically at ease in their present position or s
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {strength} sense of physical comfort"
+english = "{0} {verb} {adverb} physically comfortable"
 
 [words.dolor]
 gloss = "Pain"
@@ -1428,7 +1428,7 @@ definition = "The person feels bodily unease, such as pressure from an awkward p
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} physical discomfort"
+english = "{0} {verb} {adverb} physically uncomfortable"
 
 [words.famen]
 gloss = "Hunger"
@@ -1436,7 +1436,7 @@ definition = "The person feels a bodily need to eat."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} hunger"
+english = "{0} {verb} {adverb} hungry"
 
 [words.tirst]
 gloss = "Thirst"
@@ -1444,7 +1444,7 @@ definition = "The person feels a bodily need to drink."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} thirst"
+english = "{0} {verb} {adverb} thirsty"
 
 [words.satur]
 gloss = "Satiety/fullness"
@@ -1460,7 +1460,7 @@ definition = "The person feels as though they may vomit."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} nausea"
+english = "{0} {verb} {adverb} nauseous"
 
 [words.prur]
 gloss = "Itch"
@@ -1468,7 +1468,7 @@ definition = "The person feels a skin sensation that creates an urge to scratch.
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} itching"
+english = "{0} {verb} {adverb} itchy"
 
 [words.verti]
 gloss = "Dizziness/vertigo sensation"
@@ -1476,7 +1476,7 @@ definition = "The person feels unsteady or perceives an apparent movement of the
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} dizziness"
+english = "{0} {verb} {adverb} dizzy"
 
 [words.dispne]
 gloss = "Subjective shortness of breath/air hunger"
@@ -1484,7 +1484,7 @@ definition = "The person feels that breathing requires unusual effort or supplie
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} breathlessness"
+english = "{0} {verb} {adverb} short of breath"
 
 [words.fati]
 gloss = "Fatigue"
@@ -1492,7 +1492,7 @@ definition = "The person feels depleted after effort or sustained activity."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} fatigue"
+english = "{0} {verb} {adverb} tired"
 
 [words.somni]
 gloss = "Sleepiness"
@@ -1500,7 +1500,7 @@ definition = "The person feels an urge to fall asleep."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {degree} drowsiness"
+english = "{0} {verb} {adverb} sleepy"
 
 [words.vigir]
 gloss = "Alertness/wakeful vigor"
@@ -1508,7 +1508,7 @@ definition = "The person feels awake, attentive, and ready to respond to events 
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {strength} sense of alertness"
+english = "{0} {verb} {adverb} alert"
 
 [words.frigi]
 gloss = "Subjective feeling of cold"
@@ -1516,7 +1516,7 @@ definition = "The person feels uncomfortably cold, regardless of the measured te
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {strength} sensation of cold"
+english = "{0} {verb} {adverb} cold"
 
 [words.kalor]
 gloss = "Subjective feeling of heat"
@@ -1524,7 +1524,7 @@ definition = "The person feels uncomfortably warm, regardless of the measured te
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
 verb = "feel"
-english = "{0} {verb} {strength} sensation of heat"
+english = "{0} {verb} {adverb} hot"
 
 [words.superb]
 gloss = "Excessive pride/self-exaltation"
@@ -1573,6 +1573,7 @@ result = "Intensity"
 form = "value"
 english = "mildly"
 strength = "a mild"
+adverb = "slightly"
 
 [words.moder]
 gloss = "moderately"
@@ -1589,6 +1590,7 @@ result = "Intensity"
 form = "value"
 english = "strongly"
 strength = "a strong"
+adverb = "very"
 
 [words.vasto]
 gloss = "intensely"
@@ -1597,6 +1599,7 @@ result = "Intensity"
 form = "value"
 english = "intensely"
 strength = "an intense"
+adverb = "extremely"
 
 [words.eni]
 marker = "any_intensity"
