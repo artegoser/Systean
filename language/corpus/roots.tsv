@@ -2313,7 +2313,7 @@ travma	Pre mi merkara travma.
 terapi	Mi nuz terapi.
 emerg	Pre mi deskriva emerg.
 sluhen	Pre medik testar sluhen.
-aksident	Pre mi vedi aksident.
+trafudar	Pre mi vedi trafudar.
 rekaveri	Pre mi deskriva rekaveri.
 vardom	Pre mi intrai vardom.
 dihanie	Pre mi audi dihanie.
@@ -2529,7 +2529,7 @@ povtori	Pre mi povtori “Sal”.
 formira	Pre mi formira misel “Mi nuz vremya”.
 signalit	Medtest signalit ki mi unvel ku.
 ubedi	Pre mi ubedi tu ki proyeta uspesni ku.
-vinova	Pre mi vinova tu aksident.
+vinova	Pre mi vinova tu trafudar.
 protest	Pre mi protest desida.
 prizovi	Pre mi prizovi tu ki tu zvonit medik ku.
 suspekta	Mi suspekta ki tu unvel ku.
@@ -2548,7 +2548,7 @@ instruk	Pre nastav instruk mi metodo.
 
 # Body, appearance, and perception
 vidoma	Pre mi deskriva vidoma.
-lumen	Pre mi medira lumen.
+densvet	Mi nuz densvet.
 glansa	Pre mi merkara glansa.
 organik	Pre mi studira organik.
 volosi	Pre mi studira volosi.

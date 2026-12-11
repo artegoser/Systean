@@ -21979,15 +21979,15 @@ result = "Entity"
 form = "value"
 english = "hearing"
 
-[words.aksident]
-gloss = "accident (unintended harmful event)"
-definition = "An unintended event that causes injury or damage during an activity that was not meant to produce that harm."
+[words.trafudar]
+gloss = "traffic collision (road crash)"
+definition = "An unintended impact on a road in which a moving vehicle strikes another vehicle, a person, an animal, or a fixed object."
 class = true
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} an accident"
-plural = "accidents"
+english = "{0} {verb} a traffic collision"
+plural = "traffic collisions"
 
 [words.rekaveri]
 gloss = "recovery (return to health)"
@@ -23748,12 +23748,12 @@ english = "{0} {verb} to bring it about that {1}"
 
 [words.donesi]
 occurrence = true
-gloss = "pass on (relay a message)"
-definition = "The first conveys to the third a message the first received from someone else, preserving its intended content."
+gloss = "pass on (relay a message orally)"
+definition = "The first tells the third person the substance of a message received from someone else, using different words while preserving the original meaning."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "pass"
-english = "{0} {verb} {1} on to {2}"
+english = "{0} {verb} {1} on to {2} in {possessive} own words"
 
 [words.smeitsa]
 occurrence = true
@@ -24012,12 +24012,12 @@ verb = "be"
 english = "{0} {verb} a physical appearance"
 plural = "physical appearances"
 
-[words.lumen]
-gloss = "light (visible radiation)"
-definition = "Electromagnetic radiation in the range that can stimulate human vision."
+[words.densvet]
+gloss = "daylight (natural illumination)"
+definition = "Natural light reaching a place during the day from its sun, directly or after scattering in the atmosphere."
 result = "Entity"
 form = "value"
-english = "light"
+english = "daylight"
 
 [words.glansa]
 gloss = "glance (quick look)"
