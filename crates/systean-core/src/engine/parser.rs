@@ -566,14 +566,19 @@ impl Parser<'_> {
             let error = self.error_at(start, format!("Expected {expected:?}; found {kind:?}."));
             return Err(self.expected_error(error, expected, Some(kind), start));
         }
+        self.check_role(expected, &value, start)?;
+        Ok((value, kind))
+    }
+
+    fn check_role(&self, expected: Kind, value: &Meaning, start: usize) -> Result<(), Error> {
         if expected.entity_role().is_some()
-            && let Meaning::ClassEntity { root, .. } | Meaning::Word { root, .. } = &value
+            && let Meaning::ClassEntity { root, .. } | Meaning::Word { root, .. } = value
         {
             self.language
                 .check_entity_role(expected, root)
                 .map_err(|error| self.error_at(start, error.message))?;
         }
-        Ok((value, kind))
+        Ok(())
     }
 
     fn is_occurrence(&self, mut node: &Meaning) -> bool {
@@ -609,6 +614,7 @@ impl Parser<'_> {
     }
 
     fn frame(&mut self, root: &str, rule: &Word, first: Meaning) -> Result<Meaning, Error> {
+        self.check_role(rule.takes[0], &first, self.pos - 1)?;
         let mut arguments = vec![first];
         for &kind in &rule.takes[1..] {
             if self
@@ -959,10 +965,7 @@ impl Parser<'_> {
         let Some((root, rule)) = self.word().and_then(|word| self.language.lookup(word)) else {
             return Err(self.error("A quantifier needs a predicate after its restriction."));
         };
-        if rule.form != Form::Frame
-            || rule.takes[0] != Kind::Entity
-            || !Kind::Proposition.accepts(rule.result)
-        {
+        if !rule.has_entity_subject() {
             return Err(self.error("A quantifier predicate must start with an entity slot."));
         }
         self.pos += 1;

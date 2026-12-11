@@ -24191,6 +24191,7 @@ english = "{0} {verb} a fist"
 plural = "fists"
 
 [words.potum]
+roles = ["Liquid"]
 gloss = "sweat (skin secretion)"
 definition = "The watery fluid released by sweat glands onto the surface of the skin."
 result = "Entity"
@@ -24926,3 +24927,472 @@ definition = "Drops of water that form on cool outdoor surfaces when water vapor
 result = "Entity"
 form = "value"
 english = "dew"
+
+# Journeys, movement, and water
+
+[words.peshom]
+occurrence = true
+gloss = "walk to (reach on foot)"
+definition = "The first makes the journey to the second place entirely on foot at a walking pace."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "walk"
+english = "{0} {verb} to {1}"
+
+[words.poydi]
+occurrence = true
+gloss = "go to (make a journey)"
+definition = "The first makes a journey from another place to the destination in the second slot, including the travel and the arrival there."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} to {1}"
+
+[words.domova]
+occurrence = true
+gloss = "go home"
+definition = "The person travels back to the place where they currently live and reaches it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} home"
+
+[words.pryamo]
+occurrence = true
+gloss = "go straight (continue forward)"
+definition = "The first proceeds forward without turning left or right at the decision point under discussion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} straight ahead"
+
+[words.taksiya]
+occurrence = true
+gloss = "take a taxi"
+definition = "The first travels to the place in the second slot as a passenger in a hired taxi."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a taxi to {1}"
+
+[words.prihod]
+occurrence = true
+gloss = "come to (toward the speaker)"
+definition = "The first travels to the place in the second slot where the speaker is located at the time of arrival."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "come"
+past = "came"
+english = "{0} {verb} to {1}"
+
+[words.begom]
+occurrence = true
+gloss = "run to (on foot)"
+definition = "The first reaches the destination in the second slot by running on foot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} to {1}"
+
+[words.podbegi]
+occurrence = true
+gloss = "run after (pursue)"
+definition = "The first runs behind the moving second in an attempt to catch up with it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} after {1}"
+
+[words.povorot]
+occurrence = true
+gloss = "turn around (reverse direction)"
+definition = "The moving person or vehicle changes direction to face back along the route just taken."
+result = "Proposition"
+takes = ["Entity"]
+verb = "turn"
+english = "{0} {verb} around"
+
+[words.sverni]
+occurrence = true
+gloss = "turn left (change heading)"
+definition = "The traveler or vehicle changes course to the left relative to its own direction of travel just before the turn."
+result = "Proposition"
+takes = ["Entity"]
+verb = "turn"
+english = "{0} {verb} left"
+
+[words.pravora]
+occurrence = true
+gloss = "turn right (change heading)"
+definition = "The traveler or vehicle changes course to the right relative to its own direction of travel just before the turn."
+result = "Proposition"
+takes = ["Entity"]
+verb = "turn"
+english = "{0} {verb} right"
+
+[words.zaehat]
+occurrence = true
+gloss = "stop by (brief visit to a place)"
+definition = "The first interrupts a journey to make a brief visit to the place in the second slot before continuing."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "stop"
+past = "stopped"
+english = "{0} {verb} by {1}"
+
+[words.mimohod]
+occurrence = true
+gloss = "walk past (without stopping)"
+definition = "The first walks up to and then beyond the place or person in the second slot without stopping there."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "walk"
+english = "{0} {verb} past {1}"
+
+[words.draiva]
+occurrence = true
+gloss = "drive to (travel as driver)"
+definition = "The first makes a journey to the destination in the second slot as the driver of a motor vehicle."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "drive"
+past = "drove"
+english = "{0} {verb} to {1}"
+
+[words.podoydi]
+occurrence = true
+gloss = "walk up to (come close on foot)"
+definition = "The first approaches the second on foot and stops close enough for a face-to-face interaction or direct examination."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "walk"
+english = "{0} {verb} up to {1}"
+
+[words.padara]
+occurrence = true
+gloss = "drop (fall to a lower level)"
+definition = "The first moves downward under gravity and comes into contact with the upper surface of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} onto {1}"
+
+[words.otstupi]
+occurrence = true
+gloss = "step back (move backward)"
+definition = "The person takes a step in the direction behind them while continuing to face the original direction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "step"
+past = "stepped"
+english = "{0} {verb} back"
+
+[words.perestup]
+occurrence = true
+gloss = "step over (clear an obstacle)"
+definition = "The first lifts a foot over the obstacle in the second slot and places it on the far side without stepping on the obstacle."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "step"
+past = "stepped"
+english = "{0} {verb} over {1}"
+
+[words.nastupi]
+occurrence = true
+gloss = "step on (place a foot)"
+definition = "The first places a foot on the second and transfers some body weight onto that foot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "step"
+past = "stepped"
+english = "{0} {verb} on {1}"
+
+[words.stukni]
+occurrence = true
+gloss = "hit (unintended collision)"
+definition = "The first moving object makes sudden unintended contact with the second, losing or changing momentum on impact."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hit"
+past = "hit"
+english = "{0} {verb} {1}"
+
+[words.gulyat]
+occurrence = true
+gloss = "go for a walk"
+definition = "The person takes a walk for pleasure or relaxation without needing to reach a particular destination."
+result = "Proposition"
+takes = ["Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} for a walk"
+
+[words.pozdni]
+occurrence = true
+gloss = "miss (arrive after an event)"
+definition = "The first intended to attend the event in the second slot but arrived only after it ended."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "miss"
+past = "missed"
+english = "{0} {verb} {1} by arriving too late"
+
+[words.komyut]
+gloss = "commute (regular journey to work)"
+definition = "The first regularly travels from home to the place of work or study in the second slot and returns home between visits."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "commute"
+english = "{0} {verb} to {1}"
+
+[words.kapati]
+gloss = "drip (fall in drops)"
+definition = "The liquid falls in a succession of separate drops from a surface or opening."
+result = "Proposition"
+takes = ["Liquid"]
+verb = "be"
+english = "{0} {verb} dripping"
+
+[words.vileti]
+occurrence = true
+gloss = "fly to (travel as passenger)"
+definition = "The first travels as a passenger in an aircraft to the destination in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fly"
+past = "flew"
+english = "{0} {verb} to {1}"
+
+[words.dognat]
+occurrence = true
+gloss = "catch up with (close a gap)"
+definition = "The first moves fast enough to reach the second from behind while both travel in the same direction."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "catch"
+past = "caught"
+english = "{0} {verb} up with {1}"
+
+[words.toropi]
+occurrence = true
+gloss = "hurry (increase pace)"
+definition = "The person deliberately moves or works at a faster pace than usual in order to finish sooner."
+result = "Proposition"
+takes = ["Entity"]
+verb = "hurry"
+past = "hurried"
+english = "{0} {verb}"
+
+[words.vteka]
+gloss = "flow into (watercourse)"
+definition = "The water carried by the first watercourse normally enters the second body of water at its outlet."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "flow"
+english = "{0} {verb} into {1}"
+
+[words.tekuva]
+gloss = "flow (liquid in motion)"
+definition = "The liquid moves continuously from one place to another as a connected stream."
+result = "Proposition"
+takes = ["Liquid"]
+verb = "be"
+english = "{0} {verb} flowing"
+
+[words.grebla]
+occurrence = true
+gloss = "row (propel a boat)"
+definition = "The first propels the boat in the second slot by pulling on oars that pivot against its sides."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "row"
+english = "{0} {verb} {1}"
+
+[words.uskolza]
+occurrence = true
+gloss = "escape (get away from pursuit)"
+definition = "The first gets away from the pursuing second and brings the pursuit to an end without being caught."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "escape"
+english = "{0} {verb} from {1}"
+
+[words.zapravit]
+occurrence = true
+gloss = "fill up (refuel a vehicle)"
+definition = "The first adds fuel to the vehicle in the second slot until its fuel tank reaches its normal full level."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fill"
+english = "{0} {verb} {1} up with fuel"
+
+[words.velika]
+occurrence = true
+gloss = "cycle (travel by bicycle)"
+definition = "The person travels by riding and pedaling a bicycle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "cycle"
+english = "{0} {verb}"
+
+[words.piluet]
+occurrence = true
+gloss = "fly (pilot an aircraft)"
+definition = "The first operates the flight controls of the aircraft in the second slot while it is in the air."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pilot"
+english = "{0} {verb} {1}"
+
+[words.sduva]
+occurrence = true
+gloss = "blow away (carry in the wind)"
+definition = "The moving air in the first slot lifts or pushes the second away from its original place."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "blow"
+past = "blew"
+english = "{0} {verb} {1} away"
+
+[words.parusa]
+occurrence = true
+gloss = "sail (travel under sail)"
+definition = "The first vessel travels across water using wind acting on its sails for propulsion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "sail"
+english = "{0} {verb} under wind power"
+
+[words.podskok]
+occurrence = true
+gloss = "bounce (rebound after impact)"
+definition = "The first strikes a surface and immediately moves away from it again as it or the surface springs back into shape."
+result = "Proposition"
+takes = ["Entity"]
+verb = "bounce"
+english = "{0} {verb}"
+
+[words.floati]
+gloss = "float (remain on water)"
+definition = "The object remains supported at the surface of the water without resting on the bottom or being held up from outside."
+result = "Proposition"
+takes = ["Entity"]
+verb = "float"
+english = "{0} {verb} on water"
+
+[words.prigai]
+occurrence = true
+gloss = "jump over (clear an obstacle)"
+definition = "The first pushes off the ground with the legs and lands beyond the second object without touching it during the jump."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "jump"
+english = "{0} {verb} over {1}"
+
+[words.razvoro]
+occurrence = true
+gloss = "reverse (drive backward)"
+definition = "The first drives the vehicle in the second slot backward while controlling its movement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reverse"
+english = "{0} {verb} {1}"
+
+[words.spusti]
+occurrence = true
+gloss = "climb down (supported descent)"
+definition = "The first descends along the object in the second slot while using it for support or grip."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "climb"
+english = "{0} {verb} down {1}"
+
+[words.proteka]
+gloss = "leak (liquid escapes)"
+definition = "The container or pipe lets liquid escape through a hole or faulty seal while it is meant to hold the liquid inside."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} leaking"
+
+[words.tonut]
+occurrence = true
+gloss = "sink (go beneath water)"
+definition = "The first ceases to float at the surface and moves downward below the surface of the water."
+result = "Proposition"
+takes = ["Entity"]
+verb = "sink"
+past = "sank"
+english = "{0} {verb}"
+
+[words.zatopi]
+occurrence = true
+gloss = "flood (cover land with water)"
+definition = "Water from the first source spreads over the normally dry area in the second slot and covers its surface."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "flood"
+english = "{0} {verb} {1}"
+
+[words.krolen]
+occurrence = true
+gloss = "crawl (hands and knees)"
+definition = "The person moves forward close to the ground using their hands and knees to support and propel their body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "crawl"
+english = "{0} {verb}"
+
+[words.perepliv]
+occurrence = true
+gloss = "swim across"
+definition = "The first travels through water from one side of the body of water in the second slot to the other by swimming."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "swim"
+past = "swam"
+english = "{0} {verb} across {1}"
+
+[words.breyka]
+occurrence = true
+gloss = "brake (slow a vehicle)"
+definition = "The first operates the braking system of the vehicle in the second slot to reduce its speed."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "brake"
+english = "{0} {verb} {1}"
+
+[words.niryat]
+occurrence = true
+gloss = "dive (go under water)"
+definition = "The person or animal deliberately moves from above the surface to a position entirely under water."
+result = "Proposition"
+takes = ["Entity"]
+verb = "dive"
+past = "dived"
+english = "{0} {verb} underwater"
+
+[words.otvez]
+occurrence = true
+gloss = "tow (pull a vehicle)"
+definition = "The first pulls the second vehicle along by a physical connection while the second travels on its own wheels or floats on water."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "tow"
+english = "{0} {verb} {1}"
+
+[words.razliv]
+occurrence = true
+gloss = "overflow (spill over a boundary)"
+definition = "The liquid level in the first rises above its edge so that some of the liquid escapes over the side."
+result = "Proposition"
+takes = ["Entity"]
+verb = "overflow"
+english = "{0} {verb}"

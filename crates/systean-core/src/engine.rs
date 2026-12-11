@@ -456,11 +456,14 @@ impl Word {
         self.class && self.takes.first() == Some(&Kind::Entity)
     }
 
-    fn can_share_actor(&self) -> bool {
+    fn has_entity_subject(&self) -> bool {
         self.form == Form::Frame
-            && !self.class
-            && self.takes.first() == Some(&Kind::Entity)
-            && Kind::Proposition.accepts(self.result)
+            && self.takes.first().is_some_and(|kind| kind.is_entity())
+            && self.result.is_proposition()
+    }
+
+    fn can_share_actor(&self) -> bool {
+        !self.class && self.has_entity_subject()
     }
 
     fn is_relation(&self) -> bool {
@@ -675,9 +678,7 @@ impl Language {
                     && !(word.is_entity_class()
                         || word.result == Kind::Entity && word.form == Form::Value)
                 || word.takes.iter().any(|kind| kind.entity_role().is_some())
-                    && (word.form != Form::Frame
-                        || word.takes[0] != Kind::Entity
-                        || !word.result.is_proposition())
+                    && (!word.has_entity_subject() || word.class)
             {
                 return Err(Error::new(format!("Invalid entity roles for `{root}`.")));
             }
@@ -1586,10 +1587,7 @@ impl Language {
             }
             _ => {}
         }
-        if word.form != Form::Frame
-            || word.takes.first() != Some(&Kind::Entity)
-            || !Kind::Proposition.accepts(word.result)
-        {
+        if !word.has_entity_subject() {
             return None;
         }
         self.shareable_subject(&arguments[0])

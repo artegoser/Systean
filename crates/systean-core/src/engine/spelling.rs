@@ -956,11 +956,7 @@ fn quantifier_shorthand(
         return None;
     };
     let rule = language.word(root);
-    if arguments.first() != Some(&Meaning::BoundEntity)
-        || rule.form != Form::Frame
-        || rule.takes.first() != Some(&Kind::Entity)
-        || !Kind::Proposition.accepts(rule.result)
-    {
+    if arguments.first() != Some(&Meaning::BoundEntity) || !rule.has_entity_subject() {
         return None;
     }
     Some(phrase!(
@@ -1160,8 +1156,7 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                             root,
                             arguments: right_args,
                         } = &arguments[1]
-                        && language.word(root).form == Form::Frame
-                        && language.word(root).takes[0] == super::Kind::Entity
+                        && language.word(root).has_entity_subject()
                         && language.coordinated_subject(&arguments[0]) == right_args.first()
                     {
                         frame_predicate(language, &arguments[1], root, right_args, style)

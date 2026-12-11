@@ -768,7 +768,7 @@ impl Translator<'_> {
             return None;
         };
         let predicate = self.language.word(root);
-        if predicate.verb.is_none() || predicate.takes.first() != Some(&Kind::Entity) {
+        if predicate.verb.is_none() || !predicate.has_entity_subject() {
             return None;
         }
         let actor = arguments.first()?;

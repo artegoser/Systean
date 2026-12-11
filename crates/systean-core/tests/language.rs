@@ -162,6 +162,9 @@ fn entity_roles_follow_nouns_and_explicit_references() {
         "Mu na Karo supat ki mi vedi ref ku. Mi edi ref na Karo.",
         "Mu na Dara pilula ki mi vedi ref ku. Pre mi lekami ref na Dara.",
         "Mu na Dara prostuda ki mi boleyu ref ku.",
+        "Mu na Dara supat ki mi vedi ref ku. Ref na Dara tekuva.",
+        "Mu jidkost tekuva.",
+        "Voda tekuva va kapati.",
         "Pre mi sahrani foto fail.",
         "Pre mi sahrani dokuma na Nord.",
         "Pre mi sahrani vak diskof.",
@@ -178,6 +181,13 @@ fn entity_roles_follow_nouns_and_explicit_references() {
         )
         .unwrap_err();
     assert!(error.detail().contains("storage") && error.detail().contains("kniga"));
+    let error = language
+        .inspect_text(
+            "Mu na Dara kniga ki mi vedi ref ku. Ref na Dara tekuva.",
+            false,
+        )
+        .unwrap_err();
+    assert!(error.detail().contains("liquid") && error.detail().contains("kniga"));
     let renamed = LEXICON
         .replace("[words.sahrani]", "[words.salvari]")
         .replace("[words.diskof]", "[words.diskum]");

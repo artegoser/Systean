@@ -79,3 +79,8 @@ medicine required	Pre mi lekami stolik.
 diagnosis needs a condition	Pre medik diagnira mi pilula.
 prescribing needs medicine	Pre medik pripisat prostuda mi.
 wrong medicine reference	Mu na Dara kniga ki mi lekami ref ku.
+flow needs a liquid subject	Kniga tekuva.
+drip needs a liquid subject	Ki diskof ku kapati.
+liquid subject under negation	Kniga ne kapati.
+liquid subject in quantifier	Mu kniga tekuva.
+inherited liquid subject	Mi desea kapati.
