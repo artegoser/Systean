@@ -9155,7 +9155,7 @@ verb = "last"
 english = "{0} {verb} for {1}"
 
 [words.minuta]
-gloss = "minute (unit of time)"
+gloss = "minute"
 definition = "A unit of elapsed time equal to sixty seconds."
 result = "Measure"
 takes = ["Number"]
@@ -12300,3 +12300,1142 @@ takes = ["Text", "Entity", "Proposition"]
 verb = "mean"
 past = "meant"
 english = "{0} {verb}, in {1}, that {2}"
+
+# Color, shape, dimension, and measurement
+
+[words.kolora]
+gloss = "color (appearance of a sample)"
+definition = "The aspect of a sample's visual appearance characterized by hue, saturation, and lightness under specified observation conditions or in a specified display representation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a color"
+plural = "colors"
+
+[words.pigmenta]
+gloss = "pigment (solid coloring material)"
+definition = "A finely divided solid mixed into a medium to alter its color while remaining dispersed as solid particles."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pigment"
+plural = "pigments"
+
+[words.pintalo]
+gloss = "paint (surface coating material)"
+definition = "A liquid or spreadable coating material made to leave a solid film on a surface after application."
+result = "Entity"
+form = "value"
+english = "paint"
+
+[words.tonal]
+gloss = "hue (position on color circle)"
+definition = "The angular coordinate from zero inclusive to 360 degrees exclusive that gives the chromatic direction of a color in the HSL representation of sRGB, when the largest and smallest sRGB components differ."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hue"
+plural = "hues"
+
+[words.nerola]
+gloss = "black (sample color)"
+definition = "The sample has an sRGB HSL color with lightness below 10%, independent of its hue and saturation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} black"
+
+[words.albeta]
+gloss = "white (sample color)"
+definition = "The sample has an sRGB HSL color with lightness at least 90% and sRGB chroma below 8%, measured as the difference between the largest and smallest sRGB components."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} white"
+
+[words.griseva]
+gloss = "gray (sample color)"
+definition = "The sample has an sRGB HSL color with lightness from 10% inclusive to 90% exclusive and an sRGB chroma below 8%, measured as the difference between the largest and smallest sRGB components."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} gray"
+
+[words.rossa]
+gloss = "red (sample color)"
+definition = "The sample has an sRGB HSL color with sRGB chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 345° inclusive around the hue circle to 15° exclusive, with lightness below 70%. Within those ranges, the hue is at least 345°, lightness is at least 45%, or HSL saturation is at least 70%."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} red"
+
+[words.naranja]
+gloss = "orange (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 15° inclusive to 45° exclusive, with lightness at least 40%."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} orange"
+
+[words.marona]
+gloss = "brown (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and one of two ranges. The first is hue from 15° inclusive to 45° exclusive with lightness below 40%. The second is hue from 0° inclusive to 15° exclusive with lightness below 45% and HSL saturation below 70%."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} brown"
+
+[words.jeltara]
+gloss = "yellow (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 45° inclusive to 70° exclusive."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} yellow"
+
+[words.verdeka]
+gloss = "green (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 70° inclusive to 160° exclusive."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} green"
+
+[words.siyana]
+gloss = "cyan (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 160° inclusive to 195° exclusive."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} cyan"
+
+[words.bluena]
+gloss = "blue (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 195° inclusive to 255° exclusive."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} blue"
+
+[words.viola]
+gloss = "purple (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 255° inclusive to 345° exclusive."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} purple"
+
+[words.rozeva]
+gloss = "pink (sample color)"
+definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 345° inclusive around the hue circle to 15° exclusive, with lightness at least 70%."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} pink"
+
+[words.kromata]
+gloss = "be a given color (match a color sample)"
+definition = "The surface sample in the first slot and the reference sample in the second have identical color coordinates in the same color space under the same observation conditions."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "match"
+english = "{0} {verb} the color of {1}"
+
+[words.rondela]
+gloss = "circle (plane curve)"
+definition = "A closed curve in a plane whose points are all the same nonzero distance from one center point."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a circle"
+plural = "circles"
+
+[words.rektanga]
+gloss = "rectangle (plane figure)"
+definition = "A plane quadrilateral whose four interior angles are right angles."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rectangle"
+plural = "rectangles"
+
+[words.linia]
+gloss = "line (straight geometric line)"
+definition = "A one-dimensional straight set of points extending without endpoints in both directions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a straight line"
+plural = "straight lines"
+
+[words.punktum]
+gloss = "point (geometric position)"
+definition = "One position in a geometric space with no physical extent in any direction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a geometric point"
+plural = "geometric points"
+
+[words.angula]
+gloss = "angle (between two rays)"
+definition = "The rotation measured from the first ray to the second about their common endpoint in a specified direction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an angle"
+plural = "angles"
+
+[words.venaia]
+gloss = "curve (continuous geometric path)"
+definition = "A continuous one-dimensional path in a space, specified by mapping a connected interval of a real parameter into that space."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a geometric curve"
+plural = "geometric curves"
+
+[words.kubo]
+gloss = "cube (solid geometry)"
+definition = "A solid bounded by six congruent square faces with each adjacent pair meeting at right angles."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cube"
+plural = "cubes"
+
+[words.voluma]
+gloss = "volume (three-dimensional extent)"
+definition = "The measure of the three-dimensional space occupied by a specified region or body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spatial volume"
+plural = "spatial volumes"
+
+[words.areafo]
+gloss = "area (surface extent)"
+definition = "The measure of the two-dimensional extent of a surface or a defined region of that surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a surface area"
+plural = "surface areas"
+
+[words.dimensa]
+gloss = "dimension (linear extent along an axis)"
+definition = "The extent of an object measured along a specified axis."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a linear dimension"
+plural = "linear dimensions"
+
+[words.visota]
+gloss = "height (vertical extent)"
+definition = "The vertical distance from the lowest to the highest point of a specified object in its stated orientation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a height"
+plural = "heights"
+
+[words.shirina]
+gloss = "width (side-to-side extent)"
+definition = "The distance between the sides of an object measured perpendicular to its stated front-to-back direction and within its supporting plane."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a width"
+plural = "widths"
+
+[words.longita]
+gloss = "length (end-to-end extent)"
+definition = "The distance from one end of an object or path to the other, measured along its stated longitudinal axis or centerline."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a length"
+plural = "lengths"
+
+[words.glubina]
+gloss = "depth (extent below a reference)"
+definition = "The downward vertical distance from a stated reference level to the position being measured beneath it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a depth"
+plural = "depths"
+
+[words.stikla]
+gloss = "thickness (between opposite surfaces)"
+definition = "The distance between two opposite bounding surfaces of a layer or object, measured along a normal to the reference surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a thickness"
+plural = "thicknesses"
+
+[words.gladka]
+gloss = "smoothness (low surface roughness)"
+definition = "The evenness of a surface relative to its local reference shape, expressed by a low value on a specified roughness measurement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a surface smoothness measurement"
+plural = "surface smoothness measurements"
+
+[words.flatena]
+gloss = "flat (lies in one plane)"
+definition = "Every point of the designated surface lies in one geometric plane at the stated measurement precision."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} flat"
+
+[words.kosaia]
+gloss = "slanted (neither horizontal nor vertical)"
+definition = "The designated straight axis or planar face of the first has an angle to the local horizontal strictly between zero and ninety degrees."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} slanted"
+
+[words.zervala]
+gloss = "vertical (aligned with local gravity)"
+definition = "The designated axis is parallel to the local direction of gravity, or the designated planar face contains a direction parallel to it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} vertical"
+
+[words.horisola]
+gloss = "horizontal (perpendicular to local gravity)"
+definition = "The designated axis is perpendicular to the local direction of gravity, or the designated planar face is perpendicular to that direction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} horizontal"
+
+[words.okruga]
+gloss = "round (circular outline)"
+definition = "The outline of the first object in the specified plane forms a circle at the stated measurement precision."
+result = "Proposition"
+takes = ["Entity"]
+verb = "have"
+english = "{0} {verb} a circular outline"
+
+[words.gladena]
+gloss = "smooth (lower surface roughness)"
+definition = "The first surface's roughness measurement is lower than the second's using the same measurement and statistic named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "have"
+english = "{0} {verb} lower surface roughness than {1} as measured by {2}"
+
+[words.shersta]
+gloss = "rough (higher surface roughness)"
+definition = "The first surface's roughness measurement is higher than the second's using the same measurement and statistic named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "have"
+english = "{0} {verb} higher surface roughness than {1} as measured by {2}"
+
+[words.tolsta]
+gloss = "thick (greater thickness)"
+definition = "The first has a greater distance between its opposite faces than the second when their corresponding thicknesses are measured using the same method."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} thicker than {1}"
+
+[words.sotila]
+gloss = "thin (less thickness)"
+definition = "The first has a smaller distance between its opposite faces than the second when their corresponding thicknesses are measured using the same method."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} thinner than {1}"
+
+[words.kortava]
+gloss = "shorter than (less longitudinal extent)"
+definition = "The first has a smaller measured longitudinal extent than the second using the same unit and level of precision."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} shorter than {1}"
+
+[words.naraiva]
+gloss = "narrower than (less width)"
+definition = "The first has smaller side-to-side extent than the second when measured along corresponding transverse axes."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} narrower than {1}"
+
+[words.tasela]
+gloss = "slower than (lower speed)"
+definition = "The first moves with lower speed than the second when both speeds are measured in the same reference frame and over corresponding intervals."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "move"
+english = "{0} {verb} more slowly than {1}"
+
+[words.frigora]
+gloss = "colder than (lower temperature)"
+definition = "The temperature of the first is lower than the temperature of the second when both are measured under the same applicable temperature scale."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} colder than {1}"
+
+[words.temperat]
+gloss = "be at a measured temperature"
+definition = "The first has the thermodynamic temperature denoted by the temperature reading in the second slot."
+result = "Proposition"
+takes = ["Entity", "Measure"]
+verb = "be"
+english = "{0} {verb} at a temperature of {1}"
+
+[words.pesara]
+gloss = "weigh (have a stated mass)"
+definition = "The mass of the first is equal to the mass measurement in the second slot."
+result = "Proposition"
+takes = ["Entity", "Measure"]
+verb = "weigh"
+english = "{0} {verb} {1}"
+
+[words.distala]
+gloss = "be at a measured straight-line distance"
+definition = "The designated reference points of the first and second are separated by the length given in the third slot along a straight line."
+result = "Proposition"
+takes = ["Entity", "Entity", "Measure"]
+verb = "be"
+english = "{0} {verb} {2} away from {1} in a straight line"
+
+[words.kapasita]
+gloss = "hold (have a stated container capacity)"
+definition = "The internal capacity of the container in the first slot is equal to the volume measurement in the second slot."
+result = "Proposition"
+takes = ["Entity", "Measure"]
+verb = "hold"
+past = "held"
+english = "{0} {verb} {1} at full capacity"
+
+[words.someta]
+gloss = "add (relate an addend pair to their sum)"
+definition = "Adding the first and second numbers gives exactly the third number."
+result = "Proposition"
+takes = ["Number", "Number", "Number"]
+verb = "give"
+english = "{0} {verb} {2} when added to {1}"
+
+[words.dimidia]
+gloss = "equal half of (one of two equal portions)"
+definition = "The first measurement is exactly half the second measurement when the two quantities are expressed in the same unit."
+result = "Proposition"
+takes = ["Measure", "Measure"]
+verb = "equal"
+english = "{0} {verb} one half of {1}"
+
+[words.selsia]
+gloss = "degree Celsius"
+definition = "A degree on the temperature scale whose reading in degrees Celsius is the temperature in kelvins minus 273.15."
+result = "Measure"
+takes = ["Number"]
+plural = "degrees Celsius"
+english = "{0} {unit}"
+
+[words.milimetr]
+gloss = "millimeter"
+definition = "A unit of length equal to one thousandth of a meter."
+result = "Measure"
+takes = ["Number"]
+plural = "millimeters"
+english = "{0} {unit}"
+
+[words.milia]
+gloss = "statute mile"
+definition = "A unit of length equal to 1,609.344 meters."
+result = "Measure"
+takes = ["Number"]
+plural = "statute miles"
+english = "{0} {unit}"
+
+[words.futa]
+gloss = "foot"
+definition = "A unit of length equal to 0.3048 meters."
+result = "Measure"
+takes = ["Number"]
+plural = "feet"
+english = "{0} {unit}"
+
+[words.untsa]
+gloss = "ounce"
+definition = "A unit of mass equal to one sixteenth of an avoirdupois pound."
+result = "Measure"
+takes = ["Number"]
+plural = "ounces"
+english = "{0} {unit}"
+
+[words.pundar]
+gloss = "pound"
+definition = "A unit of mass equal to 0.45359237 kilograms."
+result = "Measure"
+takes = ["Number"]
+plural = "pounds"
+english = "{0} {unit}"
+
+[words.prosento]
+gloss = "percent"
+definition = "One part per hundred of a specified quantity."
+result = "Measure"
+takes = ["Number"]
+plural = "percent"
+english = "{0} {unit}"
+
+[words.dolaro]
+gloss = "US dollar (currency)"
+definition = "The currency issued under the monetary system of the United States, identified by the ISO 4217 code USD."
+result = "Entity"
+form = "value"
+english = "the US dollar"
+
+[words.euro]
+gloss = "euro (currency)"
+definition = "The currency issued under the monetary system of the euro area, identified by the ISO 4217 code EUR."
+result = "Entity"
+form = "value"
+english = "the euro"
+
+[words.rubla]
+gloss = "Russian ruble (currency)"
+definition = "The currency issued under the monetary system of the Russian Federation, identified by the ISO 4217 code RUB."
+result = "Entity"
+form = "value"
+english = "the Russian ruble"
+
+[words.sterlina]
+gloss = "pound sterling (currency)"
+definition = "The currency issued under the monetary system of the United Kingdom, identified by the ISO 4217 code GBP."
+result = "Entity"
+form = "value"
+english = "pound sterling"
+
+[words.sentavo]
+gloss = "US cent"
+definition = "A unit of monetary amount equal to one hundredth of a United States dollar."
+result = "Measure"
+takes = ["Number"]
+plural = "US cents"
+english = "{0} {unit}"
+
+[words.sentima]
+gloss = "euro cent"
+definition = "A unit of monetary amount equal to one hundredth of a euro."
+result = "Measure"
+takes = ["Number"]
+plural = "euro cents"
+english = "{0} {unit}"
+
+# Devices, media, art, and materials
+
+[words.nouvera]
+gloss = "laptop (portable computer)"
+definition = "A portable computer with a battery, keyboard, and screen built into a single hinged body for operation with the display open."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a laptop"
+plural = "laptops"
+
+[words.mobila]
+gloss = "smartphone (handheld network computer)"
+definition = "A handheld cellular telephone with a graphical operating system on which its user can run general-purpose applications."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a smartphone"
+plural = "smartphones"
+
+[words.tableta]
+gloss = "tablet (slate computer)"
+definition = "A portable computer built as a flat slab with a touchscreen that provides the main means of viewing and controlling it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tablet computer"
+plural = "tablet computers"
+
+[words.monitora]
+gloss = "monitor (separate visual display)"
+definition = "A standalone electronic device that receives a video signal and shows it on a screen."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a display monitor"
+plural = "display monitors"
+
+[words.sensika]
+gloss = "sensor (physical measuring device)"
+definition = "A device that converts a specified physical condition or change into a signal that can be recorded or interpreted."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sensor"
+plural = "sensors"
+
+[words.kalkula]
+gloss = "calculator (arithmetic device)"
+definition = "A device or program whose designated function is to accept numerical inputs and operations and display their calculated results."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a calculator"
+plural = "calculators"
+
+[words.programa]
+gloss = "program (computer instructions)"
+definition = "A set of instructions represented in a form that a computer can execute to perform a defined task."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a computer program"
+plural = "computer programs"
+
+[words.aplikon]
+gloss = "application (user-facing software)"
+definition = "A computer program designed to let its user carry out one or more specified tasks through an interface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a software application"
+plural = "software applications"
+
+[words.plataforma]
+gloss = "platform (software operating environment)"
+definition = "A defined computing environment that supplies interfaces and services on which other software runs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a software platform"
+plural = "software platforms"
+
+[words.servora]
+gloss = "server (network service host)"
+definition = "A computer or running program assigned to answer service requests from other programs over a network."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a server"
+plural = "servers"
+
+[words.rutera]
+gloss = "router (packet forwarding device)"
+definition = "A device or program that receives and forwards packets between networks according to destination information."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a network router"
+plural = "network routers"
+
+[words.neteka]
+gloss = "network (communicating devices)"
+definition = "A set of computing devices linked by communication channels and able to exchange data according to common rules."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a computer network"
+plural = "computer networks"
+
+[words.interneta]
+gloss = "Internet (global interconnected network)"
+definition = "The global system of interconnected networks using the Internet Protocol to exchange data among their devices."
+result = "Entity"
+form = "value"
+english = "the Internet"
+
+[words.vebsaida]
+gloss = "website (collection of web pages)"
+definition = "A collection of web pages operated as one publication or service under a common organizational address or identity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a website"
+plural = "websites"
+
+[words.vebpaja]
+gloss = "web page (individual web document)"
+definition = "One document made available at a web address for viewing in a web browser."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a web page"
+plural = "web pages"
+
+[words.navigara]
+gloss = "browser (web navigation software)"
+definition = "An application that retrieves web resources and presents web pages for a user to view and navigate."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a web browser"
+plural = "web browsers"
+
+[words.hiperla]
+gloss = "link (interactive reference)"
+definition = "An interactive reference in a document that sends a viewer to the resource or document location it identifies."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hyperlink"
+plural = "hyperlinks"
+
+[words.pasvorda]
+gloss = "password (secret text credential)"
+definition = "A secret sequence of characters that a user presents to a system as evidence of identity when requesting access."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a password"
+plural = "passwords"
+
+[words.akonta]
+gloss = "account (user's service identity)"
+definition = "A record kept by a service that assigns one user identity its login credentials, settings, and permissions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a user account"
+plural = "user accounts"
+
+[words.avataro]
+gloss = "avatar (user's visible representation)"
+definition = "An image or character displayed in an interactive system to represent one user."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an avatar"
+plural = "avatars"
+
+[words.profila]
+gloss = "profile (display of user details)"
+definition = "A set of account details organized for viewing as a description of a user within a service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a user profile"
+plural = "user profiles"
+
+[words.foldera]
+gloss = "folder (file grouping)"
+definition = "A named logical container for files and other such containers in a file system or document service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a file folder"
+plural = "file folders"
+
+[words.datora]
+gloss = "database (structured records)"
+definition = "An organized collection of data stored with an explicit structure that supports retrieval and updates by a computer program."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a database"
+plural = "databases"
+
+[words.dataia]
+gloss = "data (recorded information for processing)"
+definition = "Information represented as recorded values in a form that can be stored, transmitted, or processed."
+result = "Entity"
+form = "value"
+english = "data"
+
+[words.dokuma]
+gloss = "document (recorded work unit)"
+definition = "A bounded unit of recorded text, images, or other information made to be read, viewed, or consulted as one work or record."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a document"
+plural = "documents"
+
+[words.grafika]
+gloss = "chart (graphic presentation of data)"
+definition = "A graphic that represents specified information through visual marks arranged according to a defined relationship or scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chart"
+plural = "charts"
+
+[words.tabula]
+gloss = "table (data in rows and columns)"
+definition = "An arrangement of values in rows and columns where position identifies the category or record associated with each value."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a data table"
+plural = "data tables"
+
+[words.kolumna]
+gloss = "column (vertical data group)"
+definition = "A vertical series of entries at the same horizontal position within a table."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a table column"
+plural = "table columns"
+
+[words.stroka]
+gloss = "row (horizontal data group)"
+definition = "A horizontal series of entries at the same vertical position within a table."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a table row"
+plural = "table rows"
+
+[words.ikona]
+gloss = "icon (visual interface symbol)"
+definition = "A compact graphical symbol displayed by an interface to represent an object, status, or action."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an interface icon"
+plural = "interface icons"
+
+[words.interfasa]
+gloss = "interface (controls for a user)"
+definition = "The controls and feedback surfaces through which a user interacts with a system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a user interface"
+plural = "user interfaces"
+
+[words.klikra]
+gloss = "click (activation gesture)"
+definition = "A single press and release of a pointing-device button used to issue an input action."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a click"
+plural = "clicks"
+
+[words.obnova]
+gloss = "update (published software revision)"
+definition = "A release containing changes intended to modify or replace an earlier installed version of the same software."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a software update"
+plural = "software updates"
+
+[words.seriala]
+gloss = "series (ordered works or installments)"
+definition = "A sequence of related works, issues, or installments intended to be identified together under one title or presentation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a series"
+plural = "series"
+
+[words.epizoda]
+gloss = "episode (individual installment)"
+definition = "One separately presented installment of a story or program designated as part of a series."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an episode"
+plural = "episodes"
+
+[words.videoa]
+gloss = "video (moving-image recording)"
+definition = "A recording of successive images encoded for playback as movement, with sound included where captured."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a video recording"
+plural = "video recordings"
+
+[words.audioma]
+gloss = "audio (recorded or transmitted sound)"
+definition = "A recording or transmission whose represented content is sound."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an audio item"
+plural = "audio items"
+
+[words.kanala]
+gloss = "channel (broadcast program stream)"
+definition = "A named or numbered stream on which a broadcaster offers a sequence of programs to its audience."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a broadcast channel"
+plural = "broadcast channels"
+
+[words.pianora]
+gloss = "piano (keyboard instrument with strings)"
+definition = "A musical instrument with keys that cause hammers to strike strings, producing tones whose loudness depends on how the keys are played."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a piano"
+plural = "pianos"
+
+[words.kitara]
+gloss = "guitar (fretted string instrument)"
+definition = "A stringed instrument with a body, a neck, and strings running over a fingerboard to a bridge on the body. The player normally plucks or strums the strings and changes pitch by pressing them against the fingerboard."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a guitar"
+plural = "guitars"
+
+[words.tambora]
+gloss = "drum (struck membrane instrument)"
+definition = "A percussion instrument that produces sound when a stretched membrane over a frame or shell is struck."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drum"
+plural = "drums"
+
+[words.orkestra]
+gloss = "orchestra (instrumental ensemble)"
+definition = "An instrumental ensemble organized into groups of instruments that perform a written musical arrangement together."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an orchestra"
+plural = "orchestras"
+
+[words.bandara]
+gloss = "band (group of musicians)"
+definition = "A group that performs musical pieces together as a named ensemble, including the musicians assigned to its current lineup."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a band of musicians"
+plural = "bands of musicians"
+
+[words.tansara]
+gloss = "dance (coordinated expressive movement)"
+definition = "A sequence of bodily movements performed as an expressive or social activity with a recognizable rhythm or pattern."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dance"
+plural = "dances"
+
+[words.melodia]
+gloss = "melody (ordered pitches with rhythm)"
+definition = "An ordered series of musical pitches and durations heard as one continuing musical line."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a melody"
+plural = "melodies"
+
+[words.ritmika]
+gloss = "rhythm (timing of audible events)"
+definition = "The organized pattern of intervals and stresses among a sequence of audible events."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rhythm"
+plural = "rhythms"
+
+[words.dirafo]
+gloss = "drawing (picture made with marks)"
+definition = "An image made by tracing lines or marks on a surface to represent an object, scene, or design."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drawing"
+plural = "drawings"
+
+[words.pinakta]
+gloss = "painting (visual work in applied pigment)"
+definition = "An image made by applying pigment dispersed in a liquid or paste-like medium to a surface."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a painting"
+plural = "paintings"
+
+[words.skulpta]
+gloss = "sculpture (three-dimensional artwork)"
+definition = "An artwork made by shaping or assembling material so its three-dimensional form is the work to be viewed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sculpture"
+plural = "sculptures"
+
+[words.kartuna]
+gloss = "cartoon (animated work)"
+definition = "A moving-image work made by showing successive drawn or electronically modeled images to create the appearance of motion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an animated cartoon"
+plural = "animated cartoons"
+
+[words.komika]
+gloss = "comedy (work intended to amuse)"
+definition = "A dramatic or narrative work organized chiefly to amuse an audience through humorous situations, characters, or dialogue."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a comedy"
+plural = "comedies"
+
+[words.dramata]
+gloss = "drama (work enacted by performers)"
+definition = "A written or performed work that presents events through participants' actions and utterances enacted for an audience."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dramatic work"
+plural = "dramatic works"
+
+[words.kolaje]
+gloss = "collage (assembled visual work)"
+definition = "A visual artwork made by fastening separately prepared pieces of material to a supporting surface as one composition."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a collage"
+plural = "collages"
+
+[words.plakata]
+gloss = "poster (large public notice sheet)"
+definition = "A large flat sheet made to display an image or message when mounted for viewing from a distance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a poster"
+plural = "posters"
+
+[words.markera]
+gloss = "marker (writing pen with porous tip)"
+definition = "A hand-held writing tool that conducts ink through a porous tip to make visible marks."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a marker pen"
+plural = "marker pens"
+
+[words.kreta]
+gloss = "chalk (writing stick)"
+definition = "A solid writing stick made to deposit powder onto a rough surface when rubbed against it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stick of chalk"
+plural = "sticks of chalk"
+
+[words.gomela]
+gloss = "rubber (elastic material)"
+definition = "An elastomer derived from natural latex or made synthetically that returns toward its original shape after substantial stretching."
+result = "Entity"
+form = "value"
+english = "rubber"
+
+[words.zolota]
+gloss = "gold (elemental metal)"
+definition = "The metallic chemical element with atomic number 79."
+result = "Entity"
+form = "value"
+english = "gold"
+
+[words.silvara]
+gloss = "silver (elemental metal)"
+definition = "The metallic chemical element with atomic number 47."
+result = "Entity"
+form = "value"
+english = "silver"
+
+[words.ferra]
+gloss = "iron (elemental metal)"
+definition = "The metallic chemical element with atomic number 26."
+result = "Entity"
+form = "value"
+english = "iron"
+
+[words.kuprum]
+gloss = "copper (elemental metal)"
+definition = "The metallic chemical element with atomic number 29."
+result = "Entity"
+form = "value"
+english = "copper"
+
+[words.alyuma]
+gloss = "aluminum (elemental metal)"
+definition = "The metallic chemical element with atomic number 13."
+result = "Entity"
+form = "value"
+english = "aluminum"
+
+[words.stalna]
+gloss = "steel (iron-carbon alloy)"
+definition = "An alloy with more than 50% iron and more than zero but at most 2% carbon by mass."
+result = "Entity"
+form = "value"
+english = "steel"
+
+[words.bronza]
+gloss = "bronze (copper-tin alloy)"
+definition = "An alloy whose mass is predominantly copper and whose largest intentionally added constituent other than copper is tin."
+result = "Entity"
+form = "value"
+english = "bronze"
+
+[words.betona]
+gloss = "concrete (hardened composite)"
+definition = "A building material made by binding sand and larger mineral particles with a cement paste that has set and hardened."
+result = "Entity"
+form = "value"
+english = "concrete"
+
+[words.argila]
+gloss = "clay (fine moldable mineral earth)"
+definition = "Fine-grained mineral earth that can be molded when mixed with water and retains a new shape after drying."
+result = "Entity"
+form = "value"
+english = "clay"
+
+[words.ledero]
+gloss = "leather (tanned hide)"
+definition = "Animal skin whose structure has been stabilized by tanning for use as a durable material."
+result = "Entity"
+form = "value"
+english = "leather"
+
+[words.lenava]
+gloss = "linen (flax textile material)"
+definition = "Textile fabric made from spun fibers of flax stems."
+result = "Entity"
+form = "value"
+english = "linen fabric"
+
+[words.denimara]
+gloss = "denim (twill fabric)"
+definition = "A woven twill fabric made with a colored lengthwise yarn and a lighter crosswise yarn to show stronger color on its face."
+result = "Entity"
+form = "value"
+english = "denim"
+
+[words.tekstila]
+gloss = "fabric (flexible textile sheet)"
+definition = "A flexible sheet made by interlacing, knitting, or bonding fibers or yarns into a continuous material."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fabric sheet"
+plural = "fabric sheets"
