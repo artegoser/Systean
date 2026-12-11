@@ -1,179 +1,179 @@
 # Root	Systean example
 sol	sol
-ref	ra ki ref viv ku
+ref	Ra ki ref per imp ref respira ku.
 mi	mi
 tu	tu
-na	na artemi
-kes	kes sol viv
-ne	ne sol viv
-va	ki sol viv ku va ki sol viv ku
-zo	ki sol viv ku zo ki sol viv ku
-ra	ra per viv
-mu	mu per viv
-da	da sol viv
-me	me sol viv
-per	sol per
-anim	sol anim
-lok	sol lok
-obj	sol obj
-vedi	sol vedi sol
-audi	sol audi sol
-mov	sol mov
-ven	sol ven sol
-vad	sol vad sol
-don	sol don sol sol
-ten	sol ten sol
-hab	sol hab sol
-fak	sol fak sol
-viv	sol viv
-morta	sol morta
-nov	sol nov sol
-vet	sol vet sol
-bon	sol bon sol
-mal	sol mal sol
-ver	ver sol viv
-fal	fal sol viv
-sim	sol sim sol sol
-dif	sol dif sol sol
-par	sol par sol sol
-mag	sol mag sol sol
-min	sol min sol sol
-in	sol in sol
-sur	sol sur sol
-sub	sol sub sol
-prok	sol prok sol sol
-dist	sol dist sol sol
-zna	sol zna ki sol viv ku
-bel	sol bel ki sol viv ku
-mem	sol mem ki sol viv ku
-dum	sol dum ki sol viv ku
-nom	sit hello tis nom
-tekst	sit hello tis tekst
-ling	sol ling
-gov	sol gov sit hello tis
-skrib	sol skrib sit hello tis
+na	na Vera
+kes	Kes tu vedi mi?
+ne	Mi ne audi tu.
+va	Mi vedi tu va audi tu.
+zo	Tu rabot zo tu saspi.
+ra	Ra per respira.
+mu	Mu per rabot.
+da	Da tu odkri dvera!
+me	Me tu don voda mi.
+per	Na Vera per.
+anim	Kota anim.
+lok	Na Riga lok.
+obj	Kniga obj.
+vedi	Mi vedi sol.
+audi	Mi audi musik.
+mov	Tren mov.
+ven	Pre mi ven stasion.
+vad	Mi vad ofis.
+don	Pre mi don kniga tu.
+ten	Mi ten klaver.
+hab	Mi hab velo.
+fak	Pre mi fak plakata.
+viv	Derevo viv.
+morta	Pre derevo morta.
+nov	Avto nov kriter.
+vet	Domo vet kriter.
+bon	Raporta bon kriter.
+mal	Rezulta mal kriter.
+ver	Ver mi rabot.
+fal	Fal mi saspi.
+sim	Suma sim botin kolora.
+dif	Dvera dif okno shirina.
+par	Na Vera par na Mila visota.
+mag	Domo mag derevo visota.
+min	Stula min stolik shirina.
+in	Klaver in suma.
+sur	Lampa sur stolik.
+sub	Kota sub krovat.
+prok	Skola prok domo kriter.
+dist	Aeroport dist skola kriter.
+zna	Mi zna ki tu viv ku.
+bel	Mi bel ki tu rabot ku.
+mem	Mi mem ki pre tu ajuta mi ku.
+dum	Mi dum ki pos tu ven domo ku.
+nom	“Vera” nom.
+tekst	“Hello” tekst.
+ling	Na Systean ling.
+gov	Mi gov “Sal”.
+skrib	Pre mi skrib “Vera”.
 nau	nau
-ante	2026-08-11 ante 2026-08-12
-aft	2026-08-11 aft 2026-08-11
-pot	2026-08-11 pot 2026-08-11T12:00:00Z/2026-08-11T13:00:00Z
+ante	Yeri ante odi.
+aft	Doman aft odi.
+pot	2026-08-11T12:15:00Z pot 2026-08-11T12:00:00Z/2026-08-11T13:00:00Z.
 temp	2026-08-11 temp
-sta	sta ki sol mov ku
-stop	stop ki sol mov ku
-dur	dur ki sol mov ku
-fin	fin ki sol mov ku
-rup	rup ki sol mov ku
-reg	reg ki sol mov ku
-rep	ki sol mov ku rep tri
-unk	sol vedi unk na artemi
-vak	sol vedi vak
-hid	sol vedi hid
-rov	rov tri per viv
-mini	mini tri per viv
-maks	maks tri per viv
-set	sol set sol
-list	sol list sol
-grup	sol grup sol
-kol	kol sol viv
-dis	dis sol viv
-aso	sol aso sol
-imp	ki sol viv ku imp ki sol viv ku
-hip	ki sol viv ku hip ki sol viv ku
-tip	sol tip sol tri
-stat	sol stat sol tri
-prob	sol viv prob 0.3
-frek	ki reg sol mov ku frek sol tri
-emo	emo sol felis 0.8
-fok	sol fok sol viv
-top	sol top sol viv
+sta	Sta ki mi rabot ku.
+stop	Stop ki mi begi ku.
+dur	Dur ki mi plavat ku.
+fin	Fin ki tu rabot ku.
+rup	Rup ki mi kantera ku.
+reg	Reg ki mi plavat ku.
+rep	Ki mi skokata ku rep tri.
+unk	Mi vedi unk tu.
+vak	Mi audi vak.
+hid	Mi ten hid.
+rov	Rov tri per rabot.
+mini	Mini tri per plavat.
+maks	Maks tri per begi.
+set	Na Vera set na Mila.
+list	Na Vera list na Mila.
+grup	Na Vera grup na Mila.
+kol	Kol ki na Vera grup na Mila ku rabot.
+dis	Dis ki na Vera grup na Mila ku kantera.
+aso	Klaver aso lokat.
+imp	Tu ajuta mi imp mi ajuta tu.
+hip	Mi kupi hleb hip tu don voda mi.
+tip	Konserta tip senak 30.
+stat	Timo stat senak 30.
+prob	Pos mi ven ofis prob 0.3.
+frek	Ki reg mi begi ku frek metodo 3.
+emo	Emo mi felis 0.8.
+fok	Tu fok mi vedi tu.
+top	Na Vera top na Vera rabot.
 ret	mi viv. ret.
-kor	mi viv. kor sol viv.
-klar	mi viv. klar sol viv.
-felis	sol felis forte
-satis	sol satis ki sol viv ku forte
-seren	sol seren forte
-amuz	sol amuz ki sol viv ku forte
-entuz	sol entuz ki sol viv ku forte
-inter	sol inter sol forte
-kuri	sol kuri sol forte
-esper	sol esper ki sol viv ku forte
-relif	sol relif ki sol viv ku forte
-grati	sol grati sol forte
-admir	sol admir sol forte
-majes	sol majes sol forte
-tenda	sol tenda sol forte
-afek	sol afek sol forte
-amori	sol amori sol forte
-simpat	sol simpat sol forte
-kompa	sol kompa sol forte
-piti	sol piti sol forte
-empati	sol empati sol forte
-prid	sol prid sol forte
-trium	sol trium sol forte
-fidu	sol fidu sol forte
-unita	sol unita sol forte
-sekur	sol sekur forte
-trist	sol trist forte
-grif	sol grif sol forte
-timor	sol timor sol forte
-anks	sol anks forte
-dred	sol dred ki sol viv ku forte
-panik	sol panik forte
-furor	sol furor sol forte
-irit	sol irit sol forte
-frus	sol frus sol forte
-resent	sol resent sol forte
-odio	sol odio sol forte
-avers	sol avers sol forte
-kontem	sol kontem sol forte
-vergon	sol vergon forte
-kulpa	sol kulpa ki sol viv ku forte
-embar	sol embar forte
-humil	sol humil sol forte
-regri	sol regri ki sol viv ku forte
-remor	sol remor ki sol viv ku forte
-disap	sol disap ki sol viv ku forte
-desol	sol desol ki sol viv ku forte
-lonel	sol lonel forte
-envi	sol envi sol forte
-jelos	sol jelos sol forte
-boren	sol boren forte
-nemog	sol nemog forte
-stres	sol stres forte
-opres	sol opres forte
-surpri	sol surpri ki sol viv ku forte
-nosta	sol nosta sol forte
-langu	sol langu sol forte
-konfi	sol konfi ki sol viv ku forte
-dubia	sol dubia ki sol viv ku forte
-antik	sol antik ki sol viv ku forte
-avida	sol avida forte
-konfus	sol konfus ki sol viv ku forte
-romat	sol romat sol forte
-eros	sol eros sol forte
-eruz	sol eruz forte
-libid	sol libid forte
-orgaz	sol orgaz forte
-hedon	sol hedon forte
-komfor	sol komfor forte
-dolor	sol dolor forte
-nelag	sol nelag forte
-famen	sol famen forte
-tirst	sol tirst forte
-satur	sol satur forte
-nause	sol nause forte
-prur	sol prur forte
-verti	sol verti forte
-dispne	sol dispne forte
-fati	sol fati forte
-somni	sol somni forte
-vigir	sol vigir forte
-frigi	sol frigi forte
-kalor	sol kalor forte
-superb	sol superb forte
-avari	sol avari forte
-lusta	sol lusta sol forte
-gula	sol gula forte
-leni	sol leni forte
+kor	Mi bibe kafe. Kor mi bibe teya.
+klar	Mi rabot. Klar mi revisa raporta.
+felis	Mi felis forte.
+satis	Mi satis ki pre mi kompleta taska ku forte.
+seren	Mi seren forte.
+amuz	Mi amuz ki tu tansa ku forte.
+entuz	Mi entuz ki pos mi vizita tu na Riga ku forte.
+inter	Mi inter musik forte.
+kuri	Mi kuri sol forte.
+esper	Mi esper ki pos tu ven domo ku forte.
+relif	Mi relif ki tu viv ku forte.
+grati	Mi grati tu forte.
+admir	Mi admir tu forte.
+majes	Mi majes okiana forte.
+tenda	Mi tenda tu forte.
+afek	Mi afek tu forte.
+amori	Mi amori tu forte.
+simpat	Mi simpat tu forte.
+kompa	Mi kompa tu forte.
+piti	Mi piti tu forte.
+empati	Mi empati tu forte.
+prid	Mi prid timo forte.
+trium	Mi trium viktori forte.
+fidu	Mi fidu tu forte.
+unita	Mi unita famila forte.
+sekur	Mi sekur forte.
+trist	Mi trist forte.
+grif	Mi grif na Vera forte.
+timor	Mi timor serpenta forte.
+anks	Mi anks forte.
+dred	Mi dred ki pos mi faldek eksamen ku forte.
+panik	Mi panik forte.
+furor	Mi furor na Niko forte.
+irit	Mi irit retarda forte.
+frus	Mi frus retarda forte.
+resent	Mi resent tu forte.
+odio	Mi odio tu forte.
+avers	Mi avers trasha forte.
+kontem	Mi kontem tu forte.
+vergon	Mi vergon forte.
+kulpa	Mi kulpa ki pre mi loja tu ki mi rabot ku ku forte.
+embar	Mi embar forte.
+humil	Mi humil na Vera forte.
+regri	Mi regri ki pre mi prodav velo ku forte.
+remor	Mi remor ki pre mi vulnar tu ku forte.
+disap	Mi disap ki pre mi faldek eksamen ku forte.
+desol	Mi desol ki pre derevo morta ku forte.
+lonel	Mi lonel forte.
+envi	Mi envi tu forte.
+jelos	Mi jelos tu forte.
+boren	Mi boren forte.
+nemog	Mi nemog forte.
+stres	Mi stres forte.
+opres	Mi opres forte.
+surpri	Mi surpri ki pre tu vinna gamek ku forte.
+nosta	Mi nosta derevna forte.
+langu	Mi langu domo forte.
+konfi	Mi konfi ki pos mi pasav eksamen ku forte.
+dubia	Mi dubia ki pos tu ven na Riga ku forte.
+antik	Mi antik ki pos mi vizita tu na Riga ku forte.
+avida	Mi avida forte.
+konfus	Mi konfus ki tu ne vedi mi ku forte.
+romat	Mi romat tu forte.
+eros	Mi eros tu forte.
+eruz	Mi eruz forte.
+libid	Mi libid forte.
+orgaz	Mi orgaz forte.
+hedon	Mi hedon forte.
+komfor	Mi komfor forte.
+dolor	Mi dolor forte.
+nelag	Mi nelag forte.
+famen	Mi famen forte.
+tirst	Mi tirst forte.
+satur	Mi satur forte.
+nause	Mi nause forte.
+prur	Mi prur forte.
+verti	Mi verti forte.
+dispne	Mi dispne forte.
+fati	Mi fati forte.
+somni	Mi somni forte.
+vigir	Mi vigir forte.
+frigi	Mi frigi forte.
+kalor	Mi kalor forte.
+superb	Mi superb forte.
+avari	Mi avari forte.
+lusta	Mi lusta tu forte.
+gula	Mi gula forte.
+leni	Mi leni forte.
 
 # Everyday vocabulary
 rebion	Mi vedi rebion.
