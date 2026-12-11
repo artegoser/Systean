@@ -13440,3 +13440,1025 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a fabric sheet"
 plural = "fabric sheets"
+
+# General concepts, society, and public life
+
+[words.vitafo]
+gloss = "life (span from birth to death)"
+definition = "The interval from the birth of an individual organism until its death."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lifetime"
+plural = "lifetimes"
+
+[words.delova]
+gloss = "case (matter to be resolved)"
+definition = "A particular matter submitted to a person or organization for investigation, decision, or action."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a case"
+plural = "cases"
+
+[words.rango]
+gloss = "place (rank in a sequence)"
+definition = "The numbered position assigned to an entry when a specified set of entries is ordered by a stated rule."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rank"
+plural = "ranks"
+
+[words.prostran]
+gloss = "space (unoccupied capacity)"
+definition = "A connected region inside a stated boundary that is free of objects of the kind being considered and available for occupancy."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an empty space"
+plural = "empty spaces"
+
+[words.voprosa]
+gloss = "question (request for information)"
+definition = "A communication that asks its recipient to supply information or confirm whether a claim is true."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a question"
+plural = "questions"
+
+[words.instansa]
+gloss = "case (instance of a pattern)"
+definition = "One observed occurrence of a stated phenomenon, counted separately from other occurrences under the same observation rule."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an instance"
+plural = "instances"
+
+[words.fasetka]
+gloss = "side (face of a solid)"
+definition = "One maximal flat region on the boundary of a solid with planar faces, bounded by edges where the surface changes direction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flat face"
+plural = "flat faces"
+
+[words.mireva]
+gloss = "peace (absence of war)"
+definition = "A condition in which the specified political groups are not engaged in war with one another during the stated interval."
+result = "Entity"
+form = "value"
+english = "peace"
+
+[words.pravo]
+gloss = "right (recognized entitlement)"
+definition = "An entitlement recognized within a specified legal or institutional system that permits its holder to act or to claim a benefit or protection."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a right"
+plural = "rights"
+
+[words.kategoria]
+gloss = "kind (category)"
+definition = "A class of things grouped by a stated criterion that determines which things count as members."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a category"
+plural = "categories"
+
+[words.sistema]
+gloss = "system (interacting parts)"
+definition = "A set of connected parts whose interactions produce a specified overall function or pattern of behavior."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a system"
+plural = "systems"
+
+[words.otnosa]
+gloss = "relationship (social tie)"
+definition = "A continuing tie between people that shapes how they interact and what each expects of the other."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a social relationship"
+plural = "social relationships"
+
+[words.potreba]
+gloss = "need (necessary condition)"
+definition = "A condition that must be met for a particular person or system to function or reach a specified goal."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a need"
+plural = "needs"
+
+[words.nomera]
+gloss = "number (identifier)"
+definition = "A sequence of digits assigned as an identifier within a system, with any leading zeros treated as part of that identifier."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an identification number"
+plural = "identification numbers"
+
+[words.numeral]
+gloss = "number (mathematical value)"
+definition = "An element of a specified mathematical system such as the integers or the real numbers, considered independently of the symbols used to write it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a number"
+plural = "numbers"
+
+[words.vlastara]
+gloss = "power (decision authority)"
+definition = "Authority conferred on a person or body to make binding decisions about a specified class of matters."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a power to make binding decisions"
+plural = "powers to make binding decisions"
+
+[words.razvita]
+gloss = "development (acquisition of new capacities)"
+definition = "A change through which a person, organism, or organization acquires an ability that it previously lacked."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a developmental change"
+plural = "developmental changes"
+
+[words.protsesa]
+gloss = "process (sequence of changes)"
+definition = "A connected sequence of events in which each stage affects the conditions under which the next stage occurs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a process"
+plural = "processes"
+
+[words.sudebna]
+gloss = "trial (judicial hearing)"
+definition = "A proceeding in which a court examines evidence and arguments to decide disputed facts or responsibility in a case."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trial"
+plural = "trials"
+
+[words.govena]
+gloss = "government (executive body)"
+definition = "The body of officials that directs the executive affairs of a political jurisdiction during a given term."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a government"
+plural = "governments"
+
+[words.punktara]
+gloss = "point (claim in a discussion)"
+definition = "A single claim advanced for consideration as part of a larger argument."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a point in an argument"
+plural = "points in an argument"
+
+[words.nivel]
+gloss = "level (position on a scale)"
+definition = "One position or interval distinguished from others on a stated ordered scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scale level"
+plural = "scale levels"
+
+[words.voina]
+gloss = "war (armed conflict)"
+definition = "A sustained armed conflict between organized political groups over control of territory, government, or public policy."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a war"
+plural = "wars"
+
+[words.kvalita]
+gloss = "quality (degree of conformity)"
+definition = "An assessment of how closely an item or service meets a stated set of criteria on a specified rating scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a quality rating"
+plural = "quality ratings"
+
+[words.publika]
+gloss = "public (people affected)"
+definition = "People considered together because a specified public decision, event, or issue affects them or calls for their participation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a section of the public"
+plural = "sections of the public"
+
+[words.formaia]
+gloss = "form (physical shape)"
+definition = "The geometry of an object's boundary considered independently of its position, orientation, and overall scale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shape"
+plural = "shapes"
+
+[words.golosar]
+gloss = "vote (recorded choice)"
+definition = "One participant's recorded choice among the alternatives in a particular ballot or collective decision."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vote"
+plural = "votes"
+
+[words.svyaza]
+gloss = "connection (link between things)"
+definition = "A link between two specified things through which a change or signal can pass from one to the other."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a connection"
+plural = "connections"
+
+[words.derjava]
+gloss = "state (political authority)"
+definition = "The enduring set of institutions that exercise public authority over a territory and its population across changes of government."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a system of state institutions"
+plural = "systems of state institutions"
+
+[words.organa]
+gloss = "organization (coordinated body)"
+definition = "A continuing group of people with assigned roles and procedures for pursuing a shared purpose."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an organization"
+plural = "organizations"
+
+[words.poryadok]
+gloss = "order (arrangement in sequence)"
+definition = "One arrangement of a specified collection that assigns each member a distinct position in a sequence."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ordering"
+plural = "orderings"
+
+[words.sektora]
+gloss = "area (portion of a surface)"
+definition = "A specified part of a surface enclosed by a boundary, considered as a region whose area can be measured."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a surface region"
+plural = "surface regions"
+
+[words.situa]
+gloss = "situation (circumstances)"
+definition = "The circumstances that hold together at a particular time and place and bear on a specified question or action."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a situation"
+plural = "situations"
+
+[words.peremena]
+gloss = "change (difference over time)"
+definition = "A difference between the values of the same specified property of the same subject at two distinct times."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a change"
+plural = "changes"
+
+[words.prezident]
+gloss = "president (head of state)"
+definition = "A person holding the public office designated as the presidency of a state and serving as its head of state."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a president"
+plural = "presidents"
+
+[words.sostava]
+gloss = "state (condition at an instant)"
+definition = "The combination of values that a specified set of properties of one system has at a given instant."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a state"
+plural = "states"
+
+[words.vershina]
+gloss = "top (summit of a landform)"
+definition = "A point or small level area on a landform from which the ground descends in every outward direction within a stated neighborhood."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a summit"
+plural = "summits"
+
+[words.sotsium]
+gloss = "society (organized population)"
+definition = "A population whose members live within a shared network of lasting institutions, practices, and social relationships."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a society"
+plural = "societies"
+
+[words.pozitsia]
+gloss = "position (spatial location)"
+definition = "The location of a particular object or point in a specified reference frame at a given instant."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spatial position"
+plural = "spatial positions"
+
+[words.admina]
+gloss = "administration (management activity)"
+definition = "The ongoing work of coordinating people, procedures, and resources to carry out an organization's decisions."
+result = "Entity"
+form = "value"
+english = "administration"
+
+[words.konsila]
+gloss = "council (decision-making body)"
+definition = "A formally constituted group of members who deliberate together and issue decisions or advice for a community or institution."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a council"
+plural = "councils"
+
+[words.tribunal]
+gloss = "court (judicial body)"
+definition = "A body empowered by a legal system to hear disputes or accusations and issue binding judgments."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a court of law"
+plural = "courts of law"
+
+[words.dvijena]
+gloss = "movement (change of position)"
+definition = "An event in which a body's position changes over time relative to a specified reference frame."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a movement"
+plural = "movements"
+
+[words.partiona]
+gloss = "party (political organization)"
+definition = "An organization whose members coordinate to obtain or retain public office in support of a common political program."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a political party"
+plural = "political parties"
+
+[words.respona]
+gloss = "answer (reply to a question)"
+definition = "A response offered to supply the information asked for by a particular question, whether or not the response is correct."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an answer"
+plural = "answers"
+
+[words.instituta]
+gloss = "institute (research organization)"
+definition = "An organization whose principal purpose is to conduct sustained research in one or more specified fields."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a research institute"
+plural = "research institutes"
+
+[words.struktura]
+gloss = "structure (arrangement of parts)"
+definition = "The arrangement of the parts of a whole and the relationships that connect them, considered apart from the material of the parts."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a structure"
+plural = "structures"
+
+[words.polisia]
+gloss = "policy (adopted course of action)"
+definition = "A course of action formally adopted by an organization or governing body to guide decisions on a recurring issue."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a policy"
+plural = "policies"
+
+[words.printsip]
+gloss = "principle (guiding rule)"
+definition = "A general rule that a person or group uses to decide what action to take across a range of cases."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a guiding principle"
+plural = "guiding principles"
+
+[words.federata]
+gloss = "federation (political union)"
+definition = "A political union in which a common government and constituent territorial governments each have powers assigned by the constitutional order."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a federation"
+plural = "federations"
+
+[words.grajdanin]
+gloss = "citizen (state membership)"
+definition = "A person who has the formal status of a member of a particular state, with the rights and duties that state attaches to membership."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a citizen"
+plural = "citizens"
+
+[words.delegat]
+gloss = "representative (authorized person)"
+definition = "A person authorized to speak or act on behalf of a specified individual, group, or organization within a stated scope."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a representative"
+plural = "representatives"
+
+[words.tipara]
+gloss = "type (design specification)"
+definition = "A category of manufactured items defined by a common set of design specifications."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a design type"
+plural = "design types"
+
+[words.distrikta]
+gloss = "district (administrative area)"
+definition = "A bounded area established as a unit for a specified local administrative function."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a district"
+plural = "districts"
+
+[words.komyunita]
+gloss = "community (shared social ties)"
+definition = "A group of people who maintain social ties with one another through a shared locality, activity, or identity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a community"
+plural = "communities"
+
+[words.teritora]
+gloss = "territory (area under jurisdiction)"
+definition = "The geographical area over which a specified political authority exercises or claims jurisdiction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a territory"
+plural = "territories"
+
+[words.prirost]
+gloss = "growth (increase in size)"
+definition = "An increase over a specified interval in the measured physical size of the same object along the same dimension."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an increase in size"
+plural = "increases in size"
+
+[words.komitet]
+gloss = "committee (assigned group)"
+definition = "A group appointed or elected by a larger body to consider or handle specified matters on its behalf."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a committee"
+plural = "committees"
+
+[words.politsa]
+gloss = "police (public service)"
+definition = "An organized public service responsible for maintaining public order and investigating suspected violations of law in a specified jurisdiction."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a police force"
+plural = "police forces"
+
+[words.poliser]
+gloss = "police officer"
+definition = "A person appointed to carry out the public duties of a police force under the authority of that office."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a police officer"
+plural = "police officers"
+
+[words.politika]
+gloss = "politics (collective decision making)"
+definition = "The activities through which people compete or cooperate to decide who exercises public authority and how that authority is used."
+result = "Entity"
+form = "value"
+english = "politics"
+
+[words.razmera]
+gloss = "size (overall physical scale)"
+definition = "A designation of an object's physical extent according to a specified measurement or sizing convention."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a size"
+plural = "sizes"
+
+[words.fazisa]
+gloss = "stage (phase of a process)"
+definition = "A continuous part of a process bounded by specified changes in what is happening or how it proceeds."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a phase"
+plural = "phases"
+
+[words.popula]
+gloss = "population (inhabitants)"
+definition = "All people who normally live within a specified territory at a given reference date, considered collectively."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a resident population"
+plural = "resident populations"
+
+[words.shaga]
+gloss = "step (part of a procedure)"
+definition = "One instruction or action treated as a single unit in an ordered procedure."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a procedural step"
+plural = "procedural steps"
+
+[words.stepora]
+gloss = "step (physical foot movement)"
+definition = "One movement in walking or running in which a foot leaves a support and comes down on a support in a new position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a step"
+plural = "steps"
+
+[words.lideron]
+gloss = "leader (directing a group)"
+definition = "A person whose direction other members of a group follow when deciding or carrying out their joint activities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a leader"
+plural = "leaders"
+
+[words.midpunkt]
+gloss = "middle (central position)"
+definition = "The position on a straight segment that lies at equal distances from its two endpoints."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a midpoint"
+plural = "midpoints"
+
+[words.trebana]
+gloss = "requirement (stated condition)"
+definition = "A condition explicitly specified as mandatory for a particular proposal, product, or performance to be accepted."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a requirement"
+plural = "requirements"
+
+[words.bazison]
+gloss = "basis (grounds for a conclusion)"
+definition = "A premise or body of evidence that a person relies on in drawing a particular conclusion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a basis for a conclusion"
+plural = "bases for conclusions"
+
+[words.aprotsa]
+gloss = "approach (way of tackling a problem)"
+definition = "An overall way of framing and tackling a problem that guides the choice of particular methods."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an approach to a problem"
+plural = "approaches to a problem"
+
+[words.departo]
+gloss = "department (organizational division)"
+definition = "A formally designated part of an organization responsible for a particular field of work under its own management."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a department"
+plural = "departments"
+
+[words.partisipa]
+gloss = "participant (taking part)"
+definition = "A person taking an active part in a specified event or organized activity."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a participant"
+plural = "participants"
+
+[words.udatsa]
+gloss = "success (achievement of a goal)"
+definition = "An outcome that meets the stated criteria for achieving the goal of a particular attempt."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a success"
+plural = "successes"
+
+[words.svoboda]
+gloss = "freedom (absence of a restriction)"
+definition = "The absence of an enforceable prohibition on a specified activity for a particular person or group within a given system of rules."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a freedom"
+plural = "freedoms"
+
+[words.penalta]
+gloss = "fine (monetary penalty)"
+definition = "An amount of money imposed by a competent authority as a penalty for a specified violation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fine"
+plural = "fines"
+
+[words.modela]
+gloss = "model (simplified representation)"
+definition = "A representation that preserves selected features of its subject so that conclusions about those features can be explored."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a model"
+plural = "models"
+
+[words.sumona]
+gloss = "amount (total monetary value)"
+definition = "A monetary quantity stated as a number of units of a specified currency, independent of how it is divided among payments or holdings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sum of money"
+plural = "sums of money"
+
+[words.minister]
+gloss = "minister (government office)"
+definition = "A member of a government's executive leadership formally responsible for a designated area of public affairs."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a government minister"
+plural = "government ministers"
+
+[words.standara]
+gloss = "standard (published specification)"
+definition = "A published specification adopted by a named body that sets requirements for a product, process, or method of measurement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a technical standard"
+plural = "technical standards"
+
+[words.prezider]
+gloss = "chair (presiding officer)"
+definition = "A person appointed or chosen to conduct the proceedings of a meeting or deliberative body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chairperson"
+plural = "chairpersons"
+
+[words.popyta]
+gloss = "attempt (effort toward a result)"
+definition = "An action undertaken to achieve a stated outcome, regardless of whether the outcome is achieved."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an attempt"
+plural = "attempts"
+
+[words.viboron]
+gloss = "choice (act of selection)"
+definition = "An act of selecting one of at least two available alternatives."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a choice"
+plural = "choices"
+
+[words.dogovor]
+gloss = "treaty (agreement between states)"
+definition = "A formal written agreement between states or other subjects of international law intended to create obligations under international law."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a treaty"
+plural = "treaties"
+
+[words.dolya]
+gloss = "share (allocated portion)"
+definition = "The portion of a specified whole assigned to one recipient by a distribution rule or agreement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an allocated share"
+plural = "allocated shares"
+
+[words.korela]
+gloss = "king (male monarch)"
+definition = "A male sovereign who reigns over a kingdom in his own right."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a king"
+plural = "kings"
+
+[words.svoista]
+gloss = "property (attribute of a thing)"
+definition = "A characteristic of a subject for which a value or description can be supplied under stated conditions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a property"
+plural = "properties"
+
+[words.isken]
+gloss = "claim (formal demand for a remedy)"
+definition = "A formal assertion that a specified party owes the claimant a remedy under the rules invoked in a proceeding."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a legal claim"
+plural = "legal claims"
+
+[words.fragment]
+gloss = "piece (physical fragment)"
+definition = "A detached portion of a formerly continuous physical object that retains some of the original material."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fragment"
+plural = "fragments"
+
+[words.eleksia]
+gloss = "election (selection by voting)"
+definition = "A formal process in which eligible people cast votes to select who will hold one or more designated positions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an election"
+plural = "elections"
+
+[words.soglas]
+gloss = "agreement (mutual commitment)"
+definition = "An arrangement to which all identified parties have given their assent concerning what each will do or accept."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an agreement"
+plural = "agreements"
+
+[words.ofitsal]
+gloss = "official (public officeholder)"
+definition = "A person holding a public post that confers authority to make or implement decisions for a government body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a public official"
+plural = "public officials"
+
+[words.neuspeh]
+gloss = "failure (goal not reached)"
+definition = "A completed attempt whose result falls short of a stated condition required for success."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a failed attempt"
+plural = "failed attempts"
+
+[words.parlament]
+gloss = "parliament (legislature)"
+definition = "A representative assembly with authority under a political system to debate and pass legislation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a parliament"
+plural = "parliaments"
+
+[words.dnovina]
+gloss = "bottom (inner base of a container)"
+definition = "The interior surface that supports a container's contents from below when the container stands in its intended upright position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an inner base"
+plural = "inner bases"
+
+[words.kvinara]
+gloss = "queen (reigning monarch)"
+definition = "A female sovereign who reigns over a kingdom in her own right."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reigning queen"
+plural = "reigning queens"
+
+[words.krimena]
+gloss = "crime (prohibited act)"
+definition = "An act or omission classified as a crime under the law applicable at the specified time and place."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a criminal offense"
+plural = "criminal offenses"
+
+[words.konflikta]
+gloss = "conflict (incompatible aims)"
+definition = "A situation in which two or more parties pursue aims that cannot all be fulfilled under the stated conditions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a conflict"
+plural = "conflicts"
+
+[words.agentura]
+gloss = "agency (public body)"
+definition = "A public organization established to carry out a specified administrative or regulatory function on behalf of a government."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a government agency"
+plural = "government agencies"
+
+[words.sudya]
+gloss = "judge (court official)"
+definition = "A public official authorized to hear cases in a court and decide the legal issues assigned to that office."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a judge"
+plural = "judges"
+
+[words.kandidat]
+gloss = "candidate (seeking a position)"
+definition = "A person formally under consideration for selection to a specified position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a candidate"
+plural = "candidates"
+
+[words.prizona]
+gloss = "prison (detention facility)"
+definition = "A secure institution where people are confined under a legal order as part of the criminal justice system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prison"
+plural = "prisons"
+
+[words.koronet]
+gloss = "crown (royal headpiece)"
+definition = "A ceremonial headpiece worn by a monarch as a visible sign of royal office."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a royal crown"
+plural = "royal crowns"
+
+[words.politikant]
+gloss = "politician (public career)"
+definition = "A person whose sustained public activity consists of seeking or exercising political office."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a politician"
+plural = "politicians"
+
+[words.otvora]
+gloss = "hole (opening through material)"
+definition = "An opening that connects two surfaces of an object through its interior and is surrounded on all sides by the object's material."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a through hole"
+plural = "through holes"
+
+[words.konstituta]
+gloss = "constitution (basic law)"
+definition = "The fundamental rules that establish the institutions of a political system and define how their powers are allocated and limited."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a constitution"
+plural = "constitutions"
+
+[words.svidora]
+gloss = "witness (observer of an event)"
+definition = "A person who directly perceived an event and can give an account based on that perception."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a witness"
+plural = "witnesses"
+
+[words.mayora]
+gloss = "mayor (municipal office)"
+definition = "The official designated to preside over or represent a municipality as its civic head."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mayor"
+plural = "mayors"
+
+[words.votera]
+gloss = "voter (participant in a vote)"
+definition = "A person who casts a vote in the particular election or decision being discussed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a voter"
+plural = "voters"
+
+[words.provinsa]
+gloss = "province (territorial division)"
+definition = "An administrative territory below the national level to which a country's laws assign the formal status of a province."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a province"
+plural = "provinces"
+
+[words.jurist]
+gloss = "lawyer (legal professional)"
+definition = "A person professionally qualified in a given jurisdiction to advise clients on law or represent them in legal proceedings."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lawyer"
+plural = "lawyers"
+
+[words.fundator]
+gloss = "founder (person who starts an organization)"
+definition = "A person who takes part in establishing an organization at the time it begins to operate."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a founder"
+plural = "founders"
+
+[words.verdikta]
+gloss = "verdict (finding in a trial)"
+definition = "The formal finding of the person or body charged with deciding the disputed facts in a trial."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a verdict"
+plural = "verdicts"
+
+[words.balota]
+gloss = "ballot (voting form)"
+definition = "A paper or electronic form on which a voter marks a choice in a particular vote."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ballot"
+plural = "ballots"
