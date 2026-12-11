@@ -883,6 +883,10 @@ impl Translator<'_> {
             Phrase::from("a")
         };
         let has_strength_phrase = body.contains("{strength}") || body.contains("{degree}");
+        let by_extent = word.takes_degree()
+            && matches!(stem, "like" | "enjoy" | "admire" | "hate" | "pity")
+            && !has_strength_phrase
+            && adjective.is_none();
         let omitted_intensity = self.language.omitted_intensity(word, args.len());
         if word.takes_degree() {
             let stated_intensity = args.get(word.takes.len() - 1);
@@ -905,7 +909,9 @@ impl Translator<'_> {
                     if self.language.word(root).result == Kind::Intensity =>
                 {
                     let level = self.language.word(root);
-                    let mut degree = if adjective.is_some() {
+                    let mut degree = if by_extent {
+                        Phrase::from(level.extent.as_deref().unwrap_or(&level.english))
+                    } else if adjective.is_some() {
                         Phrase::from(level.adverb.as_deref().unwrap_or(&level.english))
                     } else if has_strength_phrase {
                         Phrase::from(
@@ -920,7 +926,9 @@ impl Translator<'_> {
                     if stated_intensity.is_some() {
                         degree = degree.tag(value);
                     }
-                    if has_strength_phrase || adjective.is_some() {
+                    if by_extent {
+                        degree_tail = phrase!(" ", degree);
+                    } else if has_strength_phrase || adjective.is_some() {
                         strength = degree;
                     } else {
                         preverb = phrase!(degree, " ");
@@ -1104,6 +1112,9 @@ impl Translator<'_> {
             ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
+            if by_extent && index + 1 == word.takes.len() {
+                return phrase!(Phrase::from("how much").tag(&args[index]), " ", clause);
+            }
             if let Some(adjective) = fronted {
                 return phrase!(
                     Phrase::from("how").tag(&args[index]),

@@ -759,6 +759,28 @@ fn infinitives_preserve_the_actor_tense_and_scope() {
 fn english_keeps_the_queried_intensity_in_scope() {
     let language = Language::standard().unwrap();
     for (source, expected) in [
+        ("Kes tu simpat mi kesi?", "How much do you like me?"),
+        ("Mi ne simpat tu forte.", "I do not like you very much."),
+        (
+            "Pre mi enjora konserta leto.",
+            "I enjoyed a concert a little.",
+        ),
+        (
+            "Pre mi enjora konserta moder.",
+            "I enjoyed a concert a fair amount.",
+        ),
+        (
+            "Pre mi enjora konserta vasto.",
+            "I enjoyed a concert immensely.",
+        ),
+        (
+            "Mi asker ki kes tu simpat mi kesi ku.",
+            "I ask how much you like me.",
+        ),
+        (
+            "Kes tu enjora kesi kesi?",
+            "Who or what do you enjoy at what intensity?",
+        ),
         (
             "Kes tu amori mi kesi?",
             "How strongly do you feel a lasting attachment to me?",

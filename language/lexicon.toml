@@ -1567,6 +1567,7 @@ verb = "feel"
 english = "{0} {verb} {strength} reluctance to make an effort"
 
 [words.leto]
+extent = "a little"
 gloss = "mildly"
 definition = "The lowest named degree on the qualitative scale."
 result = "Intensity"
@@ -1576,6 +1577,7 @@ strength = "a mild"
 adverb = "slightly"
 
 [words.moder]
+extent = "a fair amount"
 gloss = "moderately"
 definition = "Degree between mild and strong."
 result = "Intensity"
@@ -1584,6 +1586,7 @@ english = "moderately"
 strength = "a moderate"
 
 [words.forte]
+extent = "very much"
 gloss = "strongly"
 definition = "Degree between moderate and intense."
 result = "Intensity"
@@ -1593,6 +1596,7 @@ strength = "a strong"
 adverb = "very"
 
 [words.vasto]
+extent = "immensely"
 gloss = "intensely"
 definition = "The highest named degree on the qualitative scale."
 result = "Intensity"
@@ -2680,8 +2684,8 @@ definition = "A permanent settlement granted city status by the public authority
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a formally designated city"
-plural = "formally designated cities"
+english = "{0} {verb} a city"
+plural = "cities"
 
 [words.derevna]
 class = true
@@ -9123,8 +9127,8 @@ definition = "An association whose members take part in a recurring shared activ
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a membership club"
-plural = "membership clubs"
+english = "{0} {verb} a club"
+plural = "clubs"
 
 [words.asumi]
 occurrence = true
@@ -9958,8 +9962,8 @@ definition = "A capacity acquired through instruction or experience that enables
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a learned skill"
-plural = "learned skills"
+english = "{0} {verb} a skill"
+plural = "skills"
 
 [words.tenora]
 class = true
@@ -11764,8 +11768,9 @@ definition = "The state of the atmosphere at a specified place and time as descr
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a weather state"
-plural = "weather states"
+english = "{0} {verb} a set of weather conditions"
+plural = "sets of weather conditions"
+english_bare = "weather"
 
 [words.klimata]
 class = true
