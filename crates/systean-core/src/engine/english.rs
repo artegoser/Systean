@@ -291,8 +291,7 @@ impl Translator<'_> {
                         self.clause(word, arguments, mode)
                     }
                     _ if word.result == Kind::Measure => {
-                        let singular = matches!(&arguments[0], Meaning::Number { exact } if exact == "1" || exact == "-1");
-                        let unit = if singular {
+                        let unit = if singular_quantity(&arguments[0]) {
                             &word.gloss
                         } else {
                             word.plural.as_ref().expect("validated unit plural")
@@ -632,10 +631,15 @@ impl Translator<'_> {
         } else {
             self.render(&args[0], Mode::Statement)
         };
+        let plural_measure = matches!(&args[0], Meaning::Word { root, arguments }
+            if self.language.word(root).result == Kind::Measure && !singular_quantity(&arguments[0]));
         let person = if self.language.has_marker(&args[0], Marker::Speaker) {
             Person::First
-        } else if self.language.has_marker(&args[0], Marker::Addressee) || subject.text == "they" {
-            Person::Second
+        } else if self.language.has_marker(&args[0], Marker::Addressee)
+            || subject.text == "they"
+            || plural_measure
+        {
+            Person::SecondOrPlural
         } else {
             Person::Third
         };
@@ -1114,10 +1118,14 @@ fn expand(template: &str, mut argument: impl FnMut(usize) -> Phrase, strength: P
     result
 }
 
+fn singular_quantity(number: &Meaning) -> bool {
+    matches!(number, Meaning::Number { exact } if exact == "1" || exact == "-1")
+}
+
 #[derive(Clone, Copy)]
 enum Person {
     First,
-    Second,
+    SecondOrPlural,
     Third,
 }
 
@@ -1125,7 +1133,7 @@ fn inflect(verb: &str, person: Person) -> String {
     if verb == "be" {
         return match person {
             Person::First => "am",
-            Person::Second => "are",
+            Person::SecondOrPlural => "are",
             Person::Third => "is",
         }
         .into();
@@ -1157,7 +1165,7 @@ fn past(verb: &str, person: Person, override_form: Option<&str>) -> String {
         return form.into();
     }
     let irregular = match verb {
-        "be" if matches!(person, Person::Second) => "were",
+        "be" if matches!(person, Person::SecondOrPlural) => "were",
         "be" => "was",
         "buy" => "bought",
         "drink" => "drank",
