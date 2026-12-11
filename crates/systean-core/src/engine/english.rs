@@ -1066,6 +1066,13 @@ impl Translator<'_> {
             "their"
         } else if matches!(owner, Meaning::QuestionValue { .. }) && self.query_label.is_none() {
             "whose"
+        } else if matches!(owner, Meaning::Word { arguments, .. } if !arguments.is_empty()) {
+            let prefix = if plural {
+                Phrase::default()
+            } else {
+                phrase!(article, " ")
+            };
+            return phrase!(prefix, noun, " of ", self.object(owner));
         } else {
             return phrase!(self.object(owner), "'s ", noun);
         };

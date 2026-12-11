@@ -193,6 +193,14 @@ fn relationships_name_a_participant_without_changing_the_predicate() {
         ("Mama mi patsient.", "My mother is a patient."),
         ("Mi mama patsient.", "I am a patient's mother."),
         ("Mi vedi brato mama tu.", "I see your mother's brother."),
+        (
+            "Mi vedi kompan ki na Vera grup na Niko ku.",
+            "I see a friend of the group consisting of Vera and Niko.",
+        ),
+        (
+            "Rov 2 per kompan ki na Vera grup na Niko ku.",
+            "Exactly 2 people are friends of the group consisting of Vera and Niko.",
+        ),
         ("Mi ne vedi mama tu.", "I do not see your mother."),
         ("Mama mi ne rabot.", "My mother does not work."),
         ("Mi rabot va mama mi rabot.", "I work and my mother works."),
