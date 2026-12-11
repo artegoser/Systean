@@ -100,6 +100,8 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         let valid = if slot == "verb" {
             !std::mem::replace(&mut verb, true)
                 && word.verb.as_ref().is_some_and(|verb| !verb.is_empty())
+        } else if slot == "possessive" {
+            word.verb.is_some() && word.takes.first() == Some(&Kind::Entity)
         } else if slot == "adverb" {
             word.takes_degree()
                 && word.verb.is_some()
@@ -859,6 +861,13 @@ impl Translator<'_> {
                 .strip_prefix("{0} {verb}")
                 .expect("frame translation starts with subject and verb")
         };
+        let adjusted;
+        let body = if body.contains("{possessive}") {
+            adjusted = body.replace("{possessive}", self.possessive(&args[0]).unwrap_or("their"));
+            adjusted.as_str()
+        } else {
+            body
+        };
         let question_slot = if matches!(mode, Mode::Question | Mode::IndirectQuestion) {
             args.iter().position(is_question_phrase)
         } else {
@@ -1141,6 +1150,18 @@ impl Translator<'_> {
         }
     }
 
+    fn possessive(&self, owner: &Meaning) -> Option<&'static str> {
+        if self.language.has_marker(owner, Marker::Speaker) {
+            Some("my")
+        } else if self.language.has_marker(owner, Marker::Addressee) {
+            Some("your")
+        } else if matches!(owner, Meaning::BoundEntity) && matches!(self.bound, Bound::Plural) {
+            Some("their")
+        } else {
+            None
+        }
+    }
+
     fn class_noun(
         &self,
         word: &Word,
@@ -1163,12 +1184,8 @@ impl Translator<'_> {
             }
             return phrase!(determiner.unwrap_or(article), " ", noun);
         };
-        let possessive = if self.language.has_marker(owner, Marker::Speaker) {
-            "my"
-        } else if self.language.has_marker(owner, Marker::Addressee) {
-            "your"
-        } else if matches!(owner, Meaning::BoundEntity) && matches!(self.bound, Bound::Plural) {
-            "their"
+        let possessive = if let Some(pronoun) = self.possessive(owner) {
+            pronoun
         } else if matches!(owner, Meaning::QuestionValue { .. }) && self.query_label.is_none() {
             "whose"
         } else if matches!(owner, Meaning::Word { arguments, .. } if !arguments.is_empty()) {

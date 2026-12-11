@@ -11902,7 +11902,7 @@ definition = "The first is outside the site in the second slot that serves as th
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} away from their base at {1}"
+english = "{0} {verb} away from {possessive} base at {1}"
 
 [words.namesti]
 gloss = "at home (physically in one's dwelling)"
@@ -11910,7 +11910,7 @@ definition = "The first is physically present within their own dwelling, which i
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} at their home at {1}"
+english = "{0} {verb} at home in {1}"
 
 [words.servisa]
 class = true
@@ -12040,8 +12040,9 @@ gloss = "speak up (increase speaking volume)"
 definition = "The first speaks more loudly than they were speaking immediately before."
 result = "Proposition"
 takes = ["Entity"]
-verb = "raise"
-english = "{0} {verb} their speaking volume"
+verb = "speak"
+past = "spoke"
+english = "{0} {verb} more loudly"
 
 [words.krikara]
 occurrence = true
@@ -12472,9 +12473,8 @@ gloss = "take (pick up into one's grip)"
 definition = "The first closes a hand or gripping part around the second and lifts it clear of its support to control it."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "take"
-past = "took"
-english = "{0} {verb} {1} into their grasp"
+verb = "pick"
+english = "{0} {verb} {1} up"
 
 [words.aresti]
 occurrence = true
@@ -12483,7 +12483,7 @@ definition = "The first gains physical control of a person in the second slot wh
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "detain"
-english = "{0} {verb} {1} to prevent their escape"
+english = "{0} {verb} {1} to prevent escape"
 
 [words.zaderga]
 gloss = "hold (restrain a person)"
@@ -12501,7 +12501,7 @@ definition = "The first voluntarily ends the grip with which they held the secon
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "release"
-english = "{0} {verb} their hold on {1}"
+english = "{0} {verb} {possessive} hold on {1}"
 
 [words.zamota]
 occurrence = true
@@ -12983,7 +12983,7 @@ definition = "The garment in the first slot can be worn as designed by the perso
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "fit"
-english = "{0} {verb} {1} at their current body size"
+english = "{0} {verb} {1}"
 
 [words.korespa]
 gloss = "match (agree in a selected property)"
@@ -23999,3 +23999,484 @@ result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "instruct"
 english = "{0} {verb} {1} in {2}"
+
+# Body, appearance, and perception
+
+[words.vidoma]
+gloss = "appearance (visible features)"
+definition = "The combination of visible features by which a person or object looks a particular way to an observer."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a physical appearance"
+plural = "physical appearances"
+
+[words.lumen]
+gloss = "light (visible radiation)"
+definition = "Electromagnetic radiation in the range that can stimulate human vision."
+result = "Entity"
+form = "value"
+english = "light"
+
+[words.glansa]
+gloss = "glance (quick look)"
+definition = "A brief act of directing the eyes toward a person or object before looking away."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a glance"
+plural = "glances"
+
+[words.organik]
+gloss = "organ (body structure)"
+definition = "A distinct part of a living body made of several tissues that work together to perform a particular function."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bodily organ"
+plural = "bodily organs"
+
+[words.volosi]
+gloss = "hair (on the head)"
+definition = "The hair growing on a person’s scalp, considered together rather than as individual strands."
+result = "Entity"
+form = "value"
+english = "scalp hair"
+
+[words.stranda]
+gloss = "hair (single strand)"
+definition = "One thin thread of keratin that grows from a follicle in the skin of a mammal."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a strand of hair"
+plural = "strands of hair"
+
+[words.toraks]
+gloss = "chest (upper torso)"
+definition = "The region of the torso between the neck and abdomen, bounded by the rib cage and containing the heart and lungs."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chest"
+plural = "chests"
+
+[words.grudna]
+gloss = "breast (anatomy)"
+definition = "One of the paired areas of tissue on the front of the human chest that include the mammary glands and a nipple."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a breast"
+plural = "breasts"
+
+[words.slezka]
+gloss = "tear (drop from the eye)"
+definition = "A drop of the liquid that moistens the eye as it gathers at the eyelid or runs down the face."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a teardrop"
+plural = "teardrops"
+
+[words.kletka]
+gloss = "cell (unit of life)"
+definition = "A unit of living matter enclosed by a membrane and containing the machinery for carrying out its own metabolic processes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a living cell"
+plural = "living cells"
+
+[words.sustav]
+gloss = "joint (where bones meet)"
+definition = "A connection between bones in the skeleton, including the tissues that hold the bones together at that point."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a joint"
+plural = "joints"
+
+[words.umbren]
+gloss = "shadow (dark area)"
+definition = "A darker area on a surface where an object blocks some or all of the light from a particular source."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shadow"
+plural = "shadows"
+
+[words.sledok]
+gloss = "footprint"
+definition = "A mark left on a surface by the pressure of a foot or the sole of a shoe during a step."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a footprint"
+plural = "footprints"
+
+[words.smayl]
+gloss = "smile (visible expression)"
+definition = "A facial expression in which the corners of the mouth lift, often accompanied by a change in the shape of the eyes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a smile"
+plural = "smiles"
+
+[words.ladon]
+gloss = "palm (hand)"
+definition = "The inner surface of the hand between the wrist and the bases of the fingers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a palm"
+plural = "palms"
+
+[words.lobo]
+gloss = "forehead"
+definition = "The part of the face above the eyebrows and below the front of the scalp, between the temples."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a forehead"
+plural = "foreheads"
+
+[words.noiza]
+gloss = "noise (unwanted sound)"
+definition = "Sound experienced by a listener as unwanted because it disturbs them or interferes with what they need to hear."
+result = "Entity"
+form = "value"
+english = "noise"
+
+[words.mejila]
+gloss = "cheek"
+definition = "The soft part of either side of the face below the eye and between the side of the nose and the ear."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cheek"
+plural = "cheeks"
+
+[words.smehok]
+gloss = "laughter"
+definition = "The series of short voiced or breathy sounds a person makes when laughing, considered as a continuous sound."
+result = "Entity"
+form = "value"
+english = "laughter"
+
+[words.kulak]
+gloss = "fist (closed hand)"
+definition = "A hand with the fingers bent tightly into the palm and the thumb folded across the fingers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fist"
+plural = "fists"
+
+[words.potum]
+gloss = "sweat (skin secretion)"
+definition = "The watery fluid released by sweat glands onto the surface of the skin."
+result = "Entity"
+form = "value"
+english = "sweat"
+
+[words.refleks]
+gloss = "reflection (visible image)"
+definition = "An image formed when a surface redirects light from an object to the observer in a pattern that preserves the object’s visible form."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reflection"
+plural = "reflections"
+
+[words.gesta]
+gloss = "gesture (visible sign)"
+definition = "A movement of the body made to communicate something to another person, such as a nod or a wave."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gesture"
+plural = "gestures"
+
+[words.brovia]
+gloss = "eyebrow"
+definition = "One of the two bands of short hairs that follow the ridge above each eye."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an eyebrow"
+plural = "eyebrows"
+
+[words.biroda]
+gloss = "beard"
+definition = "Facial hair growing together over the chin and lower jaw, sometimes extending onto the cheeks or neck."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a beard"
+plural = "beards"
+
+[words.osanka]
+gloss = "posture (body position)"
+definition = "The arrangement of the head, trunk, and limbs that a person maintains while sitting, standing, or lying down."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a posture"
+plural = "postures"
+
+[words.tsinok]
+gloss = "chin"
+definition = "The projecting part of the lower face immediately below the lower lip, formed by the front of the lower jaw and its covering tissue."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chin"
+plural = "chins"
+
+[words.talya]
+gloss = "waist"
+definition = "The part of the torso between the lower ribs and the top of the hips, around which a waistband normally sits."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a waist"
+plural = "waists"
+
+[words.hipra]
+gloss = "hip (side of the pelvis)"
+definition = "The area on either side of the body where the upper leg joins the pelvis, including the tissue over the hip joint."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hip"
+plural = "hips"
+
+[words.femora]
+gloss = "thigh"
+definition = "The section of a human leg between the hip and the knee, including the bone and surrounding tissue."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a thigh"
+plural = "thighs"
+
+[words.zratsok]
+gloss = "pupil (opening in the eye)"
+definition = "The opening in the center of the iris through which light enters the eye."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pupil of the eye"
+plural = "pupils of the eye"
+
+[words.nogot]
+gloss = "fingernail"
+definition = "The hard plate of keratin covering the back of the end of a finger or thumb."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fingernail"
+plural = "fingernails"
+
+[words.lidum]
+gloss = "eyelid"
+definition = "One of the movable folds of skin above or below the front of the eye that cover it when the eye closes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an eyelid"
+plural = "eyelids"
+
+[words.skulon]
+gloss = "skull (bony framework)"
+definition = "The bony framework of the head that encloses the brain and supports the face."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a skull"
+plural = "skulls"
+
+[words.rebro]
+gloss = "rib (bone)"
+definition = "One of the curved bones extending from the spine around the sides of the chest to form the rib cage."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rib"
+plural = "ribs"
+
+[words.tselust]
+gloss = "lower jaw"
+definition = "The movable bone forming the lower edge of the face and holding the lower teeth."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lower jaw"
+plural = "lower jaws"
+
+[words.pozvon]
+gloss = "spine (backbone)"
+definition = "The column of linked bones running from the base of the skull down the back and enclosing the spinal canal."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spine"
+plural = "spines"
+
+[words.resnitsa]
+gloss = "eyelash"
+definition = "One of the short hairs that grow along the free edge of an eyelid."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an eyelash"
+plural = "eyelashes"
+
+[words.pyatka]
+gloss = "heel (foot)"
+definition = "The back portion of the human foot below the ankle that supports part of the body’s weight when standing."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a heel"
+plural = "heels"
+
+[words.usati]
+gloss = "mustache"
+definition = "A visible growth of facial hair on the upper lip between the nose and the opening of the mouth."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mustache"
+plural = "mustaches"
+
+# Gestures and personal care
+
+[words.nodira]
+occurrence = true
+gloss = "nod (head movement)"
+definition = "The person lowers and raises the head in a brief movement, without specifying the message conveyed by that movement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "nod"
+past = "nodded"
+english = "{0} {verb}"
+
+[words.mahni]
+occurrence = true
+gloss = "wave (greet with a hand)"
+definition = "The first moves a raised hand from side to side as a greeting or farewell directed at the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "wave"
+english = "{0} {verb} to {1}"
+
+[words.umiva]
+occurrence = true
+gloss = "wash (own face)"
+definition = "The person washes their own face with water to remove dirt or freshen the skin."
+result = "Proposition"
+takes = ["Entity"]
+verb = "wash"
+english = "{0} {verb} {possessive} face"
+
+[words.dusira]
+occurrence = true
+gloss = "shower (wash under running water)"
+definition = "The person washes their body under a spray of running water."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a shower"
+
+[words.hlopa]
+occurrence = true
+gloss = "clap (hands)"
+definition = "The person strikes the palms together to make a sharp sound."
+result = "Proposition"
+takes = ["Entity"]
+verb = "clap"
+past = "clapped"
+english = "{0} {verb}"
+
+[words.kupatsa]
+occurrence = true
+gloss = "bathe (in a bath)"
+definition = "The person washes their body while sitting or lying in a container of water."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a bath"
+
+[words.lisiy]
+gloss = "bald (hair loss)"
+definition = "The person has lost the hair that once grew over the top of their scalp."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} bald"
+
+[words.bosoy]
+gloss = "barefoot"
+definition = "The person has no footwear or other covering on either foot."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} barefoot"
+
+[words.grumira]
+occurrence = true
+gloss = "comb (own hair)"
+definition = "The person draws a comb through their own scalp hair to untangle or arrange it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "comb"
+english = "{0} {verb} {possessive} hair"
+
+[words.breytsa]
+occurrence = true
+gloss = "shave (own face)"
+definition = "The person cuts their own facial hair close to the skin with a razor or shaver."
+result = "Proposition"
+takes = ["Entity"]
+verb = "shave"
+english = "{0} {verb}"
