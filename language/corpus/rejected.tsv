@@ -75,6 +75,10 @@ sign needs a written document	Pre mi signa kafe.
 email needs digital content	Pre mi maila kniga tu.
 clipboard needs digital content	Pre mi buferi kartofel.
 health condition required	Mi boleyu diskof.
+an illness cannot be possessed	Mi hab prostuda.
+symptoms cannot be owned	Mi imetra hedbol.
+illness under negation	Mi ne hab prostuda.
+condition through a bound reference	Mu na Dara prostuda ki mi hab ref ku.
 medicine required	Pre mi lekami stolik.
 diagnosis needs a condition	Pre medik diagnira mi pilula.
 prescribing needs medicine	Pre medik pripisat prostuda mi.

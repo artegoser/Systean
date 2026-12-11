@@ -479,6 +479,7 @@ impl Translator<'_> {
         }
         let label = match kind {
             Kind::Entity => "entity",
+            Kind::Possession => "possession",
             Kind::Food => "food",
             Kind::Liquid => "liquid",
             Kind::WrittenWork => "written work",
@@ -1414,7 +1415,7 @@ fn is_question_phrase(value: &Meaning) -> bool {
 fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
-        Kind::Food | Kind::Liquid | Kind::WrittenWork => "what",
+        Kind::Possession | Kind::Food | Kind::Liquid | Kind::WrittenWork => "what",
         Kind::HealthCondition => "what condition",
         Kind::Medication => "what medicine",
         Kind::DigitalContent => "what data",

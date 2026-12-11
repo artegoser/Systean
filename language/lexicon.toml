@@ -269,7 +269,7 @@ english = "{0} {verb} {1}"
 gloss = "possess"
 definition = "The first participant has the second in their possession, whether or not they are physically holding it at the time."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Possession"]
 verb = "have"
 english = "{0} {verb} {1}"
 
@@ -15698,7 +15698,7 @@ english = "{0} {verb} {1} apart"
 gloss = "own (have title to property)"
 definition = "The first holds the recognized right of ownership over the second, even when someone else has physical possession of it."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Possession"]
 verb = "own"
 english = "{0} {verb} {1}"
 

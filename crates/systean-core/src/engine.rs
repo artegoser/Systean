@@ -107,6 +107,7 @@ impl std::error::Error for Error {}
 pub enum Kind {
     Any,
     Entity,
+    Possession,
     Food,
     Liquid,
     WrittenWork,
@@ -138,6 +139,7 @@ pub enum Kind {
 impl Kind {
     fn entity_role(self) -> Option<&'static str> {
         match self {
+            Self::Possession => Some("a possession"),
             Self::Food => Some("food"),
             Self::Liquid => Some("a liquid"),
             Self::WrittenWork => Some("a written work"),
@@ -675,7 +677,10 @@ impl Language {
                 )));
             }
             if word.result.entity_role().is_some()
-                || word.roles.iter().any(|kind| kind.entity_role().is_none())
+                || word
+                    .roles
+                    .iter()
+                    .any(|kind| kind.entity_role().is_none() || *kind == Kind::Possession)
                 || !word.roles.is_empty()
                     && !(word.is_entity_class()
                         || word.result == Kind::Entity && word.form == Form::Value)
@@ -1465,8 +1470,14 @@ impl Language {
 
     fn check_entity_role(&self, expected: Kind, root: &str) -> Result<(), Error> {
         let word = self.word(root);
+        // Possession is open to ordinary nouns. A condition describes its bearer
+        // and cannot be held or owned as an item.
+        let compatible = match expected {
+            Kind::Possession => !word.roles.contains(&Kind::HealthCondition),
+            _ => word.roles.contains(&expected),
+        };
         if let Some(role) = expected.entity_role()
-            && !word.roles.contains(&expected)
+            && !compatible
             && !word.unresolved
             && word.relative_to.is_none()
         {
