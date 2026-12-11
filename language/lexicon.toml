@@ -26360,3 +26360,478 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a juror"
 plural = "jurors"
+
+# Sports, audiences and the arts
+
+[words.dosug]
+gloss = "leisure time"
+definition = "Time a person can use as they choose after allowing for work, personal care and other obligations."
+result = "Entity"
+form = "value"
+english = "leisure time"
+
+[words.vidigra]
+roles = ["DigitalContent"]
+gloss = "video game"
+definition = "A game in which an electronic device processes player input and displays the resulting changes on a screen."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a video game"
+plural = "video games"
+
+[words.sportkort]
+gloss = "court (sports surface)"
+definition = "A level playing surface marked with the boundaries and subdivisions for a court sport such as tennis or basketball."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sports court"
+plural = "sports courts"
+
+[words.rezbal]
+gloss = "score (points earned)"
+definition = "The total number of points credited to one participant in a contest at a particular stage of play."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a score"
+plural = "scores"
+
+[words.sezon]
+gloss = "season (sports calendar)"
+definition = "The part of a year or cycle in which a particular sport or league holds its scheduled competitions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sports season"
+plural = "sports seasons"
+
+[words.sportfeld]
+gloss = "playing field (outdoor sports)"
+definition = "An outdoor area marked with boundaries for playing a field sport."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a playing field"
+plural = "playing fields"
+
+[words.final]
+gloss = "final (deciding match)"
+definition = "The last match of a knockout competition, in which the remaining two sides compete for the title."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a final"
+plural = "finals"
+
+[words.golev]
+gloss = "goal (scoring event)"
+definition = "A scoring event awarded when a ball or puck legally crosses the goal line into the designated target in a sport."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a goal in a game"
+plural = "goals in a game"
+
+[words.kinostar]
+gloss = "star (film performer)"
+definition = "A film actor whose name or image is widely recognized by movie audiences and used to attract viewers to a film."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a movie star"
+plural = "movie stars"
+
+[words.gonka]
+gloss = "race (speed contest)"
+definition = "A contest to complete a set course in the shortest time or to cover the greatest distance in a set time."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a race"
+plural = "races"
+
+[words.konkursen]
+gloss = "competition (organized contest)"
+definition = "An event where entrants are ranked by performance under announced rules to determine a winner or winners."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a competition"
+plural = "competitions"
+
+[words.ligas]
+gloss = "league (sports association)"
+definition = "An association of teams or players that organizes a recurring program of matches and ranks members by results."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sports league"
+plural = "sports leagues"
+
+[words.ravnigra]
+gloss = "draw (tied result)"
+definition = "The official result of a completed contest in which opposing sides are credited with equal standing and neither wins."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a draw"
+plural = "draws"
+
+[words.zritel]
+gloss = "spectator (live event)"
+definition = "A person present at an event to watch it while it happens, without taking part in it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spectator"
+plural = "spectators"
+
+[words.futbol]
+gloss = "soccer (association football)"
+definition = "A team sport in which players try to put a ball into the opposing goal, with deliberate handling during open play restricted to goalkeepers in their own penalty areas."
+result = "Entity"
+form = "value"
+english = "soccer"
+
+[words.matser]
+gloss = "match (sport)"
+definition = "A single contest in which two players or two teams compete against each other under the rules of a sport."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a match"
+plural = "matches"
+
+[words.muzinst]
+gloss = "musical instrument"
+definition = "A device made or adapted for a performer to produce and control sounds as music."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a musical instrument"
+plural = "musical instruments"
+
+[words.trofey]
+gloss = "trophy (prize object)"
+definition = "A ceremonial object presented to a winner for display as a lasting sign of victory."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trophy"
+plural = "trophies"
+
+[words.fiksion]
+roles = ["WrittenWork"]
+gloss = "fiction (prose)"
+definition = "Narrative prose presented as an invented story even when it draws on real people or events."
+result = "Entity"
+form = "value"
+english = "prose fiction"
+
+[words.vineron]
+gloss = "winner (contest)"
+definition = "A contestant officially credited with first place under the rules of a competition, including a tie for first place."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a winner"
+plural = "winners"
+
+[words.poezia]
+roles = ["WrittenWork"]
+gloss = "poetry (works)"
+definition = "Literary works composed in verse, including free verse, considered together."
+result = "Entity"
+form = "value"
+english = "poetry"
+
+[words.skripta]
+roles = ["WrittenWork"]
+gloss = "screenplay"
+definition = "A written plan for a film that sets out its scenes, visible action and spoken dialogue."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a screenplay"
+plural = "screenplays"
+
+[words.basketbol]
+gloss = "basketball (sport)"
+definition = "A court sport in which two teams score by sending a ball down through a raised hoop and players bounce the ball while moving with it."
+result = "Entity"
+form = "value"
+english = "basketball"
+
+[words.turnir]
+gloss = "tournament"
+definition = "A competition made up of a series of matches whose combined results determine an overall winner."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tournament"
+plural = "tournaments"
+
+[words.dokumental]
+roles = ["DigitalContent"]
+gloss = "documentary (film)"
+definition = "A film that presents real people, events or conditions as a factual account supported by recorded material."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a documentary film"
+plural = "documentary films"
+
+[words.tsempion]
+gloss = "champion (title holder)"
+definition = "A competitor or team holding a title awarded for winning a championship in a specific event or division."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a champion"
+plural = "champions"
+
+[words.medal]
+gloss = "medal (award)"
+definition = "A piece of metal stamped with a design or inscription and presented to mark an achievement or service."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a medal"
+plural = "medals"
+
+[words.operata]
+gloss = "opera (work)"
+definition = "A dramatic work written for the stage in which the characters carry the action through singing with instrumental accompaniment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an opera"
+plural = "operas"
+
+[words.komikbuk]
+roles = ["WrittenWork"]
+gloss = "comic book"
+definition = "A book or booklet telling a story through a sequence of illustrated panels, often with words inside the panels."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a comic book"
+plural = "comic books"
+
+[words.fotomaster]
+gloss = "photographer"
+definition = "A person who takes photographs as a profession or a regular creative pursuit."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a photographer"
+plural = "photographers"
+
+[words.hokey]
+gloss = "ice hockey"
+definition = "A team sport played on ice in which skaters use sticks to send a puck into the opposing goal."
+result = "Entity"
+form = "value"
+english = "ice hockey"
+
+[words.tenis]
+gloss = "tennis"
+definition = "A racket sport in which opponents hit a ball over a net into a marked court and must return it before its second bounce."
+result = "Entity"
+form = "value"
+english = "tennis"
+
+[words.podkast]
+roles = ["DigitalContent"]
+gloss = "podcast (audio series)"
+definition = "An audio series distributed online in episodes that listeners can stream or download on demand."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a podcast"
+plural = "podcasts"
+
+[words.sahmat]
+gloss = "chess"
+definition = "A game for two players on an eight-by-eight board in which six kinds of pieces move by different rules and each player aims to checkmate the other's king."
+result = "Entity"
+form = "value"
+english = "chess"
+
+[words.begun]
+gloss = "runner (athlete)"
+definition = "A person who runs as a form of athletic training or competition."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a runner"
+plural = "runners"
+
+[words.golkiper]
+gloss = "goalkeeper"
+definition = "The player assigned under a sport's rules to guard a team's goal and given special privileges within a defined area."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a goalkeeper"
+plural = "goalkeepers"
+
+# Playing, performing and enjoying a work
+
+[words.akteri]
+occurrence = true
+gloss = "act (perform in a dramatic work)"
+definition = "The first portrays a character in the film or stage production in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "act"
+english = "{0} {verb} in {1}"
+
+[words.repetsa]
+occurrence = true
+gloss = "rehearse (prepare a performance)"
+definition = "The first practices performing the work in the second slot in preparation for a particular presentation or recording."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "rehearse"
+english = "{0} {verb} {1}"
+
+[words.enjora]
+gloss = "enjoy (take pleasure in an experience)"
+definition = "The first feels pleasure while experiencing the activity, work or event in the second slot."
+result = "Affect"
+takes = ["Entity", "Entity", "Intensity"]
+verb = "enjoy"
+english = "{0} {verb} {1}"
+
+[words.komponi]
+occurrence = true
+gloss = "compose (music)"
+definition = "The first creates the musical work in the second slot by choosing and arranging its sounds and their timing."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "compose"
+english = "{0} {verb} {1}"
+
+[words.servbol]
+occurrence = true
+gloss = "serve (put a ball in play)"
+definition = "The player starts a point by striking the ball into play in accordance with the game's serving rules."
+result = "Proposition"
+takes = ["Entity"]
+verb = "serve"
+english = "{0} {verb} the ball"
+
+[words.napeva]
+occurrence = true
+gloss = "sing (perform a song)"
+definition = "The first performs the song in the second slot with their voice, following the song's melody."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sing"
+past = "sang"
+english = "{0} {verb} {1}"
+
+[words.pasbol]
+occurrence = true
+gloss = "pass (ball to teammate)"
+definition = "The first deliberately sends the ball in play toward the teammate in the second slot so that teammate can take possession."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pass"
+english = "{0} {verb} the ball to {1}"
+
+[words.ravnomat]
+occurrence = true
+gloss = "draw with (tie in a match)"
+definition = "The first finishes a match against the second with a result officially recorded as a draw."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "draw"
+past = "drew"
+english = "{0} {verb} with {1}"
+
+[words.pereigra]
+occurrence = true
+gloss = "beat (defeat a competitor)"
+definition = "The first wins a direct contest against the competitor in the second slot under the rules of that contest."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "beat"
+past = "beat"
+english = "{0} {verb} {1}"
+
+[words.fanut]
+occurrence = true
+gloss = "cheer for (encourage aloud)"
+definition = "The first calls out to encourage the competitor or team in the second slot during an event."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cheer"
+english = "{0} {verb} for {1}"
+
+[words.zabigol]
+occurrence = true
+gloss = "score a goal"
+definition = "The player earns a goal for their side by sending the ball or puck into the opposing goal under the rules of play."
+result = "Proposition"
+takes = ["Entity"]
+verb = "score"
+english = "{0} {verb} a goal"
+
+[words.kataled]
+occurrence = true
+gloss = "skate (on ice)"
+definition = "The person moves across ice on skates by pushing against the surface with the edges of the blades."
+result = "Proposition"
+takes = ["Entity"]
+verb = "ice-skate"
+english = "{0} {verb}"
+
+[words.veseli]
+occurrence = true
+gloss = "entertain (amuse an audience)"
+definition = "The first performs for the second with the purpose of giving them enjoyment or amusement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "entertain"
+english = "{0} {verb} {1}"
+
+[words.aplodir]
+occurrence = true
+gloss = "applaud (clap in approval)"
+definition = "The first claps their hands to express approval of the person or performance in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "applaud"
+english = "{0} {verb} {1}"
