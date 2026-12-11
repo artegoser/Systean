@@ -23067,3 +23067,466 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} no longer binding"
+
+# Time, reasoning, and everyday decisions
+
+[words.vremya]
+gloss = "time (available for an activity)"
+definition = "The portion of a person’s schedule available for an activity before another commitment or deadline intervenes."
+result = "Entity"
+form = "value"
+english = "time"
+
+[words.isyu]
+gloss = "issue (open question for decision)"
+definition = "A matter that still requires a decision from the people responsible for it and for which no decision has yet been reached."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an unresolved issue"
+plural = "unresolved issues"
+
+[words.forsum]
+gloss = "force (physical interaction)"
+definition = "A push or pull exerted on a body that can change its motion or deform it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a force"
+plural = "forces"
+
+[words.atitud]
+gloss = "attitude (disposition toward something)"
+definition = "A person’s relatively stable tendency to evaluate and respond to a particular person, group, object, or idea in a certain way."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an attitude"
+plural = "attitudes"
+
+[words.posibil]
+gloss = "possibility (potential outcome)"
+definition = "An outcome compatible with what is known about a situation, whether or not anyone expects it to occur."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a possibility"
+plural = "possibilities"
+
+[words.komunika]
+gloss = "communication (conveying information)"
+definition = "The process by which a person conveys information to another through signals that the recipient can interpret."
+result = "Entity"
+form = "value"
+english = "communication"
+
+[words.futur]
+gloss = "future (time still to come)"
+definition = "All time after the instant at which the speaker makes the utterance."
+result = "Entity"
+form = "value"
+english = "the future"
+
+[words.perspekt]
+gloss = "perspective (standpoint)"
+definition = "A way of interpreting a matter shaped by a person’s position, experience, and priorities."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a perspective"
+plural = "perspectives"
+
+[words.pastum]
+gloss = "past (time already elapsed)"
+definition = "All time before the instant at which the speaker makes the utterance."
+result = "Entity"
+form = "value"
+english = "the past"
+
+[words.kontrol]
+gloss = "control (power to direct a process)"
+definition = "The authority and practical ability to determine how a particular operation is carried out and to intervene while it is under way."
+result = "Entity"
+form = "value"
+english = "operational control"
+
+[words.nastoya]
+gloss = "present (current circumstances)"
+definition = "The stretch of time around the moment of speaking in which the current circumstances under discussion remain in effect."
+result = "Entity"
+form = "value"
+english = "the present"
+
+[words.material]
+gloss = "material (substance for making things)"
+definition = "A substance selected for use in making or repairing something because of its physical properties."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a material"
+plural = "materials"
+
+[words.akses]
+gloss = "access (right of entry)"
+definition = "Authorization to enter a particular place under the conditions set by the person or body controlling entry."
+result = "Entity"
+form = "value"
+english = "permission to enter"
+
+[words.energi]
+gloss = "energy (physical quantity)"
+definition = "The physical quantity that a system can transfer to another by doing work or exchanging heat, measured in joules."
+result = "Entity"
+form = "value"
+english = "energy"
+
+[words.smisla]
+gloss = "sense (one meaning of a word)"
+definition = "One distinct conventional meaning of a particular word, counted separately from other meanings carried by the same form."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a word sense"
+plural = "word senses"
+
+[words.diapazon]
+gloss = "range (interval of values)"
+definition = "All values on a scale from a specified lower bound through a specified upper bound, including both bounds."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a range of values"
+plural = "ranges of values"
+
+[words.emotsia]
+gloss = "emotion (felt response)"
+definition = "A mental and bodily response to something a person experiences or imagines, felt as a particular state such as fear, joy, or anger."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an emotion"
+plural = "emotions"
+
+[words.naprav]
+gloss = "direction (course of movement)"
+definition = "The orientation of a moving object’s path at a given instant, including which way along the path it is moving."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a direction of travel"
+plural = "directions of travel"
+
+[words.veroyat]
+gloss = "chance (likelihood)"
+definition = "A numerical measure from zero to one of how likely a specified outcome is under a given model or assessment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a probability"
+plural = "probabilities"
+
+[words.insayt]
+gloss = "understanding (grasp of a subject)"
+definition = "A person’s grasp of how the parts of a subject fit together, enabling them to explain it or apply it to a new case."
+result = "Entity"
+form = "value"
+english = "understanding"
+
+[words.zvuk]
+gloss = "sound (audible event)"
+definition = "An individual event perceived by hearing when vibrations reach the ear, considered independently of what produced it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sound"
+plural = "sounds"
+
+[words.vliyan]
+gloss = "influence (capacity to affect choices)"
+definition = "The capacity to affect another person’s decisions through the weight that person gives to one’s opinions or example."
+result = "Entity"
+form = "value"
+english = "influence"
+
+[words.davlen]
+gloss = "pressure (force per unit area)"
+definition = "The magnitude of the force pressing perpendicular to a surface divided by the area over which that force is distributed."
+result = "Entity"
+form = "value"
+english = "pressure"
+
+[words.otvetstvo]
+gloss = "responsibility (accountability)"
+definition = "The obligation to explain and justify one’s decisions and actions to someone entitled to evaluate them."
+result = "Entity"
+form = "value"
+english = "accountability"
+
+[words.reaktsia]
+gloss = "response (reaction to an event)"
+definition = "A particular change in a person’s behavior or bodily state brought on by an event they experience."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reaction"
+plural = "reactions"
+
+[words.losum]
+gloss = "loss (no longer having something)"
+definition = "An event in which a person ceases to have something of value to them without intending to give it up."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a loss"
+plural = "losses"
+
+[words.element]
+gloss = "element (member of a set)"
+definition = "An individual object considered solely as one of the members of a specified mathematical set."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an element of a set"
+plural = "elements of a set"
+
+[words.ogran]
+gloss = "limit (permitted maximum)"
+definition = "The greatest quantity or value permitted by a stated rule or constraint, including the boundary value itself."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an upper limit"
+plural = "upper limits"
+
+[words.kontsept]
+gloss = "concept (mental category)"
+definition = "A mental representation that groups examples together according to the features a person takes to define a category."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a concept"
+plural = "concepts"
+
+[words.itoga]
+roles = ["WrittenWork"]
+gloss = "conclusion (result of reasoning)"
+definition = "A claim reached by reasoning from one or more premises or observations."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a conclusion"
+plural = "conclusions"
+
+[words.benefit]
+gloss = "benefit (helpful outcome)"
+definition = "A favorable effect that an action or arrangement has on the person or group concerned."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a benefit"
+plural = "benefits"
+
+[words.vizov]
+gloss = "challenge (demanding task)"
+definition = "A task that tests the limits of the abilities or resources of the person undertaking it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a challenge"
+plural = "challenges"
+
+[words.usilie]
+gloss = "effort (exertion)"
+definition = "The physical or mental exertion a person puts into trying to accomplish something, regardless of the result."
+result = "Entity"
+form = "value"
+english = "effort"
+
+[words.diskusia]
+gloss = "discussion (exchange of views)"
+definition = "An exchange in which two or more people offer and examine views on a shared subject."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a discussion"
+plural = "discussions"
+
+[words.poveden]
+gloss = "behavior (observable conduct)"
+definition = "The observable actions and responses of a person or animal in a particular situation or over a period of time."
+result = "Entity"
+form = "value"
+english = "behavior"
+
+[words.kontekst]
+gloss = "context (surrounding words)"
+definition = "The words and sentences around a particular expression that help a reader or listener determine what it refers to."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a linguistic context"
+plural = "linguistic contexts"
+
+[words.advanta]
+gloss = "advantage (relative benefit)"
+definition = "A feature or circumstance that improves one participant’s chances of achieving a goal compared with a particular alternative or competitor."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an advantage"
+plural = "advantages"
+
+[words.izloja]
+roles = ["WrittenWork", "DigitalContent"]
+gloss = "description (account of features)"
+definition = "A spoken or written account identifying the features of a person, object, place, or event so someone else can form an idea of it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a description"
+plural = "descriptions"
+
+[words.debatum]
+gloss = "debate (organized exchange of opposing views)"
+definition = "A discussion organized so that speakers present and defend opposing positions on a stated question."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a debate"
+plural = "debates"
+
+[words.trudnost]
+gloss = "difficulty (obstacle encountered)"
+definition = "A particular circumstance that makes a task harder to perform by increasing the effort, skill, or time it requires."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a difficulty"
+plural = "difficulties"
+
+[words.minusar]
+gloss = "drawback (undesirable feature)"
+definition = "A feature that makes an option less suitable for its intended purpose by imposing a cost or disadvantage on its user."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drawback"
+plural = "drawbacks"
+
+[words.dozvol]
+gloss = "permission (authorization)"
+definition = "Authorization from a person or body with the authority to allow a specified action that would otherwise be restricted."
+result = "Entity"
+form = "value"
+english = "permission"
+
+[words.ojidan]
+gloss = "expectation (predicted outcome)"
+definition = "A belief that a particular event or state of affairs is likely to occur in the future."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an expectation"
+plural = "expectations"
+
+[words.nameren]
+gloss = "intention (settled aim to act)"
+definition = "A decision a person has made to carry out an action in the future, whether or not they have begun to act on it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an intention"
+plural = "intentions"
+
+[words.eksplana]
+roles = ["WrittenWork", "DigitalContent"]
+gloss = "explanation (account of why)"
+definition = "An account that connects an observed fact or event to the reasons or processes that produced it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an explanation"
+plural = "explanations"
+
+[words.dokaz]
+roles = ["WrittenWork", "DigitalContent"]
+gloss = "proof (deductive demonstration)"
+definition = "A sequence of justified inferences establishing that a conclusion follows from given premises by accepted rules of reasoning."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a proof"
+plural = "proofs"
+
+[words.motiv]
+gloss = "motive (reason for acting)"
+definition = "A desire or concern that actually prompts a person to act, whether or not they give it as their stated reason."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a motive"
+plural = "motives"
+
+[words.prioritet]
+gloss = "priority (matter given precedence)"
+definition = "A matter that a person or organization has decided to address before competing demands on the same time or resources."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a priority"
+plural = "priorities"
+
+[words.predpos]
+roles = ["WrittenWork"]
+gloss = "assumption (unverified premise)"
+definition = "A claim accepted as a starting point for reasoning without first establishing its truth in that argument."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an assumption"
+plural = "assumptions"
+
+[words.obzora]
+roles = ["WrittenWork", "DigitalContent"]
+gloss = "overview (summary of main features)"
+definition = "An account that presents the main features of a subject together while leaving out most individual details."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an overview"
+plural = "overviews"
