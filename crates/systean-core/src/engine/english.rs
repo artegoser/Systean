@@ -459,6 +459,8 @@ impl Translator<'_> {
             Kind::Food => "food",
             Kind::Liquid => "liquid",
             Kind::WrittenWork => "written work",
+            Kind::HealthCondition => "health condition",
+            Kind::Medication => "medicine",
             Kind::DigitalContent => "item of digital content",
             Kind::Storage => "storage location",
             Kind::Money => "amount of money",
@@ -1282,6 +1284,8 @@ fn question_word(kind: Kind) -> &'static str {
     match kind {
         Kind::Entity => "who or what",
         Kind::Food | Kind::Liquid | Kind::WrittenWork => "what",
+        Kind::HealthCondition => "what condition",
+        Kind::Medication => "what medicine",
         Kind::DigitalContent => "what data",
         Kind::Storage => "which storage location",
         Kind::Money => "how much money",

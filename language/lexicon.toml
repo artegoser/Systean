@@ -6520,6 +6520,7 @@ english = "{0} {verb} an abdomen"
 plural = "abdomens"
 
 [words.vulna]
+roles = ["HealthCondition"]
 class = true
 gloss = "wound (tissue break)"
 definition = "A break or tear in living tissue caused by physical injury."
@@ -6530,6 +6531,7 @@ english = "{0} {verb} a wound"
 plural = "wounds"
 
 [words.bledma]
+roles = ["HealthCondition"]
 class = true
 gloss = "bruise"
 definition = "An area discolored by blood that has leaked from damaged small vessels into tissue beneath the skin."
@@ -6540,17 +6542,18 @@ english = "{0} {verb} a bruise"
 plural = "bruises"
 
 [words.medisin]
-roles = ["Liquid"]
+roles = ["Liquid", "Medication"]
 class = true
 gloss = "medicine (therapeutic substance)"
 definition = "A substance prepared to prevent, relieve, or treat a disease or symptom when administered to a patient."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a medicinal substance"
-plural = "medicinal substances"
+english = "{0} {verb} a medication"
+plural = "medications"
 
 [words.pilula]
+roles = ["Medication"]
 class = true
 gloss = "pill (solid dose)"
 definition = "A solid dose of medicine prepared as a small unit to be swallowed."
@@ -21730,3 +21733,932 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "knead"
 english = "{0} {verb} {1}"
+
+# Health, care, and rest
+
+[words.zdorova]
+gloss = "health (state of the body and mind)"
+definition = "The condition of a person’s body and mind, including how well they function and the extent to which illness or injury affects them."
+result = "Entity"
+form = "value"
+english = "health"
+
+[words.medrez]
+roles = ["WrittenWork", "DigitalContent"]
+gloss = "test result (medical finding)"
+definition = "The finding reported for a particular patient after a specified medical test, such as a measured value or a stated observation."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a medical test result"
+plural = "medical test results"
+
+[words.medker]
+gloss = "health care (professional services)"
+definition = "Services provided by trained practitioners to maintain a person’s health, assess health problems, or treat illness or injury."
+result = "Entity"
+form = "value"
+english = "health care"
+
+[words.lekare]
+gloss = "treatment (course of medical care)"
+definition = "Care directed at a particular illness or injury to relieve its effects, bring about recovery, or keep it from getting worse."
+result = "Entity"
+form = "value"
+english = "medical treatment"
+
+[words.otdih]
+gloss = "rest (break from exertion)"
+definition = "A period in which a person suspends demanding activity in order to recover strength or attention."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a period of rest"
+plural = "periods of rest"
+
+[words.medtest]
+gloss = "test (medical investigation)"
+definition = "An examination or measurement made to obtain evidence about a person’s health or a particular medical condition."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a medical test"
+plural = "medical tests"
+
+[words.medkarta]
+roles = ["WrittenWork", "DigitalContent"]
+gloss = "medical record (patient history)"
+definition = "A record kept for an individual patient that brings together information about their health, examinations, and treatment over time."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a medical record"
+plural = "medical records"
+
+[words.medpolis]
+gloss = "health insurance"
+definition = "An arrangement under which an insurer covers agreed costs of health care for the insured person on the terms of a policy."
+result = "Entity"
+form = "value"
+english = "health insurance"
+
+[words.operatsia]
+gloss = "operation (surgical procedure)"
+definition = "A medical procedure in which a practitioner uses instruments to examine, remove, repair, or alter tissue inside or on a patient’s body."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a surgical operation"
+plural = "surgical operations"
+
+[words.bolezna]
+roles = ["HealthCondition"]
+gloss = "disease (disorder of bodily function)"
+definition = "A disorder that impairs the normal structure or functioning of an organism and has a recognizable pattern of effects on it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a disease"
+plural = "diseases"
+
+[words.visia]
+gloss = "vision (ability to see)"
+definition = "The ability to perceive light and distinguish objects, forms, and movement using the eyes."
+result = "Entity"
+form = "value"
+english = "eyesight"
+
+[words.prostuda]
+roles = ["HealthCondition"]
+gloss = "cold (common respiratory illness)"
+definition = "A short viral illness of the upper airways commonly marked by a runny or blocked nose, sneezing, and a sore throat."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cold"
+plural = "colds"
+
+[words.presang]
+gloss = "blood pressure"
+definition = "The pressure of circulating blood against the walls of the arteries."
+result = "Entity"
+form = "value"
+english = "blood pressure"
+
+[words.rakon]
+roles = ["HealthCondition"]
+gloss = "cancer (disease)"
+definition = "A disease in which abnormal cells grow without normal control and can invade surrounding tissue or spread to other parts of the body."
+result = "Entity"
+form = "value"
+english = "cancer"
+
+[words.slipum]
+gloss = "sleep (state of rest)"
+definition = "A recurring state of rest during which awareness of the surroundings decreases and a person can normally be awakened."
+result = "Entity"
+form = "value"
+english = "sleep"
+
+[words.snovid]
+gloss = "dream (experience during sleep)"
+definition = "An experience of images, thoughts, or events that occurs in a person’s mind while they are asleep."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dream"
+plural = "dreams"
+
+[words.medvizit]
+gloss = "medical appointment"
+definition = "An arrangement for a patient to meet a health professional at an agreed time for an examination, advice, or treatment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a medical appointment"
+plural = "medical appointments"
+
+[words.terma]
+gloss = "body temperature"
+definition = "The temperature of a person’s body at a particular time, as measured at a specified site."
+result = "Entity"
+form = "value"
+english = "body temperature"
+
+[words.meditsina]
+gloss = "medicine (field of practice)"
+definition = "The field of knowledge and practice concerned with preventing, recognizing, and treating illness and injury in people."
+result = "Entity"
+form = "value"
+english = "medicine"
+
+[words.osaz]
+gloss = "touch (sense of contact)"
+definition = "The ability to detect contact, pressure, and vibration through receptors in the skin."
+result = "Entity"
+form = "value"
+english = "the sense of touch"
+
+[words.ravnoves]
+gloss = "balance (bodily stability)"
+definition = "The ability to maintain a stable body position while standing still or moving."
+result = "Entity"
+form = "value"
+english = "physical balance"
+
+[words.ilnes]
+roles = ["HealthCondition"]
+gloss = "illness (episode of poor health)"
+definition = "A period during which a person has symptoms that interfere with their usual activities or sense of well-being, considered as one episode in that person’s life."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an illness"
+plural = "illnesses"
+
+[words.travma]
+roles = ["HealthCondition"]
+gloss = "injury (physical damage)"
+definition = "Damage to living tissue caused by an external event such as a fall, impact, or exposure to heat."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a physical injury"
+plural = "physical injuries"
+
+[words.terapi]
+gloss = "therapy (planned series of sessions)"
+definition = "A planned series of sessions in which a practitioner works with a person to improve a particular physical or psychological function."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a course of therapy"
+plural = "courses of therapy"
+
+[words.emerg]
+gloss = "emergency (urgent danger)"
+definition = "A situation in which a serious threat to life, health, or property requires action without delay."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an emergency"
+plural = "emergencies"
+
+[words.sluhen]
+gloss = "hearing (ability to hear)"
+definition = "The ability to detect sounds and distinguish their features using the ears."
+result = "Entity"
+form = "value"
+english = "hearing"
+
+[words.aksident]
+gloss = "accident (unintended harmful event)"
+definition = "An unintended event that causes injury or damage during an activity that was not meant to produce that harm."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an accident"
+plural = "accidents"
+
+[words.rekaveri]
+gloss = "recovery (return to health)"
+definition = "The process by which a person regains health or physical function after an illness or injury."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a recovery from illness or injury"
+plural = "recoveries from illness or injury"
+
+[words.vardom]
+gloss = "ward (hospital unit)"
+definition = "A section of a hospital where a group of patients stay and receive care under the same nursing team."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hospital ward"
+plural = "hospital wards"
+
+[words.dihanie]
+gloss = "breath (one breathing cycle)"
+definition = "One cycle in which air is drawn into the lungs and then released from them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a breath"
+plural = "breaths"
+
+[words.medos]
+gloss = "checkup (routine medical examination)"
+definition = "A planned examination to assess a person’s general health and look for problems before there is a specific complaint."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a medical checkup"
+plural = "medical checkups"
+
+[words.blednost]
+gloss = "pallor (skin color)"
+definition = "An unusually pale appearance of a person’s skin compared with its usual color under similar lighting."
+result = "Entity"
+form = "value"
+english = "pallor"
+
+[words.disabil]
+gloss = "disability (restriction on daily activity)"
+definition = "A long-term limitation in carrying out daily activities or participating in community life arising from an impairment in interaction with a person’s surroundings."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a disability"
+plural = "disabilities"
+
+[words.diagnoz]
+roles = ["WrittenWork"]
+gloss = "diagnosis (clinical conclusion)"
+definition = "A health professional’s conclusion about which condition accounts for a patient’s symptoms or examination findings."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a diagnosis"
+plural = "diagnoses"
+
+[words.fitnes]
+gloss = "fitness (physical capacity)"
+definition = "The capacity to perform sustained physical work and ordinary movement without becoming unduly tired."
+result = "Entity"
+form = "value"
+english = "physical fitness"
+
+[words.diabet]
+roles = ["HealthCondition"]
+gloss = "diabetes mellitus"
+definition = "A group of conditions in which blood sugar stays too high because the body makes too little insulin or cannot use it effectively."
+result = "Entity"
+form = "value"
+english = "diabetes mellitus"
+
+[words.infektsia]
+roles = ["HealthCondition"]
+gloss = "infection (invasion of the body)"
+definition = "A condition in which disease-causing organisms or viruses enter a body and multiply in it, whether or not symptoms develop."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an infection"
+plural = "infections"
+
+[words.sitbel]
+gloss = "seat belt"
+definition = "A strap fixed to a vehicle seat or frame that restrains the seated passenger during sudden changes in motion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a seat belt"
+plural = "seat belts"
+
+[words.inflam]
+roles = ["HealthCondition"]
+gloss = "inflammation (tissue response)"
+definition = "The response of living tissue to injury or irritation that can cause swelling, warmth, redness, and pain."
+result = "Entity"
+form = "value"
+english = "inflammation"
+
+[words.psiholog]
+gloss = "psychologist"
+definition = "A specialist trained to study human thought, emotion, and behavior or to apply that knowledge in assessing and helping people."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a psychologist"
+plural = "psychologists"
+
+[words.reabil]
+gloss = "rehabilitation (recovery of function)"
+definition = "Care and practice aimed at regaining abilities lost through illness or injury or learning to carry out daily activities despite that loss."
+result = "Entity"
+form = "value"
+english = "rehabilitation"
+
+[words.ojog]
+roles = ["HealthCondition"]
+gloss = "burn (tissue injury)"
+definition = "Damage to body tissue caused by heat, electricity, radiation, or a corrosive substance."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a burn"
+plural = "burns"
+
+[words.preskrip]
+roles = ["WrittenWork", "DigitalContent"]
+gloss = "prescription (authorization for medicine)"
+definition = "An order from an authorized health professional identifying the medicine to be supplied to a particular patient and how it is to be used."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a prescription"
+plural = "prescriptions"
+
+[words.doza]
+roles = ["Medication"]
+gloss = "dose (amount at one time)"
+definition = "An amount of a medicine intended to be given to one person on one occasion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dose of medicine"
+plural = "doses of medicine"
+
+[words.skoraya]
+gloss = "ambulance (patient transport)"
+definition = "A vehicle equipped to transport sick or injured people and provide care to them during the journey."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ambulance"
+plural = "ambulances"
+
+[words.koshmar]
+gloss = "nightmare (frightening dream)"
+definition = "A dream that causes intense fear or distress in the person having it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nightmare"
+plural = "nightmares"
+
+[words.hirurg]
+gloss = "surgeon"
+definition = "A physician whose work includes treating illness and injury by performing operations on the body."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a surgeon"
+plural = "surgeons"
+
+[words.terapist]
+gloss = "therapist (practitioner)"
+definition = "A practitioner trained to conduct sessions aimed at improving a person’s physical or psychological functioning."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a therapist"
+plural = "therapists"
+
+[words.dentist]
+gloss = "dentist"
+definition = "A health professional qualified to examine and treat teeth, gums, and other structures of the mouth."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dentist"
+plural = "dentists"
+
+[words.rolkres]
+gloss = "wheelchair"
+definition = "A chair fitted with wheels that a seated person or an attendant can move to carry the seated person from place to place."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wheelchair"
+plural = "wheelchairs"
+
+[words.pulsar]
+gloss = "pulse (felt arterial beat)"
+definition = "The rhythmic expansion of an artery that can be felt through the skin as the heart pumps blood."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pulse"
+plural = "pulses"
+
+[words.hedbol]
+roles = ["HealthCondition"]
+gloss = "headache"
+definition = "Pain felt in the head, considered as one episode regardless of its cause."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a headache"
+plural = "headaches"
+
+[words.perelom]
+roles = ["HealthCondition"]
+gloss = "fracture (bone)"
+definition = "A crack or break that interrupts the continuity of a bone, whether or not its parts move out of position."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bone fracture"
+plural = "bone fractures"
+
+[words.simptom]
+roles = ["HealthCondition"]
+gloss = "symptom (experienced sign of illness)"
+definition = "A change in how a person feels or functions that the person notices and that may indicate a health problem."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a symptom"
+plural = "symptoms"
+
+[words.skarom]
+gloss = "scar (healed wound)"
+definition = "A lasting patch or line of tissue that forms where a wound has healed and differs from the surrounding tissue in texture or appearance."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scar"
+plural = "scars"
+
+[words.allergia]
+roles = ["HealthCondition"]
+gloss = "allergy (immune reaction tendency)"
+definition = "A tendency for the immune system to react to a particular substance that most people tolerate without that reaction."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an allergy"
+plural = "allergies"
+
+[words.povyaz]
+gloss = "bandage (strip of material)"
+definition = "A strip of cloth or other flexible material wrapped around part of the body to support it or hold a dressing in place."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bandage"
+plural = "bandages"
+
+[words.insomna]
+roles = ["HealthCondition"]
+gloss = "insomnia (difficulty sleeping)"
+definition = "Repeated difficulty falling asleep, staying asleep, or sleeping until the intended waking time despite having the opportunity to sleep."
+result = "Entity"
+form = "value"
+english = "insomnia"
+
+[words.napsa]
+gloss = "nap (short sleep)"
+definition = "A short period of sleep taken separately from the person’s main sleep period for the day."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nap"
+plural = "naps"
+
+[words.serbit]
+gloss = "heartbeat"
+definition = "One complete cycle of contraction and relaxation of the heart as it pumps blood."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a heartbeat"
+plural = "heartbeats"
+
+[words.farmist]
+gloss = "pharmacist"
+definition = "A health professional qualified to prepare or dispense medicines and advise people about their use."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pharmacist"
+plural = "pharmacists"
+
+[words.zubol]
+roles = ["HealthCondition"]
+gloss = "toothache"
+definition = "Pain felt in or immediately around a tooth, considered as one episode."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a toothache"
+plural = "toothaches"
+
+# Health and everyday activities
+
+[words.boleyu]
+gloss = "have (experience a health condition)"
+definition = "The first has the health condition named in the second slot at the time in question, even if they have no symptoms."
+result = "Proposition"
+takes = ["Entity", "HealthCondition"]
+verb = "have"
+english = "{0} {verb} {1}"
+
+[words.lekami]
+occurrence = true
+gloss = "take (use medicine)"
+definition = "The first administers the medicine in the second slot to themselves on one occasion."
+result = "Proposition"
+takes = ["Entity", "Medication"]
+verb = "take"
+past = "took"
+english = "{0} {verb} {1}"
+
+[words.admiti]
+occurrence = true
+gloss = "admit (receive as inpatient)"
+definition = "The first formally accepts the second into the facility named in the third slot for care that includes a stay there."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "admit"
+past = "admitted"
+english = "{0} {verb} {1} to {2} for inpatient care"
+
+[words.eskorta]
+occurrence = true
+gloss = "accompany (escort a person)"
+definition = "The first goes to the destination in the third slot with the second person in order to guide, support, or look after them along the way."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "accompany"
+english = "{0} {verb} {1} to {2}"
+
+[words.mertvi]
+gloss = "dead (formerly alive)"
+definition = "The organism was once alive and its life has irreversibly ended."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} dead"
+
+[words.zabole]
+occurrence = true
+gloss = "fall ill (onset)"
+definition = "The person goes from feeling well to experiencing an illness."
+result = "Proposition"
+takes = ["Entity"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} ill"
+
+[words.otpravi]
+occurrence = true
+gloss = "refer (send for specialist care)"
+definition = "The first directs the second person to the practitioner or service in the third slot for further assessment or care."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "refer"
+past = "referred"
+english = "{0} {verb} {1} to {2}"
+
+[words.zdravi]
+gloss = "healthy (current functioning)"
+definition = "The person’s physical and mental condition allows their usual activities without symptoms or impairment that limit those activities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in good health"
+
+[words.trenir]
+occurrence = true
+gloss = "exercise (train the body)"
+definition = "The person performs planned physical activity for the purpose of improving or maintaining fitness."
+result = "Proposition"
+takes = ["Entity"]
+verb = "exercise"
+english = "{0} {verb}"
+
+[words.unvel]
+gloss = "ill (currently unwell)"
+definition = "The person is experiencing a health problem that disrupts their usual physical or mental functioning."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} ill"
+
+[words.hudet]
+occurrence = true
+gloss = "lose weight (body mass)"
+definition = "The person’s body mass decreases over the interval being considered."
+result = "Proposition"
+takes = ["Entity"]
+verb = "lose"
+past = "lost"
+english = "{0} {verb} weight"
+
+[words.naborsa]
+occurrence = true
+gloss = "gain weight (body mass)"
+definition = "The person’s body mass increases over the interval being considered."
+result = "Proposition"
+takes = ["Entity"]
+verb = "gain"
+english = "{0} {verb} weight"
+
+[words.snitsa]
+occurrence = true
+gloss = "dream about (during sleep)"
+definition = "The first experiences images or events involving the second while asleep."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "dream"
+past = "dreamed"
+english = "{0} {verb} about {1}"
+
+[words.pripisat]
+occurrence = true
+gloss = "prescribe medicine"
+definition = "The first formally authorizes the medicine named in the second slot for use by the patient in the third slot."
+result = "Proposition"
+takes = ["Entity", "Medication", "Entity"]
+verb = "prescribe"
+english = "{0} {verb} {1} for {2}"
+
+[words.vzdoha]
+occurrence = true
+gloss = "sigh"
+definition = "The person takes a deeper breath than usual and lets it out slowly and audibly in one movement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "sigh"
+english = "{0} {verb}"
+
+[words.lekiya]
+occurrence = true
+gloss = "treat (give medical care)"
+definition = "The first provides medical care to the second for the illness or injury named in the third slot, whether or not the person recovers."
+result = "Proposition"
+takes = ["Entity", "Entity", "HealthCondition"]
+verb = "treat"
+english = "{0} {verb} {1} for {2}"
+
+[words.osmira]
+occurrence = true
+gloss = "examine (medical assessment)"
+definition = "The first assesses the health of the second through direct observation and physical examination."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "give"
+past = "gave"
+english = "{0} {verb} {1} a medical examination"
+
+[words.drojat]
+occurrence = true
+gloss = "shiver (involuntary trembling)"
+definition = "The person’s muscles repeatedly contract without conscious control, causing small rapid movements of the body."
+result = "Proposition"
+takes = ["Entity"]
+verb = "shiver"
+english = "{0} {verb}"
+
+[words.slepoy]
+gloss = "blind (no sight)"
+definition = "The person has no visual perception, including perception of light."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} completely blind"
+
+[words.gluhi]
+gloss = "deaf (no hearing)"
+definition = "The person cannot perceive any sound through hearing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} completely deaf"
+
+[words.budit]
+occurrence = true
+gloss = "wake (cause to stop sleeping)"
+definition = "The first causes the second to pass from sleep to wakefulness."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "wake"
+past = "woke"
+english = "{0} {verb} {1} up"
+
+[words.rastyan]
+occurrence = true
+gloss = "stretch (extend the body)"
+definition = "The person deliberately extends the limbs or torso to lengthen and loosen the muscles."
+result = "Proposition"
+takes = ["Entity"]
+verb = "stretch"
+english = "{0} {verb}"
+
+[words.obmor]
+occurrence = true
+gloss = "faint (briefly lose consciousness)"
+definition = "The person briefly loses consciousness and the ability to remain upright, then regains consciousness spontaneously."
+result = "Proposition"
+takes = ["Entity"]
+verb = "faint"
+english = "{0} {verb}"
+
+[words.izleki]
+occurrence = true
+gloss = "cure (end a disease)"
+definition = "The first brings about the end of the disease named in the third slot in the person named in the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "HealthCondition"]
+verb = "cure"
+english = "{0} {verb} {1} of {2}"
+
+[words.konsulti]
+occurrence = true
+gloss = "consult (seek professional advice)"
+definition = "The first asks the second for advice in a field in which the second has professional expertise."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "consult"
+english = "{0} {verb} {1}"
+
+[words.poteli]
+gloss = "sweat (perspire)"
+definition = "Glands in the skin of the person or animal release sweat onto its surface during the stated period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} sweating"
+
+[words.zajiva]
+occurrence = true
+gloss = "heal (wound closes)"
+definition = "The edges of a wound close and new tissue restores a continuous surface over the damaged area."
+result = "Proposition"
+takes = ["Entity"]
+verb = "heal"
+english = "{0} {verb}"
+
+[words.bodro]
+gloss = "awake (state)"
+definition = "The person is conscious of their surroundings or able to attend to them without first waking from sleep."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} awake"
+
+[words.vipisa]
+occurrence = true
+gloss = "discharge (release from care)"
+definition = "The first formally ends the second person’s stay as a patient in the medical facility named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "discharge"
+english = "{0} {verb} {1} from {2}"
+
+[words.inhala]
+occurrence = true
+gloss = "breathe in"
+definition = "The person draws air into the lungs in a single inward movement of breathing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "breathe"
+english = "{0} {verb} in"
+
+[words.eksala]
+occurrence = true
+gloss = "breathe out"
+definition = "The person releases air from the lungs in a single outward movement of breathing."
+result = "Proposition"
+takes = ["Entity"]
+verb = "breathe"
+english = "{0} {verb} out"
+
+[words.dremat]
+occurrence = true
+gloss = "nap (sleep briefly)"
+definition = "The person sleeps for a short time apart from their main period of sleep."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a nap"
+
+[words.diagnira]
+occurrence = true
+gloss = "diagnose (identify a condition)"
+definition = "The first concludes after clinical assessment that the second has the medical condition named in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "HealthCondition"]
+verb = "diagnose"
+english = "{0} {verb} {1} with {2}"
+
+[words.zevati]
+occurrence = true
+gloss = "yawn"
+definition = "The person opens their mouth wide while taking a prolonged involuntary breath in and then breathing out."
+result = "Proposition"
+takes = ["Entity"]
+verb = "yawn"
+english = "{0} {verb}"
+
+[words.bandaji]
+occurrence = true
+gloss = "bandage (cover a wound)"
+definition = "The first covers an injury or injured body part with a bandage to hold a dressing or support in place."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "bandage"
+english = "{0} {verb} {1}"
+
+[words.hrapi]
+occurrence = true
+gloss = "snore"
+definition = "The person makes a rough vibrating sound as air passes through the upper airway during sleep."
+result = "Proposition"
+takes = ["Entity"]
+verb = "snore"
+english = "{0} {verb}"
+
+[words.blinka]
+occurrence = true
+gloss = "blink (close and reopen the eyes)"
+definition = "The person briefly closes and reopens the eyelids in a single motion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "blink"
+english = "{0} {verb}"
+
+[words.bliden]
+gloss = "bleed (lose blood)"
+definition = "Blood is escaping from damaged blood vessels in the person, animal, or body part named."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} bleeding"

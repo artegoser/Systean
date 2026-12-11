@@ -160,6 +160,8 @@ fn entity_roles_follow_nouns_and_explicit_references() {
         "Mi bibe supat.",
         "Mi edi supat.",
         "Mu na Karo supat ki mi vedi ref ku. Mi edi ref na Karo.",
+        "Mu na Dara pilula ki mi vedi ref ku. Pre mi lekami ref na Dara.",
+        "Mu na Dara prostuda ki mi boleyu ref ku.",
         "Pre mi sahrani foto fail.",
         "Pre mi sahrani dokuma na Nord.",
         "Pre mi sahrani vak diskof.",
