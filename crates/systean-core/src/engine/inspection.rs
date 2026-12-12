@@ -77,7 +77,11 @@ fn map_nodes<'a>(
     );
     if let Meaning::Word { root, arguments } = node {
         let word = language.word(root);
-        for (index, (arg, &kind)) in arguments.iter().zip(&word.takes).enumerate() {
+        for (index, (arg, &kind)) in arguments
+            .iter()
+            .zip(word.argument_kinds(arguments.len()))
+            .enumerate()
+        {
             let kind =
                 if index == 1 && word.action_link.is_some() && language.action_frame(arg).is_some()
                 {

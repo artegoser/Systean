@@ -481,6 +481,16 @@ pub struct Word {
 }
 
 impl Word {
+    // A currency on its own names the unit. With a preceding number it
+    // denotes a sum, whose only child is that number.
+    fn argument_kinds(&self, supplied: usize) -> &[Kind] {
+        if self.currency_unit.is_some() && supplied == 1 {
+            &[Kind::Number]
+        } else {
+            &self.takes
+        }
+    }
+
     fn omits_last(&self, supplied: usize) -> bool {
         self.optional_last && self.takes.len() == supplied + 1
     }

@@ -76,6 +76,8 @@ Write absolute dates as day, month name, and four-digit year. Use 24-hour time a
 
 ## Measurements
 
+Give a sum directly where a sentence calls for money. `Mi vosa 2 euro tu.` means “I owe you 2 euros.” In `Bilet kosta 2 euro.` (“A ticket costs 2 euros”), the price already has separate slots for the number and the currency.
+
 Put the number before its unit. Use `ki … ku` to group the measurement inside a sentence. In `Konserta durata ki 2 hor ku.` (“A concert lasts for 2 hours”), the unit must measure time. For a comparison like `Ki 30 minuta ku dimidia ki 1 hor ku.` (“30 minutes equal half an hour”), both sides must measure the same kind of quantity. Compare temperatures on the Kelvin scale and monetary amounts in the same currency. The parser checks unit compatibility. It does not evaluate the arithmetic.
 
 ## References across sentences

@@ -385,6 +385,12 @@ impl Translator<'_> {
                 .into(),
             Meaning::Word { root, arguments } => {
                 let word = self.language.word(root);
+                if let Some(forms) = &word.currency_unit
+                    && let [number] = arguments.as_slice()
+                {
+                    let unit = &forms[usize::from(!singular_quantity(number))];
+                    return phrase!(self.object(number), " ", unit).tag(meaning);
+                }
                 if word.relative_to.is_some()
                     && let Some(name) = self
                         .references

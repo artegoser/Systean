@@ -1117,6 +1117,9 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                 argument(language, &arguments[index], style, needs_group)
             };
             return match rule.form {
+                Form::Value if rule.currency_unit.is_some() && !arguments.is_empty() => {
+                    phrase!(argument(0, false), " ", word)
+                }
                 Form::Value => word,
                 Form::Frame => frame(language, meaning, style, None),
                 Form::Prefix | Form::Utterance => {

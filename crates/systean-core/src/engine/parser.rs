@@ -223,7 +223,8 @@ fn check_arguments(
                 scopes.push(scope);
             }
             let mut dimension = word.dimension;
-            for (argument, &kind) in arguments.iter_mut().zip(&word.takes) {
+            let kinds = word.argument_kinds(arguments.len());
+            for (argument, &kind) in arguments.iter_mut().zip(kinds) {
                 if kind == Kind::Measure
                     && let Meaning::Word { root: unit, .. } = argument
                     && let Some(actual) = language.word(unit).dimension
@@ -456,6 +457,16 @@ impl Parser<'_> {
             Some(subject) => (subject.clone(), Kind::Entity),
             None => self.atom(expected, outer)?,
         };
+        // A price frame already has separate Number and Currency slots.
+        if kind == Kind::Number
+            && (expected.is_entity() || matches!(expected, Kind::Any | Kind::Proposition))
+            && let Some((root, unit)) = self.word().and_then(|token| self.language.lookup(token))
+            && unit.currency_unit.is_some()
+        {
+            self.pos += 1;
+            value = Meaning::word(root, vec![value]);
+            kind = Kind::Entity;
+        }
         let mut frame_used = false;
         // After a conjunction a noun with its own predicate introduces a new subject.
         // At a clause boundary the noun itself predicates a class of the shared subject.
@@ -564,8 +575,15 @@ impl Parser<'_> {
 
     fn check_role(&self, expected: Kind, value: &Meaning, start: usize) -> Result<(), Error> {
         if expected.entity_role().is_some()
-            && let Meaning::ClassEntity { root, .. } | Meaning::Word { root, .. } = value
+            && let Meaning::ClassEntity { root, arguments } | Meaning::Word { root, arguments } =
+                value
         {
+            if self.language.word(root).currency_unit.is_some() && !arguments.is_empty() {
+                return match expected {
+                    Kind::Money | Kind::Possession => Ok(()),
+                    _ => Err(self.error_at(start, "A sum of money does not fit this role.")),
+                };
+            }
             self.language
                 .check_entity_role(expected, root)
                 .map_err(|error| self.error_at(start, error.message))?;
