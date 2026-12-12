@@ -6,7 +6,7 @@ Systean gives each letter a fixed sound and each word a defined sense. The gramm
 
 [Learn Systean](https://systean.vercel.app/learn) · [Browse the dictionary](https://systean.vercel.app/dictionary) · [Open the Workbench](https://systean.vercel.app/analyzer)
 
-## Your first sentence
+## Your first sentences
 
 | Systean | English |
 | --- | --- |
@@ -16,9 +16,20 @@ Systean gives each letter a fixed sound and each word a defined sense. The gramm
 
 `mi` is the speaker and `tu` is the addressee. `vedi` takes the person who sees first and the person or thing they see second. `ne` negates the predicate, and `kes` turns a statement into a question.
 
+## Everyday phrases
+
+| Systean | English |
+| --- | --- |
+| `Mama mi rabot.` | My mother works. |
+| `Mama mi rabot bolnitsa.` | My mother works at a hospital. |
+| `Mi nuz sahrani fail.` | I need to save a file. |
+| `Pre mi sahrani fail diskof.` | I saved a file to a storage disk. |
+
+Put the relationship first in `mama mi` (“my mother”). Swap `mi` for `tu` to say “your mother.” Common nouns such as `fail` (“file”) need no article. The dictionary shows which details you can leave out, such as where you work or where you saved a file.
+
 ## What the language specifies
 
-- **Roles.** `Mi don sol tu.` puts the giver, the thing given, and the recipient in a fixed order.
+- **Roles.** `Mi don kniga tu.` (“I give a book to you”) puts the giver, the thing given, and the recipient in a fixed order.
 - **Scope.** `ki … ku` groups a clause so you can choose exactly what a negation, condition, or other operator applies to.
 - **References.** `na` introduces a name. You can label a person or thing and refer to it in a later sentence.
 - **Time and degree.** You can give a calendar date, a time window with a UTC offset, or an explicit degree of a feeling.
@@ -39,6 +50,7 @@ For the browser lessons, dictionary, and Workbench, see the [site setup](site/RE
 
 - [Language guide](language/GUIDE.md) for grammar, time, references, and pronunciation.
 - [Lexicon](language/lexicon.toml) and [alphabet](language/alphabet.toml) for the words and sounds.
+- [Dictionary reviewer](language/GUIDE.md#review-the-dictionary) to check examples, read pronunciations, and edit entries one at a time.
 - [Expressiveness audit](language/EXPRESSIVENESS.md) for the design and its limits.
 - [Contributing a word](language/GUIDE.md#add-a-word) for dictionary entries and verification.
 

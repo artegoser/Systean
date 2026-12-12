@@ -2,7 +2,7 @@
 
 ## Grammar
 
-- A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Fill the required slots in order.
+- A predicate normally follows its first argument. In `Mi don kniga tu.` (“I give a book to you”), `mi` is the giver, `kniga` is the item and `tu` is the recipient. Each dictionary entry gives the order of its arguments.
 - A common noun can fill a participant slot directly. `Pre mi sahrani fail diskof.` means “I saved a file to a storage disk.” In `Mi ne vedi fail.` (“I do not see a file”), the negation covers the whole claim. Repeating a noun leaves open whether the two mentions refer to the same thing. Use a label to refer back to a specific participant.
 - When the dictionary marks the last participant as optional, you can stop after the object. `Pre mi sahrani fail.` means “I saved a file.” The destination stays open. `Pre mi poluts pismo.` means “I received a letter.” Add the sender at the end, as in `Pre mi poluts pismo na Vera.` (“I received a letter from Vera”). A following noun always fills the available slot.
 - A relationship word comes before the person it relates to. `Mama mi rabot.` means “My mother works.” `Mi vedi mama tu.` means “I see your mother.” After a subject the same word makes a claim, as in `Mi mama tu.` (“I am your mother”). In `brato mama tu` (“your mother’s brother”), each relationship takes the complete phrase to its right.
@@ -135,12 +135,14 @@ Set `occurrence = true` on a proposition predicate that describes one occurrence
 ```toml
 [words.mit]
 occurrence = true
+optional_last = true
+place_slot = 2
 gloss = "meet"
 definition = "The first person and the second person come together in person."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Entity", "Entity"]
 verb = "meet"
-english = "{0} {verb} {1}"
+english = "{0} {verb} {1} at {2}"
 ```
 
 Give every word a review example in [`language/corpus/roots.tsv`](corpus/roots.tsv). Use several sentences when a word needs a prior reference. The tests reparse the written and spoken forms. [Dialogue examples](corpus/dialogues.tsv) also check the expected English translation. [`language/corpus/rejected.tsv`](corpus/rejected.tsv) covers incomplete expressions and invalid constructions.
