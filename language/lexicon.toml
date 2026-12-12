@@ -29050,3 +29050,502 @@ takes = ["Entity"]
 verb = "catch"
 past = "caught"
 english = "{0} {verb} {possessive} breath"
+
+# Parts of a home, household equipment, and building materials
+
+[words.stiral]
+gloss = "washing machine"
+definition = "An appliance that cleans clothing and other textiles by moving them in water with a washing agent and then rinsing them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a washing machine"
+plural = "washing machines"
+
+[words.homlot]
+gloss = "lot (piece of land)"
+definition = "A continuous area of ground with defined boundaries treated as a single unit for ownership or development."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a plot of land"
+plural = "plots of land"
+
+[words.plankin]
+gloss = "board (lumber)"
+definition = "A flat length of sawn wood with parallel faces and a width greater than its thickness, intended for building or making things."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a wooden board"
+plural = "wooden boards"
+
+[words.bekdor]
+gloss = "backyard"
+definition = "The part of the outdoor ground belonging to a house that lies behind the house as seen from its main entrance."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a backyard"
+plural = "backyards"
+
+[words.dimnik]
+gloss = "chimney"
+definition = "A vertical structure containing a passage that carries smoke and hot gases from a fire out above a roof."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chimney"
+plural = "chimneys"
+
+[words.paypa]
+gloss = "pipe (fluid conduit)"
+definition = "A length of rigid hollow material made to convey a liquid or gas along its interior."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pipe"
+plural = "pipes"
+
+[words.steyra]
+gloss = "landing (stairs)"
+definition = "A level area at the top of a flight of stairs where people can step off the stairs or turn to continue up another flight."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stair landing"
+plural = "stair landings"
+
+[words.ladira]
+gloss = "ladder"
+definition = "A climbing device with a series of rungs fixed between two long side rails."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ladder"
+plural = "ladders"
+
+[words.skotep]
+gloss = "tape (adhesive strip)"
+definition = "A narrow flexible strip with a coating that sticks to a surface when pressed against it."
+result = "Entity"
+form = "value"
+english = "adhesive tape"
+
+[words.zvonok]
+gloss = "doorbell"
+definition = "A device visitors operate at an entrance to make a sound inside announcing their arrival."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a doorbell"
+plural = "doorbells"
+
+[words.utyug]
+gloss = "iron (clothes press)"
+definition = "A handheld appliance with a flat heated base that presses creases out of cloth."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a clothes iron"
+plural = "clothes irons"
+
+[words.panelka]
+gloss = "panel (construction)"
+definition = "A broad flat component fitted into a larger structure to form part of a wall, ceiling or door."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a building panel"
+plural = "building panels"
+
+[words.kaunta]
+gloss = "counter (kitchen work surface)"
+definition = "A fixed horizontal surface at a comfortable standing height in a kitchen, used for preparing food."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a kitchen counter"
+plural = "kitchen counters"
+
+[words.hendla]
+gloss = "door handle"
+definition = "The part of a door made to be grasped to move the door or operate its latch."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a door handle"
+plural = "door handles"
+
+[words.uzelok]
+gloss = "knot (in a cord)"
+definition = "An arrangement of interlaced turns of cord that holds in place when the cord is pulled tight."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a knot"
+plural = "knots"
+
+[words.perila]
+gloss = "handrail"
+definition = "A rail placed within reach along steps, a slope or a walkway to steady a person who holds it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a handrail"
+plural = "handrails"
+
+[words.vinrama]
+gloss = "window frame"
+definition = "The fixed structure around a window opening that supports the glass or the parts of the window that move."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a window frame"
+plural = "window frames"
+
+[words.plita]
+gloss = "stove (cooking surface)"
+definition = "A kitchen appliance with heating elements or burners that heat cooking vessels placed on top."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cooking stove"
+plural = "cooking stoves"
+
+[words.porenda]
+gloss = "porch"
+definition = "A covered area attached to the outside of a building at an entrance, with space to stand before going through the door."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a porch"
+plural = "porches"
+
+[words.stepen]
+gloss = "stair (single step)"
+definition = "One of the fixed, level surfaces at successive heights on which people place their feet to go up or down a staircase."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stair"
+plural = "stairs"
+
+[words.stolben]
+gloss = "pole (upright support)"
+definition = "A long slender upright member used to hold something above the ground."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a support pole"
+plural = "support poles"
+
+[words.kandilo]
+gloss = "candle"
+definition = "A wick surrounded by solid fuel that melts near the flame and feeds it as the wick burns."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a candle"
+plural = "candles"
+
+[words.vayra]
+gloss = "wire (electrical conductor)"
+definition = "A single metal strand or bundle of strands forming one continuous conductor for electric current."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an electrical wire"
+plural = "electrical wires"
+
+[words.podval]
+gloss = "basement"
+definition = "A level of a building with its floor below the surrounding ground level and usable rooms beneath the main floor."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a basement"
+plural = "basements"
+
+[words.tentik]
+gloss = "tent (portable shelter)"
+definition = "A portable shelter with a covering of fabric or similar flexible material held up by a supporting frame or tensioned lines."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tent"
+plural = "tents"
+
+[words.saray]
+gloss = "shed (storage building)"
+definition = "A small separate building used to keep tools, equipment or other supplies protected from the weather."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shed"
+plural = "sheds"
+
+[words.fosen]
+gloss = "tap (water outlet)"
+definition = "A fitting with a valve and an outlet that lets someone start, stop and regulate the flow of water from a pipe."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a water tap"
+plural = "water taps"
+
+[words.kirpit]
+gloss = "brick (building unit)"
+definition = "A small rectangular block of hardened material made to be laid in rows with other such blocks to form a structure."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a brick"
+plural = "bricks"
+
+[words.neylik]
+gloss = "nail (fastener)"
+definition = "A slender pointed fastener driven into material by striking its head, held in place by friction along its shank."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nail"
+plural = "nails"
+
+[words.pinok]
+gloss = "clothespin"
+definition = "A small clip that holds the edge of a piece of laundry against a line while it dries."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a clothespin"
+plural = "clothespins"
+
+[words.lopata]
+gloss = "shovel"
+definition = "A tool with a broad blade attached to a handle for lifting loose material such as soil or snow."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shovel"
+plural = "shovels"
+
+[words.hukel]
+gloss = "hook (hanger)"
+definition = "A curved fitting with an open end from which an object can hang."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hook"
+plural = "hooks"
+
+[words.hinja]
+gloss = "hinge"
+definition = "A joint that keeps two parts attached while allowing one to swing relative to the other about a fixed axis."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hinge"
+plural = "hinges"
+
+[words.gazon]
+gloss = "lawn"
+definition = "An area of ground covered with grass that is kept short to form a continuous surface for use or display."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lawn"
+plural = "lawns"
+
+[words.dreyn]
+gloss = "drain (water outlet)"
+definition = "An opening with a connected passage through which unwanted water flows out of a fixture or paved area."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a drain"
+plural = "drains"
+
+[words.barnik]
+gloss = "barn"
+definition = "A farm building used to store harvested crops or house livestock."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a barn"
+plural = "barns"
+
+[words.hamer]
+gloss = "hammer (hand tool)"
+definition = "A hand tool with a heavy head mounted across a handle for striking a surface, especially to drive fasteners."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hammer"
+plural = "hammers"
+
+[words.balika]
+gloss = "beam (structural support)"
+definition = "A long structural member that spans a gap and carries loads across it to supports at its ends."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a support beam"
+plural = "support beams"
+
+[words.vintok]
+gloss = "screw (fastener)"
+definition = "A fastener with a helical ridge along its shaft that advances into material as it is turned."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a screw"
+plural = "screws"
+
+[words.atiko]
+gloss = "attic"
+definition = "The enclosed space immediately under a sloping roof and above the ceiling of the uppermost regular story."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an attic"
+plural = "attics"
+
+[words.taburet]
+gloss = "stool (seat)"
+definition = "A raised seat for one person with no backrest or armrests."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stool"
+plural = "stools"
+
+[words.taylik]
+gloss = "tile (surface covering)"
+definition = "A thin flat piece of hard material made to cover part of a floor, wall or roof alongside other matching pieces."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tile"
+plural = "tiles"
+
+[words.kaminel]
+gloss = "fireplace"
+definition = "A built-in recess or enclosure in a room where a fire can burn to provide heat and vent its smoke outside."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fireplace"
+plural = "fireplaces"
+
+[words.hozik]
+gloss = "hose (flexible tube)"
+definition = "A flexible tube through which a liquid or gas can be delivered to a movable outlet."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hose"
+plural = "hoses"
+
+[words.matik]
+gloss = "doormat"
+definition = "A small mat at an entrance for wiping dirt or moisture from footwear."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a doormat"
+plural = "doormats"
+
+[words.bromik]
+gloss = "broom"
+definition = "A long handle with a bundle of stiff fibers at one end for sweeping loose material off the ground."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a broom"
+plural = "brooms"
+
+[words.hiter]
+gloss = "heater (room appliance)"
+definition = "A device whose purpose is to warm the air or surfaces in a room."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a room heater"
+plural = "room heaters"
+
+[words.mopka]
+gloss = "mop"
+definition = "A long-handled cleaning tool with an absorbent head used to spread or pick up liquid on a floor."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mop"
+plural = "mops"
+
+[words.drayer]
+gloss = "dryer (laundry appliance)"
+definition = "An appliance that removes moisture from washed textiles by moving air through them as they tumble."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a clothes dryer"
+plural = "clothes dryers"
+
+[words.sovok]
+gloss = "dustpan"
+definition = "A shallow tray with a flat edge held against the floor to receive dirt swept into it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dustpan"
+plural = "dustpans"
