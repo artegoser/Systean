@@ -7026,8 +7026,8 @@ gloss = "smell (perceive an odor)"
 definition = "The first perceives an odor given off by the second through the sense of smell."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "detect"
-english = "{0} {verb} the smell of {1}"
+verb = "smell"
+english = "{0} {verb} {1}"
 
 [words.gustato]
 gloss = "taste (perceive a flavor)"
@@ -11069,8 +11069,8 @@ definition = "An article of jewelry forming a closed band meant to encircle a fi
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a finger ring"
-plural = "finger rings"
+english = "{0} {verb} a ring"
+plural = "rings"
 
 [words.brasleta]
 class = true
@@ -11431,8 +11431,8 @@ definition = "An establishment whose principal service is serving alcoholic drin
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a drinking bar"
-plural = "drinking bars"
+english = "{0} {verb} a bar"
+plural = "bars"
 
 [words.palasa]
 class = true
@@ -19567,7 +19567,7 @@ result = "Proposition"
 takes = ["Entity", "Money", "Entity"]
 verb = "lend"
 past = "lent"
-english = "{0} {verb} {1} to {2} under a loan agreement"
+english = "{0} {verb} {1} to {2}"
 
 [words.donativa]
 occurrence = true
@@ -19684,7 +19684,7 @@ definition = "The first receives the money in the second slot from the third on 
 result = "Proposition"
 takes = ["Entity", "Money", "Entity"]
 verb = "borrow"
-english = "{0} {verb} {1} from {2} under a loan agreement"
+english = "{0} {verb} {1} from {2}"
 
 [words.sekonomi]
 occurrence = true
@@ -37650,3 +37650,1158 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a taxpayer"
 plural = "taxpayers"
+
+[words.nakaza]
+gloss = "punishment (imposed penalty)"
+definition = "A penalty deliberately imposed on someone in response to an act judged to be wrong."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a punishment"
+plural = "punishments"
+
+[words.imprubl]
+gloss = "ruble (Russian Empire)"
+definition = "The monetary unit of the Russian Empire in which one ruble comprised one hundred kopecks."
+result = "Entity"
+form = "value"
+roles = ["Currency"]
+currency_unit = ["imperial ruble", "imperial rubles"]
+english = "the imperial ruble"
+
+[words.kopeyka]
+gloss = "kopeck (Russian Empire)"
+definition = "A unit of money equal to one hundredth of a ruble in the monetary system of the Russian Empire."
+result = "Entity"
+form = "value"
+roles = ["Currency"]
+currency_unit = ["imperial kopeck", "imperial kopecks"]
+english = "the imperial kopeck"
+
+[words.zalogum]
+gloss = "pledge (item securing a loan)"
+definition = "An item handed to a lender to secure repayment of a loan and recoverable on fulfillment of the agreed terms."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pledge"
+plural = "pledges"
+
+[words.ponbroker]
+gloss = "pawnbroker"
+definition = "A person who lends money against movable goods left in their custody as security for repayment."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pawnbroker"
+plural = "pawnbrokers"
+
+[words.zaloji]
+gloss = "pawn (pledge for a loan)"
+definition = "The first leaves the item in the second slot with the lender in the third as security for a loan, retaining the right to recover it under the agreed terms."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity", "Entity"]
+verb = "pawn"
+english = "{0} {verb} {1} with {2}"
+
+[words.vikupi]
+gloss = "redeem (recover a pledge)"
+definition = "The first recovers the pledged item in the second slot by meeting the terms for repayment."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "redeem"
+english = "{0} {verb} {1} from pawn"
+
+[words.lombarda]
+gloss = "pawnshop"
+definition = "A place of business where borrowers leave personal items with a lender as security for loans."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pawnshop"
+plural = "pawnshops"
+
+[words.kreditor]
+gloss = "creditor of"
+definition = "The first has the right to receive payment of a debt owed by the second."
+result = "Proposition"
+class = true
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a creditor of {1}"
+plural = "creditors"
+
+[words.debitor]
+gloss = "debtor of"
+definition = "The first owes the second a payment that has yet to be made."
+result = "Proposition"
+class = true
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a debtor of {1}"
+plural = "debtors"
+
+[words.landledi]
+gloss = "landlady of (rented accommodation)"
+definition = "The first is a woman who lets living quarters to the second in exchange for rent."
+result = "Proposition"
+class = true
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a landlady of {1}"
+plural = "landladys"
+
+[words.tenanta]
+gloss = "tenant of (rented accommodation)"
+definition = "The first has the right to occupy living quarters under a rental agreement with the second."
+result = "Proposition"
+class = true
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a tenant of {1}"
+plural = "tenants"
+
+[words.rentora]
+gloss = "rented room"
+definition = "A room that an occupant pays to use as living quarters under a rental agreement."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rented room"
+plural = "rented rooms"
+
+[words.mansarda]
+gloss = "garret"
+definition = "A room used as living quarters in the space directly beneath a sloping roof."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a garret"
+plural = "garrets"
+
+[words.podlet]
+gloss = "sublease (rent from a tenant)"
+definition = "The first rents the premises in the second slot from the third, who in turn rents them from someone else."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity", "Entity"]
+verb = "rent"
+english = "{0} {verb} {1} from {2} under a sublease"
+
+[words.etafo]
+gloss = "story (level of a building)"
+definition = "The part of a building between a floor and the next floor above it or, at the top, the roof."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a story"
+plural = "stories"
+
+[words.etajna]
+gloss = "on floor (numbered from ground level)"
+definition = "The first is on the numbered story of a building, counting the ground story as 1 and increasing by one at each higher level."
+result = "Proposition"
+takes = ["Entity", "Count"]
+verb = "be"
+english = "{0} {verb} on floor {1}"
+
+[words.etajem]
+gloss = "story count (above ground)"
+definition = "The building has the stated number of stories at or above ground level, counting the entrance level as one."
+result = "Proposition"
+takes = ["Entity", "Count"]
+verb = "have"
+english = "{0} {verb} {1}"
+count_noun = ["story", "stories"]
+
+[words.pereula]
+gloss = "alley (narrow street)"
+definition = "A narrow passage open to pedestrian traffic between buildings that connects a street with another street or a yard."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an alley"
+plural = "alleys"
+
+[words.vhodnik]
+gloss = "entrance hall"
+definition = "The interior space immediately inside a dwelling’s main entrance from which other rooms are reached."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an entrance hall"
+plural = "entrance halls"
+
+[words.dorsil]
+gloss = "doorsill"
+definition = "The strip of material spanning the bottom of a doorway between the two sides of the opening."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a doorsill"
+plural = "doorsills"
+
+[words.stvorak]
+gloss = "doorway"
+definition = "An opening in a wall or partition made for passage and fitted or intended to be fitted with a door."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a doorway"
+plural = "doorways"
+
+[words.lokstep]
+gloss = "flight of stairs"
+definition = "A continuous run of steps connecting two levels without an intervening landing."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flight of stairs"
+plural = "flights of stairs"
+
+[words.dorvat]
+gloss = "ring (sound a doorbell)"
+definition = "The person operates the doorbell in the second slot to announce their presence."
+result = "Proposition"
+past = "rang"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "ring"
+english = "{0} {verb} {1}"
+
+[words.rezoni]
+gloss = "ring (make a ringing sound)"
+definition = "The source produces a clear sustained or repeated resonant sound like that of a struck bell."
+result = "Proposition"
+past = "rang"
+occurrence = true
+takes = ["Entity"]
+verb = "ring"
+english = "{0} {verb}"
+
+[words.pletni]
+gloss = "shine (reflect light)"
+definition = "The surface reflects incident light in bright highlights visible to an observer."
+result = "Proposition"
+takes = ["Entity"]
+verb = "gleam"
+english = "{0} {verb}"
+
+[words.domserv]
+gloss = "domestic servant"
+definition = "A person employed by a household to do chores for its members in their home."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a domestic servant"
+plural = "domestic servants"
+
+[words.portaro]
+gloss = "porter (carry goods)"
+definition = "A person employed to carry other people’s belongings between places."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a porter"
+plural = "porters"
+
+[words.dvornika]
+gloss = "building caretaker"
+definition = "A person employed to maintain a building’s shared spaces and the grounds immediately around it."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a building caretaker"
+plural = "building caretakers"
+
+[words.remeslo]
+gloss = "craft (skilled manual trade)"
+definition = "An occupation in which a person makes or repairs objects by hand using skills acquired through practice."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a craft"
+plural = "crafts"
+
+[words.artigian]
+gloss = "artisan"
+definition = "A worker who makes or repairs objects by hand using the specialized skills of a trade."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an artisan"
+plural = "artisans"
+
+[words.portnoy]
+gloss = "tailor"
+definition = "A person whose occupation is cutting, sewing and fitting clothing to individual measurements."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tailor"
+plural = "tailors"
+
+[words.hatnik]
+gloss = "hatter"
+definition = "A person whose occupation is making hats for people to wear."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hatter"
+plural = "hatters"
+
+[words.juvelir]
+gloss = "jeweler"
+definition = "A person whose trade is making or repairing jewelry."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a jeweler"
+plural = "jewelers"
+
+[words.moloden]
+gloss = "young (age by a stated standard)"
+definition = "The age of the first falls within the range the second classifies as young for beings of that kind."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} young according to {1}"
+
+[words.beden]
+gloss = "poor (basic needs unmet)"
+definition = "The person lacks the resources to pay for basic necessities such as food and shelter."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} poor"
+
+[words.udalisa]
+gloss = "withdraw (from social contact)"
+definition = "The person deliberately reduces contact with other people and spends more time apart from them."
+result = "Proposition"
+past = "withdrew"
+occurrence = true
+takes = ["Entity"]
+verb = "withdraw"
+english = "{0} {verb} from social contact"
+
+[words.iritan]
+gloss = "irritable"
+definition = "The person is in a state in which even minor disturbances readily provoke annoyance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} irritable"
+
+[words.nervoz]
+gloss = "on edge (tense and alert)"
+definition = "The person remains tense and unusually alert in anticipation of something unwelcome."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} on edge"
+
+[words.fizslab]
+gloss = "weak (lacking physical strength)"
+definition = "The person experiences a loss of the strength ordinarily available to them for physical effort."
+result = "Proposition"
+past = "felt"
+takes = ["Entity"]
+verb = "feel"
+english = "{0} {verb} physically weak"
+
+[words.melota]
+gloss = "trifle (matter of little importance)"
+definition = "A matter whose consequences the speaker judges too small to warrant much attention."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trifle"
+plural = "trifles"
+
+[words.trusost]
+gloss = "cowardice"
+definition = "A disposition to let fear prevent an action that the person believes they ought to take."
+result = "Entity"
+form = "value"
+english = "cowardice"
+
+[words.derzat]
+gloss = "dare (face a feared action)"
+definition = "The person is willing to carry out the stated action despite a risk that gives them reason to hesitate."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "dare"
+english = "{0} {verb} {1}"
+action_link = "to"
+
+[words.boltai]
+gloss = "chatter (idle talk)"
+definition = "The person speaks at length about matters of little consequence without a practical purpose."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "chatter"
+english = "{0} {verb}"
+
+[words.bormot]
+gloss = "mutter (low indistinct speech)"
+definition = "The person speaks in a voice so low and indistinct that a nearby listener has difficulty making out the words."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "mutter"
+english = "{0} {verb}"
+
+[words.grimasa]
+gloss = "grimace (facial movement)"
+definition = "The person briefly twists their facial muscles into an expression of discomfort or distaste."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "grimace"
+english = "{0} {verb}"
+
+[words.mimolet]
+gloss = "slip past (unnoticed)"
+definition = "The first passes close to the second without attracting that person’s attention."
+result = "Proposition"
+past = "slipped"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "slip"
+english = "{0} {verb} past {1} unnoticed"
+
+[words.flinsa]
+gloss = "start (sudden involuntary movement)"
+definition = "The person makes a brief involuntary movement in immediate response to a sudden stimulus."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "flinch"
+english = "{0} {verb}"
+
+[words.snovan]
+gloss = "daydream (imagine while awake)"
+definition = "While awake, the person turns attention away from the immediate surroundings to an imagined sequence of events."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "daydream"
+english = "{0} {verb}"
+
+[words.zamisla]
+gloss = "scheme (intended course of action)"
+definition = "A course of action kept private by its author to prevent others from interfering with the intended result."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scheme"
+plural = "schemes"
+
+[words.gubita]
+gloss = "ruin (prevent success)"
+definition = "The first causes the undertaking in the second slot to become incapable of achieving its intended result."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "ruin"
+english = "{0} {verb} {1}"
+
+[words.probafo]
+gloss = "trial run"
+definition = "An attempt made in advance to learn how a planned activity will work under conditions like those expected."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trial run"
+plural = "trial runs"
+
+[words.medlen]
+gloss = "walk slowly"
+definition = "The person travels on foot at a pace below their usual walking speed."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "walk"
+english = "{0} {verb} slowly"
+
+[words.zamri]
+gloss = "freeze (stop moving abruptly)"
+definition = "The person abruptly stops moving and holds their position in response to a sudden impression."
+result = "Proposition"
+past = "froze"
+occurrence = true
+takes = ["Entity"]
+verb = "freeze"
+english = "{0} {verb} in place"
+
+[words.bezlid]
+gloss = "unnoticed by"
+definition = "The first is present within the second person’s range of perception without the second becoming aware of it."
+result = "Proposition"
+past = "went"
+takes = ["Entity", "Entity"]
+verb = "go"
+english = "{0} {verb} unnoticed by {1}"
+
+[words.zamekta]
+gloss = "conspicuous to"
+definition = "The first attracts the second person’s attention by differing visibly from its surroundings."
+result = "Proposition"
+past = "stood"
+takes = ["Entity", "Entity"]
+verb = "stand"
+english = "{0} {verb} out to {1}"
+
+[words.memoriz]
+gloss = "memorize (commit to memory)"
+definition = "The person deliberately learns the information in the second slot so that they can recall it later."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "memorize"
+english = "{0} {verb} {1}"
+
+[words.vsponi]
+gloss = "recall (recover a memory)"
+definition = "A fact from the person’s past experience returns to their conscious attention."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Proposition"]
+verb = "recall"
+english = "{0} {verb} that {1}"
+
+[words.karmeta]
+gloss = "pocket watch"
+definition = "A small portable clock designed to be carried in a pocket and read while held in the hand."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pocket watch"
+plural = "pocket watches"
+
+[words.tabaker]
+gloss = "cigarette case"
+definition = "A rigid portable container fitted to hold cigarettes and protect them from being crushed."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cigarette case"
+plural = "cigarette cases"
+
+[words.komoda]
+gloss = "chest of drawers"
+definition = "A freestanding piece of furniture containing stacked drawers that pull out from the front."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chest of drawers"
+plural = "chests of drawers"
+
+[words.keyringa]
+gloss = "key ring"
+definition = "A loop that holds several keys together by passing through the holes in their heads."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a key ring"
+plural = "key rings"
+
+[words.reversa]
+gloss = "reverse side of (two-sided object)"
+definition = "The first is the surface opposite the designated front of the second, a two-sided object."
+result = "Proposition"
+class = true
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a reverse side of {1}"
+plural = "reverse sides"
+
+[words.globora]
+gloss = "globe (model of Earth)"
+definition = "A spherical model depicting the surface of Earth with its land and water in their relative positions."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a globe"
+plural = "globes"
+
+[words.svyatlik]
+gloss = "icon (devotional image)"
+definition = "An image of a sacred figure or event made for use in religious devotion."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an icon"
+plural = "icons"
+
+[words.lampada]
+gloss = "oil lamp"
+definition = "A vessel that provides light from a flame fed by oil drawn up through a wick."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an oil lamp"
+plural = "oil lamps"
+
+[words.gerani]
+gloss = "geranium (garden plant)"
+definition = "A flowering plant of the genus Pelargonium grown for its clusters of flowers or scented leaves."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a geranium"
+plural = "geraniums"
+
+[words.oboyna]
+gloss = "wallpaper (wall covering)"
+definition = "Decorative sheet material attached in strips to the inside walls of a room."
+result = "Entity"
+form = "value"
+english = "wallpaper"
+
+[words.zadrata]
+gloss = "partition (room divider)"
+definition = "An interior barrier installed to divide a space into smaller areas without carrying the weight of the building above."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a partition"
+plural = "partitions"
+
+[words.spinka]
+gloss = "backrest"
+definition = "The part of a seat that supports the back of a person sitting on it."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a backrest"
+plural = "backrests"
+
+[words.muslina]
+gloss = "muslin"
+definition = "A plain-woven cotton fabric made from fine yarns with space between the threads."
+result = "Entity"
+form = "value"
+english = "muslin"
+
+[words.flanela]
+gloss = "flannel"
+definition = "A woven cloth with a soft raised surface produced by brushing the fibers."
+result = "Entity"
+form = "value"
+english = "flannel"
+
+[words.peltera]
+gloss = "fur (pelt material)"
+definition = "Animal skin with its dense coat of hair retained for use as a material."
+result = "Entity"
+form = "value"
+english = "fur"
+
+[words.ragsa]
+gloss = "rag (piece of cloth)"
+definition = "A piece of worn or torn fabric no longer suitable for its original use."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rag"
+plural = "rags"
+
+[words.lohman]
+gloss = "tattered (fabric)"
+definition = "The fabric of the item is torn in many places, leaving loose strips along the tears."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in tatters"
+
+[words.piatno]
+gloss = "stain (discolored mark)"
+definition = "A patch of discoloration left when a substance penetrates or reacts with a surface."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stain"
+plural = "stains"
+
+[words.brimka]
+gloss = "hat brim"
+definition = "The part of a hat that projects outward from the base of its crown around the wearer’s head."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hat brim"
+plural = "hat brims"
+
+[words.tophat]
+gloss = "top hat"
+definition = "A formal hat with a tall, cylindrical crown, a flat top and a brim."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a top hat"
+plural = "top hats"
+
+[words.telega]
+gloss = "cart (animal-drawn)"
+definition = "An open wheeled vehicle designed for a draft animal to pull goods along a road."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cart"
+plural = "carts"
+
+[words.slimra]
+gloss = "slender (body build)"
+definition = "The person has a narrow torso and limbs in proportion to their height compared with others of the same age and sex."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} slender"
+
+[words.rusvol]
+gloss = "dark blond (hair color)"
+definition = "The hair has a muted golden or ashy color at the dark end of the blond range, lighter than light brown."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} dark blond"
+
+[words.visok]
+gloss = "tall (person by a stated standard)"
+definition = "The person’s standing height exceeds the threshold the second uses for people in the relevant comparison group."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} tall according to {1}"
+
+[words.malen]
+gloss = "small (overall size)"
+definition = "The overall physical size of the first falls below the threshold the second uses for objects of its kind."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} small according to {1}"
+
+[words.gromada]
+gloss = "large (overall size)"
+definition = "The overall physical size of the first exceeds the threshold the second uses for objects of its kind."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} large according to {1}"
+
+[words.narova]
+gloss = "narrow (width by a stated standard)"
+definition = "The usable width across the first falls below what the second considers normal for a passage of that kind."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} narrow according to {1}"
+
+[words.tesnen]
+gloss = "cramped (space for movement)"
+definition = "The available space prevents an occupant from making the ordinary movements required for the intended use of the place."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} cramped"
+
+[words.sumrak]
+gloss = "dimly lit"
+definition = "The light in a place lets a person with ordinary unaided vision distinguish nearby shapes but is too weak to read ordinary print easily."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} dimly lit"
+
+[words.dusnota]
+gloss = "stuffy (air in a place)"
+definition = "The air in the place feels unpleasantly close to its occupants because little fresh air circulates."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} stuffy"
+
+[words.znoyna]
+gloss = "sweltering (air temperature)"
+definition = "The air in the place is so hot that people at rest there feel uncomfortably overheated."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} sweltering"
+
+[words.ostuda]
+gloss = "cold to the touch"
+definition = "Contact with the first produces a sensation of cold on the skin of the second."
+result = "Proposition"
+past = "felt"
+takes = ["Entity", "Entity"]
+verb = "feel"
+english = "{0} {verb} cold to {1}"
+
+[words.smrada]
+gloss = "stench"
+definition = "An odor so strong and unpleasant that the speaker feels an urge to move away from its source."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stench"
+plural = "stenches"
+
+[words.skafold]
+gloss = "scaffolding"
+definition = "A temporary structure of supports and platforms that gives workers access to the sides of a building."
+result = "Entity"
+form = "value"
+english = "scaffolding"
+
+[words.izvestka]
+gloss = "slaked lime"
+definition = "Calcium hydroxide used as a binding material in mortar and plaster."
+result = "Entity"
+form = "value"
+english = "slaked lime"
+
+[words.datsara]
+gloss = "summer cottage"
+definition = "A small house away from its occupants’ main residence used for stays during the warmer months."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a summer cottage"
+plural = "summer cottages"
+
+[words.stolpim]
+gloss = "crowded (restricting movement)"
+definition = "People occupy the place so densely that a person passing through must repeatedly slow down or change direction to avoid others."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} crowded"
+
+[words.pianen]
+gloss = "drunk (impaired by alcohol)"
+definition = "Alcohol has affected the person enough to impair their balance, speech or judgment."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} drunk"
+
+[words.trezven]
+gloss = "sober (free of alcohol impairment)"
+definition = "The person’s present mental and physical abilities are free of impairment from alcohol."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} sober"
+
+[words.prohoj]
+gloss = "passerby"
+definition = "A person walking past the place under discussion on the way to another destination."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a passerby"
+plural = "passersby"
+
+[words.bumpit]
+gloss = "bump into (accidental contact)"
+definition = "The first moves into brief unintended physical contact with the second while passing."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "bump"
+english = "{0} {verb} into {1}"
+
+[words.branit]
+gloss = "scold (express disapproval)"
+definition = "The first speaks angrily to the second to express disapproval of something the second has done."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "scold"
+english = "{0} {verb} {1}"
+
+[words.rugatsa]
+gloss = "swear at (use offensive words)"
+definition = "The first addresses offensive words to the second to express anger or contempt."
+result = "Proposition"
+past = "swore"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "swear"
+english = "{0} {verb} at {1}"
+
+[words.lipnet]
+gloss = "sticky (surface adhesion)"
+definition = "A surface of the item adheres briefly to a finger pressed against it and resists the finger being lifted away."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} sticky"
+
+[words.prosnut]
+gloss = "rouse oneself (shake off drowsiness)"
+definition = "The person makes a deliberate effort to regain alertness while still partly asleep."
+result = "Proposition"
+past = "shook"
+occurrence = true
+takes = ["Entity"]
+verb = "shake"
+english = "{0} {verb} off drowsiness"
+
+[words.akordion]
+gloss = "accordion"
+definition = "A portable instrument whose player moves bellows to drive air past reeds selected by keys or buttons."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an accordion"
+plural = "accordions"
+
+[words.laskat]
+gloss = "caress"
+definition = "The first gently strokes the second with a hand to express affection."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "caress"
+english = "{0} {verb} {1}"
+
+[words.nedover]
+gloss = "distrust (doubt someone’s intentions)"
+definition = "The first suspects that the second may deliberately act against the first person’s interests."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "distrust"
+english = "{0} {verb} {1}"
+
+[words.plunut]
+gloss = "spit (expel saliva)"
+definition = "The person deliberately expels saliva from the mouth into the surrounding space."
+result = "Proposition"
+past = "spat"
+occurrence = true
+takes = ["Entity"]
+verb = "spit"
+english = "{0} {verb}"
+
+[words.predsut]
+gloss = "foreboding (expect trouble)"
+definition = "The person expects something unwelcome to happen without being able to identify a specific reason."
+result = "Proposition"
+past = "felt"
+takes = ["Entity"]
+verb = "feel"
+english = "{0} {verb} a sense of foreboding"
+
+[words.osmelet]
+gloss = "take heart (gain confidence)"
+definition = "The person becomes more confident about facing a difficulty that had made them hesitate."
+result = "Proposition"
+past = "took"
+occurrence = true
+takes = ["Entity"]
+verb = "take"
+english = "{0} {verb} heart"
+
+[words.tragota]
+gloss = "burden (persistent worry)"
+definition = "A continuing responsibility or difficulty that the person carrying it finds emotionally exhausting."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a burden"
+plural = "burdens"
+
+[words.uzasnik]
+gloss = "horror (terrifying prospect)"
+definition = "A possible event whose contemplation fills the person imagining it with intense fear and revulsion."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a horror"
+plural = "horrors"
+
+[words.absurda]
+gloss = "absurdity (senseless idea)"
+definition = "An idea that the speaker judges impossible to take seriously because it conflicts with elementary reasoning."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an absurdity"
+plural = "absurdities"
+
+[words.merzen]
+gloss = "vile in the eyes of"
+definition = "The second regards the first as morally repulsive and feels disgust at the thought of it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "seem"
+english = "{0} {verb} vile to {1}"
+
+[words.ruskit]
+gloss = "rusk"
+definition = "A piece of bread baked a second time until dry and crisp."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rusk"
+plural = "rusks"
+roles = ["Food"]
+
+[words.sunseta]
+gloss = "set (sun below horizon)"
+definition = "The last visible part of the star’s disk disappears below the local horizon as seen from the observer’s location."
+result = "Proposition"
+past = "set"
+occurrence = true
+takes = ["Entity"]
+verb = "set"
+english = "{0} {verb} below the horizon"
+
+[words.madeva]
+gloss = "made of (principal material)"
+definition = "The second is the principal material from which the body of the first object was made."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} made of {1}"
+
+[words.moltsat]
+gloss = "keep quiet (deliberate silence)"
+definition = "The person deliberately refrains from speaking despite having an opportunity to speak."
+result = "Proposition"
+past = "kept"
+occurrence = true
+takes = ["Entity"]
+verb = "keep"
+english = "{0} {verb} quiet"
+
+[words.otshag]
+gloss = "count off steps"
+definition = "The walker takes the stated number of steps while keeping count of each footfall."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Count"]
+verb = "count"
+english = "{0} {verb} off {1}"
+count_noun = ["step", "steps"]
+
+[words.germanin]
+gloss = "German (person from Germany)"
+definition = "A person whose country of origin is Germany."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a German"
+plural = "Germans"
+
+[words.sodruja]
+gloss = "companion on a particular occasion"
+definition = "The first keeps the second company during the gathering or activity under discussion."
+result = "Proposition"
+class = true
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a companion of {1}"
+plural = "companions"
+
+[words.startla]
+gloss = "startle (provoke a sudden reaction)"
+definition = "The first causes a brief involuntary reaction of surprise in the second by appearing or acting unexpectedly."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "startle"
+english = "{0} {verb} {1}"
+
+[words.straneno]
+gloss = "strange to (hard to explain)"
+definition = "The second has difficulty reconciling the first with what they would ordinarily expect."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "seem"
+english = "{0} {verb} strange to {1}"
+
+[words.samoglas]
+gloss = "soliloquy (speech to oneself)"
+definition = "An utterance spoken aloud by someone addressing their own thoughts to themselves without seeking a reply."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a soliloquy"
+plural = "soliloquies"
+
+[words.geytora]
+gloss = "gateway (passage through a gate)"
+definition = "The opening through which people or vehicles pass when a gate is open."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gateway"
+plural = "gateways"
+
+[words.shagres]
+gloss = "take a step (on foot)"
+definition = "The person moves one foot from its supporting surface and sets it down in a new position while walking."
+result = "Proposition"
+past = "took"
+occurrence = true
+takes = ["Entity"]
+verb = "take"
+english = "{0} {verb} a step"
