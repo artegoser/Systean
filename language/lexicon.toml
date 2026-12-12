@@ -29549,3 +29549,454 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a dustpan"
 plural = "dustpans"
+
+# Work, decisions, and measures of progress
+
+[words.fiskal]
+gloss = "year (accounting period)"
+definition = "A period of twelve months that an organization uses as a single unit for budgeting and reporting its accounts."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a financial year"
+plural = "financial years"
+
+[words.vorkom]
+gloss = "workplace (physical site)"
+definition = "The physical site where a person regularly performs the duties of their job."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a workplace"
+plural = "workplaces"
+
+[words.vorkrez]
+gloss = "performance (quality of execution)"
+definition = "How well a person carries out assigned work when judged against the requirements of the job."
+result = "Entity"
+form = "value"
+english = "work performance"
+
+[words.utsastie]
+gloss = "participation (active involvement)"
+definition = "Taking part in a shared activity by doing some of the work or contributing to the decisions it involves."
+result = "Entity"
+form = "value"
+english = "participation"
+
+[words.progred]
+gloss = "progress (advance toward a goal)"
+definition = "The extent to which completed steps have brought an undertaking closer to its intended result."
+result = "Entity"
+form = "value"
+english = "progress"
+
+[words.drafta]
+roles = ["WrittenWork"]
+gloss = "draft (document)"
+definition = "A preliminary version of a document prepared for review and revision before its final wording is settled."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a draft document"
+plural = "draft documents"
+
+[words.revizum]
+gloss = "revision (change to a text)"
+definition = "A change made to the wording or organization of an existing text while preparing a new version of it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a revision"
+plural = "revisions"
+
+[words.otziv]
+roles = ["WrittenWork"]
+gloss = "review (published appraisal)"
+definition = "A written appraisal of a work, product or service intended to help readers judge its merits and shortcomings."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a published review"
+plural = "published reviews"
+
+[words.bilding]
+gloss = "construction (building activity)"
+definition = "The work of building a fixed structure on site by assembling its permanent parts."
+result = "Entity"
+form = "value"
+english = "construction work"
+
+[words.rostem]
+gloss = "increase (quantity)"
+definition = "A change from an earlier value of a measured quantity to a greater value on the same scale."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an increase"
+plural = "increases"
+
+[words.protokol]
+roles = ["WrittenWork"]
+gloss = "minutes (record of a meeting)"
+definition = "A written record of what was discussed, decided and assigned during one meeting."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a record of a meeting"
+plural = "records of meetings"
+
+[words.stavlen]
+gloss = "rate (output per time)"
+definition = "The amount of a specified product made per unit of operating time."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a production rate"
+plural = "production rates"
+
+[words.evalse]
+gloss = "evaluation (act of judging)"
+definition = "The act of judging how well something meets a stated set of criteria by examining evidence about it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an evaluation"
+plural = "evaluations"
+
+[words.sortimen]
+gloss = "selection (set offered)"
+definition = "A group of alternatives made available together for someone to choose from."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a selection"
+plural = "selections"
+
+[words.planing]
+gloss = "planning (preparing a course of action)"
+definition = "The activity of deciding in advance what steps to take, when to take them and what resources they will require."
+result = "Entity"
+form = "value"
+english = "planning"
+
+[words.povisen]
+gloss = "promotion (job advancement)"
+definition = "An employer's appointment of a current worker to a position of higher rank within the same organization."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a job promotion"
+plural = "job promotions"
+
+[words.zayava]
+roles = ["WrittenWork"]
+gloss = "application (written request)"
+definition = "A document submitted to an organization to ask formally for a position, service or other specified opportunity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a written application"
+plural = "written applications"
+
+[words.prepara]
+gloss = "preparation (getting ready)"
+definition = "The work of putting the materials and equipment needed for a planned activity in place before it begins."
+result = "Entity"
+form = "value"
+english = "preparation"
+
+[words.propozal]
+gloss = "proposal (plan submitted for consideration)"
+definition = "A suggested course of action put before others for them to consider accepting or rejecting."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a proposal"
+plural = "proposals"
+
+[words.sravnen]
+gloss = "comparison (examination of differences)"
+definition = "An examination of two or more things using the same criteria to identify their similarities and differences."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a comparison"
+plural = "comparisons"
+
+[words.vnedren]
+gloss = "implementation (putting a plan into effect)"
+definition = "The work of carrying out a previously adopted plan so that the specified changes take effect in practice."
+result = "Entity"
+form = "value"
+english = "implementation"
+
+[words.deklina]
+gloss = "decrease (quantity)"
+definition = "A change from an earlier value of a measured quantity to a smaller value on the same scale."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a decrease"
+plural = "decreases"
+
+[words.referal]
+roles = ["WrittenWork"]
+gloss = "reference (recommendation letter)"
+definition = "A letter in which someone with direct knowledge of a candidate describes that person's suitability for a particular role."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a letter of reference"
+plural = "letters of reference"
+
+[words.dostijen]
+gloss = "achievement (accomplished result)"
+definition = "A result someone has attained through their own effort in pursuit of a goal."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an achievement"
+plural = "achievements"
+
+[words.efisena]
+gloss = "efficiency (output per input)"
+definition = "The amount of useful output obtained per unit of a specified resource consumed by a process."
+result = "Entity"
+form = "value"
+english = "efficiency"
+
+[words.zanitost]
+gloss = "employment (paid work)"
+definition = "An arrangement in which a person regularly performs work for an employer in exchange for wages or a salary."
+result = "Entity"
+form = "value"
+english = "paid employment"
+
+[words.rekvest]
+gloss = "request (appeal for action)"
+definition = "An act of asking someone to do something while leaving that person free to refuse."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a request"
+plural = "requests"
+
+[words.kapaset]
+gloss = "capacity (maximum output)"
+definition = "The greatest output an operation can sustain over a specified period with the resources and working conditions stated."
+result = "Entity"
+form = "value"
+english = "production capacity"
+
+[words.komitmen]
+gloss = "commitment (undertaking)"
+definition = "An undertaking by a person or organization to perform a stated action for which they accept responsibility."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a commitment"
+plural = "commitments"
+
+[words.kooper]
+gloss = "cooperation (working together)"
+definition = "People or organizations coordinating their actions so that each helps the others achieve a shared aim."
+result = "Entity"
+form = "value"
+english = "cooperation"
+
+[words.raznos]
+gloss = "distribution (delivery of goods)"
+definition = "The movement of goods from the place where they are made or stored to the people or businesses that receive them."
+result = "Entity"
+form = "value"
+english = "distribution of goods"
+
+[words.inputik]
+gloss = "input (resource used in a process)"
+definition = "A resource supplied to a production process for use in making goods or providing services."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a production input"
+plural = "production inputs"
+
+[words.autput]
+gloss = "output (production volume)"
+definition = "The total quantity of finished goods or services produced by a specified operation in a given period."
+result = "Entity"
+form = "value"
+english = "production output"
+
+[words.trendik]
+gloss = "trend (overall direction of change)"
+definition = "The general direction in which a measured quantity changes across a series of observations despite shorter fluctuations."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trend"
+plural = "trends"
+
+[words.tehker]
+gloss = "maintenance (routine upkeep)"
+definition = "Regular inspection, cleaning and servicing of equipment to keep it working and prevent faults."
+result = "Entity"
+form = "value"
+english = "routine maintenance"
+
+[words.beztrud]
+gloss = "unemployment (labor market)"
+definition = "The condition of people who have no paid work, are available to start and are actively seeking a job."
+result = "Entity"
+form = "value"
+english = "unemployment"
+
+[words.kritizm]
+gloss = "criticism (expression of disapproval)"
+definition = "An expression of disapproval that identifies a perceived fault in a person's conduct, work or reasoning."
+result = "Entity"
+form = "value"
+english = "criticism"
+
+[words.ulutsen]
+gloss = "improvement (favorable change)"
+definition = "A change that brings a result closer to the desired value on a stated measure of quality."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an improvement"
+plural = "improvements"
+
+[words.konsenti]
+gloss = "consent (personal agreement)"
+definition = "A person's voluntary agreement to a particular action that concerns them, given with an understanding of what is proposed."
+result = "Entity"
+form = "value"
+english = "consent"
+
+[words.apruval]
+gloss = "approval (official acceptance)"
+definition = "A favorable decision by an authorized person or body that clears a submitted proposal to proceed."
+result = "Entity"
+form = "value"
+english = "official approval"
+
+[words.forkast]
+gloss = "forecast (prediction based on data)"
+definition = "A prediction about a future state or quantity derived from observations of existing conditions and past changes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a forecast"
+plural = "forecasts"
+
+[words.esseya]
+roles = ["WrittenWork"]
+gloss = "essay (short prose work)"
+definition = "A short work of prose in which an author develops a line of thought on a particular subject in their own voice."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an essay"
+plural = "essays"
+
+[words.konsum]
+gloss = "consumption (use of resources)"
+definition = "The use of a supply of material or energy in a way that reduces the amount left available for later use."
+result = "Entity"
+form = "value"
+english = "resource consumption"
+
+[words.fidbek]
+gloss = "feedback (guidance on performance)"
+definition = "Information given to someone about the results of their work so that they can decide what to keep or change in their approach."
+result = "Entity"
+form = "value"
+english = "feedback"
+
+[words.povesta]
+roles = ["WrittenWork"]
+gloss = "agenda (meeting)"
+definition = "A list of matters scheduled for discussion at a meeting in the order in which they are to be taken up."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a meeting agenda"
+plural = "meeting agendas"
+
+[words.jaloba]
+roles = ["WrittenWork"]
+gloss = "complaint (written grievance)"
+definition = "A written account submitted to someone in authority describing unsatisfactory treatment and asking them to address it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a written complaint"
+plural = "written complaints"
+
+[words.komprom]
+gloss = "compromise (negotiated settlement)"
+definition = "An agreement reached by each side giving up part of what it initially sought in order to settle a disagreement."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a compromise"
+plural = "compromises"
+
+[words.defisit]
+gloss = "shortage (supply below need)"
+definition = "A situation in which the available supply of something falls short of the amount needed in a given place and period."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shortage"
+plural = "shortages"
+
+[words.izbitok]
+gloss = "surplus (excess supply)"
+definition = "The part of an available supply left over after the full requirement for a particular period has been met."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a surplus"
+plural = "surpluses"
+
+[words.rezume]
+roles = ["WrittenWork"]
+gloss = "résumé (work history)"
+definition = "A document in which a job applicant summarizes their education, skills and employment history for a prospective employer."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a résumé"
+plural = "résumés"
