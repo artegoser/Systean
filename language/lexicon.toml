@@ -33189,3 +33189,505 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} perpendicular to {1}"
+
+# Time, choices, quantities and comparisons
+
+[words.taymset]
+gloss = "time (arranged appointment)"
+definition = "A point in time that participants have agreed on for a particular activity to begin."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scheduled time"
+plural = "scheduled times"
+
+[words.randsel]
+gloss = "chance (random selection)"
+definition = "A choice produced by a procedure that gives each eligible alternative a specified probability of being selected."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a random selection"
+plural = "random selections"
+
+[words.drobina]
+gloss = "fraction (written ratio of integers)"
+definition = "An expression that denotes one integer divided by another nonzero integer, with the first written above or before the second."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fraction"
+plural = "fractions"
+
+[words.endtaym]
+gloss = "end of (activity)"
+definition = "The first is the instant at which the activity in the second slot ceases."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} an end of {1}"
+plural = "ends"
+
+[words.endtip]
+gloss = "end of (long object)"
+definition = "The first is one of the two outer limits of the second object along its length."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} an end of {1}"
+plural = "ends"
+
+[words.kauntik]
+gloss = "number (how many)"
+definition = "The whole number obtained by counting each member of a finite collection once."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a count"
+plural = "counts"
+
+[words.kombiset]
+gloss = "set (items meant to go together)"
+definition = "A collection of items designed to be used together for a single activity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a matched set"
+plural = "matched sets"
+
+[words.natsaym]
+gloss = "start of (activity)"
+definition = "The first is the instant at which the activity in the second slot begins."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a start of {1}"
+plural = "starts"
+
+[words.startlok]
+gloss = "start (first point of a route)"
+definition = "The place where a journey begins along a particular route."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a starting point"
+plural = "starting points"
+
+[words.renking]
+gloss = "order (ranked positions)"
+definition = "An ordered list of candidates or items arranged by how well they meet a given criterion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ranking"
+plural = "rankings"
+
+[words.targval]
+gloss = "target (planned numerical result)"
+definition = "A numerical result that a person or group has set out to attain."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a target value"
+plural = "target values"
+
+[words.holum]
+gloss = "whole (all parts together)"
+definition = "A thing considered as a single unit comprising all of its constituent parts."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a whole"
+plural = "wholes"
+
+[words.porog]
+gloss = "threshold (trigger value)"
+definition = "The value on a scale at which a specified change of state or response is triggered."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a threshold"
+plural = "thresholds"
+
+[words.divirez]
+gloss = "quotient (division result)"
+definition = "The number that, when multiplied by a given nonzero divisor, equals the dividend."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a quotient"
+plural = "quotients"
+
+[words.anketot]
+gloss = "response (answer to a survey)"
+definition = "A single participant's recorded answers to a particular survey."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a survey response"
+plural = "survey responses"
+
+[words.razok]
+gloss = "turn (chance in a sequence)"
+definition = "An opportunity allocated to one participant to act in a sequence governed by rules."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a turn"
+plural = "turns"
+
+[words.turnmark]
+gloss = "turning point (change of course)"
+definition = "An event that marks a change in the direction in which a situation develops."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a turning point"
+plural = "turning points"
+
+[words.razmah]
+gloss = "range (spread of a sample)"
+definition = "The largest value in a nonempty numerical sample minus the smallest value in that sample."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sample range"
+plural = "sample ranges"
+
+[words.subtip]
+gloss = "subtype (narrower class)"
+definition = "A class defined by adding one or more requirements to those of a broader class."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a subtype"
+plural = "subtypes"
+
+[words.dobavka]
+gloss = "addition (new element)"
+definition = "An element incorporated into a collection or structure since the earlier state being compared."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a new addition"
+plural = "new additions"
+
+[words.pereves]
+gloss = "lead (margin over a competitor)"
+definition = "The amount by which a competitor is ahead of the next-ranked competitor on the measure that decides the contest."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lead"
+plural = "leads"
+
+[words.ostatok]
+gloss = "remainder (integer division)"
+definition = "The nonnegative integer left after subtracting the largest multiple of a positive divisor that does not exceed the dividend."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a remainder"
+plural = "remainders"
+
+[words.mediana]
+gloss = "median (ordered sample)"
+definition = "The middle value in a nonempty list of numbers sorted by size, or the mean of the middle pair when the list has even length."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a median"
+plural = "medians"
+
+[words.midlet]
+gloss = "middle (intervening phase)"
+definition = "A stage of a process that has at least one stage before it and one after it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a middle phase"
+plural = "middle phases"
+
+[words.multirez]
+gloss = "product (multiplication result)"
+definition = "The number obtained by multiplying two or more numerical factors together."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a product of multiplication"
+plural = "products of multiplication"
+
+[words.tempiz]
+gloss = "rate (change per unit of time)"
+definition = "The change in a quantity over a specified time interval divided by the duration of that interval."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rate of change"
+plural = "rates of change"
+
+[words.estimeyt]
+gloss = "estimate (approximate calculation)"
+definition = "A value calculated from incomplete information to approximate an unknown quantity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an estimate"
+plural = "estimates"
+
+[words.reyting]
+gloss = "rating (evaluation on a scale)"
+definition = "A value assigned on a defined scale to express a judgment about the quality of something."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rating"
+plural = "ratings"
+
+[words.alternat]
+gloss = "alternative (substitute course)"
+definition = "A course of action that could be taken in place of the one currently proposed."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an alternative course of action"
+plural = "alternative courses of action"
+
+[words.bestrez]
+gloss = "record (best documented performance)"
+definition = "The best result officially documented to date for a particular activity under a specified set of rules."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a performance record"
+plural = "performance records"
+
+[words.minpor]
+gloss = "floor (permitted lower value)"
+definition = "The least value a rule permits for a quantity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lower limit"
+plural = "lower limits"
+
+[words.metka]
+gloss = "mark (single scale division)"
+definition = "A line on a measuring scale corresponding to one specific value of the quantity being measured."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scale mark"
+plural = "scale marks"
+
+[words.vitsit]
+gloss = "difference (subtraction result)"
+definition = "The number obtained by subtracting the second quantity in an ordered pair from the first."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a difference"
+plural = "differences"
+
+[words.edimer]
+gloss = "unit (measurement standard)"
+definition = "A specified quantity of a given kind used as the reference for stating other quantities of that kind."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a unit of measurement"
+plural = "units of measurement"
+
+[words.yunit]
+gloss = "unit (one item in a count)"
+definition = "One item treated as indivisible for the purpose of counting a particular quantity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a single unit"
+plural = "single units"
+
+[words.konstant]
+gloss = "constant (fixed value)"
+definition = "A quantity assigned the same value throughout the calculation or model in which it is used."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a constant"
+plural = "constants"
+
+[words.metrika]
+gloss = "measure (criterion for assessment)"
+definition = "A defined quantity used to assess how well an activity is meeting a particular goal."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a performance measure"
+plural = "performance measures"
+
+[words.skalir]
+gloss = "scale (ordered measurement marks)"
+definition = "An ordered series of labeled marks on an instrument from which the value of a measured quantity can be read."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a measuring scale"
+plural = "measuring scales"
+
+[words.pogres]
+gloss = "error (measurement difference)"
+definition = "The signed difference obtained by subtracting an accepted reference value from a measured value of the same quantity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a measurement error"
+plural = "measurement errors"
+
+[words.primerok]
+gloss = "sample (small portion for examination)"
+definition = "A portion taken from a larger quantity of material to examine the properties of that material."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a material sample"
+plural = "material samples"
+
+[words.iskluts]
+gloss = "exception (excluded case)"
+definition = "A case explicitly excluded from the scope of a rule that would otherwise apply to it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an exception"
+plural = "exceptions"
+
+[words.ekvata]
+gloss = "equality (numerical relation)"
+definition = "A relation between two numerical expressions that have exactly the same value."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a numerical equality"
+plural = "numerical equalities"
+
+[words.minimal]
+gloss = "minimum (least value present)"
+definition = "A value in an ordered set that is less than or equal to every value in the set."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a minimum"
+plural = "minima"
+
+[words.maksimal]
+gloss = "maximum (greatest value present)"
+definition = "A value in an ordered set that is greater than or equal to every value in the set."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a maximum"
+plural = "maxima"
+
+[words.kombina]
+gloss = "combination (elements used together)"
+definition = "Two or more elements brought together to serve a common purpose while retaining their separate identities."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a combination"
+plural = "combinations"
+
+[words.zamest]
+gloss = "replacement (substitute item)"
+definition = "An item that takes over the function of another that has been removed from use."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a replacement"
+plural = "replacements"
+
+[words.indeks]
+gloss = "index (relative measure)"
+definition = "A numerical measure expressed relative to a chosen reference value for comparison across places or times."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an index"
+plural = "indices"
+
+[words.tendens]
+gloss = "tendency (recurring behavior)"
+definition = "A repeated inclination to act in a particular way when similar circumstances occur."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tendency"
+plural = "tendencies"
+
+[words.varibel]
+gloss = "variable (quantity that can vary)"
+definition = "A named quantity that can take different values across the cases represented in a calculation or model."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a variable"
+plural = "variables"
+
+[words.defolt]
+gloss = "default (preset choice)"
+definition = "The option a system uses when a person makes no explicit selection among the available alternatives."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a default option"
+plural = "default options"
