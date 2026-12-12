@@ -28445,3 +28445,302 @@ definition = "The physical location of the speaker at the moment of speaking. Pa
 result = "Entity"
 form = "value"
 english = "this place"
+
+# Personal conduct, relationships, and financial circumstances
+
+[words.punktal]
+occurrence = true
+gloss = "arrive by (meet a deadline)"
+definition = "The first reaches the agreed meeting place no later than the deadline in the second slot."
+result = "Proposition"
+takes = ["Entity", "Instant"]
+verb = "arrive"
+english = "{0} {verb} by {1}"
+
+[words.dilija]
+gloss = "diligent (sustained effort)"
+definition = "The person consistently devotes sustained effort and close attention to completing the tasks they undertake."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} diligent"
+
+[words.partish]
+gloss = "biased against (prejudicial judgment)"
+definition = "The first is predisposed to judge the second unfavorably on grounds unrelated to the merits of the matter being judged."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} biased against {1}"
+
+[words.otkrov]
+gloss = "open with (personal disclosure)"
+definition = "The first speaks freely to the second about personal facts or feelings concerning the third, despite being able to keep them private."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} open with {1} about {2}"
+
+[words.priver]
+gloss = "picky about (reject minor flaws)"
+definition = "The first routinely rejects options in the category named second over small differences that do not prevent those options from serving their intended purpose."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} picky about {1}"
+
+[words.kaynda]
+gloss = "kind to (act for someone's welfare)"
+definition = "The first deliberately does something for the second out of concern for that person's well-being, without seeking a benefit in return."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} kind to {1}"
+
+[words.solven]
+gloss = "solvent (can pay debts as due)"
+definition = "The person or organization has access to enough funds to pay each outstanding debt by its due date."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} able to pay {possessive} debts as they fall due"
+
+[words.insolva]
+gloss = "insolvent (cannot meet a payment)"
+definition = "The person or organization lacks access to enough funds to pay at least one outstanding debt by its due date."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} unable to pay {possessive} debts as they fall due"
+
+[words.vnimat]
+gloss = "attentive to (notice needs)"
+definition = "The first actively watches and listens for indications that the second needs help, comfort or accommodation."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} attentive to the needs of {1}"
+
+[words.nezavim]
+gloss = "financially independent of"
+definition = "The first can meet their ordinary living expenses without money or material support from the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} financially independent of {1}"
+
+[words.feyren]
+gloss = "fair to (apply the same criteria)"
+definition = "The first judges the second by the same relevant criteria used for others in comparable circumstances, without favoring or penalizing them for personal reasons."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} fair to {1}"
+
+[words.bespri]
+gloss = "impartial between (no personal preference)"
+definition = "When deciding a matter concerning the second and third, the first gives neither an advantage on the basis of personal preference."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} impartial between {1} and {2}"
+
+[words.distani]
+gloss = "distant toward (social reserve)"
+definition = "The first limits contact with the second to impersonal exchanges and avoids displays of familiarity toward them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} distant toward {1}"
+
+[words.terpiv]
+gloss = "patient with (tolerate delay)"
+definition = "The first allows the second the time needed to finish an activity without pressing them to hurry or showing irritation at the delay."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} patient with {1}"
+
+[words.kreytiv]
+gloss = "creative (original solutions)"
+definition = "The person shows a recurring ability to produce original ideas that meet the requirements of the task at hand."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} creative"
+
+[words.ambitsa]
+gloss = "ambitious (personal advancement)"
+definition = "The person persistently seeks a position of greater responsibility or standing than the one they currently hold."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} ambitious"
+
+[words.bezdolg]
+gloss = "debt-free"
+definition = "The person or organization owes no outstanding monetary debt to any creditor."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} free of debt"
+
+[words.loyalen]
+gloss = "loyal to (keep allegiance)"
+definition = "The first continues to support the second in keeping with a commitment to them, even when abandoning that commitment would benefit the first."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} loyal to {1}"
+
+[words.takten]
+gloss = "tactful with (sensitive communication)"
+definition = "The first chooses when and how to speak to the second about a sensitive matter so as to avoid unnecessary embarrassment or distress."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} tactful with {1}"
+
+[words.prudena]
+gloss = "prudent (weigh consequences)"
+definition = "The person habitually weighs foreseeable costs and risks before deciding how to act and avoids risks disproportionate to the expected benefit."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} prudent"
+
+[words.strikta]
+gloss = "strict with (enforce rules)"
+definition = "The first consistently enforces the rules that apply to the second without excusing departures from them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} strict with {1}"
+
+[words.frendli]
+gloss = "friendly toward (social behavior)"
+definition = "The first signals to the second through speech or conduct that conversation or company would be welcome."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} friendly toward {1}"
+
+[words.ordeli]
+gloss = "organized (manage tasks systematically)"
+definition = "The person routinely arranges tasks, time and materials in advance so that work can proceed in the intended order."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} well organized"
+
+[words.skroma]
+gloss = "modest about (avoid self-praise)"
+definition = "The first refrains from drawing attention to their own merits or achievements in connection with the second, even when others praise them for it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} modest about {1}"
+
+[words.onest]
+gloss = "honest with (truthful dealings)"
+definition = "In dealing with the second, the first states what they believe to be true and refrains from deliberately creating a false impression by omission."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} honest with {1}"
+
+[words.jentli]
+gloss = "gentle with (physical handling)"
+definition = "The first deliberately limits the force and speed of their movements when handling the second to avoid causing pain or damage."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} gentle with {1}"
+
+[words.ruden]
+gloss = "rude to (breach of courtesy)"
+definition = "The first treats the second in a way that violates a customary rule of courtesy applicable to their interaction."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} rude to {1}"
+
+[words.shedra]
+gloss = "generous to (give freely)"
+definition = "The first voluntarily gives the second more of their own resources than the second is entitled to receive and asks for nothing in exchange."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} generous to {1}"
+
+[words.hostila]
+gloss = "hostile toward (show opposition)"
+definition = "The first shows the second by words or actions that they intend to oppose the second's efforts or interests."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} hostile toward {1}"
+
+[words.bezdom]
+gloss = "homeless (no stable dwelling)"
+definition = "The person lacks a dwelling they can regularly and securely use as their home, even if they have temporary shelter."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} homeless"
+
+[words.laskova]
+gloss = "affectionate toward (outward expression)"
+definition = "The first expresses fondness for the second through words or gestures of tenderness directed at them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} affectionate toward {1}"
+
+[words.shayli]
+gloss = "shy around (social inhibition)"
+definition = "The first holds back from speaking or interacting with the second because of unease about how the second might judge them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} shy around {1}"
+
+[words.polayta]
+gloss = "polite to (observe courtesies)"
+definition = "The first observes the forms of courtesy expected in the setting when addressing or dealing with the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} polite to {1}"
+
+[words.leyzi]
+gloss = "lazy (avoid effort)"
+definition = "The person habitually leaves tasks undone because they are unwilling to make the effort despite having the time and ability to do them."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} lazy"
+
+[words.egoist]
+gloss = "selfish (disregard others' interests)"
+definition = "The person gives priority to their own benefit in a choice while deliberately disregarding a foreseeable cost to others with a comparable claim."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} selfish"
+
+[words.nebreja]
+gloss = "careless with (neglect safeguards)"
+definition = "While handling the second, the first omits a routine precaution that would reduce a foreseeable risk of loss or damage to it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} careless with {1}"
+
+[words.uprama]
+gloss = "stubborn about (resist reconsideration)"
+definition = "The first refuses to reconsider a settled position on the second even when presented with relevant new evidence against it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} stubborn about {1}"
