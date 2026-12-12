@@ -30218,3 +30218,333 @@ result = "Interval"
 form = "value"
 time_position = "future"
 english = "tomorrow night"
+
+# Mental life, feelings, and personal values
+
+[words.volena]
+gloss = "willpower (self-control)"
+definition = "The ability to follow a chosen course of action despite an immediate urge to do something incompatible with it."
+result = "Entity"
+form = "value"
+english = "willpower"
+
+[words.trevoga]
+gloss = "concern (source of worry)"
+definition = "A specific matter that worries someone because they believe it could lead to an unwelcome outcome."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a concern"
+plural = "concerns"
+
+[words.fokusen]
+gloss = "concentration (sustained attention)"
+definition = "The sustained direction of attention to a single task despite other stimuli competing for notice."
+result = "Entity"
+form = "value"
+english = "concentration"
+
+[words.dusola]
+gloss = "soul (religious concept)"
+definition = "In a religious or philosophical account of a person, the nonphysical part held to carry their individual identity beyond bodily death."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a soul"
+plural = "souls"
+
+[words.kayndes]
+gloss = "kindness (helpful act)"
+definition = "A voluntary act motivated by concern for someone else's well-being and performed without expecting a reward."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an act of kindness"
+plural = "acts of kindness"
+
+[words.tsenika]
+gloss = "value (guiding principle)"
+definition = "Something a person regards as worth pursuing or protecting for its own sake and uses to set priorities when choosing how to act."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a personal value"
+plural = "personal values"
+
+[words.feyta]
+gloss = "fate (predetermined course)"
+definition = "The course of a person's life conceived as fixed in advance regardless of the choices they make."
+result = "Entity"
+form = "value"
+english = "fate"
+
+[words.nadej]
+gloss = "hope (desired possibility)"
+definition = "An outcome that a person wants to happen and considers possible despite uncertainty about whether it will occur."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hope"
+plural = "hopes"
+
+[words.avtoritet]
+gloss = "authority (credibility based on expertise)"
+definition = "The influence a person has on what others accept as true because those people regard the person as knowledgeable in a particular field."
+result = "Entity"
+form = "value"
+english = "intellectual authority"
+
+[words.pamena]
+gloss = "memory (mental capacity)"
+definition = "The ability to retain information after the original experience and bring it back to mind when needed."
+result = "Entity"
+form = "value"
+english = "the ability to remember"
+
+[words.impuls]
+gloss = "impulse (sudden urge)"
+definition = "A sudden urge to act that arises before the person has considered the consequences of the action."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an impulse"
+plural = "impulses"
+
+[words.soznan]
+gloss = "consciousness (subjective awareness)"
+definition = "The state of having experiences such as sensations, thoughts or feelings that are present to the person experiencing them."
+result = "Entity"
+form = "value"
+english = "consciousness"
+
+[words.dover]
+gloss = "trust (willingness to rely)"
+definition = "A willingness to rely on someone else even though that person's decisions could leave one worse off."
+result = "Entity"
+form = "value"
+english = "trust"
+
+[words.impresa]
+gloss = "impression (initial judgment)"
+definition = "An opinion formed about someone or something on first encountering them, before further experience can change that judgment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a first impression"
+plural = "first impressions"
+
+[words.kreativa]
+gloss = "creativity (ability to generate original ideas)"
+definition = "The ability to develop original ideas suited to the problem or expressive purpose at hand."
+result = "Entity"
+form = "value"
+english = "creativity"
+
+[words.samver]
+gloss = "confidence (belief in one's ability)"
+definition = "A person's belief that they can carry out the tasks they undertake or cope with the difficulties they encounter."
+result = "Entity"
+form = "value"
+english = "self-confidence"
+
+[words.byuti]
+gloss = "beauty (aesthetic quality)"
+definition = "The quality a person perceives in the form or appearance of something when looking at it gives them aesthetic pleasure."
+result = "Entity"
+form = "value"
+english = "beauty"
+
+[words.nastro]
+gloss = "mood (emotional state)"
+definition = "A person's general emotional state over a period of time, which can color several experiences even when they have different causes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mood"
+plural = "moods"
+
+[words.situen]
+gloss = "awareness (knowledge of a situation)"
+definition = "A person's grasp of what is happening around them and how those circumstances affect what they can do next."
+result = "Entity"
+form = "value"
+english = "situational awareness"
+
+[words.digni]
+gloss = "dignity (inherent worth)"
+definition = "The worth ascribed to every person that entitles them to basic respect regardless of achievement or social position."
+result = "Entity"
+form = "value"
+english = "human dignity"
+
+[words.idealum]
+gloss = "ideal (standard of excellence)"
+definition = "A conception of the best attainable or imaginable form of something, used as a standard for judging actual examples."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ideal"
+plural = "ideals"
+
+[words.sovisti]
+gloss = "conscience (moral judgment)"
+definition = "The capacity to judge one's own conduct as right or wrong and to feel personally accountable for it."
+result = "Entity"
+form = "value"
+english = "conscience"
+
+[words.inspira]
+gloss = "inspiration (creative stimulus)"
+definition = "A person, experience or work that prompts someone to develop a new creative idea."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a source of inspiration"
+plural = "sources of inspiration"
+
+[words.uporen]
+gloss = "determination (persistence)"
+definition = "A firm resolve to continue pursuing a particular goal despite setbacks or obstacles."
+result = "Entity"
+form = "value"
+english = "determination"
+
+[words.persepta]
+gloss = "perception (interpretation of sensory input)"
+definition = "The process by which the mind organizes signals from the senses into experiences of objects and events."
+result = "Entity"
+form = "value"
+english = "sensory perception"
+
+[words.samod]
+gloss = "discipline (self-management)"
+definition = "The habit of following rules one has set for oneself even when nobody else is checking or enforcing them."
+result = "Entity"
+form = "value"
+english = "self-discipline"
+
+[words.breykup]
+gloss = "breakup (end of a relationship)"
+definition = "An event in which a couple ends their romantic relationship because one or both partners decide to separate."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a breakup"
+plural = "breakups"
+
+[words.vezliv]
+gloss = "courtesy (polite gesture)"
+definition = "An act performed to show consideration for another person in accordance with the conventions of an interaction."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a polite gesture"
+plural = "polite gestures"
+
+[words.integren]
+gloss = "integrity (moral consistency)"
+definition = "Consistency between a person's stated moral principles and their choices, including choices that carry a personal cost."
+result = "Entity"
+form = "value"
+english = "personal integrity"
+
+[words.etikum]
+gloss = "ethics (field of inquiry)"
+definition = "The branch of philosophy that studies what people ought to do and how judgments of right and wrong can be justified."
+result = "Entity"
+form = "value"
+english = "ethics"
+
+[words.kuraj]
+gloss = "courage (facing danger)"
+definition = "The willingness to do what one judges necessary despite recognizing a danger and feeling afraid of it."
+result = "Entity"
+form = "value"
+english = "courage"
+
+[words.humorik]
+gloss = "humor (comic quality)"
+definition = "The quality of an expression or situation that makes people perceive it as funny and feel amused."
+result = "Entity"
+form = "value"
+english = "humor"
+
+[words.motivum]
+gloss = "motivation (drive to act)"
+definition = "The drive that leads a person to start working toward a goal and sustain the effort needed to reach it."
+result = "Entity"
+form = "value"
+english = "motivation"
+
+[words.loyalti]
+gloss = "loyalty (steadfast allegiance)"
+definition = "A continuing commitment to stand by a person or group even when doing so conflicts with one's immediate interests."
+result = "Entity"
+form = "value"
+english = "loyalty"
+
+[words.terpen]
+gloss = "patience (willingness to wait)"
+definition = "The capacity to tolerate delays or repeated difficulties without giving up or taking out one's frustration on others."
+result = "Entity"
+form = "value"
+english = "patience"
+
+[words.harizma]
+gloss = "charm (personal appeal)"
+definition = "The quality of a person's manner that draws others to them and makes others enjoy their company."
+result = "Entity"
+form = "value"
+english = "personal charm"
+
+[words.moralum]
+gloss = "morality (shared code)"
+definition = "The principles a community uses to distinguish conduct it considers right from conduct it considers wrong."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a moral code"
+plural = "moral codes"
+
+[words.instin]
+gloss = "instinct (inborn pattern)"
+definition = "An inherited tendency to respond to a particular kind of stimulus in a characteristic way without first learning that response."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an instinct"
+plural = "instincts"
+
+[words.bayas]
+gloss = "bias (judgment distorted by preference)"
+definition = "A systematic tendency to favor one outcome in judgments for reasons unrelated to the evidence under consideration."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bias"
+plural = "biases"
+
+[words.privyaz]
+gloss = "attachment (emotional bond)"
+definition = "A lasting emotional bond that leads a person to seek closeness to someone and feel distress at separation."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an emotional attachment"
+plural = "emotional attachments"
