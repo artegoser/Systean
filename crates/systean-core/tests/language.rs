@@ -1,6 +1,6 @@
 mod stress;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use systean_core::{Inspection, Language, Meaning};
 
@@ -68,6 +68,25 @@ fn document_round_trip(language: &Language, source: &str) -> (Vec<Inspection>, V
         );
     }
     (written, spoken)
+}
+
+#[test]
+fn dictionary_entries_have_distinct_glosses_and_definitions() {
+    let language = Language::standard().unwrap();
+    let mut seen = BTreeMap::new();
+    for (root, word) in language.words() {
+        for (field, text) in [("gloss", &word.gloss), ("definition", &word.definition)] {
+            let key = text
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .to_lowercase();
+            assert!(!key.is_empty(), "empty {field} for {root}");
+            if let Some(other) = seen.insert((field, key), root) {
+                panic!("{root} and {other} share the same {field}: {text}");
+            }
+        }
+    }
 }
 
 #[test]
