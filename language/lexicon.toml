@@ -28230,3 +28230,173 @@ relative_to = "polar_question"
 result = "Utterance"
 form = "value"
 english = "yes"
+
+# Greetings, wishes, and conversational requests
+
+[words.afterni]
+gloss = "good afternoon"
+definition = "The speaker greets someone during the part of the day between noon and evening."
+result = "Utterance"
+form = "value"
+english = "good afternoon"
+
+[words.poprav]
+gloss = "get well soon"
+definition = "The speaker wishes a speedy recovery to someone who is ill or injured."
+result = "Utterance"
+form = "value"
+english = "get well soon"
+
+[words.siyu]
+gloss = "see you later"
+definition = "The speaker takes leave of someone and expresses an expectation that the two will meet again."
+result = "Utterance"
+form = "value"
+english = "see you later"
+
+[words.proydu]
+gloss = "excuse me (passage)"
+definition = "The speaker asks the people in the way to leave enough room for the speaker to pass."
+result = "Utterance"
+form = "value"
+english = "please let me through"
+
+[words.tostya]
+gloss = "cheers (toast)"
+definition = "The speaker raises a drink and proposes a toast to the health of the people addressed."
+result = "Utterance"
+form = "value"
+english = "to your health"
+
+[words.ripita]
+gloss = "please repeat that"
+definition = "The speaker asks the person who just spoke to repeat their last utterance in the same words."
+result = "Utterance"
+form = "value"
+english = "please say that again"
+
+[words.berigi]
+gloss = "take care (farewell)"
+definition = "The speaker says goodbye and asks the person addressed to look after their own safety and well-being."
+result = "Utterance"
+form = "value"
+english = "take care"
+
+[words.dobran]
+gloss = "good night (bedtime)"
+definition = "The speaker wishes a restful sleep to someone about to go to bed."
+result = "Utterance"
+form = "value"
+english = "sleep well"
+
+[words.momentu]
+gloss = "one moment (request to wait)"
+definition = "The speaker asks the person addressed to pause briefly until the speaker is ready to continue."
+result = "Utterance"
+form = "value"
+english = "please wait a moment"
+
+[words.iveni]
+gloss = "good evening"
+definition = "The speaker greets someone in the evening, at the end of the day."
+result = "Utterance"
+form = "value"
+english = "good evening"
+
+[words.morni]
+gloss = "good morning"
+definition = "The speaker greets someone during the morning."
+result = "Utterance"
+form = "value"
+english = "good morning"
+
+[words.kondol]
+gloss = "condolences"
+definition = "The speaker expresses sympathy directly to someone grieving the death of a person close to them."
+result = "Utterance"
+form = "value"
+english = "my condolences"
+
+[words.sori]
+gloss = "sorry (personal apology)"
+definition = "The speaker accepts responsibility for something they did or failed to do and expresses regret to the person affected."
+result = "Utterance"
+form = "value"
+english = "I apologize"
+
+[words.sojaley]
+gloss = "sorry (sympathy)"
+definition = "The speaker expresses sympathy on learning that the person addressed has suffered a loss or another misfortune."
+result = "Utterance"
+form = "value"
+english = "I'm sorry to hear that"
+
+[words.tihli]
+gloss = "more quietly (speech)"
+definition = "The speaker asks the person talking to reduce the volume of their voice while continuing to speak."
+result = "Utterance"
+form = "value"
+english = "please lower your voice"
+
+[words.medli]
+gloss = "more slowly (speech)"
+definition = "The speaker asks the person talking to reduce the rate at which they speak."
+result = "Utterance"
+form = "value"
+english = "please speak more slowly"
+
+[words.nataden]
+gloss = "happy birthday"
+definition = "The speaker offers good wishes to someone on the anniversary of their birth."
+result = "Utterance"
+form = "value"
+english = "happy birthday"
+
+[words.velkom]
+gloss = "welcome (arrival)"
+definition = "The speaker greets a person who has just arrived and expresses pleasure at receiving them."
+result = "Utterance"
+form = "value"
+english = "welcome"
+
+[words.velsim]
+gloss = "you're welcome (reply to thanks)"
+definition = "The speaker acknowledges thanks and indicates that they were glad to help."
+result = "Utterance"
+form = "value"
+english = "you're welcome"
+
+[words.gromli]
+gloss = "louder (speech)"
+definition = "The speaker asks the person talking to increase the volume of their voice so the speaker can hear them."
+result = "Utterance"
+form = "value"
+english = "please speak louder"
+
+[words.apeti]
+gloss = "enjoy your meal"
+definition = "The speaker wishes the people about to eat a pleasant meal."
+result = "Utterance"
+form = "value"
+english = "enjoy your meal"
+
+[words.gudlak]
+gloss = "good luck"
+definition = "The speaker wishes someone success in an undertaking whose outcome is still uncertain."
+result = "Utterance"
+form = "value"
+english = "good luck"
+
+[words.eksyus]
+gloss = "excuse me (attention)"
+definition = "The speaker politely asks for someone’s attention before speaking to them."
+result = "Utterance"
+form = "value"
+english = "excuse me"
+
+[words.kongrats]
+gloss = "congratulations"
+definition = "The speaker expresses pleasure at another person’s achievement or good fortune directly to that person."
+result = "Utterance"
+form = "value"
+english = "congratulations"
