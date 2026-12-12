@@ -21,6 +21,17 @@ fn without_last_participant(word: &Word) -> Option<&str> {
 }
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
+    if let Some(phase) = word.phase_verb.as_deref()
+        && (!word.occurrence
+            || word.form != Form::Prefix
+            || word.takes != [Kind::Proposition]
+            || !matches!(
+                phase,
+                "start" | "stop" | "continue" | "finish" | "break off"
+            ))
+    {
+        return Err(Error::new(format!("Invalid phase verb for `{root}`.")));
+    }
     if word.optional_last
         && (!word.occurrence
             || !word.has_entity_subject()
@@ -382,6 +393,11 @@ impl Translator<'_> {
                 {
                     return Phrase::from(name).tag(meaning);
                 }
+                if let Some((phase, action, args)) = self.phase_action(word, arguments) {
+                    return self
+                        .clause(action, args, mode, None, Some((phase, &arguments[0])))
+                        .tag(meaning);
+                }
                 match word.marker {
                     Some(Marker::Question) => self
                         .for_operator(meaning)
@@ -472,7 +488,7 @@ impl Translator<'_> {
                         self.quantifier(meaning, word, arguments, mode)
                     }
                     _ if word.verb.is_some() && word.form == Form::Frame => {
-                        self.clause(word, arguments, mode, None)
+                        self.clause(word, arguments, mode, None, None)
                     }
                     _ if word.result == Kind::Measure => {
                         let unit = if singular_quantity(&arguments[0]) {
@@ -663,7 +679,9 @@ impl Translator<'_> {
             return false;
         };
         let word = self.language.word(root);
-        if matches!(word.marker, Some(Marker::Past | Marker::Future)) {
+        if matches!(word.marker, Some(Marker::Past | Marker::Future))
+            || self.phase_action(word, arguments).is_some()
+        {
             self.can_inflect(&arguments[0]) && self.has_direct_question_slot(&arguments[0])
         } else if word.marker == Some(Marker::TimeAnchor) {
             matches!(&arguments[1], Meaning::QuestionValue { .. })
@@ -737,12 +755,29 @@ impl Translator<'_> {
         })
     }
 
+    // A simple action can carry its subject through a phase prefix.
+    // Keep the full clause for negations, groups and other scoped operands.
+    fn phase_action<'a, 'b>(
+        &'a self,
+        word: &'a Word,
+        args: &'b [Meaning],
+    ) -> Option<(&'a str, &'a Word, &'b [Meaning])> {
+        let phase = word.phase_verb.as_deref()?;
+        let [Meaning::Word { root, arguments }] = args else {
+            return None;
+        };
+        let action = self.language.word(root);
+        (action.occurrence && action.verb.is_some() && action.has_entity_subject())
+            .then_some((phase, action, arguments))
+    }
+
     fn can_inflect(&self, meaning: &Meaning) -> bool {
         let Meaning::Word { root, arguments } = meaning else {
             return false;
         };
         let word = self.language.word(root);
         word.verb.is_some()
+            || self.phase_action(word, arguments).is_some()
             || word.marker == Some(Marker::TimeAnchor) && self.can_inflect(&arguments[0])
             || word.marker == Some(Marker::EventAfter)
                 && arguments.iter().all(|arg| self.can_inflect(arg))
@@ -976,6 +1011,7 @@ impl Translator<'_> {
         args: &[Meaning],
         mode: Mode,
         quantified: Option<Phrase>,
+        phase: Option<(&str, &Meaning)>,
     ) -> Phrase {
         let negative_subject = matches!(mode, Mode::Negative)
             && matches!(&args[0], Meaning::ClassEntity { arguments, .. } if arguments.is_empty());
@@ -1017,10 +1053,16 @@ impl Translator<'_> {
         } else {
             Person::Third
         };
-        let stem = word.verb.as_deref().expect("validated verb");
+        let action = word.verb.as_deref().expect("validated verb");
+        let (stem, past_form) = match phase {
+            Some(("break off", _)) => ("break", Some("broke")),
+            Some(("stop", _)) => ("stop", Some("stopped")),
+            Some((verb, _)) => (verb, None),
+            None => (action, word.past.as_deref()),
+        };
         let verb = match self.tense {
             Tense::Hypothetical if stem == "be" => "were".into(),
-            Tense::Past | Tense::Hypothetical => past(stem, person, word.past.as_deref()),
+            Tense::Past | Tense::Hypothetical => past(stem, person, past_form),
             _ => inflect(stem, person),
         };
         let auxiliary = match self.tense {
@@ -1238,6 +1280,16 @@ impl Translator<'_> {
             Phrase::default()
         } else {
             complement.trim_end()
+        };
+        let transformed = if let Some((phase, child)) = phase {
+            let link = if phase == "break off" { " off " } else { " " };
+            phrase!(
+                link,
+                Phrase::from(gerund(action, word.past.as_deref())).tag(child),
+                transformed
+            )
+        } else {
+            transformed
         };
         let inflection_mode = if negative_subject
             || question_slot == Some(0)
@@ -1646,7 +1698,7 @@ impl Translator<'_> {
             {
                 let subject = phrase!(quantifier.tag(node), " ", noun);
                 return context
-                    .clause(verb, arguments, mode, Some(subject))
+                    .clause(verb, arguments, mode, Some(subject), None)
                     .tag(predicate);
             }
             let bound = context.bound.subject().text;
@@ -1765,6 +1817,36 @@ enum Person {
     First,
     SecondOrPlural,
     Third,
+}
+
+fn gerund(verb: &str, past_form: Option<&str>) -> String {
+    if let Some(stem) = verb.strip_suffix("ie") {
+        return format!("{stem}ying");
+    }
+    if let Some(stem) = verb.strip_suffix('e')
+        && !verb.ends_with("ee")
+        && !matches!(verb, "be" | "dye")
+    {
+        return format!("{stem}ing");
+    }
+    // A doubled consonant (stopped) or added k (picnicked) carries
+    // over to the participle. Irregular past forms need their own stems.
+    let past = past(verb, Person::Third, past_form);
+    if let Some(stem) = past.strip_suffix("ed")
+        && stem.starts_with(verb)
+        && stem.len() > verb.len()
+    {
+        return format!("{stem}ing");
+    }
+    if [
+        "begin", "bid", "cut", "fit", "forget", "get", "hit", "put", "quit", "reset", "run", "set",
+        "shed", "shut", "sit", "split", "swim", "win",
+    ]
+    .contains(&verb)
+    {
+        return format!("{verb}{}ing", verb.chars().last().unwrap());
+    }
+    format!("{verb}ing")
 }
 
 fn consonant_y_stem(verb: &str) -> Option<&str> {

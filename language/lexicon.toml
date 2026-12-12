@@ -650,6 +650,7 @@ verb = "be"
 english = "{0} {verb} a time value"
 
 [words.sta]
+phase_verb = "start"
 occurrence = true
 gloss = "start"
 definition = "Marks the point at which the described occurrence begins."
@@ -659,6 +660,7 @@ takes = ["Proposition"]
 english = "the following begins: {0}"
 
 [words.stop]
+phase_verb = "stop"
 occurrence = true
 gloss = "stop"
 definition = "Marks the point at which the described occurrence ceases, whether or not it reached completion."
@@ -668,6 +670,7 @@ takes = ["Proposition"]
 english = "the following stops: {0}"
 
 [words.dur]
+phase_verb = "continue"
 occurrence = true
 gloss = "continue"
 definition = "The described occurrence was already in progress and remains in progress across the time in question."
@@ -677,6 +680,7 @@ takes = ["Proposition"]
 english = "the following continues: {0}"
 
 [words.fin]
+phase_verb = "finish"
 occurrence = true
 gloss = "finish"
 definition = "The described occurrence reaches its intended or defining endpoint."
@@ -686,6 +690,7 @@ takes = ["Proposition"]
 english = "the following finishes: {0}"
 
 [words.rup]
+phase_verb = "break off"
 occurrence = true
 gloss = "interrupt"
 definition = "The described occurrence breaks off before completion. Whether it resumes later is left open."

@@ -449,6 +449,8 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     verb: Option<String>,
     #[serde(default, skip_serializing)]
+    phase_verb: Option<String>,
+    #[serde(default, skip_serializing)]
     infinitive: Option<Infinitive>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     action_link: Option<String>,
