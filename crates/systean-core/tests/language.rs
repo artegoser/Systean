@@ -109,6 +109,25 @@ fn reading_vocabulary_is_separate_and_round_trips() {
 }
 
 #[test]
+fn reading_example_round_trips_as_one_document() {
+    let language = Language::for_reading().unwrap();
+    let (_, body) = include_str!("../../../examples/crime-and-punishment-1.md")
+        .split_once("\n---\n")
+        .unwrap();
+    let source = body
+        .lines()
+        .map(|line| line.trim_start_matches("— ").trim_matches('*'))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let (parts, _) = document_round_trip(&language, &source);
+    assert!(
+        parts
+            .iter()
+            .any(|part| part.analysis.english == "1.15 imperial rubles remain.")
+    );
+}
+
+#[test]
 fn root_examples_use_their_word_in_both_forms() {
     let language = Language::standard().unwrap();
     let mut roots = BTreeSet::new();

@@ -47,9 +47,11 @@ cargo run --bin systean -- analyze 'Kes tu vedi mi?'
 ### Translate a file into English
 
 ```sh
-cargo run --bin systean -- translate story.txt
-cargo run --bin systean -- translate story.txt -o story.en.txt
+cargo run --quiet -- translate examples/crime-and-punishment-1.md
+cargo run --quiet -- translate examples/crime-and-punishment-1.md -o chapter.en.md
 ```
+
+The first command prints the English translation of the [Systean reading example](examples/crime-and-punishment-1.md). The second saves it as `chapter.en.md`.
 
 Use UTF-8 text with one or more complete sentences per line. References carry across lines. Use `-` as the input path to read from a pipe. The command checks the whole document before writing and leaves existing output files untouched.
 
