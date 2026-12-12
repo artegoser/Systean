@@ -35695,3 +35695,480 @@ verb = "be"
 english = "{0} {verb} an online shopping cart"
 plural = "online shopping carts"
 roles = ["DigitalContent"]
+
+# Travel, passenger services and overnight stays
+
+[words.solotur]
+occurrence = true
+gloss = "travel alone"
+definition = "The person makes a journey without anyone accompanying them as a traveling companion."
+result = "Proposition"
+takes = ["Entity"]
+verb = "travel"
+english = "{0} {verb} alone"
+
+[words.ontaym]
+gloss = "run on time (service)"
+definition = "The passenger service is at the stage of its route specified by the timetable for the reference time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} on schedule"
+
+[words.prohodin]
+gloss = "aisle seat"
+definition = "A passenger seat immediately beside a passage between rows or blocks of seats."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an aisle seat"
+plural = "aisle seats"
+
+[words.bezstop]
+gloss = "run nonstop to"
+definition = "The service in the first slot has no scheduled intermediate stops before the destination in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} nonstop to {1}"
+
+[words.turest]
+occurrence = true
+gloss = "go sightseeing"
+definition = "The person visits places in an area for the purpose of seeing its attractions."
+result = "Proposition"
+takes = ["Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} sightseeing"
+
+[words.bukavto]
+occurrence = true
+gloss = "book a rental car"
+definition = "The person arranges in advance for a car to be available for hire for a specified period."
+result = "Proposition"
+takes = ["Entity"]
+verb = "book"
+english = "{0} {verb} a rental car"
+
+[words.rentkar]
+gloss = "rental car"
+definition = "A car supplied for temporary use under an agreement that charges for the period of use."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rental car"
+plural = "rental cars"
+
+[words.setof]
+occurrence = true
+gloss = "set off (begin a journey)"
+definition = "The person begins traveling from the starting point toward an intended destination."
+result = "Proposition"
+takes = ["Entity"]
+verb = "set"
+past = "set"
+english = "{0} {verb} off on a journey"
+
+[words.poputi]
+occurrence = true
+gloss = "give a ride to"
+definition = "The first drives a vehicle with the second as a passenger to help the second reach a destination."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "give"
+past = "gave"
+english = "{0} {verb} {1} a ride"
+
+[words.bukrum]
+occurrence = true
+gloss = "book a room at"
+definition = "The first arranges with the lodging provider in the second slot to have a room held for a stay."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "book"
+english = "{0} {verb} a room at {1}"
+
+[words.baghand]
+gloss = "carry-on luggage"
+definition = "The belongings a passenger takes into the cabin of an aircraft to keep with them during the flight."
+result = "Entity"
+form = "value"
+english = "carry-on luggage"
+
+[words.perezlet]
+occurrence = true
+gloss = "change planes"
+definition = "The traveler leaves one aircraft and boards another to continue the same journey."
+result = "Proposition"
+takes = ["Entity"]
+verb = "change"
+english = "{0} {verb} planes"
+
+[words.smentren]
+occurrence = true
+gloss = "change trains"
+definition = "The traveler leaves one train and boards another to continue the same journey."
+result = "Proposition"
+takes = ["Entity"]
+verb = "change"
+english = "{0} {verb} trains"
+
+[words.rezervum]
+gloss = "reservation (lodging)"
+definition = "An arrangement under which a lodging provider holds a room for a guest for specified dates."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a room reservation"
+plural = "room reservations"
+
+[words.rumkey]
+gloss = "room key (lodging)"
+definition = "A key or access card issued to a guest to unlock the door to their assigned room."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a room key"
+plural = "room keys"
+
+[words.tvinrum]
+gloss = "twin room (separate beds)"
+definition = "A room offered to two guests with two separate beds for one person each."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a twin room"
+plural = "twin rooms"
+
+[words.deskotel]
+gloss = "front desk (guest reception)"
+definition = "A counter where guests register on arrival, obtain room access and settle their accounts on departure."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a front desk"
+plural = "front desks"
+
+[words.taksizov]
+occurrence = true
+gloss = "call a taxi"
+definition = "The person contacts a taxi service to request that a car come to pick them up."
+result = "Proposition"
+takes = ["Entity"]
+verb = "call"
+english = "{0} {verb} a taxi"
+
+[words.vindosid]
+gloss = "window seat"
+definition = "A passenger seat immediately beside a window in a vehicle."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a window seat"
+plural = "window seats"
+
+[words.leytreys]
+gloss = "be delayed (service)"
+definition = "The passenger service is running later than its published timetable specifies."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} behind schedule"
+
+[words.singrum]
+gloss = "single room (lodging)"
+definition = "A guest room offered for occupancy by one person."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a single room"
+plural = "single rooms"
+
+[words.obratik]
+gloss = "round-trip ticket"
+definition = "A ticket that covers both the journey to a destination and the journey back to the starting point."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a round-trip ticket"
+plural = "round-trip tickets"
+
+[words.stoptam]
+gloss = "stop at (scheduled service)"
+definition = "The passenger service includes the second place as a scheduled stop where passengers can board or leave."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "stop"
+past = "stopped"
+english = "{0} {verb} at {1}"
+
+[words.dabelrum]
+gloss = "double room (one double bed)"
+definition = "A room offered to two guests with one bed designed for both of them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a double room"
+plural = "double rooms"
+
+[words.zalyot]
+gloss = "departure lounge"
+definition = "An airport waiting area for passengers who have completed the checks required before boarding."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a departure lounge"
+plural = "departure lounges"
+
+[words.notsuy]
+occurrence = true
+gloss = "stay overnight at"
+definition = "The first spends the night as a guest at the place in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "stay"
+english = "{0} {verb} overnight at {1}"
+
+[words.baghold]
+gloss = "checked luggage"
+definition = "The belongings a passenger hands over to a carrier to be transported separately from the passenger and returned after travel."
+result = "Entity"
+form = "value"
+english = "checked luggage"
+
+[words.sdabag]
+occurrence = true
+gloss = "check (hand luggage to carrier)"
+definition = "The first hands the bag in the second slot to the carrier for transport in the aircraft's baggage compartment."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "check"
+english = "{0} {verb} {1} in for a flight"
+
+[words.peresek]
+occurrence = true
+gloss = "cross a national border"
+definition = "The traveler passes from the territory of one country into that of another."
+result = "Proposition"
+takes = ["Entity"]
+verb = "cross"
+english = "{0} {verb} a national border"
+
+[words.zagrana]
+occurrence = true
+gloss = "travel abroad"
+definition = "The person travels outside the country where they normally live."
+result = "Proposition"
+takes = ["Entity"]
+verb = "travel"
+english = "{0} {verb} abroad"
+
+[words.geytin]
+gloss = "gate (airport boarding)"
+definition = "The designated place in an airport terminal where passengers leave the waiting area to board a flight."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a boarding gate"
+plural = "boarding gates"
+
+[words.otrule]
+occurrence = true
+gloss = "pull over"
+definition = "The driver moves the vehicle to the side of the road and brings it to a stop."
+result = "Proposition"
+takes = ["Entity"]
+verb = "pull"
+english = "{0} {verb} over to the side of the road"
+
+[words.mislink]
+occurrence = true
+gloss = "miss a connection"
+definition = "The traveler arrives too late to board the service on which they planned to continue their journey."
+result = "Proposition"
+takes = ["Entity"]
+verb = "miss"
+english = "{0} {verb} a connection"
+
+[words.vokzal]
+gloss = "station building (railway)"
+definition = "A building at a railway station that houses facilities for passengers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a train station building"
+plural = "train station buildings"
+
+[words.bortpas]
+gloss = "boarding pass"
+definition = "A paper or electronic document that names a passenger and the flight they may board."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a boarding pass"
+plural = "boarding passes"
+
+[words.ralpas]
+gloss = "rail pass"
+definition = "A travel document allowing its holder to take multiple train journeys within a stated period and area."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rail pass"
+plural = "rail passes"
+
+[words.laynlink]
+gloss = "connection (onward service)"
+definition = "A scheduled passenger service that a traveler can board after leaving an earlier service to continue a journey."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a connecting service"
+plural = "connecting services"
+
+[words.paktrip]
+occurrence = true
+gloss = "pack for a trip"
+definition = "The person puts together the belongings they plan to take with them on a journey and puts them into travel bags."
+result = "Proposition"
+takes = ["Entity"]
+verb = "pack"
+english = "{0} {verb} for a trip"
+
+[words.tikofis]
+gloss = "ticket office (passenger services)"
+definition = "A staffed counter or room where travelers buy tickets for passenger services."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ticket office"
+plural = "ticket offices"
+
+[words.bagbelt]
+gloss = "baggage carousel"
+definition = "A moving belt in an arrivals area that brings checked bags to passengers for collection."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a baggage carousel"
+plural = "baggage carousels"
+
+[words.shatel]
+gloss = "shuttle bus"
+definition = "A bus that makes repeated trips back and forth between designated stops."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shuttle bus"
+plural = "shuttle buses"
+
+[words.vanvey]
+gloss = "one-way ticket"
+definition = "A ticket that covers travel to a destination and provides no return journey."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a one-way ticket"
+plural = "one-way tickets"
+
+[words.bortnik]
+gloss = "flight attendant"
+definition = "A crew member whose duties during a flight include looking after passengers in the cabin."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flight attendant"
+plural = "flight attendants"
+
+[words.direys]
+gloss = "nonstop flight"
+definition = "A flight scheduled to reach its destination without landing at an intermediate airport."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nonstop flight"
+plural = "nonstop flights"
+
+[words.bedbrek]
+gloss = "bed and breakfast (lodging)"
+definition = "A lodging business that includes a morning meal in the price of an overnight stay."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bed and breakfast"
+plural = "bed and breakfasts"
+
+[words.avialay]
+gloss = "airliner"
+definition = "An airplane designed to carry paying passengers on commercial flights."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an airliner"
+plural = "airliners"
+
+[words.tamojna]
+gloss = "customs (inspection area)"
+definition = "The designated area at a port of entry where officials inspect goods brought across a border."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a customs inspection area"
+plural = "customs inspection areas"
+
+[words.visadok]
+gloss = "visa (travel document)"
+definition = "An official endorsement or electronic record indicating that its holder has permission to seek entry to a particular country for a stated purpose."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a visa"
+plural = "visas"
+
+[words.stikov]
+gloss = "layover (between flights)"
+definition = "The interval a passenger spends at an airport between arrival on one flight and departure on a connecting flight."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a layover"
+plural = "layovers"
+
+[words.rumaut]
+occurrence = true
+gloss = "check out of (lodging)"
+definition = "The first completes the departure formalities that end a stay at the lodging in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "check"
+english = "{0} {verb} out of {1}"
