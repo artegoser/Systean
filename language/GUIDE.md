@@ -52,6 +52,8 @@ Keep the same word after a verb or a relationship word. `Na Vera vedi tumi.` mea
 
 Use `pre` or `pos` when the only time you want to give is past or future. `aro` says the clause holds at some instant within the stated time. The tense and stated time must agree. `A dopo B` says the start of A is strictly later than the end of B. Give one affirmative occurrence on each side. A start or finish clause can name a boundary explicitly. A tense or time anchor on the whole comparison applies to A. B must finish before A starts. An unmarked clause leaves its time open.
 
+The same month names work in dates and after a time. `Nau iuno.` means “It is June now” and `Nau iulio.` means “It is July now.” In `Mi rabot aro 2 iulio 2019.`, the day and year identify a particular July date.
+
 The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from two days ago through two days from now. `di` followed by a signed count extends the same calendar convention, as in `di -3` and `di +4`. Calendar days and clock times use the speaker’s local time unless the speaker specifies an offset. With an explicit offset, the relative day is reckoned in that zone.
 
 | Calendar period | Last | This | Next |

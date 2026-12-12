@@ -6059,6 +6059,102 @@ verb = "be"
 english = "{0} {verb} a calendar week"
 plural = "calendar weeks"
 
+[words.ianu]
+gloss = "January"
+definition = "The stated time falls within the first month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in January"
+
+[words.fevral]
+gloss = "February"
+definition = "The stated time falls within the second month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in February"
+
+[words.marte]
+gloss = "March"
+definition = "The stated time falls within the third month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in March"
+
+[words.april]
+gloss = "April"
+definition = "The stated time falls within the fourth month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in April"
+
+[words.maio]
+gloss = "May"
+definition = "The stated time falls within the fifth month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in May"
+
+[words.iuno]
+gloss = "June"
+definition = "The stated time falls within the sixth month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in June"
+
+[words.iulio]
+gloss = "July"
+definition = "The stated time falls within the seventh month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in July"
+
+[words.avgust]
+gloss = "August"
+definition = "The stated time falls within the eighth month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in August"
+
+[words.septem]
+gloss = "September"
+definition = "The stated time falls within the ninth month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in September"
+
+[words.oktober]
+gloss = "October"
+definition = "The stated time falls within the tenth month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in October"
+
+[words.novem]
+gloss = "November"
+definition = "The stated time falls within the eleventh month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in November"
+
+[words.dekabr]
+gloss = "December"
+definition = "The stated time falls within the twelfth month of the Gregorian calendar in the local time zone."
+result = "Proposition"
+takes = ["Temporal"]
+verb = "be"
+english = "{0} {verb} in December"
+
 [words.mensis]
 class = true
 gloss = "calendar month"

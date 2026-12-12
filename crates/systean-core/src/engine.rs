@@ -717,7 +717,17 @@ impl Language {
         let mut markers = BTreeMap::new();
         let mut day_offsets = BTreeSet::new();
         for (root, word) in &words {
-            if !alphabet.valid_word(root) || reserved.contains(root.as_str()) {
+            // After a day number a month belongs to the date. In a predicate
+            // slot the same name can classify a time, just like a weekday.
+            let month_predicate = syntax
+                .named_calendar
+                .as_ref()
+                .is_some_and(|calendar| calendar.months.contains(root))
+                && word.form == Form::Frame
+                && word.takes == [Kind::Temporal]
+                && word.result == Kind::Proposition
+                && word.marker.is_none();
+            if !alphabet.valid_word(root) || reserved.contains(root.as_str()) && !month_predicate {
                 return Err(Error::new(format!("Invalid or reserved word `{root}`.")));
             }
             let count = word.takes.len();
