@@ -38805,3 +38805,172 @@ occurrence = true
 takes = ["Entity"]
 verb = "take"
 english = "{0} {verb} a step"
+
+[words.otloji]
+gloss = "defer (move an obligation to a later date)"
+definition = "The first grants extra time before the obligation in the second slot must be fulfilled."
+result = "Proposition"
+past = "deferred"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "defer"
+english = "{0} {verb} {1}"
+
+[words.prosrota]
+gloss = "overdue (payment)"
+definition = "The time agreed for making the payment has passed and the amount remains unpaid."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} overdue"
+
+[words.platosrok]
+gloss = "due (payment required now)"
+definition = "The agreed time for making the payment has arrived and the obligation to pay is still in force."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} due now"
+
+[words.dedukti]
+gloss = "deduct (subtract from a sum)"
+definition = "The first subtracts the amount in the second slot from the monetary total in the third to determine the balance."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Money", "Money"]
+verb = "deduct"
+english = "{0} {verb} {1} from {2}"
+
+[words.ostafin]
+gloss = "remain (balance of money)"
+definition = "The sum is the balance left after the specified deductions have been made."
+result = "Proposition"
+takes = ["Money"]
+verb = "remain"
+english = "{0} {verb}"
+
+[words.srokdol]
+gloss = "fall due (reach repayment date)"
+definition = "The agreed date for repaying the debt has arrived."
+result = "Proposition"
+past = "fell"
+occurrence = true
+takes = ["Entity"]
+verb = "fall"
+english = "{0} {verb} due"
+
+[words.mespro]
+gloss = "monthly interest rate (percent)"
+definition = "The interest charged for one month of the loan equals the stated percentage of its outstanding principal at the start of that month."
+result = "Proposition"
+takes = ["Entity", "Number"]
+verb = "have"
+english = "{0} {verb} a monthly interest rate of {1} percent"
+
+[words.vijida]
+gloss = "wait (allow more time)"
+definition = "The person deliberately allows time to pass before proceeding with the intended action."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "wait"
+english = "{0} {verb}"
+
+[words.soglasen]
+gloss = "accept (proposed terms)"
+definition = "The first gives assent to all the terms of the proposal in the second slot."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "accept"
+english = "{0} {verb} {1}"
+
+[words.zaduman]
+gloss = "be lost in thought"
+definition = "The person’s attention is so absorbed in reflection that events nearby go unnoticed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} lost in thought"
+
+[words.letvida]
+gloss = "look about a stated age"
+definition = "The person’s appearance leads the speaker to estimate their age at the stated number of years, rounded to the nearest whole year."
+result = "Proposition"
+takes = ["Entity", "Count"]
+verb = "look"
+english = "{0} {verb} about {1} years old"
+
+[words.podglan]
+gloss = "peek into (through a narrow opening)"
+definition = "The first looks through a narrow opening to see part of the interior of the second."
+result = "Proposition"
+occurrence = true
+takes = ["Entity", "Entity"]
+verb = "peek"
+english = "{0} {verb} into {1}"
+
+[words.prisluha]
+gloss = "listen closely (focus on faint sounds)"
+definition = "The person directs their attention to faint sounds that they would otherwise find difficult to hear."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "listen"
+english = "{0} {verb} closely"
+
+[words.lingera]
+gloss = "linger (delay leaving)"
+definition = "The person stays in a place after the immediate reason for being there has ended."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "linger"
+english = "{0} {verb}"
+
+[words.obratum]
+gloss = "come to one’s senses (recover awareness)"
+definition = "The person starts noticing what is going on around them again after a period of inattention or confusion."
+result = "Proposition"
+occurrence = true
+takes = ["Entity"]
+verb = "regain"
+english = "{0} {verb} awareness of the surroundings"
+
+[words.nedoumen]
+gloss = "be at a loss (uncertain how to act)"
+definition = "The person cannot decide how to respond to the situation they now face."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} at a loss about what to do"
+
+[words.monolog]
+gloss = "monologue (uninterrupted speech)"
+definition = "A stretch of speech in which one person speaks at length without a change of speaker."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a monologue"
+plural = "monologues"
+
+[words.snovta]
+gloss = "daydream (imagined scene)"
+definition = "A scene a person imagines while awake as their attention drifts away from their surroundings."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a daydream"
+plural = "daydreams"
+
+[words.napered]
+gloss = "pay in advance (amount to recipient)"
+definition = "The first transfers the sum in the second slot to the third before the period covered by that payment begins."
+result = "Proposition"
+past = "paid"
+occurrence = true
+takes = ["Entity", "Money", "Entity"]
+verb = "pay"
+english = "{0} {verb} {1} to {2} in advance"

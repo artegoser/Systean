@@ -1055,8 +1055,10 @@ impl Translator<'_> {
         } else {
             self.render(&args[0], Mode::Statement)
         };
-        let plural_measure = matches!(&args[0], Meaning::Word { root, arguments }
-            if self.language.word(root).result == Kind::Measure && !singular_quantity(&arguments[0]));
+        let plural_quantity = matches!(&args[0], Meaning::Word { root, arguments }
+            if (self.language.word(root).result == Kind::Measure
+                    || self.language.word(root).currency_unit.is_some())
+                && arguments.first().is_some_and(|number| !singular_quantity(number)));
         // “Fries are hot” still describes one serving. Only the English
         // verb changes agreement, not the number of items being described.
         let bare_plural = matches!(&args[0], Meaning::ClassEntity { root, .. }
@@ -1067,7 +1069,7 @@ impl Translator<'_> {
             Person::First
         } else if self.language.has_marker(&args[0], Marker::Addressee)
             || plural_subject
-            || plural_measure
+            || plural_quantity
             || bare_plural
         {
             Person::SecondOrPlural
