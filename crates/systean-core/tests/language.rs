@@ -72,7 +72,7 @@ fn document_round_trip(language: &Language, source: &str) -> (Vec<Inspection>, V
 
 #[test]
 fn dictionary_entries_have_distinct_glosses_and_definitions() {
-    let language = Language::standard().unwrap();
+    let language = Language::for_reading().unwrap();
     let mut seen = BTreeMap::new();
     for (root, word) in language.words() {
         for (field, text) in [("gloss", &word.gloss), ("definition", &word.definition)] {
@@ -87,6 +87,25 @@ fn dictionary_entries_have_distinct_glosses_and_definitions() {
             }
         }
     }
+}
+
+#[test]
+fn reading_vocabulary_is_separate_and_round_trips() {
+    let core = Language::standard().unwrap();
+    let reading = Language::for_reading().unwrap();
+    let mut extra = BTreeSet::new();
+    for row in rows(include_str!("../../../language/supplements/history.tsv")) {
+        let (root, example) = row.split_once('\t').unwrap();
+        assert!(extra.insert(root));
+        assert!(!core.words().contains_key(root));
+        let (parts, _) = document_round_trip(&reading, example);
+        assert!(
+            parts
+                .iter()
+                .any(|part| contains_root(&part.analysis.meaning, root))
+        );
+    }
+    assert_eq!(core.words().len() + extra.len(), reading.words().len());
 }
 
 #[test]

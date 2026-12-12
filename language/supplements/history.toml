@@ -1,0 +1,57 @@
+[words.imprubl]
+gloss = "ruble (Russian Empire)"
+definition = "The monetary unit of the Russian Empire in which one ruble comprised one hundred kopecks."
+result = "Entity"
+form = "value"
+roles = ["Currency"]
+currency_unit = ["imperial ruble", "imperial rubles"]
+english = "the imperial ruble"
+
+[words.kopeyka]
+gloss = "kopeck (Russian Empire)"
+definition = "A unit of money equal to one hundredth of a ruble in the monetary system of the Russian Empire."
+result = "Entity"
+form = "value"
+roles = ["Currency"]
+currency_unit = ["imperial kopeck", "imperial kopecks"]
+english = "the imperial kopeck"
+
+[words.meshanin]
+gloss = "townsman (urban estate)"
+definition = "A male member of the urban commoner estate in the Russian Empire."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a townsman"
+plural = "townsmen"
+
+[words.verstora]
+gloss = "verst (historical Russian length)"
+definition = "A traditional Russian unit of distance equal to 1,066.8 meters."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a verst"
+plural = "versts"
+
+[words.tsarom]
+gloss = "tsar (sovereign)"
+definition = "A male sovereign bearing the title of tsar."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tsar"
+plural = "tsars"
+
+[words.sibirnik]
+gloss = "long skirted coat"
+definition = "A fitted coat whose lower panels hang from a waist seam well below the hips."
+result = "Proposition"
+class = true
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a long, skirted coat"
+plural = "long, skirted coats"

@@ -37757,24 +37757,6 @@ verb = "be"
 english = "{0} {verb} a punishment"
 plural = "punishments"
 
-[words.imprubl]
-gloss = "ruble (Russian Empire)"
-definition = "The monetary unit of the Russian Empire in which one ruble comprised one hundred kopecks."
-result = "Entity"
-form = "value"
-roles = ["Currency"]
-currency_unit = ["imperial ruble", "imperial rubles"]
-english = "the imperial ruble"
-
-[words.kopeyka]
-gloss = "kopeck (Russian Empire)"
-definition = "A unit of money equal to one hundredth of a ruble in the monetary system of the Russian Empire."
-result = "Entity"
-form = "value"
-roles = ["Currency"]
-currency_unit = ["imperial kopeck", "imperial kopecks"]
-english = "the imperial kopeck"
-
 [words.zalogum]
 gloss = "pledge (item securing a loan)"
 definition = "An item handed to a lender to secure repayment of a loan and recoverable on fulfillment of the agreed terms."
@@ -39335,16 +39317,6 @@ verb = "be"
 english = "{0} {verb} a whim"
 plural = "whims"
 
-[words.tsarom]
-gloss = "tsar (sovereign)"
-definition = "A male sovereign bearing the title of tsar."
-result = "Proposition"
-class = true
-takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a tsar"
-plural = "tsars"
-
 [words.toshnen]
 gloss = "unbearable to"
 definition = "The second finds continued exposure to the first more distressing than they can voluntarily tolerate."
@@ -39521,16 +39493,6 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "look"
 english = "{0} {verb} ridiculous to {1}"
-
-[words.verstora]
-gloss = "verst (historical Russian length)"
-definition = "A traditional Russian unit of distance equal to 1,066.8 meters."
-result = "Proposition"
-class = true
-takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a verst"
-plural = "versts"
 
 [words.derzost]
 gloss = "audacity"
@@ -40001,16 +39963,6 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} stout"
 
-[words.sibirnik]
-gloss = "long skirted coat"
-definition = "A fitted coat whose lower panels hang from a waist seam well below the hips."
-result = "Proposition"
-class = true
-takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a long, skirted coat"
-plural = "long, skirted coats"
-
 [words.rastopir]
 gloss = "spread one’s arms"
 definition = "The person extends both arms outward away from the sides of the torso."
@@ -40078,16 +40030,6 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a gathering"
 plural = "gatherings"
-
-[words.meshanin]
-gloss = "townsman (urban estate)"
-definition = "A male member of the urban commoner estate in the Russian Empire."
-result = "Proposition"
-class = true
-takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a townsman"
-plural = "townsmen"
 
 [words.geytum]
 gloss = "gait"

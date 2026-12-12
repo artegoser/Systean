@@ -141,6 +141,7 @@ fn main() -> ExitCode {
 fn run(cli: Cli) -> Result<()> {
     let language = match cli.language {
         Some(path) => Language::from_directory(path)?,
+        None if matches!(cli.command, Command::Translate { .. }) => Language::for_reading()?,
         None => Language::standard()?,
     };
     match cli.command {

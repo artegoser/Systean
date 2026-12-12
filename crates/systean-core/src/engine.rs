@@ -664,6 +664,12 @@ impl Language {
         Self::from_sources(ALPHABET.1, LEXICON.1)
     }
 
+    /// Built-in reading vocabulary, including terms specific to historical texts.
+    pub fn for_reading() -> Result<Self, Error> {
+        let history = language_source!("supplements/history.toml").1;
+        Self::from_sources(ALPHABET.1, &format!("{}\n{history}", LEXICON.1))
+    }
+
     pub fn from_directory(directory: impl AsRef<std::path::Path>) -> Result<Self, Error> {
         let directory = directory.as_ref();
         let read = |file| {

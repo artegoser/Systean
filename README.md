@@ -55,6 +55,8 @@ Use UTF-8 text with one or more complete sentences per line. References carry ac
 
 Blank lines, dialogue dashes (`— `), and italics around a whole line (`*…*`) stay in place. Lines starting with `#` or `>` and lines containing only `---` pass through unchanged, so you can include headings and notes.
 
+The built-in file translator also reads the [historical vocabulary](language/supplements/history.toml). The everyday dictionary and single-expression commands use the core lexicon. With `--language DIRECTORY`, the CLI uses only the vocabulary in that directory’s `lexicon.toml`.
+
 For the browser lessons, dictionary, and Workbench, see the [site setup](site/README.md).
 
 ## Explore the language
