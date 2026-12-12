@@ -32739,3 +32739,453 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a computer programmer"
 plural = "computer programmers"
+
+# Position, orientation, boundaries and shapes
+
+[words.apsteyr]
+gloss = "upstairs (above the entrance floor)"
+definition = "The person or object is on a floor above the building's main entrance level."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} upstairs"
+
+[words.podlin]
+gloss = "directly below (vertically aligned)"
+definition = "The center of the first lies lower than the center of the second on the same vertical line."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} directly below {1}"
+
+[words.spinoy]
+gloss = "face away from (back toward)"
+definition = "The second is directly behind the first person in the direction opposite to the front of their torso."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "face"
+english = "{0} {verb} directly away from {1}"
+
+[words.zadnik]
+gloss = "back of (rear surface)"
+definition = "The first is the outer face of the second opposite the side that normally faces forward."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a rear surface of {1}"
+plural = "rear surfaces"
+
+[words.invers]
+gloss = "upside down (inverted orientation)"
+definition = "The object's normal top points downward and its normal base points upward."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} upside down"
+
+[words.feysmir]
+gloss = "face each other"
+definition = "Each person is in front of the other and both have their faces turned directly toward each other."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} face to face with {1}"
+
+[words.pravina]
+gloss = "right side of (person’s own right)"
+definition = "The first is the part of the second person’s body to their own right of the vertical plane dividing the body through the middle of the nose and spine."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a right side of {1}"
+plural = "right sides"
+
+[words.raytug]
+gloss = "right angle"
+definition = "An angle equal to one quarter of a full turn."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a right angle"
+plural = "right angles"
+
+[words.okruji]
+gloss = "surround (form a closed boundary)"
+definition = "The first forms a continuous boundary around the second on the ground, so every path out along the ground crosses the first."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "surround"
+english = "{0} {verb} {1}"
+
+[words.nadver]
+gloss = "directly above (vertically aligned)"
+definition = "The center of the first lies higher than the center of the second on the same vertical line."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} directly above {1}"
+
+[words.ryadom]
+gloss = "next to (neighboring positions in a row)"
+definition = "The first and second occupy consecutive positions in the same row, with no position between them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} next to {1} in a row"
+
+[words.smejni]
+gloss = "adjacent (common wall)"
+definition = "A single wall separates the two rooms or buildings and forms part of the enclosure of both."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "share"
+english = "{0} {verb} a wall with {1}"
+
+[words.levina]
+gloss = "left side of (person’s own left)"
+definition = "The first is the part of the second person’s body to their own left of the vertical plane dividing the body through the middle of the nose and spine."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a left side of {1}"
+plural = "left sides"
+
+[words.naprot]
+gloss = "face (oriented toward)"
+definition = "The forward direction of the first points toward the second, so a ray projected straight ahead from its front meets the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "face"
+english = "{0} {verb} {1}"
+
+[words.ravlev]
+gloss = "level with (same height)"
+definition = "The centers of the two objects lie at the same height above a common horizontal plane."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} level with {1}"
+
+[words.klaster]
+gloss = "cluster (physically separated group)"
+definition = "A group of objects in which the distance between any two members is less than the distance from any member to the nearest object outside the group."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cluster"
+plural = "clusters"
+
+[words.sentrum]
+gloss = "center of (circle)"
+definition = "The first is the unique point in the plane of the circle in the second slot that is equally distant from all points on that circle."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a center of {1}"
+plural = "centers"
+
+[words.bokom]
+gloss = "on its side (resting orientation)"
+definition = "A side surface of the object bears its weight in place of its ordinary base."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} lying on one side"
+
+[words.saydbok]
+gloss = "side by side (aligned and facing forward)"
+definition = "The two people face the same way and occupy neighboring places along one line perpendicular to that direction."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} side by side with {1}"
+
+[words.fasniz]
+gloss = "face down (front surface downward)"
+definition = "The object's designated front surface faces vertically downward."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} face down"
+
+[words.fasver]
+gloss = "face up (front surface upward)"
+definition = "The object's designated front surface faces vertically upward."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} face up"
+
+[words.verhna]
+gloss = "top of (uppermost surface)"
+definition = "The first is the uppermost face of the second object in its present position."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a top surface of {1}"
+plural = "top surfaces"
+
+[words.autdor]
+gloss = "outdoors (in the open air)"
+definition = "The person or object is in the open air outside any building or enclosed vehicle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} outdoors"
+
+[words.riadok]
+gloss = "row (physical arrangement)"
+definition = "A series of objects placed side by side with their centers along a single line."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a row"
+plural = "rows"
+
+[words.snaru]
+gloss = "outside (beyond a physical boundary)"
+definition = "The first lies wholly beyond the outer boundary of the place or object in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} outside {1}"
+
+[words.vneska]
+gloss = "exterior (outside surface)"
+definition = "The exposed outer surface of a physical object as distinct from the space around it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an exterior"
+plural = "exteriors"
+
+[words.frontel]
+gloss = "front of (forward-facing surface)"
+definition = "The first is the outer face that the second object presents to a user in its normal operating position."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a front surface of {1}"
+plural = "front surfaces"
+
+[words.probela]
+gloss = "space (gap between objects)"
+definition = "An open space between two facing surfaces that do not touch."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gap"
+plural = "gaps"
+
+[words.krajok]
+gloss = "margin (blank page border)"
+definition = "A strip of space between the edge of a page and the boundary of the main text or image area."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a page margin"
+plural = "page margins"
+
+[words.podetaj]
+gloss = "below ground (basement level)"
+definition = "The person or object is entirely lower than the ground surface immediately outside the building."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} below ground level"
+
+[words.indor]
+gloss = "indoors (inside a building)"
+definition = "The person or object is within the enclosed interior of a building."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} indoors"
+
+[words.interum]
+gloss = "interior (enclosed space)"
+definition = "The space enclosed by the walls, roof and floor of a building or vehicle."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an interior"
+plural = "interiors"
+
+[words.aprayt]
+gloss = "upright (normal standing orientation)"
+definition = "The object's intended base is below its top and its main height axis is vertical."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} upright"
+
+[words.streyt]
+gloss = "straight (path without bends)"
+definition = "The path follows one line without changing direction between its two ends."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} straight"
+
+[words.nizbok]
+gloss = "bottom of (underside)"
+definition = "The first is the exterior surface that faces down at the bottom of the second object in its present position."
+class = true
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} an underside of {1}"
+plural = "undersides"
+
+[words.sloya]
+gloss = "layer (material in a stack)"
+definition = "A continuous sheet or stratum of material that lies over or under another along a shared surface."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a layer"
+plural = "layers"
+
+[words.akros]
+gloss = "opposite (across a street)"
+definition = "The entrances of the two places are on opposite sides of one street and face each other directly across it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} across the street from {1}"
+
+[words.stripa]
+gloss = "strip (narrow piece)"
+definition = "A piece of material cut along parallel edges with greater length than width."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a strip"
+plural = "strips"
+
+[words.bordera]
+gloss = "border (adjoin along a boundary)"
+definition = "The two areas meet along a stretch of their boundaries without overlapping in their interiors."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "border"
+english = "{0} {verb} {1}"
+
+[words.izlom]
+gloss = "bend (change of direction on a road)"
+definition = "A stretch of road along which the direction of travel changes without requiring a turn onto another road."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a road bend"
+plural = "road bends"
+
+[words.diametr]
+gloss = "diameter (segment in a circle)"
+definition = "A straight segment through the center of a circle with both endpoints on the circle."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a diameter"
+plural = "diameters"
+
+[words.kutska]
+gloss = "pile (loose heap)"
+definition = "A collection of loose objects gathered together with some resting on top of others in no prescribed order."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pile"
+plural = "piles"
+
+[words.autlayn]
+gloss = "outline (visible boundary)"
+definition = "The line that separates the visible shape of an object from its background in a particular view."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an outline"
+plural = "outlines"
+
+[words.krivaya]
+gloss = "curved (continuous bend)"
+definition = "The path bends smoothly over at least part of its length."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} curved"
+
+[words.razvil]
+gloss = "junction (two paths meeting)"
+definition = "A point where separate paths meet and a traveler can pass from one to the other."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a path junction"
+plural = "path junctions"
+
+[words.radius]
+gloss = "radius (segment in a circle)"
+definition = "A straight segment joining the center of a circle to a point on that circle."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a radius"
+plural = "radii"
+
+[words.krossen]
+gloss = "intersect (two lines)"
+definition = "The two distinct lines have exactly one point in common."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "intersect"
+english = "{0} {verb} {1}"
+
+[words.stopka]
+gloss = "stack (ordered pile)"
+definition = "A vertical arrangement in which each item above the base rests on the item immediately below it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stack"
+plural = "stacks"
+
+[words.diagonal]
+gloss = "diagonal (polygon)"
+definition = "A straight segment joining two vertices of a polygon that do not share an edge."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a diagonal"
+plural = "diagonals"
+
+[words.ortoga]
+gloss = "perpendicular to (lines)"
+definition = "The lines intersect at a right angle."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} perpendicular to {1}"
