@@ -537,6 +537,8 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("action_link = \"ready to\"", "action_link = \"ready\""),
+        LEXICON.replace("[words.mama]", "[words.mama]\naction_link = \"to\""),
         LEXICON.replace("[words.odi]", "[words.odi]\ntime_position = \"open\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\ntime_position = \"past\""),
         LEXICON.replace("locative = \"here\"", "locative = \" \""),
@@ -846,6 +848,74 @@ fn omitted_actors_match_explicit_clauses_in_both_forms() {
         "Mi rogata medik ajuta mi.",
         "Mi desea ki zasni ku.",
         "Mi traia sahrani fail kniga.",
+    ] {
+        assert!(language.analyze(invalid).is_err(), "{invalid}");
+    }
+}
+
+#[test]
+fn nouns_and_actions_have_distinct_readings_with_the_same_verb() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Mi nuz medik.", "I need a physician."),
+        ("Mi nuz dokviz.", "I need to see a doctor."),
+        ("Mi nuz mama tu.", "I need your mother."),
+        ("Mama mi nuz rabot.", "My mother needs to work."),
+        (
+            "Medik nuz prigota rabot.",
+            "A physician needs to be ready to work.",
+        ),
+        (
+            "Kes kesi prigota ajuta mi?",
+            "Who or what is ready to help me?",
+        ),
+        (
+            "Kes tu pozvola parti ofis?",
+            "Do you have permission to leave an office?",
+        ),
+        (
+            "Kes pos tu sposen plavat?",
+            "Will you have the skills to swim?",
+        ),
+        ("Pre mi obyazan rabot.", "I had a duty to work."),
+        ("Pre mi natsina legita kniga.", "I began to read a book."),
+        ("Mi prodolja traia plavat.", "I continue to try to swim."),
+        (
+            "Mi gotovsa sahrani fail diskof.",
+            "I prepare to save a file to a storage disk.",
+        ),
+        ("Mi nuz ne zasni.", "I need not to fall asleep."),
+        ("Mi ne nuz zasni.", "I do not need to fall asleep."),
+        ("Vami nuz umiva.", "We need to wash our faces."),
+        ("Mi nuz vedi mi.", "I need to see myself."),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written[0].analysis.english, expected, "{source}");
+    }
+    for (short, full) in [
+        (
+            "Mi nuz sahrani fail diskof.",
+            "Mi nuz ki mi sahrani fail diskof ku.",
+        ),
+        ("Mi prigota ne zasni.", "Mi prigota ki mi ne zasni ku."),
+        ("Mi nuz voda.", "Mi nuz ki voda ku."),
+    ] {
+        assert_eq!(round_trip(&language, short), round_trip(&language, full));
+    }
+    let (parts, _) = document_round_trip(&language, "Mi nuz rabot.");
+    assert_eq!(parts[0].words[2].role, "Argument 2 of nuz · Proposition");
+    for invalid in [
+        "Mi nuz tu rabot.",
+        "Mi nuz ki tu rabot ku.",
+        "Mi nuz ki mi medik ku.",
+        "Mi nuz ki 3 ku.",
+        "Mi nuz ne medik.",
+        "Mi nuz ki mi rabot va ajuta tu ku.",
+        "Mi nuz ki pre mi rabot ku.",
+        "Medik nuz ki medik rabot ku.",
+        "Mi nuz sahrani fail kniga.",
+        "Medik nuz tekuva.",
+        "Medik nuz natsina tekuva.",
     ] {
         assert!(language.analyze(invalid).is_err(), "{invalid}");
     }

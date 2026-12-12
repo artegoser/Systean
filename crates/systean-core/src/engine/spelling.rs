@@ -919,7 +919,11 @@ fn frame_predicate(
     Phrase::join(
         std::iter::once(Phrase::from(root).tag(node)).chain(
             arguments.iter().enumerate().skip(1).map(|(index, operand)| {
-                let trailing_clause = style.compact && index + 1 == takes.len() && takes[index] == Kind::Proposition
+                let implicit_actor = || language.action_frame(operand)
+                    .is_some_and(|(_, args)| matches!(args[0], Meaning::ActionSubject));
+                let trailing_clause = index + 1 == takes.len()
+                    && (takes[index] == Kind::Proposition || rule.action_link.is_some())
+                    && (style.compact || implicit_actor())
                     && matches!(operand, Meaning::Word { root, .. } if matches!(language.word(root).form, Form::Frame | Form::Prefix | Form::Quantifier));
                 if trailing_clause && let Some(actor) = language.infinitive_actor(rule, arguments) {
                     let (predicate, negative) = match operand {
@@ -1082,6 +1086,7 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
         Meaning::RelativeTime { .. } | Meaning::RelativeInterval { .. } => {
             relative_time(language, meaning, spoken)
         }
+        Meaning::ActionSubject => return Phrase::default(),
         Meaning::BoundEntity | Meaning::BoundValue { .. } => {
             language.marker(Marker::Reference).into()
         }

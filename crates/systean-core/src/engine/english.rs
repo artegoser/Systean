@@ -6,6 +6,18 @@ use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, TimePosition, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
+    if let Some(link) = &word.action_link
+        && (word.verb.is_none()
+            || word.class
+            || word.takes != [Kind::Entity, Kind::Entity]
+            || word.infinitive.is_some()
+            || word.result != Kind::Proposition
+            || link.trim() != link
+            || link.contains(['{', '}'])
+            || !(link == "to" || link.ends_with(" to")))
+    {
+        return Err(Error::new(format!("Invalid action link for `{root}`.")));
+    }
     let plain_entity = word.form == Form::Value
         && word.result == Kind::Entity
         && word.marker.is_none()
@@ -301,6 +313,7 @@ impl Translator<'_> {
                 self.object(end).text
             )
             .into(),
+            Meaning::ActionSubject => Phrase::default(),
             Meaning::BoundEntity | Meaning::BoundValue { .. } => self.bound.subject(),
             Meaning::BoundReference { name, .. } | Meaning::DiscourseReference { name } => {
                 format_name(name, " ").into()
@@ -780,7 +793,7 @@ impl Translator<'_> {
     }
 
     fn infinitive(&self, word: &Word, args: &[Meaning]) -> Option<(&'static str, Phrase)> {
-        let control = word.infinitive?;
+        let control = word.infinitive_control()?;
         let (complement, participants) = args.split_last()?;
         let negative = self.language.has_marker(complement, Marker::Negation);
         let clause = if negative && let Meaning::Word { arguments, .. } = complement {
@@ -815,6 +828,10 @@ impl Translator<'_> {
         if !same {
             phrase.push(self.object(actor));
             phrase.push(" ");
+        }
+        let link = word.action_link.as_deref().unwrap_or("to");
+        if let Some(prefix) = link.strip_suffix("to") {
+            phrase.push(prefix);
         }
         if negative {
             phrase.push(Phrase::from("not").tag(complement));

@@ -447,6 +447,8 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     infinitive: Option<Infinitive>,
     #[serde(default, skip_serializing)]
+    action_link: Option<String>,
+    #[serde(default, skip_serializing)]
     past: Option<String>,
     #[serde(default, skip_serializing)]
     strength: Option<String>,
@@ -471,6 +473,11 @@ pub struct Word {
 }
 
 impl Word {
+    fn infinitive_control(&self) -> Option<Infinitive> {
+        self.infinitive
+            .or_else(|| self.action_link.as_ref().map(|_| Infinitive::Subject))
+    }
+
     fn currency_slot(&self) -> Option<usize> {
         self.count_noun.as_ref()?;
         self.takes.iter().position(|&kind| kind == Kind::Currency)
@@ -553,6 +560,9 @@ pub enum Meaning {
         start: Box<Meaning>,
         end: Box<Meaning>,
     },
+    /// The actor of an action supplied by its enclosing frame. Repeating an
+    /// indefinite noun or question here would introduce a second participant.
+    ActionSubject,
     BoundEntity,
     BoundValue {
         kind: Kind,
@@ -1666,17 +1676,40 @@ impl Language {
     }
 
     fn infinitive_actor<'a>(&self, word: &Word, arguments: &'a [Meaning]) -> Option<&'a Meaning> {
-        let index = match word.infinitive? {
+        let index = match word.infinitive_control()? {
             Infinitive::Object => 1,
             Infinitive::Subject | Infinitive::Independent => 0,
             Infinitive::Explicit => return None,
         };
-        self.shareable_subject(arguments.get(index)?)
+        let subject = arguments.get(index)?;
+        if word.action_link.is_some()
+            && matches!(
+                subject,
+                Meaning::ClassEntity { .. } | Meaning::QuestionValue { .. }
+            )
+        {
+            return Some(&Meaning::ActionSubject);
+        }
+        self.shareable_subject(subject)
+    }
+
+    fn action_frame<'a>(&self, mut action: &'a Meaning) -> Option<(&Word, &'a [Meaning])> {
+        if let Meaning::Word { root, arguments } = action
+            && self.word(root).marker == Some(Marker::Negation)
+        {
+            action = &arguments[0];
+        }
+        let Meaning::Word { root, arguments } = action else {
+            return None;
+        };
+        let word = self.word(root);
+        word.can_share_actor().then_some((word, arguments))
     }
 
     fn shareable_subject<'a>(&self, subject: &'a Meaning) -> Option<&'a Meaning> {
         match subject {
             Meaning::Name { .. }
+            | Meaning::ActionSubject
             | Meaning::BoundEntity
             | Meaning::DiscourseReference { .. }
             | Meaning::BoundReference {

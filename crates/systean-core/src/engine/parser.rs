@@ -617,22 +617,65 @@ impl Parser<'_> {
             {
                 break;
             }
+            if rule.action_link.is_some() {
+                arguments.push(self.action_argument(root, rule, &arguments)?);
+                continue;
+            }
             let actor = if kind == Kind::Proposition && self.starts_shared_predicate() {
                 self.language.infinitive_actor(rule, &arguments)
             } else {
                 None
             };
-            arguments.push(
-                self.expression_with_subject(
-                    kind,
-                    FRAME_POWER + u8::from(kind != Kind::Proposition),
-                    false,
-                    actor,
-                )?
-                .0,
-            );
+            let (argument, _) = self.expression_with_subject(
+                kind,
+                FRAME_POWER + u8::from(kind != Kind::Proposition),
+                false,
+                actor,
+            )?;
+            arguments.push(argument);
         }
         Ok(Meaning::word(root, arguments))
+    }
+
+    fn action_argument(
+        &mut self,
+        root: &str,
+        rule: &Word,
+        arguments: &[Meaning],
+    ) -> Result<Meaning, Error> {
+        let start = self.pos;
+        let actor = self.language.infinitive_actor(rule, arguments);
+        let (argument, actual) = if self.starts_shared_predicate() {
+            self.expression_with_subject(Kind::Proposition, FRAME_POWER, false, actor)?
+        } else if self.word() == Some(&self.language.syntax.group[0]) {
+            // A group can contain a noun or the expanded form of an action.
+            self.expression(Kind::Any, FRAME_POWER + 1, false)?
+        } else {
+            return Ok(self.expression(Kind::Entity, FRAME_POWER + 1, false)?.0);
+        };
+        if Kind::Entity.accepts(actual) {
+            return Ok(argument);
+        }
+        let frame = self.language.action_frame(&argument);
+        if actor.is_none() || frame.and_then(|(_, args)| args.first()) != actor {
+            return Err(self.error_at(
+                start,
+                format!("`{root}` needs a noun or an action by its own subject."),
+            ));
+        }
+        // The implicit subject stands for the outer noun even in a chain of actions.
+        if let Meaning::ClassEntity { .. } = &arguments[0] {
+            let mut next = frame;
+            while let Some((verb, args)) = next
+                && matches!(args[0], Meaning::ActionSubject)
+            {
+                self.check_role(verb.takes[0], &arguments[0], start)?;
+                next = args
+                    .last()
+                    .and_then(|tail| self.language.action_frame(tail));
+            }
+        }
+        Ok(argument)
     }
 
     fn at_frame_boundary(&self, result: Kind) -> bool {

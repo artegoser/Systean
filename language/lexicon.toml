@@ -1916,6 +1916,7 @@ english = "{0} {verb} {1} on {2}"
 count_noun = ["seat", "seats"]
 
 [words.nuz]
+action_link = "to"
 gloss = "need"
 definition = "Require the stated resource for one’s current purpose."
 result = "Proposition"
@@ -9554,6 +9555,7 @@ verb = "be"
 english = "{0} {verb} busy with commitments in the time slot {1}"
 
 [words.prigota]
+action_link = "ready to"
 gloss = "ready (prepared for an activity)"
 definition = "The first has made the preparations required of them to begin or take part in the activity in the second slot."
 result = "Proposition"
@@ -15626,6 +15628,7 @@ verb = "be"
 english = "{0} {verb} at {1}"
 
 [words.pozvola]
+action_link = "permission to"
 gloss = "can (have permission)"
 definition = "The first has authorization under the applicable rules to undertake the activity in the second slot."
 result = "Proposition"
@@ -15643,6 +15646,7 @@ verb = "perform"
 english = "{0} {verb} {1}"
 
 [words.sposen]
+action_link = "the skills to"
 gloss = "can (have the skill)"
 definition = "The first has the learned abilities needed to carry out the activity in the second slot, regardless of permission or opportunity to do it now."
 result = "Proposition"
@@ -15667,6 +15671,7 @@ verb = "know"
 english = "{0} {verb} the layout of {1}"
 
 [words.obyazan]
+action_link = "a duty to"
 gloss = "must (be bound by a duty)"
 definition = "A rule or commitment in force places responsibility on the first to carry out the task in the second slot."
 result = "Proposition"
@@ -15841,6 +15846,7 @@ verb = "found"
 english = "{0} {verb} {1}"
 
 [words.natsina]
+action_link = "to"
 occurrence = true
 gloss = "begin (undertake a task)"
 definition = "The first performs the initial part of a task or activity that they had not yet begun."
@@ -16016,6 +16022,7 @@ past = "withdrew"
 english = "{0} {verb} from {1} as a member"
 
 [words.prodolja]
+action_link = "to"
 occurrence = true
 gloss = "continue (carry on an activity)"
 definition = "The first keeps performing the activity in the second slot across the time in question without breaking off."
@@ -27210,6 +27217,7 @@ verb = "vary"
 english = "{0} {verb}"
 
 [words.gotovsa]
+action_link = "to"
 occurrence = true
 gloss = "prepare (make ready for an event)"
 definition = "The first takes steps in advance to be ready to participate in the event in the second slot."
