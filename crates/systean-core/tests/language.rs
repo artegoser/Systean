@@ -687,6 +687,42 @@ fn occurrence_order_rejects_propositions_without_event_boundaries() {
 }
 
 #[test]
+fn past_forms_follow_the_english_verb_across_distinct_senses() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Pre sol lumina.", "The sun emitted visible light."),
+        ("Pre mi preferi kafe teya.", "I preferred coffee over tea."),
+        ("Pre konserta okura.", "A concert occurred."),
+        (
+            "Pre karta mestira sumarka.",
+            "An identification card fit inside a wallet.",
+        ),
+        (
+            "Pre avtobus bigera avto.",
+            "A bus took up more space than a car.",
+        ),
+        (
+            "Pre velo maluma avto.",
+            "A bicycle took up less space than a car.",
+        ),
+        ("Pre slovo referta mi.", "A word referred to me."),
+        ("Pre kniga istorik.", "A book dealt with history."),
+        ("Pre avto elektrik.", "A car ran on electricity."),
+        ("Pre mi vedi endtip stolik.", "I saw a table's end."),
+        (
+            "Pre mi jdi endtaym konserta.",
+            "I waited for a concert's end time.",
+        ),
+    ] {
+        assert_eq!(
+            language.analyze(source).unwrap().english,
+            expected,
+            "{source}"
+        );
+    }
+}
+
+#[test]
 fn time_scopes_reject_conflicting_tenses_and_repeated_anchors() {
     let language = Language::standard().unwrap();
     for source in [

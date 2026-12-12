@@ -374,6 +374,14 @@ impl Translator<'_> {
                 .into(),
             Meaning::Word { root, arguments } => {
                 let word = self.language.word(root);
+                if word.relative_to.is_some()
+                    && let Some(name) = self
+                        .references
+                        .get(&meaning.into())
+                        .and_then(|reference| reference.target.name.as_ref())
+                {
+                    return Phrase::from(name).tag(meaning);
+                }
                 match word.marker {
                     Some(Marker::Question) => self
                         .for_operator(meaning)
@@ -453,13 +461,6 @@ impl Translator<'_> {
                             ),
                             mode,
                         )
-                    }
-                    _ if let Some(name) = self
-                        .references
-                        .get(&meaning.into())
-                        .and_then(|reference| reference.target.name.as_ref()) =>
-                    {
-                        name.into()
                     }
                     Some(Marker::Command | Marker::Request) => {
                         self.directive(word, &arguments[0], mode)
@@ -1766,6 +1767,11 @@ enum Person {
     Third,
 }
 
+fn consonant_y_stem(verb: &str) -> Option<&str> {
+    verb.strip_suffix('y')
+        .filter(|stem| stem.ends_with(|ch: char| ch.is_ascii_alphabetic() && !"aeiou".contains(ch)))
+}
+
 fn inflect(verb: &str, person: Person) -> String {
     if verb == "be" {
         return match person {
@@ -1788,12 +1794,10 @@ fn inflect(verb: &str, person: Person) -> String {
         {
             format!("{verb}es")
         }
-        _ if let Some(stem) = verb.strip_suffix('y')
-            && stem.ends_with(|ch: char| ch.is_ascii_alphabetic() && !"aeiou".contains(ch)) =>
-        {
-            format!("{stem}ies")
-        }
-        _ => format!("{verb}s"),
+        _ => match consonant_y_stem(verb) {
+            Some(stem) => format!("{stem}ies"),
+            None => format!("{verb}s"),
+        },
     }
 }
 
@@ -1805,9 +1809,12 @@ fn past(verb: &str, person: Person, override_form: Option<&str>) -> String {
         "be" if matches!(person, Person::SecondOrPlural) => "were",
         "be" => "was",
         "buy" => "bought",
+        "deal" => "dealt",
         "drink" => "drank",
         "eat" => "ate",
+        "emit" => "emitted",
         "feel" => "felt",
+        "fit" => "fit",
         "give" => "gave",
         "go" => "went",
         "have" => "had",
@@ -1817,19 +1824,24 @@ fn past(verb: &str, person: Person, override_form: Option<&str>) -> String {
         "leave" => "left",
         "make" => "made",
         "meet" => "met",
+        "occur" => "occurred",
         "pay" => "paid",
+        "prefer" => "preferred",
+        "refer" => "referred",
+        "run" => "ran",
         "say" => "said",
         "see" => "saw",
         "send" => "sent",
+        "take" => "took",
         "think" => "thought",
         "write" => "wrote",
         _ if verb.ends_with('e') => return format!("{verb}d"),
-        _ if let Some(stem) = verb.strip_suffix('y')
-            && stem.ends_with(|ch: char| ch.is_ascii_alphabetic() && !"aeiou".contains(ch)) =>
-        {
-            return format!("{stem}ied");
+        _ => {
+            return match consonant_y_stem(verb) {
+                Some(stem) => format!("{stem}ied"),
+                None => format!("{verb}ed"),
+            };
         }
-        _ => return format!("{verb}ed"),
     };
     irregular.into()
 }

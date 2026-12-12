@@ -33285,8 +33285,8 @@ class = true
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} an end of {1}"
-plural = "ends"
+english = "{0} {verb} an end time of {1}"
+plural = "end times"
 
 [words.endtip]
 gloss = "end of (long object)"
@@ -33325,8 +33325,8 @@ class = true
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} a start of {1}"
-plural = "starts"
+english = "{0} {verb} a start time of {1}"
+plural = "start times"
 
 [words.startlok]
 gloss = "start (first point of a route)"
