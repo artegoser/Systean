@@ -922,6 +922,52 @@ fn nouns_and_actions_have_distinct_readings_with_the_same_verb() {
 }
 
 #[test]
+fn questions_move_the_object_of_an_infinitive_only_once() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Kes tu nuz legita kesi?", "What do you need to read?"),
+        ("Kes tu desea poydi kesi?", "Where do you want to go?"),
+        (
+            "Kes tu desea mi legita kesi?",
+            "What do you want me to read?",
+        ),
+        (
+            "Kes tu rogata mi legita kesi?",
+            "What do you ask me to read?",
+        ),
+        (
+            "Kes tu nuz traia legita kesi?",
+            "What do you need to try to read?",
+        ),
+        (
+            "Kes tu nuz legita kesi aro domutro?",
+            "What will you need to read tomorrow morning?",
+        ),
+        (
+            "Kes pre tu prigota legita kesi?",
+            "What were you ready to read?",
+        ),
+        (
+            "Kes tu nuz sahrani kesi diskof?",
+            "What data do you need to save to a storage disk?",
+        ),
+        (
+            "Pre mi sprosit tu ki kes tu nuz legita kesi ku.",
+            "I asked you what you need to read.",
+        ),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written[0].analysis.english, expected, "{source}");
+        let query = written[0]
+            .words
+            .iter()
+            .find(|word| word.surface == "kesi")
+            .unwrap();
+        assert_eq!(query.english.len(), 1, "{source}");
+    }
+}
+
+#[test]
 fn infinitives_preserve_the_actor_tense_and_scope() {
     let language = Language::standard().unwrap();
     for (source, expected) in [

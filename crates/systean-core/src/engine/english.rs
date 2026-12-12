@@ -221,6 +221,7 @@ pub(super) fn translate(
         references,
         bound: Bound::Singular("entity"),
         query_label: None,
+        fronted_object: None,
         operator: None,
         tense: Tense::Present,
         tense_owner: None,
@@ -256,11 +257,18 @@ impl Bound<'_> {
     }
 }
 
+struct InfinitivePhrase<'a> {
+    clause: &'a Meaning,
+    actor: Option<&'a Meaning>,
+    negative: bool,
+}
+
 struct Translator<'a> {
     language: &'a Language,
     references: &'a HashMap<Owner, ResolvedReference>,
     bound: Bound<'a>,
     query_label: Option<&'a str>,
+    fronted_object: Option<Owner>,
     operator: Option<Owner>,
     tense: Tense,
     tense_owner: Option<Owner>,
@@ -519,6 +527,17 @@ impl Translator<'_> {
         if self.has_direct_question_slot(meaning) {
             return self.render(meaning, mode);
         }
+        if let Some((object, label)) = self.infinitive_question(meaning) {
+            let context = Translator {
+                fronted_object: Some(object.into()),
+                ..*self
+            };
+            return phrase!(
+                Phrase::from(label).tag(object),
+                " ",
+                context.render(meaning, mode)
+            );
+        }
         let label = match kind {
             Kind::Entity => "entity",
             Kind::Possession => "possession",
@@ -551,6 +570,48 @@ impl Translator<'_> {
             format!("for which {label} is the following true: ")
         };
         phrase!(question, context.render(meaning, Mode::Statement))
+    }
+
+    // Only move an object out of a clause that English actually renders as
+    // an infinitive. Keep the full question for finite clauses or multiple gaps.
+    fn infinitive_question<'a>(&self, meaning: &'a Meaning) -> Option<(&'a Meaning, &'static str)> {
+        let Meaning::Word { root, arguments } = meaning else {
+            return None;
+        };
+        let rule = self.language.word(root);
+        if rule.marker == Some(Marker::TimeAnchor)
+            || (matches!(rule.marker, Some(Marker::Past | Marker::Future))
+                && self.can_inflect(&arguments[0]))
+        {
+            return self.infinitive_question(&arguments[0]);
+        }
+        let mut word = rule;
+        let mut args = arguments.as_slice();
+        loop {
+            let action = self.infinitive_phrase(word, args)?;
+            (word, args) = self.language.action_frame(action.clause)?;
+            if let Some(index) = args.iter().position(is_question_phrase) {
+                let object @ Meaning::QuestionValue { kind } = &args[index] else {
+                    return None;
+                };
+                if index == 0
+                    || matches!(kind, Kind::Intensity | Kind::Count | Kind::Number)
+                    || word.count_noun.is_some()
+                    || meaning
+                        .question_values(self.language.marker(Marker::Question))
+                        .nth(1)
+                        .is_some()
+                {
+                    return None;
+                }
+                let label = if word.place_slot == Some(index) {
+                    "where"
+                } else {
+                    question_word(*kind)
+                };
+                return Some((object, label));
+            }
+        }
     }
 
     fn has_direct_question_slot(&self, meaning: &Meaning) -> bool {
@@ -792,7 +853,11 @@ impl Translator<'_> {
         phrase!(statement, " ", preposition, " ", self.object(time))
     }
 
-    fn infinitive(&self, word: &Word, args: &[Meaning]) -> Option<(&'static str, Phrase)> {
+    fn infinitive_phrase<'a>(
+        &self,
+        word: &Word,
+        args: &'a [Meaning],
+    ) -> Option<InfinitivePhrase<'a>> {
         let control = word.infinitive_control()?;
         let (complement, participants) = args.split_last()?;
         let negative = self.language.has_marker(complement, Marker::Negation);
@@ -819,13 +884,23 @@ impl Translator<'_> {
         if !same && !matches!(control, Infinitive::Independent | Infinitive::Explicit) {
             return None;
         }
-        let prefix = if participants.len() == 2 {
-            " {1} {2}"
-        } else {
-            " {1}"
-        };
+        Some(InfinitivePhrase {
+            clause,
+            actor: (!same).then_some(actor),
+            negative,
+        })
+    }
+
+    fn infinitive(&self, word: &Word, args: &[Meaning]) -> Option<(&'static str, Phrase)> {
+        let InfinitivePhrase {
+            clause,
+            actor,
+            negative,
+        } = self.infinitive_phrase(word, args)?;
+        let complement = args.last()?;
+        let prefix = if args.len() == 3 { " {1} {2}" } else { " {1}" };
         let mut phrase = Phrase::default();
-        if !same {
+        if let Some(actor) = actor {
             phrase.push(self.object(actor));
             phrase.push(" ");
         }
@@ -921,6 +996,8 @@ impl Translator<'_> {
         };
         let question_slot = if matches!(mode, Mode::Question | Mode::IndirectQuestion) {
             args.iter().position(is_question_phrase)
+        } else if let Some(object) = self.fronted_object {
+            args.iter().position(|arg| Owner::from(arg) == object)
         } else {
             None
         };
@@ -1185,6 +1262,9 @@ impl Translator<'_> {
                 degree_tail
             ),
         };
+        if matches!(mode, Mode::Command) && question_slot.is_some() {
+            return clause.trim_end();
+        }
         if let Some(index) = question_slot.filter(|&index| index != 0) {
             if let Some((place, text)) = locative
                 && index == place
