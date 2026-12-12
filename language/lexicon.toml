@@ -1118,6 +1118,7 @@ definition = "The person feels unhappy and low in spirits."
 result = "Affect"
 takes = ["Entity", "Intensity"]
 english.template = "{0} {verb} {degree} sadness"
+english.natural = { verb = "be", template = "{0} {verb} {adverb} sad" }
 english.verb = "feel"
 
 [words.grif]
@@ -1134,6 +1135,7 @@ definition = "The person feels fear because they perceive the second participant
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
 english.template = "{0} {verb} {degree} fear of {1}"
+english.natural = { verb = "fear", template = "{0} {verb} {1}" }
 english.verb = "feel"
 
 [words.anks]
@@ -1142,6 +1144,7 @@ definition = "The person is uneasy about possible harm whose occurrence or natur
 result = "Affect"
 takes = ["Entity", "Intensity"]
 english.template = "{0} {verb} {degree} anxiety"
+english.natural = { verb = "be", template = "{0} {verb} {adverb} anxious" }
 english.verb = "feel"
 
 [words.dred]
@@ -1222,6 +1225,7 @@ definition = "The person feels that a perceived failing reflects badly on who th
 result = "Affect"
 takes = ["Entity", "Intensity"]
 english.template = "{0} {verb} {degree} shame"
+english.natural = { verb = "be", template = "{0} {verb} {adverb} ashamed" }
 english.verb = "feel"
 
 [words.kulpa]
@@ -4646,6 +4650,7 @@ definition = "The first crosses from inside the specified location to outside it
 result = "Proposition"
 takes = ["Entity", "Entity"]
 english.template = "{0} {verb} {1}"
+english.natural = { verb = "leave", template = "{0} {verb} {1}", past = "left" }
 english.verb = "exit"
 
 [words.presni]
@@ -11240,9 +11245,9 @@ gloss = "wardrobe (clothes cupboard)"
 definition = "An enclosed cabinet made to store clothing on a hanging rail, on shelves, or both."
 result = "Proposition"
 takes = ["Entity"]
-english.template = "{0} {verb} a clothes wardrobe"
+english.template = "{0} {verb} a wardrobe"
 english.verb = "be"
-english.plural = "clothes wardrobes"
+english.plural = "wardrobes"
 
 [words.baltoa]
 class = true
@@ -25597,6 +25602,7 @@ definition = "The first descends along the object in the second slot while using
 result = "Proposition"
 takes = ["Entity", "Entity"]
 english.template = "{0} {verb} down {1}"
+english.natural = { verb = "go", template = "{0} {verb} down {1}", past = "went" }
 english.verb = "climb"
 
 [words.proteka]
@@ -31557,6 +31563,7 @@ definition = "The first deliberately arranges their conduct to keep from meeting
 result = "Proposition"
 takes = ["Entity", "Entity"]
 english.template = "{0} {verb} contact with {1}"
+english.natural = { verb = "avoid", template = "{0} {verb} {1}" }
 english.verb = "avoid"
 
 [words.podsluh]
@@ -37895,7 +37902,7 @@ class = true
 takes = ["Entity", "Entity"]
 english.template = "{0} {verb} a landlady of {1}"
 english.verb = "be"
-english.plural = "landladys"
+english.plural = "landladies"
 
 [words.tenanta]
 gloss = "tenant of (rented accommodation)"
@@ -37934,6 +37941,7 @@ result = "Proposition"
 occurrence = true
 takes = ["Entity", "Entity", "Entity"]
 english.template = "{0} {verb} {1} from {2} under a sublease"
+english.natural = { verb = "sublet", template = "{0} {verb} {1} from {2}", past = "sublet" }
 english.verb = "rent"
 
 [words.etafo]

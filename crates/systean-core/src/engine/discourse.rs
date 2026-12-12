@@ -64,9 +64,19 @@ struct SentenceContext {
     polar_question: Option<TextReference>,
 }
 
+/// How much of the formal wording to keep in an English rendering.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum EnglishStyle {
+    #[default]
+    Exact,
+    Natural,
+}
+
 /// Resolves explicit references across expressions in the order they are analyzed.
 pub struct Discourse<'a> {
     language: &'a Language,
+    pub(super) style: EnglishStyle,
+    pub(super) pronouns: HashMap<String, (usize, &'a str)>,
     previous: Option<SentenceContext>,
     labels: HashMap<String, (TextReference, Option<String>)>,
     withdrawn: HashSet<usize>,
@@ -77,11 +87,18 @@ impl<'a> Discourse<'a> {
     pub(super) fn new(language: &'a Language) -> Self {
         Self {
             language,
+            style: EnglishStyle::Exact,
+            pronouns: HashMap::new(),
             previous: None,
             labels: HashMap::new(),
             withdrawn: HashSet::new(),
             sentence: 0,
         }
+    }
+
+    pub fn with_english_style(mut self, style: EnglishStyle) -> Self {
+        self.style = style;
+        self
     }
 
     pub fn analyze(&mut self, source: &str) -> Result<Analysis, Error> {
@@ -211,9 +228,36 @@ impl<'a> Discourse<'a> {
             statement: self.language.is_statement(meaning).then(sentence),
             polar_question: polar_question.then(sentence),
         });
+        if self.style == EnglishStyle::Natural {
+            if let Some(index) = withdrawn {
+                self.pronouns.retain(|_, (sentence, _)| *sentence != index);
+            }
+            if let Some(claim) = self.language.asserted_content(meaning) {
+                self.remember_pronouns(claim);
+            }
+        }
         self.withdrawn.extend(withdrawn);
         self.sentence += 1;
         Ok(references)
+    }
+
+    // Only positive, asserted class predicates license a personal pronoun.
+    // A name alone, a question or a claim nested in a belief cannot do so.
+    fn remember_pronouns(&mut self, claim: &Meaning) {
+        let Meaning::Word { root, arguments } = claim else {
+            return;
+        };
+        let word = self.language.word(root);
+        if word.marker == Some(Marker::Conjunction) {
+            for clause in arguments {
+                self.remember_pronouns(clause);
+            }
+        } else if let Some(possessive) = word.english.subject_possessive.as_deref()
+            && let Some(Meaning::Name { name }) = arguments.first()
+        {
+            self.pronouns
+                .insert(name.clone(), (self.sentence, possessive));
+        }
     }
 
     fn visit(

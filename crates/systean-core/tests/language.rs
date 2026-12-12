@@ -2,7 +2,7 @@ mod stress;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use systean_core::{Inspection, Language, Meaning};
+use systean_core::{EnglishStyle, Inspection, Language, Meaning};
 
 const ROOTS: &str = include_str!("../../../language/corpus/roots.tsv");
 const DIALOGUES: &str = include_str!("../../../language/corpus/dialogues.tsv");
@@ -626,6 +626,46 @@ fn location_slots_distinguish_places_from_ordinary_objects() {
     ] {
         let (written, _) = document_round_trip(&language, source);
         assert_eq!(written[0].analysis.english, expected, "{source}");
+    }
+}
+
+#[test]
+fn english_style_preserves_the_analysis_and_respects_explicit_subjects() {
+    let language = Language::standard().unwrap();
+    let mut exact = language.discourse();
+    let mut natural = language
+        .discourse()
+        .with_english_style(EnglishStyle::Natural);
+    for (source, expected) in [
+        ("Na Vera jensina va moloden mi.", "Vera is a young woman."),
+        (
+            "Ela ne mit landledi ela.",
+            "She does not meet her landlady.",
+        ),
+        (
+            "Na Vera timor landledi na Vera.",
+            "Vera fears her landlady.",
+        ),
+        ("Ela vergon forte.", "She is very ashamed."),
+        ("Na Niko moloden tu.", "Niko is young according to you."),
+        ("Ela anks.", "Niko is anxious."),
+        ("Na Niko ne mujin.", "Niko is not a man."),
+        ("Ela rabot.", "Niko works."),
+        (
+            "Mi vedi tu va rabot va tansa.",
+            "I see you, work, and dance.",
+        ),
+        (
+            "Mu ki ref mujin va sidet va bibe pivno ku.",
+            "A man is seated and drinks beer.",
+        ),
+    ] {
+        let a = exact.analyze(source).unwrap();
+        let b = natural.analyze(source).unwrap();
+        assert_eq!(a.meaning, b.meaning);
+        assert_eq!(a.written, b.written);
+        assert_eq!(a.pronunciation, b.pronunciation);
+        assert_eq!(b.english, expected, "{source}");
     }
 }
 

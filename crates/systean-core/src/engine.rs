@@ -11,7 +11,7 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-pub use discourse::{Discourse, TextReference};
+pub use discourse::{Discourse, EnglishStyle, TextReference};
 pub use inspection::{InspectedWord, Inspection, Syllable, TextRange};
 pub use spelling::{Alphabet, Letter};
 
@@ -408,8 +408,17 @@ struct PluralPronoun {
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
+struct NaturalFrame {
+    template: String,
+    verb: String,
+    past: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct English {
     template: String,
+    natural: Option<NaturalFrame>,
     verb: Option<String>,
     past: Option<String>,
     phase_verb: Option<String>,
@@ -1181,13 +1190,12 @@ impl Language {
             |compact| spelling::speech(self, &parsed.meaning, compact),
             |surface| &surface.0,
         )?;
-        let references = discourse
-            .unwrap_or(&mut self.discourse())
-            .resolve(&parsed, &written)
-            .map_err(|error| {
-                error.at(tokens.first().unwrap().span.start..tokens.last().unwrap().span.end)
-            })?;
-        let english = english::translate(self, &parsed.meaning, &references);
+        let mut standalone = self.discourse();
+        let discourse = discourse.unwrap_or(&mut standalone);
+        let references = discourse.resolve(&parsed, &written).map_err(|error| {
+            error.at(tokens.first().unwrap().span.start..tokens.last().unwrap().span.end)
+        })?;
+        let english = english::translate(self, &parsed.meaning, &references, discourse);
         let words = if inspect {
             inspection::words(self, &parsed.meaning, &written, &english, &references)
         } else {

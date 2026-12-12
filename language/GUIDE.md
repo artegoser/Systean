@@ -120,6 +120,8 @@ Prioritize concepts used in ordinary conversation. Use English and Russian frequ
 
 Each word has an `english` table. Dotted keys keep the translation together under the word’s heading. For example, `english.template = "{0} {verb} in tatters"` gives the predicate, `english.verb = "be"` supplies its verb, and `english.modifier = "tattered"` gives the form before a noun. Set `descriptive = true` on the word to allow that position in Systean.
 
+A predicate can supply a shorter reading with `english.natural = { verb = "fear", template = "{0} {verb} {1}" }`. Both English templates must cover the same required participants. The natural style can also leave the speaker’s judgment implicit, use “a” for an existential subject and use a personal pronoun after an explicit class statement.
+
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
 For verbs followed by an action, `infinitive = "subject"` lets the action inherit the subject (“I tried to leave”). With `object`, it inherits the first object (“I asked you to leave”). Use `independent` for verbs like “want” that allow both “I want to leave” and “I want you to leave.” With `explicit`, the action always names its own subject (“The rule requires you to leave”). Supply the full clause in `english.template` for cases where the shorter form would lose information.

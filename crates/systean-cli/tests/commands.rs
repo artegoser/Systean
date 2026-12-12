@@ -150,6 +150,32 @@ fn translate_keeps_layout_and_resolves_across_lines() {
 }
 
 #[test]
+fn english_and_translate_allow_explicit_style_selection() {
+    let source = "Mi ne timor tu.";
+    for (args, expected) in [
+        (vec!["english", source], "I do not feel fear of you."),
+        (
+            vec!["english", "--style", "natural", source],
+            "I do not fear you.",
+        ),
+        (
+            vec!["english", "--style", "exact", source],
+            "I do not feel fear of you.",
+        ),
+    ] {
+        let output = systean(&args);
+        assert!(output.status.success());
+        assert_eq!(String::from_utf8(output.stdout).unwrap().trim(), expected);
+    }
+    assert_eq!(translate_stdin(source).stdout, b"I do not fear you.");
+    assert!(
+        !systean(&["translate", "--style", "unknown", "-"])
+            .status
+            .success()
+    );
+}
+
+#[test]
 fn translate_reports_source_position_without_partial_output() {
     let output = translate_stdin("Mi vedi tu.\n\n— *Mi gov “Да”. Mi vedi zorf.*");
     assert_eq!(output.status.code(), Some(1));

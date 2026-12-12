@@ -5,7 +5,24 @@ use std::process::ExitCode;
 
 use ariadne::{Config, IndexType, Label, Report, ReportKind};
 use clap::{Args, Parser, Subcommand};
-use systean_core::{Error as LanguageError, Language};
+use systean_core::{EnglishStyle, Error as LanguageError, Language};
+
+#[derive(Clone, Copy, clap::ValueEnum)]
+enum Style {
+    /// Keep explicit names, quantities and judgments.
+    Exact,
+    /// Use shorter phrases and pronouns in connected prose.
+    Natural,
+}
+
+impl From<Style> for EnglishStyle {
+    fn from(style: Style) -> Self {
+        match style {
+            Style::Exact => Self::Exact,
+            Style::Natural => Self::Natural,
+        }
+    }
+}
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
@@ -28,10 +45,17 @@ enum Command {
     /// Analyze a passage as a JSON array, resolving references between sentences.
     AnalyzeText(Source),
     /// Translate a written expression into English.
-    English(Source),
+    English {
+        #[command(flatten)]
+        source: Source,
+        #[arg(long, value_enum, default_value_t = Style::Exact)]
+        style: Style,
+    },
     /// Translate a UTF-8 Systean document into English. Use - for standard input.
     Translate {
         file: PathBuf,
+        #[arg(long, value_enum, default_value_t = Style::Natural)]
+        style: Style,
         /// Write to a new file instead of standard output.
         #[arg(short, long)]
         output: Option<PathBuf>,
@@ -171,11 +195,20 @@ fn run(cli: Cli) -> Result<()> {
                 .collect::<Vec<_>>();
             println!("{}", serde_json::to_string_pretty(&analyses)?);
         }
-        Command::English(source) => println!(
+        Command::English { source, style } => println!(
             "{}",
-            source.evaluate(|text| language.analyze(text))?.english
+            source
+                .evaluate(|text| language
+                    .discourse()
+                    .with_english_style(style.into())
+                    .analyze(text))?
+                .english
         ),
-        Command::Translate { file, output } => translate_file(&language, &file, output.as_deref())?,
+        Command::Translate {
+            file,
+            output,
+            style,
+        } => translate_file(&language, &file, output.as_deref(), style.into())?,
         Command::Speak(source) => println!(
             "{}",
             source
@@ -213,7 +246,12 @@ fn run(cli: Cli) -> Result<()> {
     Ok(())
 }
 
-fn translate_file(language: &Language, path: &Path, output: Option<&Path>) -> Result<()> {
+fn translate_file(
+    language: &Language,
+    path: &Path,
+    output: Option<&Path>,
+    style: EnglishStyle,
+) -> Result<()> {
     let mut source = String::new();
     if path == Path::new("-") {
         io::stdin().read_to_string(&mut source)?;
@@ -221,7 +259,7 @@ fn translate_file(language: &Language, path: &Path, output: Option<&Path>) -> Re
         source = std::fs::read_to_string(path)
             .map_err(|error| format!("{}: {error}", path.display()))?;
     }
-    let mut discourse = language.discourse();
+    let mut discourse = language.discourse().with_english_style(style);
     let mut translated = String::new();
     for (index, line) in source
         .trim_start_matches('\u{feff}')

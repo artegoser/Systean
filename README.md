@@ -53,6 +53,15 @@ cargo run --quiet -- translate examples/crime-and-punishment-1.md -o chapter.en.
 
 The first command prints the English translation of the [Systean reading example](examples/crime-and-punishment-1.md). The second saves it as `chapter.en.md`.
 
+`translate` defaults to `--style natural` for reading. Add `--style exact` to keep explicit names, judgments and quantifiers. For a single expression, `english` defaults to `exact` and also accepts `--style natural`.
+
+| Systean | Exact | Natural |
+| --- | --- | --- |
+| `Mi timor tu.` | I feel fear of you. | I fear you. |
+| `Na Vera moloden mi.` | Vera is young according to me. | Vera is young. |
+
+Both styles use the same analysis. Use `analyze` or `analyze-text` to inspect the formal meaning. English can introduce ambiguities of its own.
+
 Use UTF-8 text with one or more complete sentences per line. References carry across lines. Use `-` as the input path to read from a pipe. The command checks the whole document before writing and leaves existing output files untouched.
 
 Blank lines, dialogue dashes (`— `), and italics around a whole line (`*…*`) stay in place. Lines starting with `#` or `>` and lines containing only `---` pass through unchanged, so you can include headings and notes.
