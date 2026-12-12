@@ -1013,6 +1013,21 @@ impl Translator<'_> {
         quantified: Option<Phrase>,
         phase: Option<(&str, &Meaning)>,
     ) -> Phrase {
+        let time_slot = args.len() - 1;
+        let time_prefix = (word.takes.get(time_slot) == Some(&Kind::Temporal))
+            .then(|| word.english.strip_suffix(&format!(" at {{{time_slot}}}")))
+            .flatten();
+        if time_prefix.is_some()
+            && matches!(self.tense, Tense::Present)
+            && self.language.time_position(&args[time_slot]) == TimePosition::Past
+        {
+            return Translator {
+                tense: Tense::Past,
+                tense_owner: Some((&args[time_slot]).into()),
+                ..*self
+            }
+            .clause(word, args, mode, quantified, phase);
+        }
         let negative_subject = matches!(mode, Mode::Negative)
             && matches!(&args[0], Meaning::ClassEntity { arguments, .. } if arguments.is_empty());
         let subject = if let Some(subject) = quantified {
@@ -1125,6 +1140,32 @@ impl Translator<'_> {
                 .replace(&format!(" at{slot}"), &slot)
                 .replace(&format!(" to{slot}"), &slot);
             shortened.as_str()
+        } else {
+            body
+        };
+        // An appointment can be at an instant or span a whole period.
+        let timed;
+        let body = if time_prefix.is_some()
+            && let Some(prefix) = body.strip_suffix(&format!(" at {{{time_slot}}}"))
+        {
+            let index = time_slot;
+            let time = &args[index];
+            let prep = match time {
+                Meaning::QuestionValue { .. } if question_slot == Some(index) => "",
+                Meaning::RelativeTime { clock: None, .. } => "all day ",
+                Meaning::RelativeTime { .. } => "",
+                Meaning::RelativeInterval { .. } | Meaning::Temporal { interval: true, .. } => {
+                    "throughout "
+                }
+                Meaning::Temporal { value, .. } if !value.contains('T') => "all day on ",
+                Meaning::Word { root, .. } if self.language.word(root).time_position.is_some() => {
+                    "throughout "
+                }
+                _ if self.language.has_marker(time, Marker::Now) => "",
+                _ => "at ",
+            };
+            timed = format!("{prefix} {prep}{{{index}}}");
+            &timed
         } else {
             body
         };

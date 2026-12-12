@@ -66,7 +66,7 @@ english = "the other participant"
 [words.mi]
 marker = "speaker"
 gloss = "speaker"
-definition = "The person producing the current utterance."
+definition = "The person speaking or writing the current utterance."
 result = "Entity"
 form = "value"
 english = "I"
@@ -74,7 +74,7 @@ english = "I"
 [words.tu]
 marker = "addressee"
 gloss = "addressee"
-definition = "The person the current utterance is addressed to."
+definition = "The single person to whom the speaker directs this utterance."
 result = "Entity"
 form = "value"
 english = "you"
@@ -198,7 +198,7 @@ english = "please make sure that {0}"
 class = true
 plural = "people"
 gloss = "person"
-definition = "The entity is human."
+definition = "A human being of any age, including an infant or a child."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -317,7 +317,7 @@ english = "{0} {verb} {1}"
 
 [words.viv]
 gloss = "alive"
-definition = "The entity is a living organism."
+definition = "The subject is a living organism at the time in question. Plants and animals both qualify."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -326,7 +326,7 @@ english = "{0} {verb} alive"
 [words.morta]
 occurrence = true
 gloss = "die"
-definition = "The entity ceases to live."
+definition = "The subject passes from being a living organism to being dead."
 result = "Proposition"
 takes = ["Entity"]
 verb = "die"
@@ -338,7 +338,7 @@ definition = "The time since the first came into existence falls within the rang
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} new by {1}"
+english = "{0} {verb} new according to {1}"
 
 [words.vet]
 gloss = "old"
@@ -346,7 +346,7 @@ definition = "The time since the first came into existence falls within the rang
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} old by {1}"
+english = "{0} {verb} old according to {1}"
 
 [words.bon]
 gloss = "good"
@@ -354,7 +354,7 @@ definition = "The first receives a favorable assessment when evaluated using the
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} good by {1}"
+english = "{0} {verb} good according to {1}"
 
 [words.mal]
 gloss = "bad"
@@ -362,7 +362,7 @@ definition = "The first receives an unfavorable assessment when evaluated using 
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} bad by {1}"
+english = "{0} {verb} bad according to {1}"
 
 [words.ver]
 marker = "truth"
@@ -452,7 +452,7 @@ definition = "The distance between the first two places or objects falls within 
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} near {1} by the standard of {2}"
+english = "{0} {verb} near {1} according to {2}"
 
 [words.dist]
 gloss = "far"
@@ -460,7 +460,7 @@ definition = "The distance between the first two places or objects falls within 
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} far from {1} by the standard of {2}"
+english = "{0} {verb} far from {1} according to {2}"
 
 [words.zna]
 gloss = "know"
@@ -1657,7 +1657,7 @@ occurrence = true
 optional_last = true
 place_slot = 2
 gloss = "meet"
-definition = "The first person and the second person come together in person."
+definition = "Two people come together in person. If a location follows the second person, it specifies where they meet."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "meet"
@@ -1812,7 +1812,7 @@ english = "{0} {unit}"
 
 [words.sal]
 gloss = "hello"
-definition = "Greet the addressee."
+definition = "The speaker greets the person or people they are addressing."
 result = "Utterance"
 form = "value"
 english = "hello"
@@ -1820,7 +1820,7 @@ english = "hello"
 [words.avto]
 class = true
 gloss = "car"
-definition = "A road vehicle built to carry a small number of passengers."
+definition = "A motor vehicle designed primarily to carry a driver and a small number of passengers on roads."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -1925,7 +1925,7 @@ count_noun = ["seat", "seats"]
 [words.nuz]
 action_link = "to"
 gloss = "need"
-definition = "Require the stated resource for one’s current purpose."
+definition = "The first needs the indicated resource or action to achieve their current purpose. A following action has the same subject."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "need"
@@ -1934,7 +1934,7 @@ english = "{0} {verb} {1}"
 [words.bibe]
 occurrence = true
 gloss = "drink"
-definition = "Take some of the stated liquid into the body by swallowing."
+definition = "The first takes some of the liquid in the second slot into the mouth and swallows it."
 result = "Proposition"
 takes = ["Entity", "Liquid"]
 verb = "drink"
@@ -1943,7 +1943,7 @@ english = "{0} {verb} {1}"
 [words.edi]
 occurrence = true
 gloss = "eat"
-definition = "Take some of the stated food into the body by swallowing."
+definition = "The first consumes some of the food in the second slot by taking it into the mouth and swallowing it."
 result = "Proposition"
 takes = ["Entity", "Food"]
 verb = "eat"
@@ -1952,7 +1952,7 @@ english = "{0} {verb} {1}"
 [words.vestel]
 occurrence = true
 gloss = "send a message"
-definition = "Transmit the stated text to its recipient."
+definition = "The sender transmits the exact text in the second slot as a message to the recipient in the third."
 result = "Proposition"
 takes = ["Entity", "Text", "Entity"]
 verb = "send"
@@ -1997,7 +1997,7 @@ occurrence = true
 optional_last = true
 place_slot = 1
 gloss = "work"
-definition = "Carry out one’s job or professional duties."
+definition = "The person performs the duties of their job or profession. An optional place identifies where they perform them."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "work"
@@ -2006,7 +2006,7 @@ english = "{0} {verb} at {1}"
 [words.jdi]
 occurrence = true
 gloss = "wait for"
-definition = "Delay proceeding until the stated person or thing arrives."
+definition = "The first stays available or delays proceeding until the person or thing in the second slot arrives or the anticipated event takes place."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "wait"
@@ -2015,7 +2015,7 @@ english = "{0} {verb} for {1}"
 [words.parti]
 occurrence = true
 gloss = "leave"
-definition = "Depart from the stated location."
+definition = "The first leaves the location in the second slot and begins moving away from it."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "leave"
@@ -2045,7 +2045,7 @@ english = "{0} {unit}"
 [words.rebion]
 class = true
 gloss = "child (under 18)"
-definition = "A person younger than 18 years."
+definition = "A human being from live birth up to, but excluding, their eighteenth birthday."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -2065,7 +2065,7 @@ plural = "infants under one year old"
 [words.adulto]
 class = true
 gloss = "adult (18 or older)"
-definition = "A person at least 18 years old."
+definition = "A human being from their eighteenth birthday onward."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -3270,7 +3270,7 @@ english = "blood"
 place_slot = 2
 occurrence = true
 gloss = "leave behind"
-definition = "When departing from the third entity's location, the first leaves the second in that location."
+definition = "The first departs without taking the second along. An optional place identifies where the second remains."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -3290,7 +3290,7 @@ english = "{0} {verb} {1} unchanged"
 place_slot = 2
 occurrence = true
 gloss = "bring (object)"
-definition = "The first transports a physical object, the second, to the destination specified by the third."
+definition = "The first transports a physical object to a destination, which can be named after the object."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -3402,7 +3402,7 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "run"
 past = "ran"
-english = "{0} {verb} on foot"
+english = "{0} {verb}"
 
 [words.peshi]
 occurrence = true
@@ -3411,7 +3411,7 @@ definition = "The first moves on foot by shifting weight from one foot to the ot
 result = "Proposition"
 takes = ["Entity"]
 verb = "walk"
-english = "{0} {verb} on foot"
+english = "{0} {verb}"
 
 [words.plavat]
 occurrence = true
@@ -3615,7 +3615,7 @@ gloss = "play (instrument)"
 definition = "The first produces music by operating the second, a musical instrument."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "make"
+verb = "play"
 english = "{0} {verb} music on {1}"
 
 [words.tansa]
@@ -3623,7 +3623,7 @@ occurrence = true
 optional_last = true
 place_slot = 1
 gloss = "dance"
-definition = "The first deliberately moves their body in a rhythmic pattern for expression or performance."
+definition = "The person moves rhythmically for expression or performance. The optional place says where the dancing takes place."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "dance"
@@ -3725,7 +3725,7 @@ english = "{0} {verb} to {1}"
 [words.vernuti]
 occurrence = true
 gloss = "return (give back an item)"
-definition = "The first transfers the second back into the possession of the third, who previously had it."
+definition = "The first gives an item back to someone who previously had it. The recipient can be named after the item."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -4540,7 +4540,7 @@ english = "{0} {verb} dirty"
 
 [words.vosa]
 gloss = "owe (debt)"
-definition = "The first is obliged to transfer the second to the third in settlement of an outstanding debt."
+definition = "The first must transfer the item or amount in the second slot to the creditor in the third to settle an outstanding debt."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "owe"
@@ -4549,7 +4549,7 @@ english = "{0} {verb} {2} {1}"
 [words.odloni]
 occurrence = true
 gloss = "lend (item)"
-definition = "The first temporarily transfers possession of the second to the third on condition that the same item is returned."
+definition = "The first lets someone else use an item temporarily on condition that the same item be returned. The borrower can be named after the item."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -4560,7 +4560,7 @@ english = "{0} {verb} {1} to {2}"
 [words.zaymi]
 occurrence = true
 gloss = "borrow (item)"
-definition = "The first receives temporary possession of the second from the third on condition that the same item is returned."
+definition = "The first obtains temporary use of an item on condition that the same item be returned. The lender can be named after the item."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -4610,7 +4610,7 @@ english = "{0} {verb} {1}"
 place_slot = 2
 occurrence = true
 gloss = "park (vehicle)"
-definition = "The first stops the second, a vehicle, at the third location with the intention that the vehicle remain there for a time."
+definition = "The first brings a vehicle to a stop intending to leave it stationary for a time. An optional place specifies where."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -4928,8 +4928,8 @@ definition = "A restaurant employee whose role is to take orders and serve food 
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
-english = "{0} {verb} a table server"
-plural = "table servers"
+english = "{0} {verb} a restaurant server"
+plural = "restaurant servers"
 
 [words.nursa]
 class = true
@@ -5755,7 +5755,7 @@ english = "{0} {verb} {1} to {2}"
 [words.poluts]
 occurrence = true
 gloss = "receive (take delivery)"
-definition = "The first takes delivery of the second from the third through a physical or electronic transfer."
+definition = "The first takes delivery of a physical item or receives a digital transmission. The sender can be specified after the item."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -5765,7 +5765,7 @@ english = "{0} {verb} {1} from {2}"
 [words.senda]
 occurrence = true
 gloss = "send (dispatch an item)"
-definition = "The first starts moving the physical item named in the second slot to the third, intending for the third to receive it."
+definition = "The first dispatches a physical item with the intention of getting it to a recipient. The recipient can be named after the item."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -5798,9 +5798,9 @@ gloss = "find (locate a sought object)"
 definition = "The first learns where the second is after trying to locate it."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "find"
-past = "found"
-english = "{0} {verb} the location of {1}"
+verb = "locate"
+past = "located"
+english = "{0} {verb} {1}"
 
 [words.serka]
 occurrence = true
@@ -8221,7 +8221,7 @@ english = "{0} {verb} over whether to bring it about that {1}"
 [words.akseta]
 occurrence = true
 gloss = "accept (agree to receive an offered item)"
-definition = "The first agrees to receive the second in response to its being offered by the third."
+definition = "The first agrees to receive an offered item. The person making the offer can be named after the item."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -9280,8 +9280,8 @@ gloss = "dismiss (end employment)"
 definition = "The first terminates the employment of the second by an act of the employer."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "dismiss"
-english = "{0} {verb} {1} from employment"
+verb = "fire"
+english = "{0} {verb} {1}"
 
 [words.rezigna]
 occurrence = true
@@ -9300,7 +9300,7 @@ result = "Proposition"
 takes = ["Entity", "Entity", "Temporal"]
 verb = "take"
 past = "took"
-english = "{0} {verb} approved leave from {1}, with {2} as the leave period"
+english = "{0} {verb} approved leave from {1} at {2}"
 
 [words.kosta]
 gloss = "cost (have a price in a currency)"
@@ -9423,7 +9423,7 @@ english = "{0} {verb} {1}"
 [words.deleta]
 occurrence = true
 gloss = "delete (remove stored data)"
-definition = "The first removes the data named in the second slot from the active contents of the system, file, or collection in the third slot."
+definition = "The first removes digital content from the active contents of a file, collection or system. The optional source identifies where it was removed."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "DigitalContent", "Storage"]
@@ -9579,7 +9579,7 @@ definition = "The first has time available to accept a new commitment at the ins
 result = "Proposition"
 takes = ["Entity", "Temporal"]
 verb = "be"
-english = "{0} {verb} available for a new commitment in the time slot {1}"
+english = "{0} {verb} available at {1}"
 
 [words.okupat]
 gloss = "busy (occupied with commitments)"
@@ -9587,7 +9587,7 @@ definition = "The first is occupied by one or more commitments at the indicated 
 result = "Proposition"
 takes = ["Entity", "Temporal"]
 verb = "be"
-english = "{0} {verb} busy with commitments in the time slot {1}"
+english = "{0} {verb} busy at {1}"
 
 [words.prigota]
 action_link = "ready to"
@@ -9628,7 +9628,7 @@ definition = "On repeated occasions the first delivers the service in the second
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "deliver"
-english = "{0} {verb} {1} as promised on repeated occasions"
+english = "{0} {verb} {1} consistently as promised"
 
 [words.opozda]
 gloss = "late (relative to a deadline)"
@@ -9792,7 +9792,7 @@ definition = "The first knowingly takes action despite fearing harm to themselve
 result = "Proposition"
 takes = ["Entity", "Proposition"]
 verb = "act"
-english = "{0} {verb} despite fear of harm, aiming for the outcome that {1}"
+english = "{0} {verb} despite fear of harm in the hope that {1}"
 
 [words.kostosa]
 gloss = "expensive (costs more than a reference)"
@@ -10846,7 +10846,7 @@ english = "{0} {verb} acquainted with {1}"
 [words.vizita]
 occurrence = true
 gloss = "visit (go to see someone)"
-definition = "The first goes to the place in the third slot and spends time there in order to see the person in the second slot."
+definition = "The first goes to a particular place to spend time with the person in the second slot. The final slot identifies the meeting place."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
 verb = "visit"
@@ -11965,7 +11965,7 @@ definition = "The first receives a direct beam of sunlight at the instant in the
 result = "Proposition"
 takes = ["Entity", "Temporal"]
 verb = "receive"
-english = "{0} {verb} direct sunlight at the stated time ({1})"
+english = "{0} {verb} direct sunlight at {1}"
 
 [words.rekrea]
 occurrence = true
@@ -12412,7 +12412,7 @@ english = "{0} {verb} playback of {1}"
 [words.sahrani]
 occurrence = true
 gloss = "save (store current digital state)"
-definition = "The first writes the current data named in the second slot to persistent storage named in the third slot for later use."
+definition = "The first records the current contents of a file or other digital item so they can be retrieved later. The optional destination identifies the storage used."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "DigitalContent", "Storage"]
@@ -13199,8 +13199,10 @@ gloss = "ban (prohibit by rule)"
 definition = "The first establishes or applies a binding prohibition on the second bringing about the outcome stated in the third slot."
 result = "Proposition"
 takes = ["Entity", "Entity", "Proposition"]
-verb = "prohibit"
-english = "{0} {verb} {1} from bringing about the stated outcome ({2})"
+verb = "forbid"
+english = "{0} {verb} {1} to bring it about that {2}"
+past = "forbade"
+infinitive = "object"
 
 [words.amenasa]
 occurrence = true
@@ -13209,7 +13211,7 @@ definition = "The first tells the second that they will cause the adverse outcom
 result = "Proposition"
 takes = ["Entity", "Entity", "Proposition"]
 verb = "threaten"
-english = "{0} {verb} {1} with the outcome that {2}"
+english = "{0} {verb} {1} by saying that {2}"
 
 [words.garanta]
 occurrence = true
@@ -15478,7 +15480,7 @@ plural = "reigning queens"
 [words.krimena]
 class = true
 gloss = "crime (prohibited act)"
-definition = "An act or omission classified as a crime under the law applicable at the specified time and place."
+definition = "An act or omission for which the law in force at the time and place provides a criminal penalty."
 result = "Proposition"
 takes = ["Entity"]
 verb = "be"
@@ -16057,9 +16059,9 @@ gloss = "leave (end membership)"
 definition = "The first ends their membership in the group or organization in the second slot."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "withdraw"
-past = "withdrew"
-english = "{0} {verb} from {1} as a member"
+verb = "end"
+past = "ended"
+english = "{0} {verb} {possessive} membership in {1}"
 
 [words.prodolja]
 action_link = "to"
@@ -16925,7 +16927,7 @@ english = "{0} {verb} {1} back"
 [words.postira]
 occurrence = true
 gloss = "post (place content online)"
-definition = "The first makes the content in the second slot visible to the intended audience by placing it on the website or service in the third slot."
+definition = "The first makes digital content available to an intended audience online. The final slot can identify the website or service used."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -16980,7 +16982,7 @@ english = "{0} {verb} in to {1}"
 [words.peresila]
 occurrence = true
 gloss = "forward (relay a message)"
-definition = "The first takes a message they have received and sends it on to the third participant, preserving the original content as part of the new transmission."
+definition = "The first sends a received message on to a new recipient, retaining the original content. The new recipient can be specified last."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -17081,7 +17083,7 @@ english = "{0} {verb} offline"
 [words.rezervi]
 occurrence = true
 gloss = "back up (make a recovery copy)"
-definition = "The first makes a separate copy of the second at the destination in the third slot specifically for use if the working copy is lost or damaged."
+definition = "The first makes a separate copy of digital content for recovery if the working copy is lost or damaged. An optional destination specifies where the backup is kept."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "DigitalContent", "Storage"]
@@ -17127,7 +17129,7 @@ english = "{0} {verb} {1} on screen"
 [words.zagruzi]
 occurrence = true
 gloss = "download (receive a remote copy)"
-definition = "The first transfers a copy of the digital item in the second slot from the remote source in the third to local storage."
+definition = "The first transfers a copy of digital content from a remote source to local storage. The source can be named after the content."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "DigitalContent", "Entity"]
@@ -17164,7 +17166,7 @@ english = "{0} {verb} {1}"
 [words.duplika]
 occurrence = true
 gloss = "copy (duplicate a file)"
-definition = "The first creates a second file with the same contents as the source file in the second slot at the destination in the third, leaving the source in place."
+definition = "The first creates a separate file with the same contents as the original and leaves the original intact. The optional destination specifies where the copy goes."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "DigitalContent", "Storage"]
@@ -17303,7 +17305,7 @@ english = "{0} {verb} {1}"
 [words.priloji]
 occurrence = true
 gloss = "attach (include a file)"
-definition = "The first adds the file in the second slot to the message in the third so the recipient can obtain it with that message."
+definition = "The first attaches a file to a message so the recipient can obtain it. The message can be identified in the final slot."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "DigitalContent", "Entity"]
@@ -17369,7 +17371,7 @@ english = "{0} {verb} {1} from {2}"
 [words.uploda]
 occurrence = true
 gloss = "upload (send a local copy)"
-definition = "The first transfers a copy of the digital item in the second slot from local storage to the remote destination in the third."
+definition = "The first transfers a copy of digital content from local storage to a remote destination. The destination can be named after the content."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "DigitalContent", "Entity"]
@@ -19714,7 +19716,7 @@ english = "{0} {verb} {1} for {2}"
 [words.otgruzi]
 occurrence = true
 gloss = "ship (dispatch goods)"
-definition = "The first hands the goods in the second slot to a carrier for transport to the recipient or destination in the third."
+definition = "The first hands goods to a carrier for delivery. The optional final slot identifies the recipient or destination."
 result = "Proposition"
 optional_last = true
 takes = ["Entity", "Entity", "Entity"]
@@ -22539,7 +22541,7 @@ occurrence = true
 optional_last = true
 place_slot = 1
 gloss = "exercise (train the body)"
-definition = "The person performs planned physical activity for the purpose of improving or maintaining fitness."
+definition = "The person exercises to maintain or improve physical fitness. The optional place identifies where they exercise."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "exercise"
@@ -25263,7 +25265,7 @@ occurrence = true
 optional_last = true
 place_slot = 1
 gloss = "go for a walk"
-definition = "The person takes a walk for pleasure or relaxation without needing to reach a particular destination."
+definition = "The person goes for a walk for pleasure or relaxation, with no destination required. The optional place specifies the area where they walk."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "go"

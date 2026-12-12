@@ -103,7 +103,7 @@ everyday senses	Pre mi skana pismo.	I scanned a letter into a digital image.
 everyday senses	Na A bukva.	A is a letter of an alphabet.
 everyday senses	Na Riva banka.	Riva is a deposit-taking bank.
 everyday senses	Pre mi ven bereg.	I arrived at a riverbank.
-everyday senses	Pre mi begi. Motora funkta.	I ran on foot. A motor is running.
+everyday senses	Pre mi begi. Motora funkta.	I ran. A motor is running.
 everyday senses	Pre mi parti stasion.	I left a station.
 everyday senses	Pre mi ostavi suma stasion.	I left a bag behind at a station.
 everyday senses	Pre mi ostan dvera.	I left a door unchanged.
@@ -120,7 +120,7 @@ debt	Mi vosa dengi na Borka.	I owe Borka money.
 coat length	Mi nuz palto.	I need a coat that reaches below the hips.
 outer garments	Na Noa odeta palto. Na Mila odeta jaket.	Noa wears a coat that reaches below the hips. Mila wears a jacket that ends at or above the hips.
 school	Na Ravena universita. Na Vera studenta.	Ravena is a university. Vera is a higher education student.
-searching and finding	Pre mi serka na Klara. Pre mi faind na Klara.	I looked for Klara. I found the location of Klara.
+searching and finding	Pre mi serka na Klara. Pre mi faind na Klara.	I looked for Klara. I located Klara.
 sending and receiving	Pre mi senda pakeva tu. Pre tu poluts pismo mi.	I sent a parcel to you. You received a letter from me.
 thanks and farewell	Gratsia. Gutbai.	Thank you. Goodbye.
 calendar categories	16 marte 2026 lunedi. 16 marte 2026 til 23 marte 2026 septa.	March 16, 2026 is a Monday. The period from 00:00 on March 16, 2026 to 00:00 on March 23, 2026 is a calendar week.
@@ -133,10 +133,10 @@ choices	Mi preferi kafe teya. Pre mi rifusa tovar tu.	I prefer coffee over tea. 
 calendar age	Na Mila aetata 18.	Mila is aged 18.
 renting	Pre mi renta kvartira na Mila. Pre na Vera letara domo mi.	I rented an apartment from Mila. Vera rented a house out to me.
 book and booking	Pre mi kupi kniga. Pre mi bukara medik doman at 9:00.	I bought a book. I booked an appointment with a physician for tomorrow at 9:00.
-three senses of play	Na Mila luda. Pre na Mila sigrai gamek. Pre na Mila igrom kitara.	Mila plays freely. Mila played a game. Mila made music on a guitar.
+three senses of play	Na Mila luda. Pre na Mila sigrai gamek. Pre na Mila igrom kitara.	Mila plays freely. Mila played a game. Mila played music on a guitar.
 scanning and picnicking	Pre mi skana pismo. Pre mi piknika na Riva.	I scanned a letter into a digital image. I picnicked at Riva.
 service transactions	Bilet kosta 20 euro. Pre butika refunda dengi mi.	A ticket costs 20 euros. A shop refunded money to me.
-available and free	Mi libera doman at 9:00. Sito rezava mi. Bilet gratisa.	I am available for a new commitment in the time slot tomorrow at 9:00. A seat is available for me to reserve. A ticket is offered free of charge.
+available and free	Mi libera doman at 9:00. Sito rezava mi. Bilet gratisa.	I am available tomorrow at 9:00. A seat is available for me to reserve. A ticket is offered free of charge.
 arguments	Pre mi argura tu ki na Vera viv ku. Pre mi disputa tu tarifa.	I presented a case to you for the claim that Vera is alive. I argued with you about a rate.
 seasons by hemisphere	30 april 2026 vesnara na Moskva. 30 april 2026 osenia na Sidnei.	April 30, 2026 is in astronomical spring at Moskva. April 30, 2026 is in astronomical autumn at Sidnei.
 duration	Konserta durata ki 2 hor ku. Lesona durata ki 45 minuta ku.	A concert lasts for 2 hours. A lesson lasts for 45 minutes.
@@ -185,7 +185,7 @@ opening physical and digital objects	Pre mi odkri okno. Pre mi otobra fail.	I op
 save and back up	Pre mi sahrani fail diskof. Pre mi rezervi datora diskof.	I saved a file to a storage disk. I made a backup of a database on a storage disk.
 copying text and files	Pre mi kopira “Riga”. Pre mi duplika fail diskof. Pre mi buferi foto.	I copied “Riga” as written. I copied a file to a storage disk. I copied a photograph to the clipboard.
 upload and download	Pre mi zagruzi fail servora. Pre mi uploda foto servora.	I downloaded a file from a server. I uploaded a photograph to a server.
-three senses of run	Pre mi begi. Motora funkta. Pre mi zapusti programa.	I ran on foot. A motor is running. I ran a computer program.
+three senses of run	Pre mi begi. Motora funkta. Pre mi zapusti programa.	I ran. A motor is running. I ran a computer program.
 calling and replying	Pre mi zvonit tu. Pre mi perezvon tu. Pre mi otklik imeil.	I called you by phone. I called you back. I responded to an email message.
 two kinds of experience	Mi hab opita. Pre mi deskriva perejiva.	I have practical experience. I described a personal experience.
 history and its written account	Pre mi studira istoriya. Pre mi legita letopis.	I studied history. I read a historical account.
@@ -216,7 +216,7 @@ banking question	Kes tu utaka kesi kesi?	How much money do you withdraw from whi
 home and house	Pre mi serka prostir. Pre mi kupi domo.	I looked for a home. I bought a house.
 captains	Pre mi salutaio kapitan. Pre mi slusha timkap.	I greeted a ship captain. I listened to a team captain.
 wedding	Pre mi asana svadba. Pre mi fotogra nevesta.	I attended a wedding in person. I photographed a bride.
-gratuity	Pre mi don gratuo servitar.	I gave a gratuity to a table server.
+gratuity	Pre mi don gratuo servitar.	I gave a gratuity to a restaurant server.
 mental image	Pre mi vedi piktera. Pre mi deskriva obraz.	I saw an image. I described a mental image.
 church	Pre mi vedi eglisa. Pre mi vstupi tsirkva.	I saw a church building. I joined a Christian church organization.
 delivery	Pre mi senda pakeva tu. Pre mi maila mesaje tu.	I sent a parcel to you. I emailed a message to you.
@@ -302,7 +302,7 @@ getting to the ferry	Pre mi peskom pristan. Pre mi uspeti feribo.	I walked to a 
 at the airport	Kes pre tu serka bagaj? Pre mi serka bagaj.	Did you look for luggage? I looked for luggage.
 city traffic	Pre mi vedi trafblok. Pre mi propusti reysa.	I saw a traffic jam. I missed a flight.
 by tram	Kes pre tu jdi tramva? Pre mi jdi tramva.	Did you wait for a tram? I waited for a tram.
-on foot	Pre mi presni krosput. Pre mi faind lavka.	I crossed an intersection. I found the location of a bench.
+on foot	Pre mi presni krosput. Pre mi faind lavka.	I crossed an intersection. I located a bench.
 a signature	Kes pre tu signa petis? Pre mi signa petis.	Did you sign a petition? I signed a petition.
 the next vote	Kes pre tu studira eleksia? Pre mi studira referendum.	Did you study an election? I studied a referendum.
 in court	Kes tu jurorin? Mi advokat.	Are you a juror? I am a defense lawyer.
@@ -487,7 +487,7 @@ flight delay	Kes reysa ontaym? Neyt. Reysa leytreys.	Does a flight run on schedu
 watching TV	Kes tu televat? Yesa. Mi vatsa telesho.	Do you watch television? Yes. I watch a TV show.
 a film preview	Kes pre tu potoka treyler? Yesa. Pre mi legita titrol.	Did you stream a film trailer? Yes. I read a subtitle.
 the next song	Kes pre tu skiprek audiotrek? Neyt. Pre mi repley audiotrek.	Did you skip an audio track? No. I replayed an audio track.
-playing music	Kes tu igrom violino? Neyt. Mi igrom basgit.	Do you make music on a violin? No. I make music on a bass guitar.
+playing music	Kes tu igrom violino? Neyt. Mi igrom basgit.	Do you play music on a violin? No. I play music on a bass guitar.
 on the radio	Kes tu radioslu? Yesa. Mi podpev kanterafo.	Do you listen to the radio? Yes. I sing along to a song.
 taking pictures	Kes pre tu selfoto? Yesa.	Did you take a selfie? Yes.
 a shake of the head	Kes pre tu nodira? Neyt. Pre mi hedvey.	Did you nod? No. I shook my head.
@@ -507,3 +507,7 @@ a swim	Kes pre sta tu plavat? Yesa. Pre stop mi plavat.	Did you start swimming? 
 a pause in writing	Pre rup mi skrib “Sal”. Pre dur mi skrib “Sal”.	I broke off writing “Sal”. I continued writing “Sal”.
 two events in the past	Pre ki fin mi rabot dopo tu ven domo ku.	I finished working after you arrived at a house.
 a future start	Sta mi rabot aro doman.	I will start working tomorrow.
+availability by day	Kes tu libera kesi? Mi libera doman.	What time are you available? I am available all day tomorrow.
+earlier commitments	Mi okupat yeri at 10:00. Mi libera nau.	I was busy yesterday at 10:00. I am available now.
+an explicit date	Pre mi libera 2 iulio 2019.	I was available all day on July 2, 2019.
+permission denied	Pre direktor zapreta na Vera ki na Vera intrai ofis ku.	An organizational director forbade Vera to enter an office.
