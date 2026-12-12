@@ -198,7 +198,27 @@ fn translate_reads_the_documented_example() {
         String::from_utf8_lossy(&output.stderr)
     );
     let text = String::from_utf8(output.stdout).unwrap();
-    assert!(text.contains("Raskolnikov counted off 730 steps"));
+    assert!(text.contains("One evening in early July, Sankt Peterburg is sweltering."));
+    assert!(text.contains("He leaves his cramped garret"));
+    assert!(text.contains("He counted off 730 steps"));
+    let exact = Command::new(env!("CARGO_BIN_EXE_systean"))
+        .current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
+        .args([
+            "translate",
+            "--style",
+            "exact",
+            "examples/crime-and-punishment-1.md",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        exact.status.success(),
+        "{}",
+        String::from_utf8_lossy(&exact.stderr)
+    );
+    let explicit = String::from_utf8(exact.stdout).unwrap();
+    assert!(explicit.contains("Raskolnikov counted off 730 steps"));
+    assert_eq!(explicit.lines().count(), text.lines().count());
     assert!(text.contains("1.15 imperial rubles remain."));
     assert!(text.lines().last().unwrap().contains("a stranger"));
 }
