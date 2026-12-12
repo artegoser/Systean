@@ -944,7 +944,7 @@ verb = "be"
 english = "{0} {verb} amused that {1}"
 
 [words.entuz]
-gloss = "Excitement/enthusiasm"
+gloss = "Excitement about a situation"
 definition = "The person feels a surge of pleasurable excitement about the situation described in the second slot."
 result = "Affect"
 takes = ["Entity", "Proposition", "Intensity"]
@@ -1032,7 +1032,7 @@ verb = "feel"
 english = "{0} {verb} {strength} lasting attachment to {1}"
 
 [words.simpat]
-gloss = "Liking/sympathy"
+gloss = "Liking someone"
 definition = "The person has a favorable personal feeling toward the second participant and enjoys their company."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
@@ -1152,7 +1152,7 @@ verb = "feel"
 english = "{0} {verb} {strength} sense of panic"
 
 [words.furor]
-gloss = "Anger/wrath"
+gloss = "Anger toward someone"
 definition = "The person feels anger directed at the second participant in response to a perceived injury or violation."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
@@ -1192,7 +1192,7 @@ verb = "hate"
 english = "{0} {verb} {1}"
 
 [words.avers]
-gloss = "Disgust/aversion"
+gloss = "Disgust"
 definition = "The person feels repelled by the second participant and wants to avoid contact with it."
 result = "Affect"
 takes = ["Entity", "Entity", "Intensity"]
@@ -1416,7 +1416,7 @@ verb = "feel"
 english = "{0} {verb} {degree} sexual arousal"
 
 [words.libid]
-gloss = "Baseline/persistent level of sexual drive"
+gloss = "Baseline sexual desire"
 definition = "A person’s usual level of desire for sexual activity over time."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
@@ -1480,7 +1480,7 @@ verb = "feel"
 english = "{0} {verb} {adverb} thirsty"
 
 [words.satur]
-gloss = "Satiety/fullness"
+gloss = "Fullness after eating"
 definition = "After eating, the person feels sufficiently full that the urge to continue eating has subsided."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
@@ -1504,7 +1504,7 @@ verb = "feel"
 english = "{0} {verb} {adverb} itchy"
 
 [words.verti]
-gloss = "Dizziness/vertigo sensation"
+gloss = "Dizziness"
 definition = "The person feels unsteady or perceives an apparent movement of their body or surroundings while at rest."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
@@ -1512,7 +1512,7 @@ verb = "feel"
 english = "{0} {verb} {adverb} dizzy"
 
 [words.dispne]
-gloss = "Subjective shortness of breath/air hunger"
+gloss = "Shortness of breath"
 definition = "The person feels that breathing requires unusual effort or supplies too little air."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
@@ -1536,7 +1536,7 @@ verb = "feel"
 english = "{0} {verb} {adverb} sleepy"
 
 [words.vigir]
-gloss = "Alertness/wakeful vigor"
+gloss = "Alertness"
 definition = "The person feels awake, attentive, and ready to respond to events around them."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
@@ -1560,7 +1560,7 @@ verb = "feel"
 english = "{0} {verb} {adverb} hot"
 
 [words.superb]
-gloss = "Excessive pride/self-exaltation"
+gloss = "Exaggerated sense of superiority"
 definition = "The person takes pride in a belief that their own importance or superiority is greater than the evidence warrants."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
@@ -1592,7 +1592,7 @@ verb = "feel"
 english = "{0} {verb} {strength} desire to eat beyond fullness"
 
 [words.leni]
-gloss = "Laziness/sloth"
+gloss = "Reluctance to make an effort"
 definition = "The person experiences a persistent reluctance to make an effort even when they have the capacity to act."
 result = "SubjectiveState"
 takes = ["Entity", "Intensity"]
