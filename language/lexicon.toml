@@ -28744,3 +28744,309 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
 english = "{0} {verb} stubborn about {1}"
+
+# Common actions and commitments
+
+[words.naytmer]
+occurrence = true
+gloss = "have a nightmare"
+definition = "The person experiences a disturbing dream during sleep that causes intense fear or distress."
+result = "Proposition"
+takes = ["Entity"]
+verb = "have"
+past = "had"
+english = "{0} {verb} a nightmare"
+
+[words.dobrova]
+occurrence = true
+gloss = "do a favor for"
+definition = "The first voluntarily performs a particular service that benefits the second without being obliged to do so or charging for it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "do"
+past = "did"
+english = "{0} {verb} {1} a favor"
+
+[words.hendek]
+occurrence = true
+gloss = "shake hands with"
+definition = "The first briefly clasps the second person's hand and moves their joined hands up and down as a social gesture."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "shake"
+past = "shook"
+english = "{0} {verb} hands with {1}"
+
+[words.zasteli]
+occurrence = true
+gloss = "make the bed"
+definition = "The person straightens and arranges the sheets and covers on a bed after it has been slept in."
+result = "Proposition"
+takes = ["Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} the bed"
+
+[words.profitir]
+occurrence = true
+gloss = "make a profit on"
+definition = "The first receives more revenue from the undertaking in the second slot than the total cost they incurred in carrying it out."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} a profit on {1}"
+
+[words.noteyk]
+occurrence = true
+gloss = "take notes on"
+definition = "The first writes a short record of the main points about the second while listening, reading or observing, for later use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} notes on {1}"
+
+[words.eksami]
+occurrence = true
+gloss = "take an exam"
+definition = "The person participates as a candidate in a formal assessment by attempting its assigned questions or tasks."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} an exam"
+
+[words.termova]
+occurrence = true
+gloss = "take someone's temperature"
+definition = "The first uses a thermometer to obtain a reading of the second person's body temperature."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a temperature reading from {1}"
+
+[words.retinka]
+occurrence = true
+gloss = "think twice about"
+definition = "The first examines a previous decision about the second again to determine whether to keep it. The decision may remain unchanged."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reconsider"
+english = "{0} {verb} {1}"
+
+[words.dedlayn]
+occurrence = true
+gloss = "set a deadline for"
+definition = "The first specifies the third slot as the last instant by which the task in the second must be completed."
+result = "Proposition"
+takes = ["Entity", "Entity", "Instant"]
+verb = "set"
+past = "set"
+english = "{0} {verb} a deadline of {2} for {1}"
+
+[words.spikera]
+occurrence = true
+gloss = "give a speech"
+definition = "The first delivers a sustained public address to an audience on the subject in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "give"
+past = "gave"
+english = "{0} {verb} a speech about {1}"
+
+[words.razglasi]
+occurrence = true
+gloss = "give away a secret to"
+definition = "The first discloses confidential information to the second without authorization to tell that person."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reveal"
+english = "{0} {verb} a secret to {1}"
+
+[words.otvleki]
+occurrence = true
+gloss = "distract (divert attention)"
+definition = "The first draws the second's attention away from the activity or subject in the third slot, interrupting their concentration."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "distract"
+english = "{0} {verb} {1} from {2}"
+
+[words.peredum]
+occurrence = true
+gloss = "change one's mind about"
+definition = "The first replaces a decision already made about the second with a different decision on that same matter."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "change"
+english = "{0} {verb} {possessive} mind about {1}"
+
+[words.podderji]
+gloss = "keep in touch with"
+definition = "The first maintains contact with the second by exchanging messages or speaking with them repeatedly over time."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "keep"
+past = "kept"
+english = "{0} {verb} in touch with {1}"
+
+[words.prervi]
+occurrence = true
+gloss = "lose touch with"
+definition = "The first ceases to be in regular communication with the second after a period in which they communicated regularly."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lose"
+past = "lost"
+english = "{0} {verb} touch with {1}"
+
+[words.prosrok]
+occurrence = true
+gloss = "miss a deadline for"
+definition = "The first fails to finish the second by the agreed deadline for that work."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "miss"
+english = "{0} {verb} a deadline for {1}"
+
+[words.sderji]
+occurrence = true
+gloss = "keep a promise to"
+definition = "The first fulfills a commitment they previously made to the second under the conditions and within the time they promised."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "keep"
+past = "kept"
+english = "{0} {verb} a promise to {1}"
+
+[words.taynit]
+occurrence = true
+gloss = "keep a secret"
+definition = "The person knows a particular piece of confidential information and refrains from disclosing it to anyone outside the permitted circle."
+result = "Proposition"
+takes = ["Entity"]
+verb = "keep"
+past = "kept"
+english = "{0} {verb} a secret"
+
+[words.spokoy]
+occurrence = true
+gloss = "keep one's temper"
+definition = "The person restrains an impulse to express anger in response to a provocation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "keep"
+past = "kept"
+english = "{0} {verb} {possessive} temper"
+
+[words.bezres]
+occurrence = true
+gloss = "run out of"
+definition = "The first uses the last of the available supply of the second and has none left for further use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} out of {1}"
+
+[words.uspevat]
+occurrence = true
+gloss = "meet a deadline for"
+definition = "The first completes the work in the second slot no later than its agreed deadline."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "meet"
+past = "met"
+english = "{0} {verb} a deadline for {1}"
+
+[words.brihold]
+occurrence = true
+gloss = "hold one's breath"
+definition = "The person deliberately suspends breathing for a short interval before resuming it."
+result = "Proposition"
+takes = ["Entity"]
+verb = "hold"
+past = "held"
+english = "{0} {verb} {possessive} breath"
+
+[words.progresi]
+occurrence = true
+gloss = "make progress on"
+definition = "The first completes a step that brings the undertaking in the second slot closer to its stated goal."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} progress on {1}"
+
+[words.losita]
+occurrence = true
+gloss = "take a loss on"
+definition = "The first incurs a total cost on the undertaking in the second slot that exceeds the revenue they receive from it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a loss on {1}"
+
+[words.zamolki]
+occurrence = true
+gloss = "fall silent"
+definition = "The person stops speaking and remains silent beyond the pauses that ordinarily separate words or sentences."
+result = "Proposition"
+takes = ["Entity"]
+verb = "fall"
+past = "fell"
+english = "{0} {verb} silent"
+
+[words.narusi]
+occurrence = true
+gloss = "break a promise to"
+definition = "The first fails to fulfill a commitment they made to the second while that commitment remains in force."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "break"
+past = "broke"
+english = "{0} {verb} a promise to {1}"
+
+[words.razmola]
+occurrence = true
+gloss = "break the silence"
+definition = "The person starts speaking after a period in which everyone present has been silent."
+result = "Proposition"
+takes = ["Entity"]
+verb = "break"
+past = "broke"
+english = "{0} {verb} the silence"
+
+[words.misteka]
+occurrence = true
+gloss = "make a mistake"
+definition = "The person unintentionally does something that conflicts with the correct procedure or answer for the task at hand."
+result = "Proposition"
+takes = ["Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} a mistake"
+
+[words.vskipet]
+occurrence = true
+gloss = "lose one's temper with"
+definition = "The first loses control of their anger and directs an outburst at the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lose"
+past = "lost"
+english = "{0} {verb} {possessive} temper with {1}"
+
+[words.otdisa]
+occurrence = true
+gloss = "catch one's breath"
+definition = "After exertion or breathlessness the person recovers the ability to breathe at a comfortable resting rate."
+result = "Proposition"
+takes = ["Entity"]
+verb = "catch"
+past = "caught"
+english = "{0} {verb} {possessive} breath"
