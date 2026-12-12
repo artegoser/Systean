@@ -4,7 +4,7 @@
 >
 > Translated into Systean from the [Russian original on Wikisource](<https://ru.wikisource.org/wiki/Преступление_и_наказание_(Достоевский)/Часть_I/Глава_I>).
 
-> The narration uses the historical present. The names Raskolnikov and Aliona Ivanovna appear earlier than in the Russian so that the reader can follow the references. Es and Ka stand for the initials of the alley and bridge. Italics mark thoughts. A dash introduces speech or song.
+> The narration uses the historical present. The names Raskolnikov and Alyona Ivanovna appear earlier than in the Russian so that the reader can follow the references. Es and Ka stand for the initials of the alley and bridge. Italics mark thoughts. A dash introduces speech or song.
 
 > Run `cargo run --quiet -- translate examples/crime-and-punishment-1.md` to read the English rendering. Add `--style exact` to see the explicit references and judgments.
 
@@ -74,35 +74,35 @@ Na Raskolnikov ne mit dvornika. Ela relif ki ela ne mit dvornika ku forte. Ela p
 
 Na Raskolnikov etajna 4. Portaro zagrad na Raskolnikov. Mu ki ref portaro va veteran va vinesi furnita kvartira ku. Na Raskolnikov ostanova va vijida. Ela pomnit germanin. Mu ki ref germanin va ofitsal va jenat va domitsi kvartira ku.
 
-*Germanin viehat kvartira. Pos kvartira bezjil. Steyra etajna 4. Na Aliona-Ivanovna namesti kvartira. Kvartira obitaem. Rov 1 kvartira obitaem. Mi ne nuz izbega germanin.*
+*Germanin viehat kvartira. Pos kvartira bezjil. Steyra etajna 4. Na Alyona-Ivanovna namesti kvartira. Kvartira obitaem. Rov 1 kvartira obitaem. Mi ne nuz izbega germanin.*
 
 Na Raskolnikov dorvat zvonok. Zvonok rezoni. Zvuk zvutih. Na Raskolnikov semna ki zvonok madeva jestanka ku. Ela ne dum ki zvonok madeva kuprum ku. Zvonok familiro na Raskolnikov. Mu ki ref kvartira va malen mi va hab zvonok ku.
 
 Pre na Raskolnikov zabuda zvuk. Ela audi zvonok va vospomi zvuk. Ela flinsa va nervoz va stres forte.
 
-Na Aliona-Ivanovna vdova va vet mi. Ela priotkri dvera. Zazor. Na Aliona-Ivanovna podglan steyra. Ela razgled na Raskolnikov. Ela nedover tara. Vhodnik sumrak. Glaza sparkla. Na Raskolnikov vedi glaza. Na Aliona-Ivanovna vedi tolpa. Ela osmelet va raspahni dvera.
+Na Alyona-Ivanovna vdova va vet mi. Ela priotkri dvera. Zazor. Na Alyona-Ivanovna podglan steyra. Ela razgled na Raskolnikov. Ela nedover tara. Vhodnik sumrak. Glaza sparkla. Na Raskolnikov vedi glaza. Na Alyona-Ivanovna vedi tolpa. Ela osmelet va raspahni dvera.
 
 Na Raskolnikov perestup dorsil va intrai sumrak vhodnik. Zadrata in vhodnik. Tesnen kuhina dareto zadrata.
 
-Na Aliona-Ivanovna stoyat va silenta. Ela avante na Raskolnikov. Ela kolki tara. Ela vijida.
+Na Alyona-Ivanovna stoyat va silenta. Ela avante na Raskolnikov. Ela kolki tara. Ela vijida.
 
-Na Aliona-Ivanovna letvida 60. Ela malen mi va bonyen. Glaza ela malen mi. Malen nosik na Aliona-Ivanovna ostronos. Na Aliona-Ivanovna barehed. Volosi blondi va ne griseva. Maslovol pokrita volosi. Nekta na Aliona-Ivanovna pohoda noga ki galina ku. Flanela pokrita nekta na Aliona-Ivanovna. Na Aliona-Ivanovna odeta vinoshen jeltara jaket. Jaket ela madeva peltera. Komnata znoyna. Na Aliona-Ivanovna kashela va groana va kashela.
+Na Alyona-Ivanovna letvida 60. Ela malen mi va bonyen. Glaza ela malen mi. Malen nosik na Alyona-Ivanovna ostronos. Na Alyona-Ivanovna barehed. Volosi blondi va ne griseva. Maslovol pokrita volosi. Nekta na Alyona-Ivanovna pohoda noga ki galina ku. Flanela pokrita nekta na Alyona-Ivanovna. Na Alyona-Ivanovna odeta vinoshen jeltara jaket. Jaket ela madeva peltera. Komnata znoyna. Na Alyona-Ivanovna kashela va groana va kashela.
 
-Na Raskolnikov smotri na Aliona-Ivanovna. Ela semna ki tara nedover ela ku. Ela vsponi ki ela nuz lyubez na Aliona-Ivanovna ku. Ela toropi va poklon. Ela bormot.
+Na Raskolnikov smotri na Alyona-Ivanovna. Ela semna ki tara nedover ela ku. Ela vsponi ki ela nuz lyubez na Alyona-Ivanovna ku. Ela toropi va poklon. Ela bormot.
 
 — Mi naziva “Raskolnikov”. Mi studenta. Mi vizita tu zdes aro premes.
 
 — Mi pomnit tu. Sirum. Mi pomnit tu. Mi mem ki pre tu vizita mi zdes ku.
 
-Na Aliona-Ivanovna sterit na Raskolnikov. Ela ne otveda tara.
+Na Alyona-Ivanovna sterit na Raskolnikov. Ela ne otveda tara.
 
 — Mi vozvrat zdes. Mi prinesi zalogum tu. Pre mi zaloji ringola tu.
 
-Na Raskolnikov zapnut. Ela embar leto. Ela surpri ki na Aliona-Ivanovna nedover ela ku.
+Na Raskolnikov zapnut. Ela embar leto. Ela surpri ki na Alyona-Ivanovna nedover ela ku.
 
-*Kes pre na Aliona-Ivanovna nedover mi? Mi suspekta ki pre na Aliona-Ivanovna nedover mi ku. Mi ne zna ki pre na Aliona-Ivanovna nedover mi ku.*
+*Kes pre na Alyona-Ivanovna nedover mi? Mi suspekta ki pre na Alyona-Ivanovna nedover mi ku. Mi ne zna ki pre na Alyona-Ivanovna nedover mi ku.*
 
-Na Aliona-Ivanovna silenta va zaduman. Ela stepbok va ukaza dvera.
+Na Alyona-Ivanovna silenta va zaduman. Ela stepbok va ukaza dvera.
 
 — Sirum. Me tu intrai komnata!
 
@@ -122,11 +122,11 @@ Tsita polat pletni. Tsita furnita pletni.
 
 Na Raskolnikov ne vedi pilinka va ne vedi polvera.
 
-*Na Aliona-Ivanovna vdova. Ela vet mi. Mu ki ref vdova va vet mi va zloba per va otsista kvartira va polira polat ku.*
+*Na Alyona-Ivanovna vdova. Ela vet mi. Mu ki ref vdova va vet mi va zloba per va otsista kvartira va polira polat ku.*
 
 Na Raskolnikov kuri bedrum. Ela kosglan pardina. Pardina madeva sitets. Pardina avante dvera. Tesnen bedrum dareto pardina. Rov 2 komnata in kvartira. Krovat in bedrum. Komoda in bedrum. Na Raskolnikov ne orientir bedrum. Ne pre na Raskolnikov podglan bedrum.
 
-Na Aliona-Ivanovna intrai komnata. Ela naprot na Raskolnikov. Ela sterit tara. Ela surovi na Raskolnikov.
+Na Alyona-Ivanovna intrai komnata. Ela naprot na Raskolnikov. Ela sterit tara. Ela surovi na Raskolnikov.
 
 — Kes tu nuz kesi?
 
@@ -154,19 +154,19 @@ Na Raskolnikov vopit.
 
 — Viboron. Tu pozvola soglasen oferta. Tu ne nuz soglasen oferta.
 
-Na Aliona-Ivanovna vernuti karmeta na Raskolnikov. Na Raskolnikov beraka karmeta. Ela furor na Aliona-Ivanovna forte. Ela desea parti kvartira. Ela ostanova. Ela laksa dengi va ne hab okaiza. Ela ne zna ki mu per desea ssuda dengi ela ku. Ela vsponi ki ela nuz probafo ku.
+Na Alyona-Ivanovna vernuti karmeta na Raskolnikov. Na Raskolnikov beraka karmeta. Ela furor na Alyona-Ivanovna forte. Ela desea parti kvartira. Ela ostanova. Ela laksa dengi va ne hab okaiza. Ela ne zna ki mu per desea ssuda dengi ela ku. Ela vsponi ki ela nuz probafo ku.
 
-Na Raskolnikov ruden na Aliona-Ivanovna.
+Na Raskolnikov ruden na Alyona-Ivanovna.
 
 — Da tu don dengi mi!
 
-Na Aliona-Ivanovna tyana karaman va izvadi klaver karaman. Ela proidi stvorak va intrai bedrum. Pardina dareto na Aliona-Ivanovna. Na Raskolnikov soltara komnata. Ela prisluha va razmisa klaver. Ela audi zvuk. Na Aliona-Ivanovna otper komoda.
+Na Alyona-Ivanovna tyana karaman va izvadi klaver karaman. Ela proidi stvorak va intrai bedrum. Pardina dareto na Alyona-Ivanovna. Na Raskolnikov soltara komnata. Ela prisluha va razmisa klaver. Ela audi zvuk. Na Alyona-Ivanovna otper komoda.
 
-*Komoda. Mi suspekta ki na Aliona-Ivanovna otper drora ku. Drora topmost komoda. Na Aliona-Ivanovna nosi klaver. Klaver in karaman. Karaman prok pravina na Aliona-Ivanovna mi. Keyringa madeva stalna. Rov 1 keyringa in karaman.*
+*Komoda. Mi suspekta ki na Alyona-Ivanovna otper drora ku. Drora topmost komoda. Na Alyona-Ivanovna nosi klaver. Klaver in karaman. Karaman prok pravina na Alyona-Ivanovna mi. Keyringa madeva stalna. Rov 1 keyringa in karaman.*
 
-*Mu ki ref klaver va gromada mi va hab zubets va ne mestira lokat ku. Klaver bigera klaver. Kes na Aliona-Ivanovna hab shkatul? Kes na Aliona-Ivanovna hab skrin? Mi kuri skrin. Mi pomnit klaver. Skrin. Klaver. Mi kuri skrin. Mi kontem mi. Zamisla merzen mi.*
+*Mu ki ref klaver va gromada mi va hab zubets va ne mestira lokat ku. Klaver bigera klaver. Kes na Alyona-Ivanovna hab shkatul? Kes na Alyona-Ivanovna hab skrin? Mi kuri skrin. Mi pomnit klaver. Skrin. Klaver. Mi kuri skrin. Mi kontem mi. Zamisla merzen mi.*
 
-Na Aliona-Ivanovna vozvrat komnata.
+Na Alyona-Ivanovna vozvrat komnata.
 
 — Sirum. Zaem mespro 10. Mi ssuda 1 imprubl tu imp tu vosa 10 kopeyka mi. Mi ssuda 1.5 imprubl tu. Tu vosa 15 kopeyka mi. Tu napered zaempro mi. Pre mi ssuda 2 imprubl tu. Tu vosa 20 kopeyka mi. Tu napered zaempro mi. Tu vosa 35 kopeyka mi. Mi dedukti 35 kopeyka 1.5 imprubl. 1.15 imprubl ostafin. Mi don 1.15 imprubl tu. Me tu beraka dengi!
 
@@ -174,7 +174,7 @@ Na Aliona-Ivanovna vozvrat komnata.
 
 — Yesa. Sirum. Mi don 1.15 imprubl tu.
 
-Na Raskolnikov ne ospori ki 1.15 imprubl ostafin ku. Ela beraka dengi va smotri na Aliona-Ivanovna. Ela ne toropi va lingera. Ela desea postupa va nedoumen.
+Na Raskolnikov ne ospori ki 1.15 imprubl ostafin ku. Ela beraka dengi va smotri na Alyona-Ivanovna. Ela ne toropi va lingera. Ela desea postupa va nedoumen.
 
 — Mi suspekta ki pos mi prinesi zalogum tu ku. Zalogum madeva silvara. Tabaker. Tabaker madeva silvara. Tabaker bon mi. Kompan mi hab tabaker. Pos kompan mi vernuti tabaker mi. Pos mi prinesi tabaker tu.
 

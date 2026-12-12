@@ -44,6 +44,13 @@ pub(super) struct ResolvedReference {
 }
 
 impl ResolvedReference {
+    pub(super) fn proper_name(&self) -> Option<&str> {
+        match self.entity.as_ref()? {
+            NamedEntity::Name(name) => Some(name),
+            NamedEntity::Label(_) => None,
+        }
+    }
+
     pub(super) fn entity_term(&self) -> Option<Meaning> {
         Some(match self.entity.as_ref()? {
             NamedEntity::Name(name) => Meaning::Name { name: name.clone() },

@@ -92,6 +92,12 @@ Give a sum directly where a sentence calls for money. `Mi vosa 2 euro tu.` means
 
 Put the number before its unit. Use `ki … ku` to group the measurement inside a sentence. In `Konserta durata ki 2 hor ku.` (“A concert lasts for 2 hours”), the unit must measure time. For a comparison like `Ki 30 minuta ku dimidia ki 1 hor ku.` (“30 minutes equal half an hour”), both sides must measure the same kind of quantity. Compare temperatures on the Kelvin scale and monetary amounts in the same currency. The parser checks unit compatibility. It does not evaluate the arithmetic.
 
+## Spelling names
+
+Write a name after `na` using the regular sounds of the alphabet. In `Na Alyona-Ivanovna`, the `y` is the glide /j/ in English *yes*. The letter `j` makes the sound /ʐ/ instead. Systean keeps its usual first-syllable stress.
+
+Exact English keeps the spelling of each name part. Natural English renders /j/ as `y`, /ʐ/ as `zh` and /x/ as `kh`. For example, `Na Jora` becomes “Zhora”. These spellings approximate pronunciation. They cannot recover the original spelling in another language. Quoted text and reference labels keep their spelling.
+
 ## References across sentences
 
 `Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” Use `tara` when the clause names exactly one entity after the subject and that entity has a name or label. In `Pre mi poluts jaloba na Vera.` (“I received a written complaint from Vera”), both the complaint and Vera count. To say “I called Vera,” repeat her name in `Pre mi zvonit na Vera.`

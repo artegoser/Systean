@@ -366,6 +366,29 @@ struct Translator<'a> {
 }
 
 impl Translator<'_> {
+    // Keep identifiers and exact output in the source spelling. Only names
+    // in reading prose use English spellings for the sounds of this alphabet.
+    fn proper_name(&self, name: &str) -> String {
+        if !self.natural {
+            return format_name(name, " ");
+        }
+        let sounds = self
+            .language
+            .alphabet
+            .pronounce(name)
+            .expect("validated name");
+        let mut spelling = String::new();
+        for sound in sounds.chars() {
+            match sound {
+                'ʐ' => spelling.push_str("zh"),
+                'x' => spelling.push_str("kh"),
+                'j' => spelling.push('y'),
+                _ => spelling.push(sound),
+            }
+        }
+        format_name(&spelling, " ")
+    }
+
     fn personal(&self, term: &Meaning) -> Option<&'static str> {
         if !self.natural {
             return None;
@@ -377,16 +400,12 @@ impl Translator<'_> {
                     Some(RelativeTarget::Topic)
                 ) =>
             {
-                let Meaning::Name { name } = self.references.get(&term.into())?.entity_term()?
-                else {
-                    return None;
-                };
-                name
+                self.references.get(&term.into())?.proper_name()?
             }
-            Meaning::Name { name } if self.subject_name == Some(name) => name.clone(),
+            Meaning::Name { name } if self.subject_name == Some(name) => name.as_str(),
             _ => return None,
         };
-        match self.pronouns.get(&name)?.1 {
+        match self.pronouns.get(name)?.1 {
             "his" => Some("his"),
             "her" => Some("her"),
             _ => None,
@@ -410,7 +429,7 @@ impl Translator<'_> {
 
     fn expression(&self, meaning: &Meaning, mode: Mode) -> Phrase {
         let rendered = match meaning {
-            Meaning::Name { name } => format_name(name, " ").into(),
+            Meaning::Name { name } => self.proper_name(name).into(),
             Meaning::TimePart { root } => {
                 let word = self.language.word(root);
                 Phrase::from(
@@ -540,13 +559,14 @@ impl Translator<'_> {
                     return phrase!(self.object(number), " ", unit).tag(meaning);
                 }
                 if word.grammar.relative_to.is_some()
-                    && let Some(name) = self
-                        .references
-                        .get(&meaning.into())
-                        .and_then(|reference| reference.target.name.as_ref())
+                    && let Some(reference) = self.references.get(&meaning.into())
+                    && let Some(name) = &reference.target.name
                 {
                     if let Some(form) = self.personal(meaning) {
                         return Phrase::from(if form == "his" { "he" } else { "she" }).tag(meaning);
+                    }
+                    if let Some(raw) = reference.proper_name() {
+                        return Phrase::from(self.proper_name(raw)).tag(meaning);
                     }
                     return Phrase::from(name).tag(meaning);
                 }

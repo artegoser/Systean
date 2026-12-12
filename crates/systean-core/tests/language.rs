@@ -638,6 +638,33 @@ fn location_slots_distinguish_places_from_ordinary_objects() {
 }
 
 #[test]
+fn natural_names_follow_sounds_and_keep_references_and_quotes_distinct() {
+    let language = Language::standard().unwrap();
+    let mut natural = language
+        .discourse()
+        .with_english_style(EnglishStyle::Natural);
+    let text = "Na Alyona-Ivanovna vedi na Jora-Han.";
+    let original = language.analyze(text).unwrap();
+    assert_eq!(original.english, "Alyona Ivanovna sees Jora Han.");
+    assert!(original.pronunciation.contains("ˈaljona"));
+    assert!(original.pronunciation.contains("ˈʐora"));
+    assert_eq!(round_trip(&language, text), original.meaning);
+    let reading = natural.analyze(text).unwrap();
+    assert_eq!(reading.meaning, original.meaning);
+    assert_eq!(reading.english, "Alyona Ivanovna sees Zhora Khan.");
+    assert_eq!(
+        natural
+            .translate_line("Tara gov “Jora”. Ela rabot.")
+            .unwrap(),
+        "Zhora Khan says “Jora”. Zhora Khan works."
+    );
+    assert_eq!(
+        natural.translate_line("Na Aljona rabot.").unwrap(),
+        "Alzhona works."
+    );
+}
+
+#[test]
 fn english_style_preserves_the_analysis_and_respects_explicit_subjects() {
     let language = Language::standard().unwrap();
     let mut exact = language.discourse();
