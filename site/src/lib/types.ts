@@ -18,6 +18,8 @@ export interface DictionaryEntry {
 	action_link?: boolean;
 }
 
+export type EnglishStyle = 'exact' | 'natural';
+
 export interface Analysis {
 	written: string;
 	pronunciation: string;

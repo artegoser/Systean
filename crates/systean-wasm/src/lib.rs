@@ -1,7 +1,7 @@
 use std::cell::OnceCell;
 
 use serde::Serialize;
-use systean_core::Language;
+use systean_core::{EnglishStyle, Language};
 use wasm_bindgen::prelude::*;
 
 thread_local! {
@@ -62,10 +62,19 @@ pub fn inspect_json(source: &str, spoken: bool) -> Result<String, JsValue> {
 }
 
 #[wasm_bindgen]
-pub fn inspect_text_json(source: &str, spoken: bool) -> Result<String, JsValue> {
+pub fn inspect_text_json(
+    source: &str,
+    spoken: bool,
+    natural: Option<bool>,
+) -> Result<String, JsValue> {
+    let style = if natural.unwrap_or_default() {
+        EnglishStyle::Natural
+    } else {
+        EnglishStyle::Exact
+    };
     with_language(|language| {
         let inspections = language
-            .inspect_text(source, spoken)
+            .inspect_text_with_style(source, spoken, style)
             .map_err(|error| input_error(source, error))?;
         json(&inspections)
     })

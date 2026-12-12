@@ -1260,11 +1260,21 @@ impl Language {
     }
 
     pub fn inspect_text(&self, source: &str, spoken: bool) -> Result<Vec<Inspection>, Error> {
+        self.inspect_text_with_style(source, spoken, EnglishStyle::Exact)
+    }
+
+    /// Align each sentence with its English rendering in the selected style.
+    pub fn inspect_text_with_style(
+        &self,
+        source: &str,
+        spoken: bool,
+        style: EnglishStyle,
+    ) -> Result<Vec<Inspection>, Error> {
         let tokens = spelling::tokenize(self, source, spoken)?;
         let mut sentences =
             tokens.split_inclusive(|token| matches!(token.token, spelling::Token::End(_)));
         let first = sentences.next().unwrap_or(&[]);
-        let mut discourse = self.discourse();
+        let mut discourse = self.discourse().with_english_style(style);
         let (mut previous_byte, mut previous_utf16) = (0, 0);
         std::iter::once(first)
             .chain(sentences)

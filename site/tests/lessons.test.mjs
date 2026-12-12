@@ -13,6 +13,42 @@ const analyze = (source, spoken = false) =>
 	practiceAnalysis(JSON.parse(inspect_text_json(source, spoken)));
 const dictionary = JSON.parse(dictionary_json());
 
+test('English style changes the rendering and its links for written and spoken input', () => {
+	const source = 'Na Vera jensina va moloden mi. Ela timor kota.';
+	const inspect = (text, spoken, natural) => JSON.parse(inspect_text_json(text, spoken, natural));
+	const exact = inspect(source, false);
+	assert.deepEqual(exact, inspect(source, false, false));
+	assert.equal(exact[1].analysis.english, 'Vera feels fear of a domestic cat.');
+	const phonemes = exact.map((part) => part.analysis.pronunciation).join(' du ');
+	for (const [input, spoken] of [
+		[source, false],
+		[phonemes, true]
+	]) {
+		const original = inspect(input, spoken, false);
+		const reading = inspect(input, spoken, true);
+		assert.deepEqual(
+			reading.map((part) => part.analysis.english),
+			['Vera is a young woman.', 'She fears a cat.']
+		);
+		for (const [i, part] of reading.entries()) {
+			assert.deepEqual(part.analysis.meaning, original[i].analysis.meaning);
+			assert.deepEqual(part.source_range, original[i].source_range);
+			assert.deepEqual(
+				part.words.map((word) => word.reference),
+				original[i].words.map((word) => word.reference)
+			);
+		}
+		const aligned = (part, root) =>
+			part.words
+				.find((word) => word.root === root)
+				.english.map(({ start, end }) => part.analysis.english.slice(start, end));
+		assert.deepEqual(aligned(reading[0], 'moloden'), ['young']);
+		assert.deepEqual(aligned(reading[0], 'mi'), []);
+		assert.deepEqual(aligned(reading[1], 'timor'), ['fears']);
+		assert.deepEqual(aligned(reading[1], 'ela'), ['She']);
+	}
+});
+
 test('Workbench inspection reports text links and errors using document coordinates', () => {
 	const parts = JSON.parse(inspect_text_json(linkedSentences, false));
 	assert.equal(parts.length, 2);

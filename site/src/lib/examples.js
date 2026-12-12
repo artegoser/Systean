@@ -11,7 +11,8 @@ export const sampleSentences = [
 	{ label: 'Negation', source: simpleNegation },
 	{ label: 'Feeling', source: simpleFeeling },
 	{ label: 'Scope', source: scopeExample },
-	{ label: 'References', source: linkedSentences }
+	{ label: 'References', source: linkedSentences },
+	{ label: 'Translation styles', source: 'Na Vera jensina va moloden mi. Ela timor kota.' }
 ];
 
 /**

@@ -1853,13 +1853,7 @@ impl Translator<'_> {
             description.push(self.render(modifier, Mode::Statement));
             description.push(" ");
         }
-        let article = if description.text.is_empty() {
-            article
-        } else if description.text.starts_with(['a', 'e', 'i', 'o', 'u']) {
-            "an"
-        } else {
-            "a"
-        };
+        let article = indefinite_article(&description.text, article);
         let Some(owner) = args.first() else {
             if let Some(bare) = &word.english.general.bare {
                 return match determiner {
@@ -1923,11 +1917,23 @@ impl Translator<'_> {
                     .template
                     .strip_prefix("{0} {verb} ")
         {
-            let property = Meaning::Modifier { root: root.clone() };
+            let property = self
+                .language
+                .word(root)
+                .english
+                .general
+                .modifier
+                .as_deref()?;
+            let (article, noun) = class.class_noun(self.natural)?;
+            // Each visible part must point to a node in the original sentence.
             return Some(phrase!(
-                prefix,
-                verb,
-                self.class_noun(class, &[], &[property], None, false)
+                result.slice(0..prefix.len() + verb.len()).trim_end(),
+                " ",
+                Phrase::from(indefinite_article(property, article)).tag(first),
+                " ",
+                Phrase::from(property).tag(&args[1]),
+                " ",
+                Phrase::from(noun).tag(first)
             ));
         }
         let mut previous = first;
@@ -2446,6 +2452,16 @@ fn past(verb: &str, person: Person, override_form: Option<&str>) -> String {
         }
     };
     irregular.into()
+}
+
+fn indefinite_article<'a>(description: &str, fallback: &'a str) -> &'a str {
+    if description.is_empty() {
+        fallback
+    } else if description.starts_with(['a', 'e', 'i', 'o', 'u']) {
+        "an"
+    } else {
+        "a"
+    }
 }
 
 fn english_zone(offset: Option<i16>) -> String {

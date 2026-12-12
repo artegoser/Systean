@@ -1,4 +1,11 @@
-import type { Alphabet, Analysis, DictionaryEntry, Inspection, TextRange } from '#lib/types.js';
+import type {
+	Alphabet,
+	Analysis,
+	DictionaryEntry,
+	EnglishStyle,
+	Inspection,
+	TextRange
+} from '#lib/types.js';
 
 export interface SysteanEngine {
 	alphabet(): Alphabet;
@@ -6,7 +13,7 @@ export interface SysteanEngine {
 	pronounce(text: string): string;
 	analyze(text: string): Analysis;
 	hear(phonemes: string): Analysis;
-	inspectText(text: string, spoken?: boolean): Inspection[];
+	inspectText(text: string, spoken?: boolean, style?: EnglishStyle): Inspection[];
 }
 
 let enginePromise: Promise<SysteanEngine> | undefined;
@@ -32,9 +39,11 @@ async function createEngine(): Promise<SysteanEngine> {
 		pronounce: (text) => wasm.pronounce(text),
 		analyze: (text) => JSON.parse(wasm.analyze_json(text)) as Analysis,
 		hear: (phonemes) => JSON.parse(wasm.hear_json(phonemes)) as Analysis,
-		inspectText: (text, spoken = false) => {
+		inspectText: (text, spoken = false, style = 'exact') => {
 			try {
-				return JSON.parse(wasm.inspect_text_json(text, spoken)) as Inspection[];
+				return JSON.parse(
+					wasm.inspect_text_json(text, spoken, style === 'natural')
+				) as Inspection[];
 			} catch (cause) {
 				throw inputError(cause);
 			}

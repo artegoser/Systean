@@ -4,13 +4,14 @@
 	import SentenceInspector from '#lib/components/SentenceInspector.svelte';
 	import { InputError, loadEngine, type SysteanEngine } from '#lib/engine/index.js';
 	import { linkedSentences, sampleSentences } from '#lib/examples.js';
-	import type { Inspection, TextRange } from '#lib/types.js';
+	import type { EnglishStyle, Inspection, TextRange } from '#lib/types.js';
 
 	type InputForm = 'written' | 'spoken';
 
 	let engine = $state<SysteanEngine | null>(null);
 	let source = $state(linkedSentences);
 	let realization = $state<InputForm>('written');
+	let englishStyle = $state<EnglishStyle>('exact');
 	let analyzed = $state.raw<{ source: string; form: InputForm; sentences: Inspection[] } | null>(
 		null
 	);
@@ -43,6 +44,7 @@
 		const loaded = engine;
 		const input = source;
 		const form = realization;
+		const style = englishStyle;
 		if (!loaded) return;
 		if (!input.trim()) {
 			analyzed = null;
@@ -51,7 +53,7 @@
 		}
 		const timer = setTimeout(() => {
 			try {
-				const next = loaded.inspectText(input, form === 'spoken');
+				const next = loaded.inspectText(input, form === 'spoken', style);
 				const index =
 					cursor === null ? Math.min(selected, next.length - 1) : sentenceAt(next, cursor);
 				analyzed = { source: input, form, sentences: next };
@@ -264,6 +266,7 @@
 					result={active}
 					{sentences}
 					sentenceIndex={selected}
+					bind:englishStyle
 					onReference={(sentence) => navigate(sentence, true)}
 				/>
 			{/key}

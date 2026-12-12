@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ConnectionArrows from '#lib/components/ConnectionArrows.svelte';
-	import type { Inspection } from '#lib/types.js';
+	import type { EnglishStyle, Inspection } from '#lib/types.js';
 
 	interface Selection {
 		primary: number;
@@ -23,11 +23,13 @@
 		result,
 		sentences,
 		sentenceIndex,
+		englishStyle = $bindable(),
 		onReference
 	}: {
 		result: Inspection;
 		sentences: readonly Inspection[];
 		sentenceIndex: number;
+		englishStyle: EnglishStyle;
 		onReference: (sentence: number) => void;
 	} = $props();
 
@@ -124,7 +126,13 @@
 	const sourceOrigin = $derived(
 		inspected?.line === 'source' ? inspected.start : word?.written.start
 	);
-	const englishOrigin = $derived(inspected?.line === 'english' ? inspected.start : undefined);
+	const englishOrigin = $derived.by(() => {
+		const selection = inspected;
+		if (selection?.line !== 'english') return;
+		return englishParts.find(
+			(part) => part.start === selection.start && part.matches.includes(selection.primary)
+		)?.start;
+	});
 	const operandsByWord = $derived.by(() => {
 		const byWord: (number | undefined)[] = [];
 		if (operandAnchor !== null) {
@@ -275,9 +283,22 @@
 			</div>
 		</div>
 		<div class="analysis-line">
-			<h2 class="field-label">English</h2>
+			<div class="translation-heading">
+				<h2 class="field-label">English</h2>
+				<fieldset class="translation-style">
+					<legend class="sr-only">English translation style</legend>
+					<label title="Keep names, judgments and quantities explicit">
+						<input type="radio" name="english-style" value="exact" bind:group={englishStyle} />
+						Exact
+					</label>
+					<label title="Use pronouns and shorter phrasing for reading">
+						<input type="radio" name="english-style" value="natural" bind:group={englishStyle} />
+						Natural
+					</label>
+				</fieldset>
+			</div>
 			<div class={['aligned-line', { 'with-operands': hasOperands }]} bind:this={englishLine}>
-				<p class="english-line">
+				<p class="english-line" aria-live="polite" aria-atomic="true">
 					{@render words(englishParts, result.analysis.english, 'english')}
 				</p>
 				<ConnectionArrows host={englishLine} anchor={englishAnchor} originStart={englishOrigin} />

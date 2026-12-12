@@ -479,6 +479,49 @@ textarea {
 	display: grid;
 	gap: 0.35rem;
 }
+.translation-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+.translation-style {
+	display: flex;
+	min-width: 0;
+	padding: 0.15rem;
+	background: var(--raised);
+	border: 1px solid var(--border);
+	border-radius: 9px;
+}
+.translation-style label {
+	position: relative;
+	padding: 0.45rem 0.75rem;
+	border-radius: 6px;
+	color: var(--muted);
+	font-size: 0.83rem;
+	font-weight: 680;
+	cursor: pointer;
+}
+.translation-style input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+.translation-style label:hover {
+	color: var(--ink);
+}
+.translation-style label:has(:checked) {
+	background: var(--accent);
+	color: #111;
+}
+.translation-style label:has(:focus-visible) {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
 .analysis-line + .analysis-line {
 	margin-top: 0.8rem;
 	padding-top: 0.8rem;
