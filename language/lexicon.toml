@@ -33691,3 +33691,498 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a default option"
 plural = "default options"
+
+# Groceries, cooking ingredients and prepared food
+
+[words.ikran]
+gloss = "roe (food)"
+definition = "Fish eggs collected for eating while still in the ovaries or after separation."
+result = "Entity"
+form = "value"
+english = "fish roe"
+roles = ["Food"]
+
+[words.flatpit]
+gloss = "flatbread (thin bread)"
+definition = "A piece of bread made from dough flattened into a thin sheet before cooking."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a flatbread"
+plural = "flatbreads"
+roles = ["Food"]
+
+[words.kroska]
+gloss = "crumb (broken piece of bread)"
+definition = "A small particle that has broken away from a piece of bread."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a breadcrumb"
+plural = "breadcrumbs"
+roles = ["Food"]
+
+[words.lofan]
+gloss = "loaf (bread baked in one piece)"
+definition = "A single mass of bread baked as one piece and intended to be divided into portions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a loaf of bread"
+plural = "loaves of bread"
+roles = ["Food"]
+
+[words.bulka]
+gloss = "roll (individual bread)"
+definition = "A small loaf of bread shaped and baked as a single serving."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bread roll"
+plural = "bread rolls"
+roles = ["Food"]
+
+[words.smetan]
+gloss = "sour cream"
+definition = "Cream thickened and given a sour flavor by fermentation with lactic acid bacteria."
+result = "Entity"
+form = "value"
+english = "sour cream"
+roles = ["Food"]
+
+[words.terki]
+gloss = "turkey (meat)"
+definition = "The flesh of a turkey considered as food."
+result = "Entity"
+form = "value"
+english = "turkey meat"
+roles = ["Food"]
+
+[words.frayzi]
+gloss = "fries (fried potato strips)"
+definition = "Potatoes cut into sticks and cooked in hot oil until the outsides are crisp."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a serving of French fries"
+plural = "servings of French fries"
+roles = ["Food"]
+english_bare = "French fries"
+bare_plural = true
+
+[words.tvorik]
+gloss = "cottage cheese (fresh curds)"
+definition = "A fresh cheese consisting of soft, separate curds with some moisture left between them."
+result = "Entity"
+form = "value"
+english = "cottage cheese"
+roles = ["Food"]
+
+[words.herbik]
+gloss = "herb (culinary leaves)"
+definition = "A plant leaf or leafy sprig used to flavor food."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a culinary herb"
+plural = "culinary herbs"
+roles = ["Food"]
+
+[words.tsipik]
+gloss = "chip (thin fried potato slice)"
+definition = "A thin slice of potato fried until crisp and eaten as a snack."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a potato chip"
+plural = "potato chips"
+roles = ["Food"]
+
+[words.lambet]
+gloss = "lamb (meat)"
+definition = "Meat from a young sheep, prepared or sold for eating."
+result = "Entity"
+form = "value"
+english = "lamb"
+roles = ["Food"]
+
+[words.beykon]
+gloss = "bacon (cured pork)"
+definition = "Meat from the belly or back of a pig preserved by curing with salt."
+result = "Entity"
+form = "value"
+english = "bacon"
+roles = ["Food"]
+
+[words.bulion]
+gloss = "broth (cooking liquid)"
+definition = "The liquid obtained by simmering meat, bones or vegetables in water and straining out the solids."
+result = "Entity"
+form = "value"
+english = "broth"
+roles = ["Food", "Liquid"]
+
+[words.losos]
+gloss = "salmon (food)"
+definition = "The flesh of a salmon prepared or sold for eating."
+result = "Entity"
+form = "value"
+english = "salmon"
+roles = ["Food"]
+
+[words.dakfil]
+gloss = "duck (meat)"
+definition = "The flesh of a duck considered as food."
+result = "Entity"
+form = "value"
+english = "duck meat"
+roles = ["Food"]
+
+[words.vetsina]
+gloss = "ham (cured pork leg)"
+definition = "Meat from a pig's hind leg preserved by curing."
+result = "Entity"
+form = "value"
+english = "ham"
+roles = ["Food"]
+
+[words.tostik]
+gloss = "toast (browned bread)"
+definition = "A slice of bread browned on its surface by direct heat after baking."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a slice of toast"
+plural = "slices of toast"
+roles = ["Food"]
+english_bare = "toast"
+
+[words.lomtek]
+gloss = "slice (piece of bread)"
+definition = "A flat portion cut across a loaf of bread between two approximately parallel faces."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a slice of bread"
+plural = "slices of bread"
+roles = ["Food"]
+
+[words.pureya]
+gloss = "mashed potatoes"
+definition = "Cooked potatoes crushed to a soft mass and served as a dish."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a serving of mashed potatoes"
+plural = "servings of mashed potatoes"
+roles = ["Food"]
+english_bare = "mashed potatoes"
+bare_plural = true
+
+[words.viten]
+gloss = "wheat (grain for food)"
+definition = "The kernels harvested from wheat plants for use whole or ground into flour."
+result = "Entity"
+form = "value"
+english = "wheat"
+roles = ["Food"]
+
+[words.tsili]
+gloss = "chili (hot pepper)"
+definition = "The fruit of a pepper plant with enough capsaicin to give it a burning taste."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chili pepper"
+plural = "chili peppers"
+roles = ["Food"]
+
+[words.oliva]
+gloss = "olive (fruit for food)"
+definition = "The fruit of an olive tree prepared for eating by curing it to reduce its bitterness."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an olive"
+plural = "olives"
+roles = ["Food"]
+
+[words.jindjer]
+gloss = "ginger (fresh rootstock)"
+definition = "The aromatic underground stem of the ginger plant used fresh to flavor food."
+result = "Entity"
+form = "value"
+english = "fresh ginger"
+roles = ["Food"]
+
+[words.svekla]
+gloss = "beet (root vegetable)"
+definition = "The enlarged edible root of a beet plant grown as a vegetable."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a beet"
+plural = "beets"
+roles = ["Food"]
+
+[words.tsesnok]
+gloss = "garlic (seasoning)"
+definition = "The segments of a garlic bulb used to flavor food."
+result = "Entity"
+form = "value"
+english = "garlic"
+roles = ["Food"]
+
+[words.krusta]
+gloss = "crust (outside of a loaf)"
+definition = "The firm outer layer formed on a loaf as its surface dries and browns during baking."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bread crust"
+plural = "bread crusts"
+roles = ["Food"]
+
+[words.steyk]
+gloss = "steak (cut of beef)"
+definition = "A slice of beef cut across a large muscle and intended to be cooked as one piece."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a beef steak"
+plural = "beef steaks"
+roles = ["Food"]
+
+[words.barli]
+gloss = "barley (grain for food)"
+definition = "The kernels of barley plants used as food after their outer hulls have been removed."
+result = "Entity"
+form = "value"
+english = "barley"
+roles = ["Food"]
+
+[words.spays]
+gloss = "spice (seasoning)"
+definition = "A dried aromatic plant part other than a leaf, used in small amounts to flavor food."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spice"
+plural = "spices"
+roles = ["Food"]
+
+[words.kornel]
+gloss = "cereal (ready-to-eat breakfast food)"
+definition = "A food made from processed cereal grains and sold ready to eat as a breakfast dish."
+result = "Entity"
+form = "value"
+english = "breakfast cereal"
+roles = ["Food"]
+
+[words.burger]
+gloss = "burger (sandwich)"
+definition = "A sandwich made by putting a cooked patty between the two halves of a sliced bun."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a burger"
+plural = "burgers"
+roles = ["Food"]
+
+[words.gortsis]
+gloss = "mustard (condiment)"
+definition = "A paste made from crushed mustard seeds mixed with liquid and served as a condiment."
+result = "Entity"
+form = "value"
+english = "prepared mustard"
+roles = ["Food"]
+
+[words.stuvik]
+gloss = "stew (slow-cooked dish)"
+definition = "A dish of solid pieces of food cooked slowly in a small amount of liquid and served in the resulting sauce."
+result = "Entity"
+form = "value"
+english = "stew"
+roles = ["Food"]
+
+[words.rajik]
+gloss = "rye (grain for food)"
+definition = "Grain harvested from cereal rye for milling or cooking."
+result = "Entity"
+form = "value"
+english = "rye grain"
+roles = ["Food"]
+
+[words.pamkin]
+gloss = "pumpkin (food)"
+definition = "A round winter squash with a hard rind and a central cavity holding numerous flat seeds, grown for its edible flesh."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pumpkin"
+plural = "pumpkins"
+roles = ["Food"]
+
+[words.ovsen]
+gloss = "oats (grain for food)"
+definition = "Grain harvested from oat plants for use as food, including the kernels flattened into flakes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a serving of oats"
+plural = "servings of oats"
+roles = ["Food"]
+english_bare = "oats"
+bare_plural = true
+
+[words.pastlin]
+gloss = "noodle (strip of dough)"
+definition = "A single strip or strand cut or formed from dough for cooking in liquid."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a noodle"
+plural = "noodles"
+roles = ["Food"]
+
+[words.srimpi]
+gloss = "shrimp (food)"
+definition = "One shrimp prepared for eating as a single piece of seafood."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shrimp"
+plural = "shrimp"
+roles = ["Food"]
+
+[words.tsukini]
+gloss = "zucchini"
+definition = "An elongated summer squash harvested while its skin and seeds are still tender."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a zucchini"
+plural = "zucchini"
+roles = ["Food"]
+
+[words.tunfil]
+gloss = "tuna (food)"
+definition = "The flesh of a tuna prepared or sold for eating."
+result = "Entity"
+form = "value"
+english = "tuna"
+roles = ["Food"]
+
+[words.sinamon]
+gloss = "cinnamon (spice)"
+definition = "A spice made from the dried inner bark of cinnamon trees."
+result = "Entity"
+form = "value"
+english = "cinnamon"
+roles = ["Food"]
+
+[words.avokad]
+gloss = "avocado (food)"
+definition = "The fruit of an avocado tree, eaten for its soft oily flesh surrounding a single large seed."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an avocado"
+plural = "avocados"
+roles = ["Food"]
+
+[words.bakvit]
+gloss = "buckwheat (groats)"
+definition = "The hulled seeds of buckwheat prepared for cooking as a grain dish."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a serving of buckwheat groats"
+plural = "servings of buckwheat groats"
+roles = ["Food"]
+english_bare = "buckwheat groats"
+bare_plural = true
+
+[words.brokoli]
+gloss = "broccoli"
+definition = "The green flowering heads of a brassica grown for its tightly clustered buds and thick branching stems."
+result = "Entity"
+form = "value"
+english = "broccoli"
+roles = ["Food"]
+
+[words.bublik]
+gloss = "bagel"
+definition = "A ring of bread dough boiled briefly before baking to give it a chewy crust."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bagel"
+plural = "bagels"
+roles = ["Food"]
+
+[words.donatka]
+gloss = "doughnut (fried ring)"
+definition = "A ring of sweet dough cooked by frying it in hot fat."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a ring doughnut"
+plural = "ring doughnuts"
+roles = ["Food"]
+
+[words.redisk]
+gloss = "radish (food)"
+definition = "The crisp edible root of a radish plant, harvested for its peppery flesh."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a radish"
+plural = "radishes"
+roles = ["Food"]
+
+[words.spinat]
+gloss = "spinach"
+definition = "The leaves of a spinach plant eaten raw or cooked as a vegetable."
+result = "Entity"
+form = "value"
+english = "spinach"
+roles = ["Food"]
+
+[words.suharik]
+gloss = "cracker (crisp savory biscuit)"
+definition = "A thin, crisp, savory piece of baked dough eaten as a snack or with a topping."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cracker"
+plural = "crackers"
+roles = ["Food"]

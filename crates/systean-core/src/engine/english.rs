@@ -79,6 +79,11 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
             "Missing or invalid English plural for `{root}`."
         )));
     }
+    if word.bare_plural && word.english_bare.is_none() {
+        return Err(Error::new(format!(
+            "Missing English bare noun for `{root}`."
+        )));
+    }
     if let Some(bare) = &word.english_bare
         && (!word.is_entity_class()
             || word.is_relation()
@@ -954,6 +959,10 @@ impl Translator<'_> {
         };
         let plural_measure = matches!(&args[0], Meaning::Word { root, arguments }
             if self.language.word(root).result == Kind::Measure && !singular_quantity(&arguments[0]));
+        // “Fries are hot” still describes one serving. Only the English
+        // verb changes agreement, not the number of items being described.
+        let bare_plural = matches!(&args[0], Meaning::ClassEntity { root, .. }
+            if self.language.word(root).bare_plural);
         let plural_subject = self.language.plural_pronoun(&args[0]).is_some()
             || matches!(args[0], Meaning::BoundEntity) && matches!(self.bound, Bound::Plural);
         let person = if self.language.has_marker(&args[0], Marker::Speaker) {
@@ -961,6 +970,7 @@ impl Translator<'_> {
         } else if self.language.has_marker(&args[0], Marker::Addressee)
             || plural_subject
             || plural_measure
+            || bare_plural
         {
             Person::SecondOrPlural
         } else {

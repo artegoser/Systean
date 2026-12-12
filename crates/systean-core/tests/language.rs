@@ -537,6 +537,7 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("[words.per]", "[words.per]\nbare_plural = true"),
         LEXICON.replace("action_link = \"ready to\"", "action_link = \"ready\""),
         LEXICON.replace("[words.mama]", "[words.mama]\naction_link = \"to\""),
         LEXICON.replace("[words.odi]", "[words.odi]\ntime_position = \"open\""),
@@ -918,6 +919,36 @@ fn nouns_and_actions_have_distinct_readings_with_the_same_verb() {
         "Medik nuz natsina tekuva.",
     ] {
         assert!(language.analyze(invalid).is_err(), "{invalid}");
+    }
+}
+
+#[test]
+fn plural_food_names_and_counted_servings_agree_independently() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Pre mi edi frayzi.", "I ate French fries."),
+        ("Frayzi sveji.", "French fries are freshly prepared."),
+        ("Kes frayzi sveji?", "Are French fries freshly prepared?"),
+        ("Frayzi ne sveji.", "No French fries are freshly prepared."),
+        ("Pureya varen.", "Mashed potatoes are cooked."),
+        ("Mi ne edi frayzi.", "I do not eat any French fries."),
+        (
+            "Rov 1 frayzi in korob.",
+            "Exactly 1 serving of French fries is inside a box.",
+        ),
+        (
+            "Rov 2 frayzi in korob.",
+            "Exactly 2 servings of French fries are inside a box.",
+        ),
+        ("Pre mi edi tostik.", "I ate toast."),
+        ("Pre mi bibe bulion.", "I drank broth."),
+        ("Mi nuz edimer.", "I need a unit of measurement."),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written[0].analysis.english, expected, "{source}");
+    }
+    for source in ["Mi bibe frayzi.", "Mi bibe srimpi.", "Mi bibe pureya."] {
+        assert!(language.analyze(source).is_err(), "{source}");
     }
 }
 

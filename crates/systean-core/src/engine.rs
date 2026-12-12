@@ -461,6 +461,8 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     english_bare: Option<String>,
     #[serde(default, skip_serializing)]
+    bare_plural: bool,
+    #[serde(default, skip_serializing)]
     symbol: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     dimension: Option<Dimension>,
