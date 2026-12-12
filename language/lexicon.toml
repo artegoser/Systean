@@ -6262,6 +6262,7 @@ english = "{0} {verb} a fact"
 plural = "facts"
 
 [words.evidensa]
+english_bare = "evidence"
 class = true
 gloss = "evidence"
 definition = "An observation or recorded item used to assess whether a particular claim is true."
@@ -7511,6 +7512,7 @@ english = "{0} {verb} a vacuum cleaner"
 plural = "vacuum cleaners"
 
 [words.furnita]
+english_bare = "furniture"
 class = true
 gloss = "furniture item"
 definition = "A movable furnishing made to support people, hold objects, or provide a surface for activities inside a building."
@@ -10064,6 +10066,7 @@ english = "{0} {verb} a suggestion"
 plural = "suggestions"
 
 [words.konseya]
+english_bare = "advice"
 class = true
 gloss = "advice (recommendation to a recipient)"
 definition = "A recommendation addressed to a recipient about what to do to advance that recipient's objective or interests."
@@ -10205,6 +10208,7 @@ english = "{0} {verb} a definition"
 plural = "definitions"
 
 [words.suporta]
+english_bare = "help"
 class = true
 gloss = "support (aid provided)"
 definition = "An act that supplies a specified recipient with resources, labor, or information so they can perform a task."
@@ -10899,6 +10903,7 @@ english = "{0} {verb} a voice"
 plural = "voices"
 
 [words.vestura]
+english_bare = "clothing"
 class = true
 gloss = "clothing item (wearable fabric article)"
 definition = "An article designed to be worn on the body for covering or protection, constructed to fit or cover a body area."
@@ -21840,6 +21845,7 @@ form = "value"
 english = "medical treatment"
 
 [words.otdih]
+english_bare = "rest"
 gloss = "rest (break from exertion)"
 definition = "A period in which a person suspends demanding activity in order to recover strength or attention."
 class = true
