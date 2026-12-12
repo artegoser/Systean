@@ -6,13 +6,32 @@ use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
+    let plain_entity = word.form == Form::Value
+        && word.result == Kind::Entity
+        && word.marker.is_none()
+        && word.relative_to.is_none()
+        && !word.unresolved
+        && word.roles.is_empty();
+    if let Some(locative) = &word.locative
+        && (!plain_entity
+            || word.plural_pronoun.is_some()
+            || locative.trim().is_empty()
+            || locative.contains(['{', '}']))
+    {
+        return Err(Error::new(format!("Invalid locative for `{root}`.")));
+    }
+    if let Some(index) = word.place_slot
+        && (index == 0
+            || word.verb.is_none()
+            || word.takes.get(index) != Some(&Kind::Entity)
+            || !["at", "to"]
+                .iter()
+                .any(|prep| word.english.contains(&format!(" {prep} {{{index}}}"))))
+    {
+        return Err(Error::new(format!("Invalid place slot for `{root}`.")));
+    }
     if let Some(forms) = &word.plural_pronoun
-        && (word.form != Form::Value
-            || word.result != Kind::Entity
-            || word.marker.is_some()
-            || word.relative_to.is_some()
-            || word.unresolved
-            || !word.roles.is_empty()
+        && (!plain_entity
             || [&forms.object, &forms.possessive, &forms.reflexive]
                 .iter()
                 .any(|s| s.trim().is_empty() || s.contains(['{', '}'])))
@@ -896,6 +915,25 @@ impl Translator<'_> {
         } else {
             None
         };
+        // A place can fill the whole prepositional phrase in "live here" or "go where".
+        let locative = word.place_slot.and_then(|index| {
+            let text = match &args[index] {
+                Meaning::QuestionValue { .. } if question_slot.is_some() => "where",
+                Meaning::Word { root, .. } => self.language.word(root).locative.as_deref()?,
+                _ => return None,
+            };
+            Some((index, text))
+        });
+        let shortened;
+        let body = if let Some((index, _)) = locative {
+            let slot = format!(" {{{index}}}");
+            shortened = body
+                .replace(&format!(" at{slot}"), &slot)
+                .replace(&format!(" to{slot}"), &slot);
+            shortened.as_str()
+        } else {
+            body
+        };
         let mut preverb = Phrase::default();
         let mut degree_tail = Phrase::default();
         let mut queried_degree = None;
@@ -976,6 +1014,10 @@ impl Translator<'_> {
                 |index| {
                     if Some(index) == question_slot {
                         Phrase::default()
+                    } else if let Some((place, text)) = locative
+                        && index == place
+                    {
+                        Phrase::from(text).tag(&args[index])
                     } else if index + 1 == args.len()
                         && let Some((_, phrase)) = &infinitive
                     {
@@ -1135,6 +1177,11 @@ impl Translator<'_> {
             ),
         };
         if let Some(index) = question_slot.filter(|&index| index != 0) {
+            if let Some((place, text)) = locative
+                && index == place
+            {
+                return phrase!(Phrase::from(text).tag(&args[index]), " ", clause.trim_end());
+            }
             if by_extent && index + 1 == word.takes.len() {
                 return phrase!(Phrase::from("how much").tag(&args[index]), " ", clause);
             }

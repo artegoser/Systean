@@ -493,6 +493,34 @@ fn combinations_keep_their_grouping_across_forms() {
 }
 
 #[test]
+fn location_slots_distinguish_places_from_ordinary_objects() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Kes tu prisut kesi?", "Where are you?"),
+        ("Mi prisut zdes.", "I am here."),
+        ("Mi prisut stasion.", "I am at a station."),
+        ("Pos tu prisut tamu.", "You will be there."),
+        ("Me tu prihod zdes.", "Please come here."),
+        ("Mi desea poydi tamu.", "I want to go there."),
+        (
+            "Kes pre tu prieha kesi avto?",
+            "Where did you arrive in a car?",
+        ),
+        (
+            "Kes tu prinesi kesi kesi?",
+            "Who or what do you bring where?",
+        ),
+        ("Kes kesi poydi kesi?", "Who or what goes where?"),
+        ("Mi asker ki kes tu prisut kesi ku.", "I ask where you are."),
+        ("Mi smotri zdes.", "I look at this place."),
+        ("Kes tu smotri kesi?", "Who or what do you look at?"),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written[0].analysis.english, expected, "{source}");
+    }
+}
+
+#[test]
 fn lexicon_is_the_source_of_spelling_and_translations() {
     let updated = LEXICON
         .replace("question_value = \"kesi\"", "question_value = \"kera\"")
@@ -509,6 +537,10 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("locative = \"here\"", "locative = \" \""),
+        LEXICON.replace("[words.tumi]", "[words.tumi]\nlocative = \"here\""),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nplace_slot = 1"),
+        LEXICON.replace("place_slot = 2", "place_slot = 0"),
         LEXICON.replace("reflexive = \"yourselves\"", "reflexive = \" \""),
         LEXICON.replace("[words.tumi]", "[words.tumi]\nroles = [\"Food\"]"),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nplural = \"faces\""),

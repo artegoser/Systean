@@ -425,6 +425,10 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     plural_pronoun: Option<PluralPronoun>,
     #[serde(default, skip_serializing)]
+    locative: Option<String>,
+    #[serde(default, skip_serializing)]
+    place_slot: Option<usize>,
+    #[serde(default, skip_serializing)]
     count_noun: Option<[String; 2]>,
     #[serde(default, skip_serializing)]
     currency_unit: Option<[String; 2]>,

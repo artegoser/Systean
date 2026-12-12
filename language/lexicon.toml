@@ -262,6 +262,7 @@ verb = "move"
 english = "{0} {verb}"
 
 [words.ven]
+place_slot = 1
 occurrence = true
 gloss = "arrive at"
 definition = "The first participant reaches the destination specified by the second."
@@ -3248,6 +3249,7 @@ form = "value"
 english = "blood"
 
 [words.ostavi]
+place_slot = 2
 occurrence = true
 gloss = "leave behind"
 definition = "When departing from the third entity's location, the first leaves the second in that location."
@@ -3266,6 +3268,7 @@ verb = "leave"
 english = "{0} {verb} {1} unchanged"
 
 [words.prinesi]
+place_slot = 2
 occurrence = true
 gloss = "bring (object)"
 definition = "The first transports a physical object, the second, to the destination specified by the third."
@@ -3276,6 +3279,7 @@ past = "brought"
 english = "{0} {verb} {1} to {2}"
 
 [words.privedi]
+place_slot = 2
 occurrence = true
 gloss = "bring (accompany)"
 definition = "The first accompanies the second to the destination specified by the third and causes the second to go there."
@@ -3295,6 +3299,7 @@ verb = "carry"
 english = "{0} {verb} {1}"
 
 [words.poloji]
+place_slot = 2
 occurrence = true
 gloss = "put (place)"
 definition = "The first causes the second to come to rest at the location specified by the third."
@@ -3399,6 +3404,7 @@ past = "swam"
 english = "{0} {verb}"
 
 [words.domitsi]
+place_slot = 1
 gloss = "reside at"
 definition = "The first lives at the location named in the second slot as a regular resident, with that location serving as a base for daily life."
 result = "Proposition"
@@ -3685,6 +3691,7 @@ verb = "promise"
 english = "{0} {verb} that {1}"
 
 [words.vozvrat]
+place_slot = 1
 occurrence = true
 gloss = "return (go back to a place)"
 definition = "The first goes back to the place specified by the second after having left it."
@@ -4555,6 +4562,7 @@ past = "canceled"
 english = "{0} {verb} {1}"
 
 [words.preseli]
+place_slot = 1
 occurrence = true
 gloss = "move (change residence)"
 definition = "The first begins living at the location named in the second slot in place of a previous residence."
@@ -4574,6 +4582,7 @@ past = "drove"
 english = "{0} {verb} {1}"
 
 [words.parkira]
+place_slot = 2
 occurrence = true
 gloss = "park (vehicle)"
 definition = "The first stops the second, a vehicle, at the third location with the intention that the vehicle remain there for a time."
@@ -4666,6 +4675,7 @@ verb = "allow"
 english = "{0} {verb} {1} to act so that {2}"
 
 [words.zavedi]
+place_slot = 2
 occurrence = true
 gloss = "lead (guide a person)"
 definition = "The first directs the movement of the second while accompanying them to the destination specified by the third."
@@ -6902,6 +6912,7 @@ verb = "reduce"
 english = "{0} {verb} {1}"
 
 [words.landar]
+place_slot = 1
 occurrence = true
 gloss = "land (aircraft comes down)"
 definition = "The first, an aircraft in flight, descends to contact the land or water surface at the location named in the second slot and ends its flight there."
@@ -8291,6 +8302,7 @@ verb = "empty"
 english = "{0} {verb} {1}"
 
 [words.transporta]
+place_slot = 2
 occurrence = true
 gloss = "transport (move a load by vehicle)"
 definition = "The first conveys the load named in the second slot on or in a vehicle to the location named in the third slot."
@@ -9476,6 +9488,7 @@ verb = "hike"
 english = "{0} {verb} along {1}"
 
 [words.kampara]
+place_slot = 1
 occurrence = true
 gloss = "camp (stay outdoors overnight)"
 definition = "The first stays overnight at the outdoor location named in the second slot in a portable shelter or at an outdoor campsite."
@@ -9485,6 +9498,7 @@ verb = "camp"
 english = "{0} {verb} at {1}"
 
 [words.piknika]
+place_slot = 1
 occurrence = true
 gloss = "picnic"
 definition = "The first eats a meal brought or prepared for eating outdoors at the location named in the second slot."
@@ -9604,6 +9618,7 @@ verb = "match"
 english = "{0} {verb} the scheduled time of {1}"
 
 [words.soltara]
+place_slot = 1
 gloss = "alone (no companions present)"
 definition = "The first is at the place in the second slot with no person present as their companion."
 result = "Proposition"
@@ -10804,6 +10819,7 @@ verb = "introduce"
 english = "{0} {verb} {1} to {2}"
 
 [words.sabrati]
+place_slot = 1
 occurrence = true
 gloss = "gather (people assemble at a place)"
 definition = "The people in the first slot move to the place in the second and form one assembled group there."
@@ -11670,6 +11686,7 @@ past = "got"
 english = "{0} {verb} within reach of {1}"
 
 [words.restana]
+place_slot = 1
 gloss = "stay (remain in a place over a period)"
 definition = "The first remains at the place in the second slot throughout the time interval in the third slot."
 result = "Proposition"
@@ -15595,12 +15612,13 @@ plural = "ballots"
 # Common actions and relationships
 
 [words.prisut]
+place_slot = 1
 gloss = "be present (occupy a location)"
 definition = "The first is on site at the location named in the second slot at the time in question. Being in contact from elsewhere does not count."
 result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "be"
-english = "{0} {verb} physically present at {1}"
+english = "{0} {verb} at {1}"
 
 [words.pozvola]
 gloss = "can (have permission)"
@@ -16074,6 +16092,7 @@ past = "forgot"
 english = "{0} {verb} {1}"
 
 [words.prieha]
+place_slot = 1
 occurrence = true
 gloss = "arrive by vehicle"
 definition = "The first reaches the destination in the second slot while traveling in the vehicle in the third slot."
@@ -24969,6 +24988,7 @@ english = "dew"
 # Journeys, movement, and water
 
 [words.peskom]
+place_slot = 1
 occurrence = true
 gloss = "walk to (reach on foot)"
 definition = "The first makes the journey to the second place entirely on foot at a walking pace."
@@ -24978,6 +24998,7 @@ verb = "walk"
 english = "{0} {verb} to {1}"
 
 [words.poydi]
+place_slot = 1
 occurrence = true
 gloss = "go to (make a journey)"
 definition = "The first makes a journey from another place to the destination in the second slot, including the travel and the arrival there."
@@ -25008,6 +25029,7 @@ past = "went"
 english = "{0} {verb} straight ahead"
 
 [words.taksiya]
+place_slot = 1
 occurrence = true
 gloss = "take a taxi"
 definition = "The first travels to the place in the second slot as a passenger in a hired taxi."
@@ -25018,6 +25040,7 @@ past = "took"
 english = "{0} {verb} a taxi to {1}"
 
 [words.prihod]
+place_slot = 1
 occurrence = true
 gloss = "come to (toward the speaker)"
 definition = "The first travels to the place in the second slot where the speaker is located at the time of arrival."
@@ -25028,6 +25051,7 @@ past = "came"
 english = "{0} {verb} to {1}"
 
 [words.begom]
+place_slot = 1
 occurrence = true
 gloss = "run to (on foot)"
 definition = "The first reaches the destination in the second slot by running on foot."
@@ -25094,6 +25118,7 @@ verb = "walk"
 english = "{0} {verb} past {1}"
 
 [words.draiva]
+place_slot = 1
 occurrence = true
 gloss = "drive to (travel as driver)"
 definition = "The first makes a journey to the destination in the second slot as the driver of a motor vehicle."
@@ -25183,6 +25208,7 @@ past = "missed"
 english = "{0} {verb} {1} by arriving too late"
 
 [words.komyut]
+place_slot = 1
 gloss = "commute (regular journey to work)"
 definition = "The first regularly travels from home to the place of work or study in the second slot and returns home between visits."
 result = "Proposition"
@@ -25199,6 +25225,7 @@ verb = "be"
 english = "{0} {verb} dripping"
 
 [words.vileti]
+place_slot = 1
 occurrence = true
 gloss = "fly to (travel as passenger)"
 definition = "The first travels as a passenger in an aircraft to the destination in the second slot."
@@ -28400,3 +28427,21 @@ definition = "The speaker expresses pleasure at another person’s achievement o
 result = "Utterance"
 form = "value"
 english = "congratulations"
+
+# Locations in conversation
+
+[words.tamu]
+locative = "there"
+gloss = "there (addressee's location)"
+definition = "The physical location of the single person addressed at the moment of speaking. Past and future verbs still refer to that same spot."
+result = "Entity"
+form = "value"
+english = "your location"
+
+[words.zdes]
+locative = "here"
+gloss = "here (speaker's location)"
+definition = "The physical location of the speaker at the moment of speaking. Past and future verbs still refer to that same spot."
+result = "Entity"
+form = "value"
+english = "this place"
