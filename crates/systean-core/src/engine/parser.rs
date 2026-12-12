@@ -609,10 +609,11 @@ impl Parser<'_> {
         self.check_role(rule.takes[0], &first, self.pos - 1)?;
         let mut arguments = vec![first];
         for &kind in &rule.takes[1..] {
-            if self
-                .language
-                .omitted_intensity(rule, arguments.len())
-                .is_some()
+            if (rule.omits_last(arguments.len())
+                || self
+                    .language
+                    .omitted_intensity(rule, arguments.len())
+                    .is_some())
                 && self.at_frame_boundary(rule.result)
             {
                 break;

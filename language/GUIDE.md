@@ -2,8 +2,9 @@
 
 ## Grammar
 
-- A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Every required slot must be filled.
+- A predicate normally follows its first argument. The lexicon specifies the remaining arguments in order. `Mi don sol tu` identifies the giver, item, and recipient in that order. Fill the required slots in order.
 - A common noun can fill a participant slot directly. `Pre mi sahrani fail diskof.` means “I saved a file to a storage disk.” In `Mi ne vedi fail.` (“I do not see a file”), the negation covers the whole claim. Repeating a noun leaves open whether the two mentions refer to the same thing. Use a label to refer back to a specific participant.
+- When the dictionary marks the last participant as optional, you can stop after the object. `Pre mi sahrani fail.` means “I saved a file.” The destination stays open. `Pre mi poluts pismo.` means “I received a letter.” Add the sender at the end, as in `Pre mi poluts pismo na Vera.` (“I received a letter from Vera”). A following noun always fills the available slot.
 - A relationship word comes before the person it relates to. `Mama mi rabot.` means “My mother works.” `Mi vedi mama tu.` means “I see your mother.” After a subject the same word makes a claim, as in `Mi mama tu.` (“I am your mother”). In `brato mama tu` (“your mother’s brother”), each relationship takes the complete phrase to its right.
 - A verb such as `desea` (“want”) can share its subject with the next action. `Mi desea zasni.` means “I want to fall asleep.” Name a different actor explicitly, as in `Mi desea tu zasni.` (“I want you to fall asleep”). After `rogata` (“ask to”), an omitted subject refers to the person being asked. `Mi rogata tu ajuta mi.` means “I ask you to help me.” A bare noun like `medik` introduces a person without identifying them. Use a name or reference to share that person across clauses.
 - After `nuz`, a noun says what you need and a verb says what you need to do. Compare `Mi nuz medik.` (“I need a physician”) with `Mi nuz dokviz.` (“I need to see a doctor”). In `Mama mi nuz rabot.` (“My mother needs to work”), the same person needs and does the work. This pattern also works with `prigota` (be ready), `gotovsa` (prepare), `pozvola` (have permission), `sposen` (have the skill), `obyazan` (have a duty), `natsina` (begin) and `prodolja` (continue).
@@ -78,7 +79,7 @@ Put the number before its unit. Use `ki … ku` to group the measurement inside 
 
 ## References across sentences
 
-`Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” Use `tara` when the verb takes exactly one entity after the subject and that entity has a name or label. In `Pre mi poluts jaloba na Vera.` (“I received a written complaint from Vera”), both the complaint and Vera count. To say “I called Vera,” repeat her name in `Pre mi zvonit na Vera.`
+`Na Vera vedi na Niko. Sal. Tara rabot.` means “Vera sees Niko. Hello. Niko works.” Use `tara` when the clause names exactly one entity after the subject and that entity has a name or label. In `Pre mi poluts jaloba na Vera.` (“I received a written complaint from Vera”), both the complaint and Vera count. To say “I called Vera,” repeat her name in `Pre mi zvonit na Vera.`
 
 `ela` refers to the preceding sentence’s named subject, including a subject shared by every clause in a `va` chain. In `Na Vera vedi na Niko va rabot. Ela mov.`, Vera moves. Bare interjections such as `Sal.` preserve these targets.
 
@@ -109,6 +110,8 @@ Prioritize concepts used in ordinary conversation. Use English and Russian frequ
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
 For verbs followed by an action, `infinitive = "subject"` lets the action inherit the subject (“I tried to leave”). With `object`, it inherits the first object (“I asked you to leave”). Use `independent` for verbs like “want” that allow both “I want to leave” and “I want you to leave.” With `explicit`, the action always names its own subject (“The rule requires you to leave”). Supply the full clause in `english` for cases where the shorter form would lose information.
+
+Use `optional_last = true` on a three-part action when the final participant can be left unstated. The English template must end with the preposition and `{2}`, as in `{0} {verb} {1} from {2}`. The short form ends after the object, before a clause connector or closing group, or at the end of the sentence.
 
 For a verb that takes either a noun or its own subject’s action, keep both `Entity` slots and add `action_link`. The English template covers the noun. The link supplies the words between the inflected verb and the action, as in `action_link = "ready to"` for “I am ready to go home.”
 

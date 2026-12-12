@@ -37,8 +37,8 @@ standalone intensity selector	eni
 invalid leap-day appointment	na Vera-Petrova mit na Lev-Sokolov aro 2027-02-29
 quoted text in a document slot	Pre mi legita “Sal”.
 document in a quoted text slot	Pre mi tsitai kniga.
-file copy without a destination	Pre mi duplika fail.
-omitted download source	Pre mi zagruzi fail.
+file copy to a book	Pre mi duplika fail kniga.
+missing download item	Pre mi zagruzi.
 length as time spent	Pre mi tempasa ki 2 metr ku proyeta.
 volume as elapsed time	Ki 2 litro ku elapsa.
 mass as event duration	Konserta durata ki 3 kilogram ku.

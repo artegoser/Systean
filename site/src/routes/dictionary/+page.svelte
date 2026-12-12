@@ -18,6 +18,16 @@
 			: entries;
 	});
 
+	function argumentsFor(entry: DictionaryEntry) {
+		return entry.takes
+			.map((kind, index) => {
+				if (index !== entry.takes.length - 1) return kind;
+				if (entry.action_link) return 'Entity or action';
+				return entry.optional_last ? `${kind} (optional)` : kind;
+			})
+			.join(' · ');
+	}
+
 	onMount(async () => {
 		query = new URLSearchParams(location.search).get('word') ?? '';
 		try {
@@ -54,7 +64,7 @@
 				<h2>{entry.root}</h2>
 				<p><strong>{entry.gloss}</strong></p>
 				<p class="help">{entry.definition}</p>
-				{#if entry.takes.length}<p class="help">{entry.takes.join(' · ')} → {entry.result}</p>{/if}
+				{#if entry.takes.length}<p class="help">{argumentsFor(entry)} → {entry.result}</p>{/if}
 			</article>
 		{/each}
 	</div>

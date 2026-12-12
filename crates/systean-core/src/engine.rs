@@ -420,6 +420,8 @@ pub struct Word {
     relative_to: Option<discourse::RelativeTarget>,
     #[serde(default)]
     pub takes: Vec<Kind>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub optional_last: bool,
     #[serde(default, skip_serializing)]
     class: bool,
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
@@ -446,7 +448,7 @@ pub struct Word {
     verb: Option<String>,
     #[serde(default, skip_serializing)]
     infinitive: Option<Infinitive>,
-    #[serde(default, skip_serializing)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     action_link: Option<String>,
     #[serde(default, skip_serializing)]
     past: Option<String>,
@@ -475,6 +477,10 @@ pub struct Word {
 }
 
 impl Word {
+    fn omits_last(&self, supplied: usize) -> bool {
+        self.optional_last && self.takes.len() == supplied + 1
+    }
+
     fn infinitive_control(&self) -> Option<Infinitive> {
         self.infinitive
             .or_else(|| self.action_link.as_ref().map(|_| Infinitive::Subject))

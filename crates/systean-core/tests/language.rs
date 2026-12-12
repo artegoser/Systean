@@ -537,6 +537,8 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("[words.vedi]", "[words.vedi]\noptional_last = true"),
+        LEXICON.replace("[words.sinistra]", "[words.sinistra]\noptional_last = true"),
         LEXICON.replace("[words.per]", "[words.per]\nbare_plural = true"),
         LEXICON.replace("action_link = \"ready to\"", "action_link = \"ready\""),
         LEXICON.replace("[words.mama]", "[words.mama]\naction_link = \"to\""),
@@ -849,6 +851,65 @@ fn omitted_actors_match_explicit_clauses_in_both_forms() {
         "Mi rogata medik ajuta mi.",
         "Mi desea ki zasni ku.",
         "Mi traia sahrani fail kniga.",
+    ] {
+        assert!(language.analyze(invalid).is_err(), "{invalid}");
+    }
+}
+
+#[test]
+fn omitting_a_final_participant_preserves_every_explicit_role() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Pre mi sahrani fail.", "I saved a file."),
+        (
+            "Pre mi sahrani fail diskof.",
+            "I saved a file to a storage disk.",
+        ),
+        (
+            "Pre mi sahrani fail aro yerutro.",
+            "I saved a file yesterday morning.",
+        ),
+        ("Mi nuz sahrani fail.", "I need to save a file."),
+        (
+            "Mi nuz sahrani fail aro domutro.",
+            "I will need to save a file tomorrow morning.",
+        ),
+        ("Kes tu nuz sahrani kesi?", "What data do you need to save?"),
+        (
+            "Kes tu sahrani fail kesi?",
+            "Which storage location do you save a file to?",
+        ),
+        ("Pre mi poluts pismo.", "I received a letter."),
+        (
+            "Pre mi poluts imeil na Vera.",
+            "I received an email message from Vera.",
+        ),
+        ("Pre mi prinesi kniga.", "I brought a book."),
+        ("Pre mi parkira avto.", "I parked a car."),
+        ("Pre mi duplika fail.", "I copied a file."),
+        ("Pre mi zagruzi fail.", "I downloaded a file."),
+        ("Pre mi rezervi fail.", "I made a backup of a file."),
+        (
+            "Pre mi sahrani fail va pre mi zagruzi foto.",
+            "I saved a file and I downloaded a photograph.",
+        ),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written[0].analysis.english, expected, "{source}");
+    }
+    assert_eq!(
+        round_trip(&language, "Mi nuz ki mi sahrani fail ku."),
+        round_trip(&language, "Mi nuz sahrani fail.")
+    );
+    for invalid in [
+        "Pre mi sahrani.",
+        "Pre mi sahrani diskof.",
+        "Pre mi sahrani fail kniga.",
+        "Pre mi sahrani fail diskof memkard.",
+        "Pre mi sahrani fail 3.",
+        "Mi sahrani fail va mi ne sahrani fail.",
+        "Pre mi poloji kniga.",
+        "Mi nuz sahrani.",
     ] {
         assert!(language.analyze(invalid).is_err(), "{invalid}");
     }

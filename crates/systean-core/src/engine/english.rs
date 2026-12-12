@@ -5,7 +5,27 @@ use super::phrase::{Owner, Phrase, phrase};
 use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, TimePosition, Word};
 
+fn without_last_participant(template: &str) -> Option<&str> {
+    let (main, prep) = template.strip_suffix(" {2}")?.rsplit_once(' ')?;
+    (matches!(prep, "to" | "from" | "on" | "at" | "in" | "into")
+        && main.contains("{1}")
+        && !main.contains("{2}"))
+    .then_some(main)
+}
+
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
+    if word.optional_last
+        && (!word.occurrence
+            || !word.has_entity_subject()
+            || word.verb.is_none()
+            || word.takes.len() != 3
+            || !word.takes.iter().all(|kind| kind.is_entity())
+            || without_last_participant(&word.english).is_none())
+    {
+        return Err(Error::new(format!(
+            "Invalid optional participant for `{root}`."
+        )));
+    }
     if let Some(link) = &word.action_link
         && (word.verb.is_none()
             || word.class
@@ -991,7 +1011,12 @@ impl Translator<'_> {
         let body = if let Some((template, _)) = &infinitive {
             *template
         } else {
-            word.english
+            let template = if word.omits_last(args.len()) {
+                without_last_participant(&word.english).expect("validated optional participant")
+            } else {
+                &word.english
+            };
+            template
                 .strip_prefix("{0} {verb}")
                 .expect("frame translation starts with subject and verb")
         };
@@ -1023,7 +1048,7 @@ impl Translator<'_> {
         };
         // A place can fill the whole prepositional phrase in "live here" or "go where".
         let locative = word.place_slot.and_then(|index| {
-            let text = match &args[index] {
+            let text = match args.get(index)? {
                 Meaning::QuestionValue { .. } if question_slot.is_some() => "where",
                 Meaning::Word { root, .. } => self.language.word(root).locative.as_deref()?,
                 _ => return None,
