@@ -426,9 +426,11 @@ impl Translator<'_> {
                     Some(Marker::Conjunction | Marker::Disjunction) => {
                         self.coordination(word, arguments, mode)
                     }
-                    _ if word.form == Form::Quantifier => self.quantifier(word, arguments, mode),
+                    _ if word.form == Form::Quantifier => {
+                        self.quantifier(meaning, word, arguments, mode)
+                    }
                     _ if word.verb.is_some() && word.form == Form::Frame => {
-                        self.clause(word, arguments, mode)
+                        self.clause(word, arguments, mode, None)
                     }
                     _ if word.result == Kind::Measure => {
                         let unit = if singular_quantity(&arguments[0]) {
@@ -922,10 +924,18 @@ impl Translator<'_> {
         Some((prefix, phrase.tag(clause)))
     }
 
-    fn clause(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
+    fn clause(
+        &self,
+        word: &Word,
+        args: &[Meaning],
+        mode: Mode,
+        quantified: Option<Phrase>,
+    ) -> Phrase {
         let negative_subject = matches!(mode, Mode::Negative)
             && matches!(&args[0], Meaning::ClassEntity { arguments, .. } if arguments.is_empty());
-        let subject = if word.is_relation()
+        let subject = if let Some(subject) = quantified {
+            subject
+        } else if word.is_relation()
             && matches!(args[0], Meaning::QuestionValue { .. })
             && self.query_label.is_none()
         {
@@ -1459,7 +1469,7 @@ impl Translator<'_> {
         }
     }
 
-    fn quantifier(&self, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
+    fn quantifier(&self, node: &Meaning, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let body = args.last().expect("validated quantifier");
         let universal = word.marker == Some(Marker::Universal);
         let counted = word.takes.len() == 2;
@@ -1550,9 +1560,26 @@ impl Translator<'_> {
         {
             let singular = class.class_noun().expect("validated class noun").1;
             let context = context(singular);
-            let bound = context.bound.subject().text;
             let noun = if plural { plural_noun } else { singular };
             let noun = Phrase::from(noun).tag(restriction);
+            // A restricted subject can use the verb's ordinary agreement and
+            // question order. Negation still scopes over the whole quantity.
+            if matches!(
+                mode,
+                Mode::Question | Mode::Statement | Mode::IndirectQuestion
+            ) && let Meaning::Word { root, arguments } = predicate
+                && arguments.first() == Some(&Meaning::BoundEntity)
+                && let verb = self.language.word(root)
+                && verb.form == Form::Frame
+                && verb.verb.is_some()
+                && verb.marker.is_none()
+            {
+                let subject = phrase!(quantifier.tag(node), " ", noun);
+                return context
+                    .clause(verb, arguments, mode, Some(subject))
+                    .tag(predicate);
+            }
+            let bound = context.bound.subject().text;
             let predicate = context.grouped_clause(predicate, Mode::Statement);
             if predicate
                 .text

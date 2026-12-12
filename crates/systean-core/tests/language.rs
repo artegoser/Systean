@@ -922,6 +922,44 @@ fn nouns_and_actions_have_distinct_readings_with_the_same_verb() {
 }
 
 #[test]
+fn quantified_subjects_keep_agreement_and_scope_in_questions() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        (
+            "Kes ra avto elektrik?",
+            "Does every car run on electricity?",
+        ),
+        ("Kes mu medik rabot?", "Does at least one physician work?"),
+        ("Kes mini 2 medik rabot?", "Do at least 2 physicians work?"),
+        ("Kes maks 1 medik rabot?", "Does at most 1 physician work?"),
+        (
+            "Kes rov 2 medik prigota ajuta tu?",
+            "Are exactly 2 physicians ready to help you?",
+        ),
+        (
+            "Kes rov 2 medik nuz umiva?",
+            "Do exactly 2 physicians need to wash their faces?",
+        ),
+        ("Kes ra per medik?", "Is every person a physician?"),
+        (
+            "Pre mi sprosit tu ki kes ra avto elektrik ku.",
+            "I asked you whether every car runs on electricity.",
+        ),
+        (
+            "Ne ra avto elektrik.",
+            "It is not true that every car runs on electricity.",
+        ),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written[0].analysis.english, expected, "{source}");
+    }
+    let (written, _) = document_round_trip(&language, "Kes ra avto elektrik?");
+    for word in &written[0].words {
+        assert!(!word.english.is_empty(), "{}", word.surface);
+    }
+}
+
+#[test]
 fn questions_move_the_object_of_an_infinitive_only_once() {
     let language = Language::standard().unwrap();
     for (source, expected) in [
