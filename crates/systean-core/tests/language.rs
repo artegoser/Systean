@@ -216,6 +216,53 @@ fn entity_roles_follow_nouns_and_explicit_references() {
 }
 
 #[test]
+fn group_pronouns_keep_number_and_case_across_clauses() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Na Vera vedi tumi.", "Vera sees you and me."),
+        ("Tumi kompan na Vera.", "You and I are Vera's friends."),
+        ("Kes tumi sestra kesi?", "Whose sisters are you and I?"),
+        ("Kes tuves vedi tuves?", "Do all of you see yourselves?"),
+        ("Pre tuves jenat.", "All of you were married."),
+        ("Da tuves umiva!", "All of you, wash your faces!"),
+        (
+            "Me tuves jdi mi aro doman.",
+            "All of you, please wait for me tomorrow.",
+        ),
+        (
+            "Mi rogata tuves ajuta miven.",
+            "I ask all of you to help the rest of us.",
+        ),
+        ("Vami desea vami nastav.", "We want to be teachers."),
+        ("Vami ne saspi.", "We are not asleep."),
+        (
+            "Vami umiva va grumira.",
+            "We wash our faces and comb our hair.",
+        ),
+        ("Rov 2 per umiva.", "Exactly 2 people wash their faces."),
+        ("Vami vedi vami.", "We see ourselves."),
+        ("Vami rabot aro doman.", "We will work tomorrow."),
+        ("Miven jdi tu.", "The rest of us wait for you."),
+    ] {
+        round_trip(&language, source);
+        assert_eq!(
+            language.analyze(source).unwrap().english,
+            expected,
+            "{source}"
+        );
+    }
+    let renamed = LEXICON.replace("[words.tumi]", "[words.testduo]");
+    let renamed = Language::from_sources(ALPHABET, &renamed).unwrap();
+    assert_eq!(
+        renamed
+            .analyze("Mama testduo ajuta testduo.")
+            .unwrap()
+            .english,
+        "Our mother helps you and me."
+    );
+}
+
+#[test]
 fn relationships_name_a_participant_without_changing_the_predicate() {
     let language = Language::standard().unwrap();
     for (source, english) in [
@@ -462,6 +509,9 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("reflexive = \"yourselves\"", "reflexive = \" \""),
+        LEXICON.replace("[words.tumi]", "[words.tumi]\nroles = [\"Food\"]"),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nplural = \"faces\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nenglish_bare = \"vision\""),
         LEXICON.replace("[words.mama]", "[words.mama]\nenglish_bare = \"mother\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nclass = true"),

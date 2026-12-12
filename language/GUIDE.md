@@ -14,6 +14,21 @@
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Omitting the degree leaves the strength open. `Mi amori tu.` says I feel a lasting attachment to you. `Mi amori tu moder.` says the attachment is moderate. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
 - Use `eni` to make the open degree explicit. Zero is the lower endpoint of the numeric degree scale. Both `Mi ne amori tu.` and `Mi ne amori tu eni.` deny lasting attachment at every degree. `Kes tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
 
+## Who is included?
+
+| Word | People included | Example |
+| --- | --- | --- |
+| `mi` | Speaker | `Mi rabot.` I work. |
+| `tu` | One person addressed | `Tu rabot.` You work. |
+| `tumi` | Speaker and the one person addressed | `Tumi rabot.` You and I work. |
+| `tuves` | Everyone addressed, at least two people | `Tuves rabot.` All of you work. |
+| `vami` | Everyone taking part in this conversation | `Vami rabot.` We work. |
+| `miven` | The participants left after excluding everyone addressed, at least two people including the speaker | `Miven rabot.` The rest of us work. |
+
+If three friends are talking and you turn to one of them, `tumi` includes you and that friend. `miven` includes you and the third friend. `vami` includes all three. People who merely overhear the conversation do not count as participants.
+
+Keep the same word after a verb or a relationship word. `Na Vera vedi tumi.` means “Vera sees you and me.” `Mama tumi` means the mother you and I share. `Tumi vedi tumi.` means “You and I see ourselves.”
+
 ## Time
 
 | Systean | English |

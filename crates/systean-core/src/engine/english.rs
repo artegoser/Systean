@@ -6,6 +6,19 @@ use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
+    if let Some(forms) = &word.plural_pronoun
+        && (word.form != Form::Value
+            || word.result != Kind::Entity
+            || word.marker.is_some()
+            || word.relative_to.is_some()
+            || word.unresolved
+            || !word.roles.is_empty()
+            || [&forms.object, &forms.possessive, &forms.reflexive]
+                .iter()
+                .any(|s| s.trim().is_empty() || s.contains(['{', '}'])))
+    {
+        return Err(Error::new(format!("Invalid plural pronoun for `{root}`.")));
+    }
     if let Some(control) = word.infinitive {
         let valid = match word.takes.as_slice() {
             [Kind::Entity, Kind::Entity, Kind::Proposition] => {
@@ -20,15 +33,19 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
             )));
         }
     }
-    if word.result != Kind::Measure && word.class != word.plural.is_some()
-        || word.class
-            && word
-                .plural
-                .as_ref()
-                .is_some_and(|plural| plural.trim().is_empty())
+    let possessed_noun = word
+        .english
+        .strip_prefix("{0} {verb} {possessive} ")
+        .is_some_and(|noun| !noun.trim().is_empty() && !noun.contains(['{', '}']));
+    if word.class && word.plural.is_none()
+        || word.plural.as_ref().is_some_and(|plural| {
+            plural.trim().is_empty()
+                || plural.contains(['{', '}'])
+                || !(word.class || word.result == Kind::Measure || possessed_noun)
+        })
     {
         return Err(Error::new(format!(
-            "Only classes and units take an English plural, and each requires one: `{root}`."
+            "Missing or invalid English plural for `{root}`."
         )));
     }
     if let Some(bare) = &word.english_bare
@@ -363,15 +380,8 @@ impl Translator<'_> {
                     {
                         name.into()
                     }
-                    Some(Marker::Command | Marker::Request)
-                        if has_addressee_subject(self.language, &arguments[0]) =>
-                    {
-                        let command = self.render(&arguments[0], Mode::Command);
-                        if word.marker == Some(Marker::Request) {
-                            phrase!("please ", command)
-                        } else {
-                            command
-                        }
+                    Some(Marker::Command | Marker::Request) => {
+                        self.directive(word, &arguments[0], mode)
                     }
                     Some(Marker::Conjunction | Marker::Disjunction) => {
                         self.coordination(word, arguments, mode)
@@ -529,6 +539,8 @@ impl Translator<'_> {
     fn object(&self, argument: &Meaning) -> Phrase {
         if self.language.has_marker(argument, Marker::Speaker) {
             Phrase::from("me").tag(argument)
+        } else if let Some(forms) = self.language.plural_pronoun(argument) {
+            Phrase::from(&forms.object).tag(argument)
         } else if matches!(argument, Meaning::BoundEntity) && matches!(self.bound, Bound::Plural) {
             Phrase::from("them").tag(argument)
         } else {
@@ -829,12 +841,12 @@ impl Translator<'_> {
         };
         let plural_measure = matches!(&args[0], Meaning::Word { root, arguments }
             if self.language.word(root).result == Kind::Measure && !singular_quantity(&arguments[0]));
-        let plural_bound =
-            matches!(args[0], Meaning::BoundEntity) && matches!(self.bound, Bound::Plural);
+        let plural_subject = self.language.plural_pronoun(&args[0]).is_some()
+            || matches!(args[0], Meaning::BoundEntity) && matches!(self.bound, Bound::Plural);
         let person = if self.language.has_marker(&args[0], Marker::Speaker) {
             Person::First
         } else if self.language.has_marker(&args[0], Marker::Addressee)
-            || plural_bound
+            || plural_subject
             || plural_measure
         {
             Person::SecondOrPlural
@@ -855,15 +867,25 @@ impl Translator<'_> {
         let infinitive = self.infinitive(word, args);
         let body = if let Some((template, _)) = &infinitive {
             *template
-        } else if plural_bound && word.is_entity_class() && !word.is_relation() {
-            word.plural.as_deref().expect("validated class plural")
         } else {
             word.english
                 .strip_prefix("{0} {verb}")
                 .expect("frame translation starts with subject and verb")
         };
         let adjusted;
-        let body = if body.contains("{possessive}") {
+        let body = if plural_subject && word.is_entity_class() && !word.is_relation() {
+            adjusted = format!(
+                " {}",
+                word.plural.as_deref().expect("validated class plural")
+            );
+            adjusted.as_str()
+        } else if plural_subject
+            && body.contains("{possessive}")
+            && let Some(noun) = &word.plural
+        {
+            adjusted = format!(" {} {noun}", self.possessive(&args[0]).unwrap_or("their"));
+            adjusted.as_str()
+        } else if body.contains("{possessive}") {
             adjusted = body.replace("{possessive}", self.possessive(&args[0]).unwrap_or("their"));
             adjusted.as_str()
         } else {
@@ -947,7 +969,7 @@ impl Translator<'_> {
         {
             Phrase::default()
         } else if word.is_relation() && question_slot != Some(1) {
-            phrase!(" ", self.class_noun(word, &args[1..], None, plural_bound))
+            phrase!(" ", self.class_noun(word, &args[1..], None, plural_subject))
         } else {
             expand(
                 body,
@@ -1127,7 +1149,7 @@ impl Translator<'_> {
             }
             if word.is_relation() && matches!(args[index], Meaning::QuestionValue { .. }) {
                 return phrase!(
-                    self.class_noun(word, &args[1..], None, plural_bound),
+                    self.class_noun(word, &args[1..], None, plural_subject),
                     " ",
                     clause.trim_end()
                 );
@@ -1141,11 +1163,13 @@ impl Translator<'_> {
         }
     }
 
-    fn reflexive(&self, subject: &Meaning) -> Option<&'static str> {
+    fn reflexive(&self, subject: &Meaning) -> Option<&str> {
         if self.language.has_marker(subject, Marker::Speaker) {
             Some("myself")
         } else if self.language.has_marker(subject, Marker::Addressee) {
             Some("yourself")
+        } else if let Some(forms) = self.language.plural_pronoun(subject) {
+            Some(&forms.reflexive)
         } else if matches!(
             subject,
             Meaning::BoundEntity
@@ -1162,16 +1186,53 @@ impl Translator<'_> {
         }
     }
 
-    fn possessive(&self, owner: &Meaning) -> Option<&'static str> {
+    fn possessive(&self, owner: &Meaning) -> Option<&str> {
         if self.language.has_marker(owner, Marker::Speaker) {
             Some("my")
         } else if self.language.has_marker(owner, Marker::Addressee) {
             Some("your")
+        } else if let Some(forms) = self.language.plural_pronoun(owner) {
+            Some(&forms.possessive)
         } else if matches!(owner, Meaning::BoundEntity) && matches!(self.bound, Bound::Plural) {
             Some("their")
         } else {
             None
         }
+    }
+
+    fn directive(&self, word: &Word, clause: &Meaning, mode: Mode) -> Phrase {
+        let Some(subject) = self.command_subject(clause) else {
+            return self.qualify(
+                expand(&word.english, |_| self.object(clause), "a".into()),
+                mode,
+            );
+        };
+        let mut command = self.render(clause, Mode::Command);
+        if word.marker == Some(Marker::Request) {
+            command = phrase!("please ", command);
+        }
+        if self.language.plural_pronoun(subject).is_some() {
+            command = phrase!(self.object(subject), ", ", command);
+        }
+        command
+    }
+
+    fn command_subject<'a>(&self, expression: &'a Meaning) -> Option<&'a Meaning> {
+        let Meaning::Word { root, arguments } = expression else {
+            return None;
+        };
+        let word = self.language.word(root);
+        if word.marker == Some(Marker::TimeAnchor) {
+            return self.command_subject(&arguments[0]);
+        }
+        word.verb.as_ref()?;
+        arguments.first().filter(|arg| {
+            self.language.has_marker(arg, Marker::Addressee)
+                || self
+                    .language
+                    .plural_pronoun(arg)
+                    .is_some_and(|forms| forms.addressed)
+        })
     }
 
     fn class_noun(
@@ -1428,21 +1489,6 @@ fn question_word(kind: Kind) -> &'static str {
         Kind::Probability => "what probability",
         Kind::Intensity => "how strongly",
         _ => "what",
-    }
-}
-
-fn has_addressee_subject(language: &Language, expression: &Meaning) -> bool {
-    let Meaning::Word { root, arguments } = expression else {
-        return false;
-    };
-    let word = language.word(root);
-    if word.marker == Some(Marker::TimeAnchor) {
-        has_addressee_subject(language, &arguments[0])
-    } else {
-        word.verb.is_some()
-            && arguments
-                .first()
-                .is_some_and(|arg| language.has_marker(arg, Marker::Addressee))
     }
 }
 

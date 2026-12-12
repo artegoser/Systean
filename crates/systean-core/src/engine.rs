@@ -388,6 +388,16 @@ enum Infinitive {
     Explicit,
 }
 
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PluralPronoun {
+    object: String,
+    possessive: String,
+    reflexive: String,
+    #[serde(default)]
+    addressed: bool,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Word {
@@ -412,6 +422,8 @@ pub struct Word {
     pub day_offset: Option<i16>,
     #[serde(skip_serializing)]
     english: String,
+    #[serde(default, skip_serializing)]
+    plural_pronoun: Option<PluralPronoun>,
     #[serde(default, skip_serializing)]
     count_noun: Option<[String; 2]>,
     #[serde(default, skip_serializing)]
@@ -1579,6 +1591,13 @@ impl Language {
         self.markers
             .get(&marker)
             .is_some_and(|root| meaning.is(root))
+    }
+
+    fn plural_pronoun(&self, meaning: &Meaning) -> Option<&PluralPronoun> {
+        let Meaning::Word { root, .. } = meaning else {
+            return None;
+        };
+        self.word(root).plural_pronoun.as_ref()
     }
 
     fn coordinated_subject<'a>(&self, meaning: &'a Meaning) -> Option<&'a Meaning> {

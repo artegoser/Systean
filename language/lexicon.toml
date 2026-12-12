@@ -79,6 +79,38 @@ result = "Entity"
 form = "value"
 english = "you"
 
+[words.tumi]
+gloss = "you and I (the two of us)"
+definition = "The speaker and the one person directly addressed, taken together as a pair. This form requires a single addressee."
+result = "Entity"
+form = "value"
+english = "you and I"
+plural_pronoun = { object = "you and me", possessive = "our", reflexive = "ourselves" }
+
+[words.vami]
+gloss = "we (everyone in this conversation)"
+definition = "All participants in the current conversation, including the speaker and everyone addressed. Bystanders are outside this group."
+result = "Entity"
+form = "value"
+english = "we"
+plural_pronoun = { object = "us", possessive = "our", reflexive = "ourselves" }
+
+[words.miven]
+gloss = "the rest of us (excluding those addressed)"
+definition = "The speaker and every other participant in the current conversation except the people directly addressed. At least one person besides the speaker must remain."
+result = "Entity"
+form = "value"
+english = "the rest of us"
+plural_pronoun = { object = "the rest of us", possessive = "our", reflexive = "ourselves" }
+
+[words.tuves]
+gloss = "you (all addressees)"
+definition = "All the people directly addressed by the speaker in this utterance. This form requires at least two addressees."
+result = "Entity"
+form = "value"
+english = "all of you"
+plural_pronoun = { object = "all of you", possessive = "your", reflexive = "yourselves", addressed = true }
+
 [words.na]
 marker = "name"
 gloss = "proper name"
@@ -24422,6 +24454,7 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "wash"
 english = "{0} {verb} {possessive} face"
+plural = "faces"
 
 [words.dusira]
 occurrence = true
