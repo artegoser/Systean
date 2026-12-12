@@ -1002,7 +1002,7 @@ impl Parser<'_> {
                 self.direct_question_slots(&arguments[0])
                     + usize::from(matches!(arguments[1], Meaning::QuestionValue { .. }))
             }
-            _ if word.english.verb.is_some() => arguments
+            _ if word.english.exact.verb.is_some() => arguments
                 .iter()
                 .filter(|value| matches!(value, Meaning::QuestionValue { .. }))
                 .count(),

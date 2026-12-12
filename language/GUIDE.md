@@ -118,13 +118,13 @@ The key in `[words]` is the word's spelling. The alphabet supplies one sound for
 
 Prioritize concepts used in ordinary conversation. Use English and Russian frequency lists to identify candidates, then compare how other languages divide their senses. For example, English *letter* can mean a written message (`pismo`) or a member of an alphabet (`bukva`). Give each sense its own root, definition, and English rendering. [Oxford 3000](https://www.oxfordlearnersdictionaries.com/about/oxford3000) · [Russian corpus frequencies](https://ssharoff.github.io/frqc/) · [Intercontinental Dictionary Series](https://concepticon.clld.org/contributions/Key-2016-1310)
 
-Each word has an `english` table. Dotted keys keep the translation together under the word’s heading. For example, `english.template = "{0} {verb} in tatters"` gives the predicate, `english.verb = "be"` supplies its verb, and `english.modifier = "tattered"` gives the form before a noun. Set `descriptive = true` on the word to allow that position in Systean.
+Each word has an `english` table. Dotted keys keep the translation together under the word’s heading. For example, `english.exact = { verb = "be", template = "{0} {verb} in tatters" }` supplies the predicate and its verb. The shared field `english.modifier = "tattered"` gives the form before a noun. Set `descriptive = true` on the word to allow that position in Systean.
 
-A predicate can supply a shorter reading with `english.natural = { verb = "fear", template = "{0} {verb} {1}" }`. Both English templates must cover the same required participants. The natural style can also leave the speaker’s judgment implicit, use “a” for an existential subject and use a personal pronoun after an explicit class statement.
+A predicate can supply a shorter reading with `english.natural = { verb = "fear", template = "{0} {verb} {1}" }`. When `english.natural` is absent, both styles use `english.exact`. Both English templates must cover the same required participants. The natural style can also leave the speaker’s judgment implicit, use “a” for an existential subject and use a personal pronoun after an explicit class statement.
 
 A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
-For verbs followed by an action, `infinitive = "subject"` lets the action inherit the subject (“I tried to leave”). With `object`, it inherits the first object (“I asked you to leave”). Use `independent` for verbs like “want” that allow both “I want to leave” and “I want you to leave.” With `explicit`, the action always names its own subject (“The rule requires you to leave”). Supply the full clause in `english.template` for cases where the shorter form would lose information.
+For verbs followed by an action, `infinitive = "subject"` lets the action inherit the subject (“I tried to leave”). With `object`, it inherits the first object (“I asked you to leave”). Use `independent` for verbs like “want” that allow both “I want to leave” and “I want you to leave.” With `explicit`, the action always names its own subject (“The rule requires you to leave”). Supply the full clause in `english.exact.template` for cases where the shorter form would lose information.
 
 Use `optional_last = true` on a three-part action when the final participant can be left unstated. The English template must end with the preposition and `{2}`, as in `{0} {verb} {1} from {2}`. For an action with only a subject and an optional place, mark `place_slot = 1` and end the template with `at {1}`. The short form can end before a clause connector or closing group, or at the end of the sentence.
 
@@ -155,8 +155,7 @@ gloss = "meet"
 definition = "The first person and the second person come together in person."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity"]
-english.verb = "meet"
-english.template = "{0} {verb} {1} at {2}"
+english.exact = { verb = "meet", template = "{0} {verb} {1} at {2}" }
 ```
 
 Give every word a review example in [`language/corpus/roots.tsv`](corpus/roots.tsv). Use several sentences when a word needs a prior reference. The tests reparse the written and spoken forms. [Dialogue examples](corpus/dialogues.tsv) also check the expected English translation. [`language/corpus/rejected.tsv`](corpus/rejected.tsv) covers incomplete expressions and invalid constructions.

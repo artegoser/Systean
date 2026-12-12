@@ -761,23 +761,21 @@ gloss = "welcome"
 definition = "Greet an arriving guest and receive them as a guest."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-english.verb = "welcome"
-english.template = "{0} {verb} {1}"
+english.exact = { verb = "welcome", template = "{0} {verb} {1}" }
 
 [words.testsestra]
 gloss = "sister of"
 definition = "Denotes the contextually designated sister of the stated person."
 result = "Entity"
 takes = ["Entity"]
-english.template = "the sister of {0}"
+english.exact = { template = "the sister of {0}" }
 
 [words.testtransa]
 gloss = "transfer"
 definition = "The coordinator transfers an item from its old holder to its new holder at the stated instant."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity", "Entity", "Instant"]
-english.verb = "transfer"
-english.template = "{0} {verb} {1} from {2} to {3} at {4}"
+english.exact = { verb = "transfer", template = "{0} {verb} {1} from {2} to {3} at {4}" }
 "#
     );
     let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
@@ -1587,8 +1585,7 @@ gloss = "multiply"
 definition = "Multiply the first stated number by the second."
 result = "Proposition"
 takes = ["Entity", "Number", "Number"]
-english.verb = "multiply"
-english.template = "{0} {verb} {1} by {2}"
+english.exact = { verb = "multiply", template = "{0} {verb} {1} by {2}" }
 "#
     );
     let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
@@ -1609,16 +1606,14 @@ gloss = "schedule"
 definition = "Schedules the stated count at the stated temporal value."
 result = "Proposition"
 takes = ["Entity", "Temporal", "Count"]
-english.verb = "schedule"
-english.template = "{0} {verb} {2} for {1}"
+english.exact = { verb = "schedule", template = "{0} {verb} {2} for {1}" }
 
 [words.period]
 gloss = "record"
 definition = "Records two temporal values in the stated order."
 result = "Proposition"
 takes = ["Entity", "Temporal", "Temporal"]
-english.verb = "record"
-english.template = "{0} {verb} {1} and {2}"
+english.exact = { verb = "record", template = "{0} {verb} {1} and {2}" }
 "#
     );
     let language = Language::from_sources(ALPHABET, &lexicon).unwrap();

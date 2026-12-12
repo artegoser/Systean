@@ -6,7 +6,7 @@ use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, TimePosition, Word};
 
 fn without_last_participant(word: &Word) -> Option<&str> {
-    let template = word.english.template.as_str();
+    let template = word.english.exact.template.as_str();
     if word.takes.len() == 2 && word.place_slot == Some(1) {
         return template
             .strip_suffix(" at {1}")
@@ -22,7 +22,8 @@ fn without_last_participant(word: &Word) -> Option<&str> {
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     if let Some(natural) = &word.english.natural {
-        if word.english.verb.is_none()
+        if word.english.exact.verb.is_none()
+            || natural.verb.is_none()
             || word.class
             || word.optional_last
             || word.infinitive_control().is_some()
@@ -33,9 +34,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         }
         let mut alternative = word.clone();
         alternative.english.natural = None;
-        alternative.english.verb = Some(natural.verb.clone());
-        alternative.english.past = natural.past.clone();
-        alternative.english.template = natural.template.clone();
+        alternative.english.exact = natural.clone();
         validate_template(root, &alternative)?;
     }
     if let Some(phase) = word.english.phase_verb.as_deref()
@@ -52,7 +51,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     if word.optional_last
         && (!word.occurrence
             || !word.has_entity_subject()
-            || word.english.verb.is_none()
+            || word.english.exact.verb.is_none()
             || word.english.action_link.is_some()
             || !word.takes.iter().all(|kind| kind.is_entity())
             || without_last_participant(word).is_none())
@@ -62,7 +61,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         )));
     }
     if let Some(link) = &word.english.action_link
-        && (word.english.verb.is_none()
+        && (word.english.exact.verb.is_none()
             || word.class
             || word.takes != [Kind::Entity, Kind::Entity]
             || word.infinitive.is_some()
@@ -89,10 +88,11 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     }
     if let Some(index) = word.place_slot
         && (index == 0
-            || word.english.verb.is_none()
+            || word.english.exact.verb.is_none()
             || word.takes.get(index) != Some(&Kind::Entity)
             || !["at", "to"].iter().any(|prep| {
                 word.english
+                    .exact
                     .template
                     .contains(&format!(" {prep} {{{index}}}"))
             }))
@@ -122,7 +122,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
             [Kind::Entity, Kind::Proposition] => !matches!(control, Infinitive::Object),
             _ => false,
         };
-        if word.english.verb.is_none() || !valid {
+        if word.english.exact.verb.is_none() || !valid {
             return Err(Error::new(format!(
                 "Invalid infinitive frame for `{root}`."
             )));
@@ -130,6 +130,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     }
     let possessed_noun = word
         .english
+        .exact
         .template
         .strip_prefix("{0} {verb} {possessive} ")
         .is_some_and(|noun| !noun.trim().is_empty() && !noun.contains(['{', '}']));
@@ -164,8 +165,8 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
             "The English class predicate for `{root}` needs a noun phrase after `{{0}} {{verb}}`, such as `a person`."
         )));
     }
-    if word.english.verb.is_some()
-        && (word.form != Form::Frame || !word.english.template.starts_with("{0} {verb}"))
+    if word.english.exact.verb.is_some()
+        && (word.form != Form::Frame || !word.english.exact.template.starts_with("{0} {verb}"))
     {
         return Err(Error::new(format!(
             "The English clause for `{root}` must start with `{{0}} {{verb}}`."
@@ -173,15 +174,16 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     }
     if word
         .english
+        .exact
         .past
         .as_ref()
-        .is_some_and(|past| past.trim().is_empty() || word.english.verb.is_none())
+        .is_some_and(|past| past.trim().is_empty() || word.english.exact.verb.is_none())
     {
         return Err(Error::new(format!(
             "Invalid English past form in `{root}`."
         )));
     }
-    let mut remaining = word.english.template.as_str();
+    let mut remaining = word.english.exact.template.as_str();
     let mut slots = vec![false; word.takes.len()];
     if let Some(forms) = &word.english.count_noun
         && (forms.iter().any(|form| form.trim().is_empty())
@@ -197,7 +199,7 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         return Err(Error::new(format!("Invalid counted noun for `{root}`.")));
     }
     if let Some(index) = word.currency_slot() {
-        if word.english.verb.is_none() {
+        if word.english.exact.verb.is_none() {
             return Err(Error::new(format!("Invalid unit source for `{root}`.")));
         }
         slots[index] = true;
@@ -219,20 +221,25 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
             !std::mem::replace(&mut verb, true)
                 && word
                     .english
+                    .exact
                     .verb
                     .as_ref()
                     .is_some_and(|verb| !verb.is_empty())
         } else if slot == "possessive" {
-            word.english.verb.is_some() && word.takes.first() == Some(&Kind::Entity)
+            word.english.exact.verb.is_some() && word.takes.first() == Some(&Kind::Entity)
         } else if slot == "adverb" {
             word.takes_degree()
-                && word.english.verb.is_some()
+                && word.english.exact.verb.is_some()
                 && word.takes.len() == 2
-                && word.english.template.starts_with("{0} {verb} {adverb} ")
+                && word
+                    .english
+                    .exact
+                    .template
+                    .starts_with("{0} {verb} {adverb} ")
                 && !rest.trim().is_empty()
                 && !rest.contains('{')
         } else if matches!(slot, "strength" | "degree") {
-            word.takes_degree() && word.english.verb.is_some()
+            word.takes_degree() && word.english.exact.verb.is_some()
         } else if slot == "unit" {
             !std::mem::replace(&mut unit, true) && word.result == Kind::Measure
         } else if let Ok(index) = slot.parse::<usize>() {
@@ -492,7 +499,7 @@ impl Translator<'_> {
                     }
                     Some(Marker::Truth | Marker::Falsity) => self.qualify(
                         expand(
-                            &word.english.template,
+                            &word.english.exact.template,
                             |index| self.grouped_clause(&arguments[index], Mode::Statement),
                             "a".into(),
                         ),
@@ -518,7 +525,7 @@ impl Translator<'_> {
                         };
                         self.qualify(
                             expand(
-                                &word.english.template,
+                                &word.english.exact.template,
                                 |index| {
                                     event(
                                         if index == 0 { self } else { &earlier },
@@ -564,7 +571,7 @@ impl Translator<'_> {
                     _ if word.form == Form::Quantifier => {
                         self.quantifier(meaning, word, arguments, mode)
                     }
-                    _ if word.english.verb.is_some() && word.form == Form::Frame => {
+                    _ if word.english.exact.verb.is_some() && word.form == Form::Frame => {
                         self.clause(word, arguments, mode, None, None)
                     }
                     _ if word.result == Kind::Measure => {
@@ -574,7 +581,7 @@ impl Translator<'_> {
                             word.english.plural.as_ref().expect("validated unit plural")
                         };
                         expand(
-                            &word.english.template,
+                            &word.english.exact.template,
                             |index| self.object(&arguments[index]),
                             unit.into(),
                         )
@@ -596,7 +603,10 @@ impl Translator<'_> {
                                 self.object(arg)
                             }
                         };
-                        self.qualify(expand(&word.english.template, operand, "a".into()), mode)
+                        self.qualify(
+                            expand(&word.english.exact.template, operand, "a".into()),
+                            mode,
+                        )
                     }
                 }
             }
@@ -614,7 +624,7 @@ impl Translator<'_> {
         } else {
             return self.qualify(
                 expand(
-                    &word.english.template,
+                    &word.english.exact.template,
                     |index| self.object(&arguments[index]),
                     "a".into(),
                 ),
@@ -764,7 +774,7 @@ impl Translator<'_> {
             matches!(&arguments[1], Meaning::QuestionValue { .. })
                 || self.has_direct_question_slot(&arguments[0])
         } else {
-            word.english.verb.is_some() && arguments.iter().any(is_question_phrase)
+            word.english.exact.verb.is_some() && arguments.iter().any(is_question_phrase)
         }
     }
 
@@ -848,7 +858,7 @@ impl Translator<'_> {
             return None;
         };
         let action = self.language.word(root);
-        (action.occurrence && action.english.verb.is_some() && action.has_entity_subject())
+        (action.occurrence && action.english.exact.verb.is_some() && action.has_entity_subject())
             .then_some((phase, action, arguments))
     }
 
@@ -857,7 +867,7 @@ impl Translator<'_> {
             return false;
         };
         let word = self.language.word(root);
-        word.english.verb.is_some()
+        word.english.exact.verb.is_some()
             || self.phase_action(word, arguments).is_some()
             || word.marker == Some(Marker::TimeAnchor) && self.can_inflect(&arguments[0])
             || word.marker == Some(Marker::EventAfter)
@@ -910,7 +920,7 @@ impl Translator<'_> {
     fn relative_day_label(&self, days: i16) -> String {
         self.language
             .relative_day(days)
-            .map(|(_, word)| word.english.template.clone())
+            .map(|(_, word)| word.english.exact.template.clone())
             .unwrap_or_else(|| {
                 if days < 0 {
                     format!("{} days ago", days.unsigned_abs())
@@ -1030,7 +1040,7 @@ impl Translator<'_> {
             return None;
         };
         let predicate = self.language.word(root);
-        if predicate.english.verb.is_none() || !predicate.has_entity_subject() {
+        if predicate.english.exact.verb.is_none() || !predicate.has_entity_subject() {
             return None;
         }
         let actor = arguments.first()?;
@@ -1102,18 +1112,14 @@ impl Translator<'_> {
             },
             ..*self
         };
-        let (template, action, past_form) = match &word.english.natural {
-            Some(frame) if self.natural => (
-                frame.template.as_str(),
-                frame.verb.as_str(),
-                frame.past.as_deref(),
-            ),
-            _ => (
-                word.english.template.as_str(),
-                word.english.verb.as_deref().expect("validated verb"),
-                word.english.past.as_deref(),
-            ),
+        let frame = if self.natural {
+            word.english.natural.as_ref().unwrap_or(&word.english.exact)
+        } else {
+            &word.english.exact
         };
+        let template = frame.template.as_str();
+        let action = frame.verb.as_deref().expect("validated verb");
+        let past_form = frame.past.as_deref();
         let time_slot = args.len() - 1;
         let time_prefix = (word.takes.get(time_slot) == Some(&Kind::Temporal))
             .then(|| template.strip_suffix(&format!(" at {{{time_slot}}}")))
@@ -1340,7 +1346,7 @@ impl Translator<'_> {
                                 .english
                                 .extent
                                 .as_deref()
-                                .unwrap_or(&level.english.template),
+                                .unwrap_or(&level.english.exact.template),
                         )
                     } else if adjective.is_some() {
                         Phrase::from(
@@ -1348,7 +1354,7 @@ impl Translator<'_> {
                                 .english
                                 .adverb
                                 .as_deref()
-                                .unwrap_or(&level.english.template),
+                                .unwrap_or(&level.english.exact.template),
                         )
                     } else if has_strength_phrase {
                         Phrase::from(
@@ -1359,7 +1365,7 @@ impl Translator<'_> {
                                 .expect("validated degree has a strength phrase"),
                         )
                     } else {
-                        Phrase::from(&level.english.template)
+                        Phrase::from(&level.english.exact.template)
                     };
                     if stated_intensity.is_some() {
                         degree = degree.tag(value);
@@ -1669,7 +1675,11 @@ impl Translator<'_> {
     fn directive(&self, word: &Word, clause: &Meaning, mode: Mode) -> Phrase {
         let Some(subject) = self.command_subject(clause) else {
             return self.qualify(
-                expand(&word.english.template, |_| self.object(clause), "a".into()),
+                expand(
+                    &word.english.exact.template,
+                    |_| self.object(clause),
+                    "a".into(),
+                ),
                 mode,
             );
         };
@@ -1691,7 +1701,7 @@ impl Translator<'_> {
         if word.marker == Some(Marker::TimeAnchor) {
             return self.command_subject(&arguments[0]);
         }
-        word.english.verb.as_ref()?;
+        word.english.exact.verb.as_ref()?;
         arguments.first().filter(|arg| {
             self.language.has_marker(arg, Marker::Addressee)
                 || self
@@ -1785,7 +1795,7 @@ impl Translator<'_> {
             && arguments.first() == Some(subject)
             && (arguments.len() == 1 || self.language.has_marker(&arguments[1], Marker::Speaker))
             && first_predicate.strip_prefix(verb)
-                == class.english.template.strip_prefix("{0} {verb} ")
+                == class.english.exact.template.strip_prefix("{0} {verb} ")
         {
             let property = Meaning::Modifier { root: root.clone() };
             return Some(phrase!(
@@ -1845,7 +1855,7 @@ impl Translator<'_> {
                 root: right_root,
                 arguments,
             } = &args[1]
-            && self.language.word(right_root).english.verb.is_some()
+            && self.language.word(right_root).english.exact.verb.is_some()
             && self.language.coordinated_subject(&args[1]) == Some(subject)
         {
             let subject_text = self.render(&arguments[0], Mode::Statement);
@@ -2048,7 +2058,7 @@ impl Translator<'_> {
                 && arguments.first() == Some(&Meaning::BoundEntity)
                 && let verb = self.language.word(root)
                 && verb.form == Form::Frame
-                && verb.english.verb.is_some()
+                && verb.english.exact.verb.is_some()
                 && verb.marker.is_none()
             {
                 let subject = phrase!(quantifier.tag(node), " ", noun);

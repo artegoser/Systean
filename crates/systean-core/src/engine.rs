@@ -408,19 +408,17 @@ struct PluralPronoun {
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct NaturalFrame {
+struct EnglishFrame {
     template: String,
-    verb: String,
+    verb: Option<String>,
     past: Option<String>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct English {
-    template: String,
-    natural: Option<NaturalFrame>,
-    verb: Option<String>,
-    past: Option<String>,
+    exact: EnglishFrame,
+    natural: Option<EnglishFrame>,
     phase_verb: Option<String>,
     plural: Option<String>,
     count_noun: Option<[String; 2]>,
@@ -540,10 +538,10 @@ impl Word {
     }
 
     fn class_noun(&self) -> Option<(&str, &str)> {
-        if self.english.verb.as_deref() != Some("be") {
+        if self.english.exact.verb.as_deref() != Some("be") {
             return None;
         }
-        let body = self.english.template.strip_prefix("{0} {verb} ")?;
+        let body = self.english.exact.template.strip_prefix("{0} {verb} ")?;
         let body = if self.is_relation() {
             body.strip_suffix(" of {1}")?
         } else {
@@ -764,7 +762,7 @@ impl Language {
                 Form::Quantifier => matches!(count, 1 | 2),
             };
             if !valid
-                || word.english.template.trim().is_empty()
+                || word.english.exact.template.trim().is_empty()
                 || word.definition.trim().is_empty()
             {
                 return Err(Error::new(format!(
