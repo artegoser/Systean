@@ -1,7 +1,7 @@
 use std::{collections::HashMap, ops::Range};
 
 use super::spelling::{LocatedToken, Token};
-use super::{Error, FRAME_POWER, Form, Kind, Language, Marker, Meaning, Word};
+use super::{Error, FRAME_POWER, Form, Kind, Language, Marker, Meaning, TimePosition, Word};
 
 const MAX_NESTING: usize = 96;
 const MAX_TOKENS: usize = 1024;
@@ -97,19 +97,11 @@ const LATER: u8 = 4;
 const ALL_TIMES: u8 = EARLIER | NOW | LATER;
 
 fn time_directions(language: &Language, time: &Meaning) -> u8 {
-    match time {
-        Meaning::RelativeTime { days, .. } if *days < 0 => EARLIER,
-        Meaning::RelativeTime { days, .. } if *days > 0 => LATER,
-        Meaning::RelativeInterval { start, end } => {
-            let start = time_directions(language, start);
-            if start == time_directions(language, end) {
-                start
-            } else {
-                ALL_TIMES
-            }
-        }
-        _ if language.has_marker(time, Marker::Now) => NOW,
-        _ => ALL_TIMES,
+    match language.time_position(time) {
+        TimePosition::Past => EARLIER,
+        TimePosition::Future => LATER,
+        TimePosition::Open if language.has_marker(time, Marker::Now) => NOW,
+        TimePosition::Open => ALL_TIMES,
     }
 }
 

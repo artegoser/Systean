@@ -388,6 +388,14 @@ enum Infinitive {
     Explicit,
 }
 
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum TimePosition {
+    Past,
+    Future,
+    Open,
+}
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct PluralPronoun {
@@ -420,6 +428,8 @@ pub struct Word {
     precedence: u8,
     #[serde(default, skip_serializing)]
     pub day_offset: Option<i16>,
+    #[serde(default, skip_serializing)]
+    time_position: Option<TimePosition>,
     #[serde(skip_serializing)]
     english: String,
     #[serde(default, skip_serializing)]
@@ -704,6 +714,13 @@ impl Language {
                     && (!word.has_entity_subject() || word.class)
             {
                 return Err(Error::new(format!("Invalid entity roles for `{root}`.")));
+            }
+            if word.time_position.is_some()
+                && (word.form != Form::Value
+                    || word.result != Kind::Interval
+                    || word.marker.is_some())
+            {
+                return Err(Error::new(format!("Invalid relative period `{root}`.")));
             }
             if let Some(days) = word.day_offset
                 && (syntax.named_calendar.is_none()
@@ -1300,6 +1317,25 @@ impl Language {
             claim = &arguments[0];
         }
         (claim, positive)
+    }
+
+    fn time_position(&self, time: &Meaning) -> TimePosition {
+        match time {
+            Meaning::RelativeTime { days, .. } if *days < 0 => TimePosition::Past,
+            Meaning::RelativeTime { days, .. } if *days > 0 => TimePosition::Future,
+            Meaning::RelativeInterval { start, end } => {
+                let position = self.time_position(start);
+                if position == self.time_position(end) {
+                    position
+                } else {
+                    TimePosition::Open
+                }
+            }
+            Meaning::Word { root, .. } => {
+                self.word(root).time_position.unwrap_or(TimePosition::Open)
+            }
+            _ => TimePosition::Open,
+        }
     }
 
     fn is_instant(&self, time: &Meaning) -> bool {

@@ -537,6 +537,8 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace("[words.odi]", "[words.odi]\ntime_position = \"open\""),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\ntime_position = \"past\""),
         LEXICON.replace("locative = \"here\"", "locative = \" \""),
         LEXICON.replace("[words.tumi]", "[words.tumi]\nlocative = \"here\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nplace_slot = 1"),
@@ -673,6 +675,11 @@ fn time_scopes_reject_conflicting_tenses_and_repeated_anchors() {
     let language = Language::standard().unwrap();
     for source in [
         "Pre mi mit tu aro doman",
+        "Pre mi mit tu aro domutro",
+        "Pos mi rabot aro previk",
+        "Pre ki mi rabot aro posmes ku",
+        "Pos mi rabot aro yernayt",
+        "Mi rabot aro nauvik aro odi",
         "Pre ki mi mit tu aro doman ku",
         "Pos mi mit tu aro nau",
         "Pre ki mi parti na Stasion dopo tu ven na Stasion aro doman ku",
@@ -705,6 +712,37 @@ fn time_scopes_reject_conflicting_tenses_and_repeated_anchors() {
     round_trip(&language, "Pre mi rabot va pos tu rabot.");
     round_trip(&language, "Ki pre mi rabot va pre tu rabot ku aro odi.");
     round_trip(&language, "Pos mi rabot dopo tu rabot aro nau.");
+}
+
+#[test]
+fn named_periods_supply_tense_only_when_the_period_fixes_it() {
+    let language = Language::standard().unwrap();
+    for (source, expected) in [
+        ("Mi vedi tu aro yernayt.", "I saw you last night."),
+        (
+            "Kes tu mit mi aro domutro?",
+            "Will you meet me tomorrow morning?",
+        ),
+        ("Mi ne rabot aro previk.", "I did not work last week."),
+        ("Mi rabot aro nauvik.", "I work this week."),
+        ("Pre mi rabot aro odutro.", "I worked this morning."),
+        ("Pos mi rabot aro odutro.", "I will work this morning."),
+        (
+            "Mi asker ki kes tu mit mi aro posmes ku.",
+            "I ask whether you will meet me next month.",
+        ),
+        ("Odi pot naugod.", "Today is within this year."),
+    ] {
+        let (written, _) = document_round_trip(&language, source);
+        assert_eq!(written[0].analysis.english, expected, "{source}");
+    }
+    let renamed = LEXICON.replace("[words.posmes]", "[words.futurmes]");
+    let renamed = Language::from_sources(ALPHABET, &renamed).unwrap();
+    assert_eq!(
+        renamed.analyze("Mi rabot aro futurmes.").unwrap().english,
+        "I will work next month."
+    );
+    assert!(renamed.analyze("Pre mi rabot aro futurmes.").is_err());
 }
 
 #[test]

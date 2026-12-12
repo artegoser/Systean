@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use super::discourse::ResolvedReference;
 use super::phrase::{Owner, Phrase, phrase};
 use super::spelling::{clock_label, format_name, zone_label};
-use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, Word};
+use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, TimePosition, Word};
 
 pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     let plain_entity = word.form == Form::Value
@@ -715,25 +715,15 @@ impl Translator<'_> {
                 )
             );
         }
-        let relative_direction = match time {
-            Meaning::RelativeTime { days, .. } => days.signum(),
-            Meaning::RelativeInterval { start, end } => match (&**start, &**end) {
-                (
-                    Meaning::RelativeTime { days: first, .. },
-                    Meaning::RelativeTime { days: last, .. },
-                ) if first.signum() == last.signum() => first.signum(),
-                _ => 0,
-            },
-            _ => 0,
-        };
+        let position = self.language.time_position(time);
         let infer_tense = match self.tense {
-            Tense::Present => relative_direction != 0,
-            Tense::FutureSubordinate => relative_direction < 0,
+            Tense::Present => position != TimePosition::Open,
+            Tense::FutureSubordinate => position == TimePosition::Past,
             _ => false,
         };
         let context = if infer_tense {
             Translator {
-                tense: if relative_direction < 0 {
+                tense: if position == TimePosition::Past {
                     Tense::Past
                 } else {
                     Tense::Future
@@ -745,7 +735,9 @@ impl Translator<'_> {
             Translator { ..*self }
         };
         let statement = context.grouped_clause(statement, mode);
-        if matches!(time, Meaning::RelativeTime { .. }) {
+        if matches!(time, Meaning::RelativeTime { .. })
+            || matches!(time, Meaning::Word { root, .. } if self.language.word(root).time_position.is_some())
+        {
             return phrase!(statement, " ", self.object(time));
         }
         if let Meaning::RelativeInterval { start, end } = time

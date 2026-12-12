@@ -39,6 +39,9 @@ Keep the same word after a verb or a relationship word. `Na Vera vedi tumi.` mea
 | `Pos mi mit tu.` | I will meet you. |
 | `Pre ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion ku.` | I left Severnaya Stasion after you arrived at Severnaya Stasion. |
 | `Mi mit tu aro nau.` | I meet you now. |
+| `Mi rabot aro previk.` | I worked last week. |
+| `Kes tu mit mi aro domutro?` | Will you meet me tomorrow morning? |
+| `Pos mi rabot aro odiven.` | I will work this evening. |
 | `Mi mit tu aro doman at 8:30.` | I will meet you tomorrow at 8:30. |
 | `Mi mit tu aro doman at 8:30 utu+3.` | I will meet you tomorrow at 8:30 UTC+3. |
 | `Mi rabot aro doman at 8:30 til 9:15 utu+3.` | I will work tomorrow sometime between 8:30 and 9:15 UTC+3. |
@@ -47,6 +50,24 @@ Keep the same word after a verb or a relationship word. `Na Vera vedi tumi.` mea
 Use `pre` or `pos` when the only time you want to give is past or future. `aro` says the clause holds at some instant within the stated time. The tense and stated time must agree. `A dopo B` says the start of A is strictly later than the end of B. Give one affirmative occurrence on each side. A start or finish clause can name a boundary explicitly. A tense or time anchor on the whole comparison applies to A. B must finish before A starts. An unmarked clause leaves its time open.
 
 The relative days are `preyeri`, `yeri`, `odi`, `doman`, and `posdoman`, from two days ago through two days from now. `di` followed by a signed count extends the same calendar convention, as in `di -3` and `di +4`. Calendar days and clock times use the speaker’s local time unless the speaker specifies an offset. With an explicit offset, the relative day is reckoned in that zone.
+
+| Calendar period | Last | This | Next |
+| --- | --- | --- | --- |
+| Week | `previk` | `nauvik` | `posvik` |
+| Weekend | `prevend` | `nauvend` | `posvend` |
+| Month | `premes` | `naumes` | `posmes` |
+| Quarter | `prekvart` | `naukvart` | `poskvart` |
+| Year | `pregod` | `naugod` | `posgod` |
+
+Weeks begin on Monday. `nauvend` means the Saturday and Sunday of the week containing today. On Sunday, `posvend` points to the following weekend. Use `pre` or `pos` to locate an event within a period that could fall on either side of the present moment.
+
+| Local time | Yesterday | Today | Tomorrow |
+| --- | --- | --- | --- |
+| Morning, 06:00 to noon | `yerutro` | `odutro` | `domutro` |
+| Afternoon, noon to 18:00 | `yeraft` | `odaft` | `domaft` |
+| Evening, 18:00 to 22:00 | `yeriven` | `odiven` | `domiven` |
+
+Each period includes its start and excludes its end. A night runs from 22:00 to 06:00 the following day. `yernayt` (“last night”) is the most recent night that has ended. `odnayt` (“tonight”) starts at 22:00 today, and `domnayt` (“tomorrow night”) starts at 22:00 tomorrow.
 
 Write absolute dates as day, month name, and four-digit year. Use 24-hour time after `at`. To specify an offset, use `utu` for UTC or an offset such as `utu+3` or `utu-5:30`. An absolute date and time with an explicit offset normalize to UTC. `til` gives the exclusive end of a window. A clock alone after `til` uses the start date. Give the end date explicitly when the window crosses midnight, as in `odi at 23:00 til doman at 1:00`. An endpoint given as a date starts at midnight. A clock reading without an offset denotes the matching local time or times, including both occurrences during a clock change. A slot that requires one instant takes `nau` or a clock reading with an explicit offset.
 

@@ -30000,3 +30000,221 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a résumé"
 plural = "résumés"
+
+# Relative calendar periods
+
+[words.previk]
+gloss = "last week"
+definition = "The local calendar week immediately before the one containing today. A week runs from Monday at 00:00 up to the following Monday at 00:00."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "last week"
+
+[words.nauvik]
+gloss = "this week"
+definition = "The local calendar week containing today. A week runs from Monday at 00:00 up to the following Monday at 00:00."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this week"
+
+[words.posvik]
+gloss = "next week"
+definition = "The local calendar week immediately after the one containing today. A week runs from Monday at 00:00 up to the following Monday at 00:00."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "next week"
+
+[words.premes]
+gloss = "last month"
+definition = "The local calendar month immediately before the one containing today. A month starts at 00:00 on its first day and ends as the next month begins."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "last month"
+
+[words.naumes]
+gloss = "this month"
+definition = "The local calendar month containing today. A month starts at 00:00 on its first day and ends as the next month begins."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this month"
+
+[words.posmes]
+gloss = "next month"
+definition = "The local calendar month immediately after the one containing today. A month starts at 00:00 on its first day and ends as the next month begins."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "next month"
+
+[words.pregod]
+gloss = "last year"
+definition = "The local calendar year immediately before the one containing today. A year starts on January 1 at 00:00 and ends as the next year begins."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "last year"
+
+[words.naugod]
+gloss = "this year"
+definition = "The local calendar year containing today. A year starts on January 1 at 00:00 and ends as the next year begins."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this year"
+
+[words.posgod]
+gloss = "next year"
+definition = "The local calendar year immediately after the one containing today. A year starts on January 1 at 00:00 and ends as the next year begins."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "next year"
+
+[words.prekvart]
+gloss = "last quarter"
+definition = "The local calendar quarter immediately before the one containing today. Each quarter lasts three months and starts at 00:00 on January 1, April 1, July 1 or October 1."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "last quarter"
+
+[words.naukvart]
+gloss = "this quarter"
+definition = "The local calendar quarter containing today. Each quarter lasts three months and starts at 00:00 on January 1, April 1, July 1 or October 1."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this quarter"
+
+[words.poskvart]
+gloss = "next quarter"
+definition = "The local calendar quarter immediately after the one containing today. Each quarter lasts three months and starts at 00:00 on January 1, April 1, July 1 or October 1."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "next quarter"
+
+[words.prevend]
+gloss = "last weekend"
+definition = "The Saturday and Sunday of the local Monday-to-Sunday week immediately before the one containing today."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "last weekend"
+
+[words.nauvend]
+gloss = "this weekend"
+definition = "The Saturday and Sunday of the local Monday-to-Sunday week containing today."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this weekend"
+
+[words.posvend]
+gloss = "next weekend"
+definition = "The Saturday and Sunday of the local Monday-to-Sunday week immediately after the one containing today."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "next weekend"
+
+[words.yerutro]
+gloss = "yesterday morning"
+definition = "The part of yesterday from 06:00 up to but excluding 12:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "yesterday morning"
+
+[words.odutro]
+gloss = "this morning"
+definition = "The part of today from 06:00 up to but excluding 12:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this morning"
+
+[words.domutro]
+gloss = "tomorrow morning"
+definition = "The part of tomorrow from 06:00 up to but excluding 12:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "tomorrow morning"
+
+[words.yeraft]
+gloss = "yesterday afternoon"
+definition = "The part of yesterday from 12:00 up to but excluding 18:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "yesterday afternoon"
+
+[words.odaft]
+gloss = "this afternoon"
+definition = "The part of today from 12:00 up to but excluding 18:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this afternoon"
+
+[words.domaft]
+gloss = "tomorrow afternoon"
+definition = "The part of tomorrow from 12:00 up to but excluding 18:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "tomorrow afternoon"
+
+[words.yeriven]
+gloss = "yesterday evening"
+definition = "The part of yesterday from 18:00 up to but excluding 22:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "yesterday evening"
+
+[words.odiven]
+gloss = "this evening"
+definition = "The part of today from 18:00 up to but excluding 22:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "this evening"
+
+[words.domiven]
+gloss = "tomorrow evening"
+definition = "The part of tomorrow from 18:00 up to but excluding 22:00 in local time."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "tomorrow evening"
+
+[words.yernayt]
+gloss = "last night"
+definition = "The most recent completed night in local time. Each night starts at 22:00 and runs up to but excludes 06:00 the following day."
+result = "Interval"
+form = "value"
+time_position = "past"
+english = "last night"
+
+[words.odnayt]
+gloss = "tonight"
+definition = "The local time interval from 22:00 today up to but excluding 06:00 tomorrow."
+result = "Interval"
+form = "value"
+time_position = "open"
+english = "tonight"
+
+[words.domnayt]
+gloss = "tomorrow night"
+definition = "The local time interval from 22:00 tomorrow up to but excluding 06:00 the day after tomorrow."
+result = "Interval"
+form = "value"
+time_position = "future"
+english = "tomorrow night"
