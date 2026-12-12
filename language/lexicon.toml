@@ -32237,3 +32237,505 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} portable"
+
+# People in the community, at work and in public life
+
+[words.hedskul]
+gloss = "principal (school head)"
+definition = "The person with overall responsibility for a school's teaching program, staff and daily administration."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a school principal"
+plural = "school principals"
+
+[words.geroy]
+gloss = "hero (admired for courage)"
+definition = "A person admired for deliberately facing serious danger to help others."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hero"
+plural = "heroes"
+
+[words.tsitatel]
+gloss = "reader (of written material)"
+definition = "A person who reads the written work under discussion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reader"
+plural = "readers"
+
+[words.peynter]
+gloss = "painter (visual artist)"
+definition = "An artist who creates images by applying paint to a surface."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a painter"
+plural = "painters"
+
+[words.senyer]
+gloss = "senior (higher grade at work)"
+definition = "An employee in a grade that carries formal responsibility for overseeing the work of lower grades in the same occupation."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a senior employee"
+plural = "senior employees"
+
+[words.soldat]
+gloss = "soldier (army service member)"
+definition = "A person currently serving in the land forces of a country."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a soldier"
+plural = "soldiers"
+
+[words.ofitser]
+gloss = "officer (armed forces)"
+definition = "A member of the armed forces whose appointment by commission grants authority to command within an assigned post."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a commissioned officer"
+plural = "commissioned officers"
+
+[words.mastrov]
+gloss = "master (skilled craftsperson)"
+definition = "A craft worker recognized within a trade as qualified to practice independently and train apprentices."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a master craftsperson"
+plural = "master craftspeople"
+
+[words.skrinvik]
+gloss = "viewer (of screen content)"
+definition = "A person watching the program or recording under discussion on a screen."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a viewer"
+plural = "viewers"
+
+[words.oponent]
+gloss = "opponent (person arguing against)"
+definition = "A person who argues against adopting a particular proposal or policy."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an opponent"
+plural = "opponents"
+
+[words.telehost]
+gloss = "host (presenter of a program)"
+definition = "The person who introduces guests and guides discussion during a radio or television program."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a program host"
+plural = "program hosts"
+
+[words.performer]
+gloss = "performer (live entertainment)"
+definition = "A person presenting an artistic act to a live audience."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a performer"
+plural = "performers"
+
+[words.yunyor]
+gloss = "junior (entry rank at work)"
+definition = "An employee who holds the entry rank in a job series with defined levels of responsibility."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a junior employee"
+plural = "junior employees"
+
+[words.bayer]
+gloss = "buyer (party to a purchase)"
+definition = "The party that agrees to pay a seller a stated price in exchange for goods or services."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a buyer"
+plural = "buyers"
+
+[words.retsnik]
+gloss = "speaker (person giving a talk)"
+definition = "A person who gives an oral presentation to an audience on a particular occasion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a speaker"
+plural = "speakers"
+
+[words.produser]
+gloss = "producer (film production)"
+definition = "A person responsible for securing resources and organizing the production of a film."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a film producer"
+plural = "film producers"
+
+[words.mehanop]
+gloss = "operator (running equipment)"
+definition = "A worker responsible for controlling a machine during its operation."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a machine operator"
+plural = "machine operators"
+
+[words.bekera]
+gloss = "supporter (backer of a candidate)"
+definition = "A person who actively seeks to help a particular candidate win an election."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a political supporter"
+plural = "political supporters"
+
+[words.zastup]
+gloss = "advocate (public supporter)"
+definition = "A person who publicly presents reasons for adopting a particular cause or policy."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an advocate"
+plural = "advocates"
+
+[words.istorian]
+gloss = "historian"
+definition = "A person who studies past human events by comparing and interpreting surviving evidence."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a historian"
+plural = "historians"
+
+[words.kompanion]
+gloss = "companion (on a journey)"
+definition = "A person who joins another on a journey so that they can travel together."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a travel companion"
+plural = "travel companions"
+
+[words.revizor]
+gloss = "reviewer (published criticism)"
+definition = "A person who publishes a reasoned judgment of an artistic or literary work for a general audience."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a reviewer"
+plural = "reviewers"
+
+[words.filosof]
+gloss = "philosopher"
+definition = "A person who systematically examines fundamental questions about reality, knowledge or value through reasoned argument."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a philosopher"
+plural = "philosophers"
+
+[words.podryad]
+gloss = "contractor (independent provider)"
+definition = "A person or business engaged under a contract to deliver a result while retaining control over how the work is done."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an independent contractor"
+plural = "independent contractors"
+
+[words.zayavik]
+gloss = "applicant (formal request)"
+definition = "A person awaiting a decision on a formal request for a position, admission or a benefit."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an applicant"
+plural = "applicants"
+
+[words.obzerver]
+gloss = "observer (independent monitor)"
+definition = "A person assigned to watch and report on proceedings without taking part in the decisions being made."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an observer"
+plural = "observers"
+
+[words.lisner]
+gloss = "listener (receiving speech)"
+definition = "A person paying attention to the words being spoken on a particular occasion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a listener"
+plural = "listeners"
+
+[words.advayzer]
+gloss = "adviser (consulted for decisions)"
+definition = "A person whose assigned role is to recommend a course of action to someone who must make a decision."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an adviser"
+plural = "advisers"
+
+[words.kupets]
+gloss = "market trader (stallholder)"
+definition = "A person who operates a stall selling goods directly to customers at a market."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a market trader"
+plural = "market traders"
+
+[words.analist]
+gloss = "analyst (professional role)"
+definition = "A person paid to examine information systematically and explain what the findings imply for decisions."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an analyst"
+plural = "analysts"
+
+[words.adminor]
+gloss = "administrator (office operations)"
+definition = "A person responsible for the procedures, records and practical arrangements that keep an office running."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an office administrator"
+plural = "office administrators"
+
+[words.lingver]
+gloss = "translator (written language)"
+definition = "A person who writes a text in one language to convey the meaning of a text written in another."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a translator"
+plural = "translators"
+
+[words.tolmats]
+gloss = "interpreter (spoken language)"
+definition = "A person who listens to speech in one language and conveys its meaning aloud in another during an exchange."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an interpreter"
+plural = "interpreters"
+
+[words.klarkis]
+gloss = "clerk (records)"
+definition = "An employee who files, retrieves and updates records as part of routine office work."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a records clerk"
+plural = "records clerks"
+
+[words.aktivist]
+gloss = "activist (public campaigns)"
+definition = "A person who takes part in organized public efforts to change a policy or social practice."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an activist"
+plural = "activists"
+
+[words.ekonomist]
+gloss = "economist"
+definition = "A specialist who studies how goods and services are produced, distributed and consumed and how resources are allocated."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an economist"
+plural = "economists"
+
+[words.selebri]
+gloss = "celebrity (public figure)"
+definition = "A person whose public recognition makes their own activities a recurring subject of attention in the media."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a celebrity"
+plural = "celebrities"
+
+[words.pojarnik]
+gloss = "firefighter"
+definition = "A person trained and assigned to put out fires and rescue people endangered by them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a firefighter"
+plural = "firefighters"
+
+[words.mehanik]
+gloss = "mechanic (vehicle repair)"
+definition = "A person whose job is to find and repair faults in the mechanical parts of vehicles."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a vehicle mechanic"
+plural = "vehicle mechanics"
+
+[words.sefkuh]
+gloss = "chef (head of a kitchen)"
+definition = "The cook responsible for planning menus and directing the preparation of food in a professional kitchen."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a head chef"
+plural = "head chefs"
+
+[words.donator]
+gloss = "donor (charitable gift)"
+definition = "A person or organization that voluntarily gives money or property to support a cause without receiving payment in return."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a donor"
+plural = "donors"
+
+[words.dirijor]
+gloss = "conductor (musical ensemble)"
+definition = "A person who uses gestures to guide a group of musicians through a performance together."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a conductor"
+plural = "conductors"
+
+[words.renter]
+gloss = "tenant (rented dwelling)"
+definition = "A person who has the right to occupy a dwelling in exchange for rent under a rental agreement."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tenant"
+plural = "tenants"
+
+[words.reseps]
+gloss = "receptionist"
+definition = "An employee stationed at the entrance of an organization to greet visitors and direct them to the person or service they need."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a receptionist"
+plural = "receptionists"
+
+[words.bankir]
+gloss = "banker (lending decisions)"
+definition = "A person authorized to decide on a bank's behalf whether to lend money and on what terms."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a banker"
+plural = "bankers"
+
+[words.vijitel]
+gloss = "survivor (lived through danger)"
+definition = "A person who remained alive through a specific event that put their life at risk."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a survivor"
+plural = "survivors"
+
+[words.kolektor]
+gloss = "collector (curated collection)"
+definition = "A person who deliberately acquires and keeps objects of a chosen kind to build a collection."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a collector"
+plural = "collectors"
+
+[words.mayner]
+gloss = "miner (mineral extraction)"
+definition = "A worker whose job is to extract ore, coal or other mineral deposits from the ground in a mine."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a miner"
+plural = "miners"
+
+[words.librar]
+gloss = "librarian"
+definition = "A person whose job is to organize a library's collections and help readers find and use material in them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a librarian"
+plural = "librarians"
+
+[words.kodera]
+gloss = "programmer (writing software)"
+definition = "A person whose job is to write and test instructions in a programming language for computers to execute."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a computer programmer"
+plural = "computer programmers"
