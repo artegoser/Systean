@@ -10,6 +10,7 @@ use super::{Analysis, Error, Form, Kind, Language, Marker, Meaning, TextRange, s
 pub(super) enum RelativeTarget {
     Topic,
     Other,
+    PolarQuestion,
     Statement,
     Retraction,
     Replacement,
@@ -60,6 +61,7 @@ struct Participants {
 struct SentenceContext {
     participants: Participants,
     statement: Option<TextReference>,
+    polar_question: Option<TextReference>,
 }
 
 /// Resolves explicit references across expressions in the order they are analyzed.
@@ -152,10 +154,10 @@ impl<'a> Discourse<'a> {
                 ),
             );
         }
-        let participants = if matches!(meaning, Meaning::Word { root, arguments }
+        let participants = if matches!(head, Meaning::Word { root, arguments }
             if arguments.is_empty()
             && self.language.word(root).result == Kind::Utterance
-            && self.language.word(root).relative_to.is_none())
+            && matches!(self.language.word(root).relative_to, None | Some(RelativeTarget::PolarQuestion)))
         {
             self.previous
                 .as_ref()
@@ -164,16 +166,21 @@ impl<'a> Discourse<'a> {
         } else {
             self.participants(head, &references, written)
         };
+        let polar_question = matches!(head, Meaning::Word { root, arguments }
+            if self.language.word(root).marker == Some(Marker::Question)
+                && arguments[0].question_values(root).next().is_none());
+        let sentence = || TextReference {
+            name: None,
+            sentence: self.sentence,
+            target: TextRange {
+                start: 0,
+                end: written.text.encode_utf16().count(),
+            },
+        };
         self.previous = Some(SentenceContext {
             participants,
-            statement: self.language.is_statement(meaning).then(|| TextReference {
-                name: None,
-                sentence: self.sentence,
-                target: TextRange {
-                    start: 0,
-                    end: written.text.encode_utf16().count(),
-                },
-            }),
+            statement: self.language.is_statement(meaning).then(sentence),
+            polar_question: polar_question.then(sentence),
         });
         self.withdrawn.extend(withdrawn);
         self.sentence += 1;
@@ -230,38 +237,7 @@ impl<'a> Discourse<'a> {
             return Ok(());
         };
         if let Some(target) = self.language.word(root).relative_to {
-            let previous = self.previous.as_ref().ok_or_else(|| {
-                Error::new(format!("`{root}` needs a preceding sentence.")).with_guidance(
-                    "Reference needs context",
-                    format!("Add a sentence that establishes what {root} refers to."),
-                    [],
-                )
-            })?;
-            let participants = &previous.participants;
-            let reference = match target {
-                RelativeTarget::Statement | RelativeTarget::Retraction | RelativeTarget::Replacement => {
-                    let target = previous.statement.clone().ok_or_else(|| {
-                        Error::new(format!("`{root}` needs a statement in the preceding sentence."))
-                    })?;
-                    ResolvedReference { target, entity: None }
-                }
-                RelativeTarget::Topic => participants.topic.clone().ok_or_else(|| {
-                    Error::new(format!("`{root}` needs a named topic. Use a name or set the topic with `top`."))
-                        .with_guidance(
-                            "No named topic to refer to",
-                            "Name the subject in the preceding sentence, or use the person's name here.",
-                            [],
-                        )
-                })?,
-                RelativeTarget::Other => participants.other.clone().ok_or_else(|| {
-                    Error::new(format!("`{root}` needs a single named counterpart. Use a name here."))
-                        .with_guidance(
-                            "No single counterpart to refer to",
-                            format!("The preceding clause must have one named participant besides its subject for {root} to work. Use the person's name here if you mean a particular participant."),
-                            [],
-                        )
-                })?,
-            };
+            let reference = self.resolve_relative(root, target)?;
             references.insert(node.into(), reference);
         }
         for (argument, expected) in arguments.iter().zip(&self.language.word(root).takes) {
@@ -274,6 +250,51 @@ impl<'a> Discourse<'a> {
             }
         }
         Ok(())
+    }
+
+    fn resolve_relative(
+        &self,
+        root: &str,
+        target: RelativeTarget,
+    ) -> Result<ResolvedReference, Error> {
+        let previous = self.previous.as_ref().ok_or_else(|| {
+            Error::new(format!("`{root}` needs a preceding sentence.")).with_guidance(
+                "Reference needs context",
+                format!("Add a sentence that establishes what {root} refers to."),
+                [],
+            )
+        })?;
+        let participants = &previous.participants;
+        Ok(match target {
+            RelativeTarget::PolarQuestion => {
+                let target = previous.polar_question.clone().ok_or_else(|| {
+                    Error::new(format!("`{root}` needs a yes-or-no question in the preceding sentence."))
+                })?;
+                ResolvedReference { target, entity: None }
+            }
+            RelativeTarget::Statement | RelativeTarget::Retraction | RelativeTarget::Replacement => {
+                let target = previous.statement.clone().ok_or_else(|| {
+                    Error::new(format!("`{root}` needs a statement in the preceding sentence."))
+                })?;
+                ResolvedReference { target, entity: None }
+            }
+            RelativeTarget::Topic => participants.topic.clone().ok_or_else(|| {
+                Error::new(format!("`{root}` needs a named topic. Use a name or set the topic with `top`."))
+                    .with_guidance(
+                        "No named topic to refer to",
+                        "Name the subject in the preceding sentence, or use the person's name here.",
+                        [],
+                    )
+            })?,
+            RelativeTarget::Other => participants.other.clone().ok_or_else(|| {
+                Error::new(format!("`{root}` needs a single named counterpart. Use a name here."))
+                    .with_guidance(
+                        "No single counterpart to refer to",
+                        format!("The preceding clause must have one named participant besides its subject for {root} to work. Use the person's name here if you mean a particular participant."),
+                        [],
+                    )
+            })?,
+        })
     }
 
     fn check_marked_value(

@@ -28212,3 +28212,21 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a brief pause"
 plural = "brief pauses"
+
+# Answers to yes-or-no questions
+
+[words.neyt]
+gloss = "no (answer)"
+definition = "The speaker denies the entire proposition asked about in the immediately preceding yes-or-no question, including any negation."
+relative_to = "polar_question"
+result = "Utterance"
+form = "value"
+english = "no"
+
+[words.yesa]
+gloss = "yes (answer)"
+definition = "The speaker affirms the entire proposition asked about in the immediately preceding yes-or-no question, including any negation."
+relative_to = "polar_question"
+result = "Utterance"
+form = "value"
+english = "yes"

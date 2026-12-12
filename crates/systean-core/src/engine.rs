@@ -960,7 +960,7 @@ impl Language {
                         && (word.form == Form::Value
                             || word.form == Form::Utterance && word.takes == [Proposition])
                 }
-                Some(RelativeTarget::Retraction) => {
+                Some(RelativeTarget::Retraction | RelativeTarget::PolarQuestion) => {
                     word.result == Utterance && word.form == Form::Value
                 }
                 Some(RelativeTarget::Replacement) => {

@@ -1806,6 +1806,43 @@ fn assertive_wrappers_preserve_discourse_introductions() {
 }
 
 #[test]
+fn short_answers_refer_to_the_immediately_preceding_yes_or_no_question() {
+    let language = Language::standard().unwrap();
+    for (question, answer) in [
+        ("Kes tu ne rabot?", "Yesa."),
+        ("Kes tu audi mi kare mi gov “pruve”?", "Neyt."),
+        (
+            "Kes tu asker ki kes kesi rabot ku?",
+            "Yesa kare mi audi tu.",
+        ),
+    ] {
+        let (written, _) = document_round_trip(&language, &format!("Sal. {question} {answer}"));
+        let reference = written[2].words[0].reference.as_ref().unwrap();
+        assert_eq!(reference.sentence, 1);
+        assert_eq!(reference.name, None);
+        assert_eq!(reference.target.start, 0);
+        assert_eq!(
+            reference.target.end,
+            written[1].analysis.written.encode_utf16().count()
+        );
+    }
+    for source in [
+        "Tu rabot. Yesa.",
+        "Kes kesi rabot? Neyt.",
+        "Kes tu vedi kesi? Yesa.",
+        "Mi asker ki kes tu rabot ku. Neyt.",
+        "Kes tu rabot? Sal. Yesa.",
+        "Kes tu rabot? Yesa. Neyt.",
+    ] {
+        let error = language.inspect_text(source, false).unwrap_err();
+        assert!(
+            error.to_string().contains("yes-or-no question"),
+            "{source} {error}"
+        );
+    }
+}
+
+#[test]
 fn relative_references_require_a_clear_previous_target() {
     let language = Language::standard().unwrap();
     for standalone in [
@@ -1814,6 +1851,8 @@ fn relative_references_require_a_clear_previous_target() {
         "Kor mi viv.",
         "Klar tu mov.",
         "Ret.",
+        "Yesa.",
+        "Neyt.",
         "Na Vera vedi tara.",
     ] {
         let phonemes = language
