@@ -333,6 +333,7 @@ verb = "die"
 english = "{0} {verb}"
 
 [words.nov]
+modifier = "new"
 gloss = "new"
 definition = "The time since the first came into existence falls within the range classified as recent by the second."
 result = "Proposition"
@@ -341,6 +342,7 @@ verb = "be"
 english = "{0} {verb} new according to {1}"
 
 [words.vet]
+modifier = "old"
 gloss = "old"
 definition = "The time since the first came into existence falls within the range classified as old by the second."
 result = "Proposition"
@@ -4507,6 +4509,7 @@ verb = "be"
 english = "{0} {verb} warmer than {1}"
 
 [words.mokro]
+modifier = "wet"
 gloss = "wet (liquid on surface)"
 definition = "Liquid is present on the exposed surface of the first."
 result = "Proposition"
@@ -4515,6 +4518,7 @@ verb = "be"
 english = "{0} {verb} wet"
 
 [words.sukhano]
+modifier = "dry"
 gloss = "dry (surface condition)"
 definition = "The exposed surface of the first is free of liquid."
 result = "Proposition"
@@ -4523,6 +4527,7 @@ verb = "be"
 english = "{0} {verb} dry"
 
 [words.tsita]
+modifier = "clean"
 gloss = "clean (free of dirt)"
 definition = "The exposed surface of the first is free of dirt and unwanted residue visible to the unaided eye."
 result = "Proposition"
@@ -4531,6 +4536,7 @@ verb = "be"
 english = "{0} {verb} clean"
 
 [words.gryaz]
+modifier = "dirty"
 gloss = "dirty (soiled)"
 definition = "Dirt or unwanted residue visible to the unaided eye is present on the exposed surface of the first."
 result = "Proposition"
@@ -9762,6 +9768,7 @@ verb = "be"
 english = "{0} {verb} at {1} without companions"
 
 [words.silenta]
+modifier = "silent"
 gloss = "silent (emitting no audible sound)"
 definition = "The first emits no sound within the range of human hearing."
 result = "Proposition"
@@ -13386,6 +13393,7 @@ english = "{0} {verb} a hue"
 plural = "hues"
 
 [words.nerola]
+modifier = "black"
 gloss = "black (sample color)"
 definition = "The sample has an sRGB HSL color with lightness below 10%, independent of its hue and saturation."
 result = "Proposition"
@@ -13394,6 +13402,7 @@ verb = "be"
 english = "{0} {verb} black"
 
 [words.albeta]
+modifier = "white"
 gloss = "white (sample color)"
 definition = "The sample has an sRGB HSL color with lightness at least 90% and sRGB chroma below 8%, measured as the difference between the largest and smallest sRGB components."
 result = "Proposition"
@@ -13402,6 +13411,7 @@ verb = "be"
 english = "{0} {verb} white"
 
 [words.griseva]
+modifier = "gray"
 gloss = "gray (sample color)"
 definition = "The sample has an sRGB HSL color with lightness from 10% inclusive to 90% exclusive and an sRGB chroma below 8%, measured as the difference between the largest and smallest sRGB components."
 result = "Proposition"
@@ -13410,6 +13420,7 @@ verb = "be"
 english = "{0} {verb} gray"
 
 [words.rossa]
+modifier = "red"
 gloss = "red (sample color)"
 definition = "The sample has an sRGB HSL color with sRGB chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 345° inclusive around the hue circle to 15° exclusive, with lightness below 70%. Within those ranges, the hue is at least 345°, lightness is at least 45%, or HSL saturation is at least 70%."
 result = "Proposition"
@@ -13434,6 +13445,7 @@ verb = "be"
 english = "{0} {verb} brown"
 
 [words.jeltara]
+modifier = "yellow"
 gloss = "yellow (sample color)"
 definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 45° inclusive to 70° exclusive."
 result = "Proposition"
@@ -13442,6 +13454,7 @@ verb = "be"
 english = "{0} {verb} yellow"
 
 [words.verdeka]
+modifier = "green"
 gloss = "green (sample color)"
 definition = "The sample has an sRGB HSL color with a chroma of at least 8%, measured as the difference between the largest and smallest sRGB components, lightness at least 10%, and hue from 70° inclusive to 160° exclusive."
 result = "Proposition"
@@ -13682,6 +13695,7 @@ verb = "be"
 english = "{0} {verb} horizontal"
 
 [words.okruga]
+modifier = "round"
 gloss = "round (circular outline)"
 definition = "The outline of the first object in the specified plane forms a circle at the stated measurement precision."
 result = "Proposition"
@@ -21705,6 +21719,7 @@ verb = "book"
 english = "{0} {verb} {1} at {2}"
 
 [words.goted]
+modifier = "ready-to-eat"
 gloss = "ready to eat (preparation complete)"
 definition = "All steps needed to prepare the food for the intended meal have been completed, so it can be served and eaten now."
 result = "Proposition"
@@ -22597,6 +22612,7 @@ verb = "accompany"
 english = "{0} {verb} {1} to {2}"
 
 [words.mertvi]
+modifier = "dead"
 gloss = "dead (formerly alive)"
 definition = "The organism was once alive and its life has irreversibly ended."
 result = "Proposition"
@@ -22625,6 +22641,7 @@ past = "referred"
 english = "{0} {verb} {1} to {2}"
 
 [words.zdravi]
+modifier = "healthy"
 gloss = "healthy (current functioning)"
 definition = "The person’s physical and mental condition allows their usual activities without symptoms or impairment that limit those activities."
 result = "Proposition"
@@ -22644,6 +22661,7 @@ verb = "exercise"
 english = "{0} {verb} at {1}"
 
 [words.unvel]
+modifier = "ill"
 gloss = "ill (currently unwell)"
 definition = "The person is experiencing a health problem that disrupts their usual physical or mental functioning."
 result = "Proposition"
@@ -22727,6 +22745,7 @@ verb = "shiver"
 english = "{0} {verb}"
 
 [words.slepoy]
+modifier = "blind"
 gloss = "blind (no sight)"
 definition = "The person has no visual perception, including perception of light."
 result = "Proposition"
@@ -23018,6 +23037,7 @@ verb = "be"
 english = "{0} {verb} open to visitors"
 
 [words.otvero]
+modifier = "open"
 gloss = "open (passage clear)"
 definition = "The door, gate, or similar barrier is positioned to allow passage through the opening it controls."
 result = "Proposition"
@@ -24683,6 +24703,7 @@ verb = "be"
 english = "{0} {verb} bald"
 
 [words.bosoy]
+modifier = "barefoot"
 gloss = "barefoot"
 definition = "The person has no footwear or other covering on either foot."
 result = "Proposition"
@@ -27542,6 +27563,7 @@ verb = "be"
 english = "{0} {verb} switched on"
 
 [words.avtonom]
+modifier = "self-employed"
 gloss = "self-employed"
 definition = "The person earns income by operating their own business or professional practice on their own account."
 result = "Proposition"
@@ -27746,6 +27768,7 @@ verb = "be"
 english = "{0} {verb} familiar to {1}"
 
 [words.jenat]
+modifier = "married"
 gloss = "married (current marital status)"
 definition = "The person has a spouse under the rules that govern recognition of the marriage."
 result = "Proposition"
@@ -27762,6 +27785,7 @@ verb = "be"
 english = "{0} {verb} evenly spaced in time"
 
 [words.sloman]
+modifier = "broken"
 gloss = "broken (physical damage prevents use)"
 definition = "Physical damage prevents the object from performing its intended function."
 result = "Proposition"
@@ -27866,6 +27890,7 @@ verb = "be"
 english = "{0} {verb} qualified for {1}"
 
 [words.otstav]
+modifier = "retired"
 gloss = "retired (from paid work)"
 definition = "The person has left their regular working career with the intention of remaining outside it."
 result = "Proposition"
@@ -27898,6 +27923,7 @@ verb = "be"
 english = "{0} {verb} visible to {1}"
 
 [words.validen]
+modifier = "valid"
 gloss = "valid (authorization in force)"
 definition = "The document is recognized by the issuing authority for its intended use at the stated time and has neither expired nor been revoked."
 result = "Proposition"
@@ -33286,6 +33312,7 @@ english = "{0} {verb} an outline"
 plural = "outlines"
 
 [words.krivaya]
+modifier = "curved"
 gloss = "curved (continuous bend)"
 definition = "The path bends smoothly over at least part of its length."
 result = "Proposition"
@@ -38060,6 +38087,7 @@ english = "{0} {verb} a jeweler"
 plural = "jewelers"
 
 [words.moloden]
+modifier = "young"
 gloss = "young (age by a stated standard)"
 definition = "The age of the first falls within the range the second classifies as young for beings of that kind."
 result = "Proposition"
@@ -38068,6 +38096,7 @@ verb = "be"
 english = "{0} {verb} young according to {1}"
 
 [words.beden]
+modifier = "poor"
 gloss = "poor (basic needs unmet)"
 definition = "The person lacks the resources to pay for basic necessities such as food and shelter."
 result = "Proposition"
@@ -38086,6 +38115,7 @@ verb = "withdraw"
 english = "{0} {verb} from social contact"
 
 [words.iritan]
+modifier = "irritable"
 gloss = "irritable"
 definition = "The person is in a state in which even minor disturbances readily provoke annoyance."
 result = "Proposition"
@@ -38094,6 +38124,7 @@ verb = "be"
 english = "{0} {verb} irritable"
 
 [words.nervoz]
+modifier = "tense"
 gloss = "on edge (tense and alert)"
 definition = "The person remains tense and unusually alert in anticipation of something unwelcome."
 result = "Proposition"
@@ -38424,6 +38455,7 @@ english = "{0} {verb} a rag"
 plural = "rags"
 
 [words.lohman]
+modifier = "tattered"
 gloss = "tattered (fabric)"
 definition = "The fabric of the item is torn in many places, leaving loose strips along the tears."
 result = "Proposition"
@@ -38472,6 +38504,7 @@ english = "{0} {verb} a cart"
 plural = "carts"
 
 [words.slimra]
+modifier = "slender"
 gloss = "slender (body build)"
 definition = "The person has a narrow torso and limbs in proportion to their height compared with others of the same age and sex."
 result = "Proposition"
@@ -38480,6 +38513,7 @@ verb = "be"
 english = "{0} {verb} slender"
 
 [words.rusvol]
+modifier = "dark blond"
 gloss = "dark blond (hair color)"
 definition = "The hair has a muted golden or ashy color at the dark end of the blond range, lighter than light brown."
 result = "Proposition"
@@ -38488,6 +38522,7 @@ verb = "be"
 english = "{0} {verb} dark blond"
 
 [words.visok]
+modifier = "tall"
 gloss = "tall (person by a stated standard)"
 definition = "The person’s standing height exceeds the threshold the second uses for people in the relevant comparison group."
 result = "Proposition"
@@ -38496,6 +38531,7 @@ verb = "be"
 english = "{0} {verb} tall according to {1}"
 
 [words.malen]
+modifier = "small"
 gloss = "small (overall size)"
 definition = "The overall physical size of the first falls below the threshold the second uses for objects of its kind."
 result = "Proposition"
@@ -38504,6 +38540,7 @@ verb = "be"
 english = "{0} {verb} small according to {1}"
 
 [words.gromada]
+modifier = "large"
 gloss = "large (overall size)"
 definition = "The overall physical size of the first exceeds the threshold the second uses for objects of its kind."
 result = "Proposition"
@@ -38512,6 +38549,7 @@ verb = "be"
 english = "{0} {verb} large according to {1}"
 
 [words.narova]
+modifier = "narrow"
 gloss = "narrow (width by a stated standard)"
 definition = "The usable width across the first falls below what the second considers normal for a passage of that kind."
 result = "Proposition"
@@ -38520,6 +38558,7 @@ verb = "be"
 english = "{0} {verb} narrow according to {1}"
 
 [words.tesnen]
+modifier = "cramped"
 gloss = "cramped (space for movement)"
 definition = "The available space prevents an occupant from making the ordinary movements required for the intended use of the place."
 result = "Proposition"
@@ -38528,6 +38567,7 @@ verb = "be"
 english = "{0} {verb} cramped"
 
 [words.sumrak]
+modifier = "dimly lit"
 gloss = "dimly lit"
 definition = "The light in a place lets a person with ordinary unaided vision distinguish nearby shapes but is too weak to read ordinary print easily."
 result = "Proposition"
@@ -38536,6 +38576,7 @@ verb = "be"
 english = "{0} {verb} dimly lit"
 
 [words.dusnota]
+modifier = "stuffy"
 gloss = "stuffy (air in a place)"
 definition = "The air in the place feels unpleasantly close to its occupants because little fresh air circulates."
 result = "Proposition"
@@ -38544,6 +38585,7 @@ verb = "be"
 english = "{0} {verb} stuffy"
 
 [words.znoyna]
+modifier = "sweltering"
 gloss = "sweltering (air temperature)"
 definition = "The air in the place is so hot that people at rest there feel uncomfortably overheated."
 result = "Proposition"
@@ -38595,6 +38637,7 @@ english = "{0} {verb} a summer cottage"
 plural = "summer cottages"
 
 [words.stolpim]
+modifier = "crowded"
 gloss = "crowded (restricting movement)"
 definition = "People occupy the place so densely that a person passing through must repeatedly slow down or change direction to avoid others."
 result = "Proposition"
@@ -38603,6 +38646,7 @@ verb = "be"
 english = "{0} {verb} crowded"
 
 [words.pianen]
+modifier = "drunk"
 gloss = "drunk (impaired by alcohol)"
 definition = "Alcohol has affected the person enough to impair their balance, speech or judgment."
 result = "Proposition"
@@ -38611,6 +38655,7 @@ verb = "be"
 english = "{0} {verb} drunk"
 
 [words.trezven]
+modifier = "sober"
 gloss = "sober (free of alcohol impairment)"
 definition = "The person’s present mental and physical abilities are free of impairment from alcohol."
 result = "Proposition"
@@ -38657,6 +38702,7 @@ verb = "swear"
 english = "{0} {verb} at {1}"
 
 [words.lipnet]
+modifier = "sticky"
 gloss = "sticky (surface adhesion)"
 definition = "A surface of the item adheres briefly to a finger pressed against it and resists the finger being lifted away."
 result = "Proposition"
@@ -38964,6 +39010,7 @@ verb = "accept"
 english = "{0} {verb} {1}"
 
 [words.zaduman]
+modifier = "pensive"
 gloss = "be lost in thought"
 definition = "The person’s attention is so absorbed in reflection that events nearby go unnoticed."
 result = "Proposition"
@@ -39078,6 +39125,7 @@ verb = "be"
 english = "{0} {verb} one floor below {1}"
 
 [words.nastej]
+modifier = "wide-open"
 gloss = "wide open (door or window)"
 definition = "The movable part of the opening has been moved as far from the closed position as its fittings allow."
 result = "Proposition"
@@ -39104,6 +39152,7 @@ english = "{0} {verb} a recess"
 plural = "recesses"
 
 [words.prispuga]
+modifier = "timid"
 gloss = "timid (easily frightened)"
 definition = "The person habitually hesitates to act in unfamiliar situations because they anticipate danger or disapproval."
 result = "Proposition"
@@ -39343,6 +39392,7 @@ verb = "be"
 english = "{0} {verb} fleeting"
 
 [words.tonkava]
+modifier = "fine-featured"
 gloss = "fine-featured"
 definition = "The person has facial features with narrow contours and a slight structure in proportion to the face."
 result = "Proposition"
@@ -39351,6 +39401,7 @@ verb = "have"
 english = "{0} {verb} delicate features"
 
 [words.temnoglas]
+modifier = "dark-eyed"
 gloss = "dark-eyed"
 definition = "The person’s irises are a deep shade of brown that appears nearly black in ordinary daylight."
 result = "Proposition"
@@ -39426,6 +39477,7 @@ english = "{0} {verb} a trade guild"
 plural = "trade guilds"
 
 [words.ranimen]
+modifier = "sensitive"
 gloss = "sensitive to criticism"
 definition = "Even slight signs of disapproval readily cause the person to feel hurt or embarrassed."
 result = "Proposition"
@@ -39463,6 +39515,7 @@ verb = "yell"
 english = "{0} {verb} at full volume"
 
 [words.pognut]
+modifier = "misshapen"
 gloss = "bent out of shape"
 definition = "The item has been forced into a distorted shape that persists when the pressure is removed."
 result = "Proposition"
@@ -39471,6 +39524,7 @@ verb = "be"
 english = "{0} {verb} bent out of shape"
 
 [words.rizhik]
+modifier = "reddish brown"
 gloss = "reddish brown (surface color)"
 definition = "The surface has a brown color with a visible red tint in neutral daylight."
 result = "Proposition"
@@ -39479,6 +39533,7 @@ verb = "be"
 english = "{0} {verb} reddish brown"
 
 [words.vinoshen]
+modifier = "worn-out"
 gloss = "worn out (fabric article)"
 definition = "Repeated use has thinned or frayed the material until it no longer serves its original purpose adequately."
 result = "Proposition"
@@ -39552,6 +39607,7 @@ verb = "face"
 english = "{0} {verb} onto {1}"
 
 [words.obitaem]
+modifier = "occupied"
 gloss = "occupied (dwelling)"
 definition = "At least one person currently uses the dwelling as a residence, whether or not present at this instant."
 result = "Proposition"
@@ -39560,6 +39616,7 @@ verb = "be"
 english = "{0} {verb} occupied"
 
 [words.bezjil]
+modifier = "vacant"
 gloss = "vacant (dwelling)"
 definition = "No one currently uses the dwelling as a residence and its previous occupants have moved out."
 result = "Proposition"
@@ -39607,6 +39664,7 @@ english = "{0} {verb} a junior official"
 plural = "junior officials"
 
 [words.samokorm]
+modifier = "self-supporting"
 gloss = "self-supporting (earning a living)"
 definition = "The person meets their ordinary living expenses from their own earnings without financial support from someone else."
 result = "Proposition"
@@ -39624,6 +39682,7 @@ verb = "obstruct"
 english = "{0} {verb} {1}"
 
 [words.zvutih]
+modifier = "faint"
 gloss = "faint (sound)"
 definition = "The sound is barely loud enough for an attentive listener at the point of observation to hear."
 result = "Proposition"
@@ -39676,6 +39735,7 @@ verb = "sparkle"
 english = "{0} {verb}"
 
 [words.bonyen]
+modifier = "gaunt"
 gloss = "gaunt (appearance)"
 definition = "The person’s face is so thin that the cheekbones and hollows beneath them stand out."
 result = "Proposition"
@@ -39684,6 +39744,7 @@ verb = "look"
 english = "{0} {verb} gaunt"
 
 [words.ostronos]
+modifier = "pointed"
 gloss = "pointed (tapering tip)"
 definition = "The first narrows toward an end where its sides meet at an acute angle."
 result = "Proposition"
@@ -39692,6 +39753,7 @@ verb = "taper"
 english = "{0} {verb} to a point"
 
 [words.barehed]
+modifier = "bareheaded"
 gloss = "bareheaded"
 definition = "The person has no hat, scarf or other covering on their head."
 result = "Proposition"
@@ -39700,6 +39762,7 @@ verb = "be"
 english = "{0} {verb} bareheaded"
 
 [words.blondi]
+modifier = "pale blond"
 gloss = "pale blond (hair color)"
 definition = "The hair is a very light shade of yellow, close to the color of straw in daylight."
 result = "Proposition"
@@ -39774,6 +39837,7 @@ english = "{0} {verb} a layout"
 plural = "layouts"
 
 [words.ovalna]
+modifier = "oval"
 gloss = "oval (outline)"
 definition = "The outline is a closed rounded curve with one axis longer than the perpendicular axis through its center."
 result = "Proposition"
@@ -39843,6 +39907,7 @@ verb = "glance"
 english = "{0} {verb} sideways at {1}"
 
 [words.ploskat]
+modifier = "flat"
 gloss = "flat (thin profile)"
 definition = "The distance between the two broad faces of the object is small compared with both its length and its width."
 result = "Proposition"
@@ -39895,6 +39960,7 @@ verb = "defy"
 english = "{0} {verb} description by {1}"
 
 [words.zalasna]
+modifier = "grimy"
 gloss = "grimy (surface)"
 definition = "A layer of dirt and grease has accumulated on the exposed surface of the object."
 result = "Proposition"
@@ -39940,6 +40006,7 @@ verb = "empty"
 english = "{0} {verb} out"
 
 [words.prostorno]
+modifier = "spacious"
 gloss = "spacious"
 definition = "The available floor space lets the people present move about freely without crowding one another."
 result = "Proposition"
@@ -39948,6 +40015,7 @@ verb = "be"
 english = "{0} {verb} spacious"
 
 [words.tipsik]
+modifier = "tipsy"
 gloss = "tipsy"
 definition = "A small amount of alcohol has produced a perceptible change in mood without obvious difficulty speaking or walking."
 result = "Proposition"
@@ -39956,6 +40024,7 @@ verb = "be"
 english = "{0} {verb} tipsy"
 
 [words.girtha]
+modifier = "stout"
 gloss = "stout (body build)"
 definition = "The person has a broad, thick torso with a large waist relative to their height."
 result = "Proposition"

@@ -884,6 +884,8 @@ fn argument(language: &Language, node: &Meaning, style: RenderStyle, group: bool
         );
     if group
         && (time_boundary
+            || (!style.compact
+                && matches!(node, Meaning::ClassEntity {root,arguments,..} if !arguments.is_empty() && !language.word(root).is_relation()))
             || matches!(node, Meaning::Word { arguments, .. } if !arguments.is_empty()))
     {
         grouped(language, node, text)
@@ -1061,13 +1063,27 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
     let spoken = style.spoken;
     let literal = match meaning {
         Meaning::Name { name } => return name_phrase(language, meaning, name, spoken),
-        Meaning::ClassEntity { root, arguments } => {
+        Meaning::Modifier { root } => return Phrase::from(root).tag(meaning),
+        Meaning::ClassEntity {
+            root,
+            arguments,
+            modifiers,
+        } => {
             return Phrase::join(
-                std::iter::once(Phrase::from(root).tag(meaning)).chain(
-                    arguments
-                        .iter()
-                        .map(|arg| argument(language, arg, style, true)),
-                ),
+                modifiers
+                    .iter()
+                    .map(|m| render(language, m, style))
+                    .chain(std::iter::once(Phrase::from(root).tag(meaning)))
+                    .chain(arguments.iter().map(|arg| {
+                        if !style.compact
+                            && !language.word(root).is_relation()
+                            && matches!(arg, Meaning::ClassEntity { .. })
+                        {
+                            grouped(language, arg, render(language, arg, style))
+                        } else {
+                            argument(language, arg, style, true)
+                        }
+                    })),
                 " ",
             );
         }

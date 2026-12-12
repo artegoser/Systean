@@ -522,3 +522,10 @@ month without a year	Nau iuno.	Now is in June.
 month in a calendar date	2 iulio 2019 iulio.	July 2, 2019 is in July.
 one person with two actions	Mu ki ref mujin va sidet va bibe pivno ku.	At least one man is seated and drinks beer.
 one person with a negated action	Mu ki ref mujin va sidet va ne bibe pivno va kantera ku.	At least one man is seated, does not drink beer, and sings.
+a room description	Tesnen mansarda pohoda kloseta.	A cramped garret looks like a clothes wardrobe.
+personal belongings	Kapa mi pognut. Mi vedi vet kapa tu.	My hat is bent out of shape. I see your old hat.
+a family possession	Mi vedi kniga mama mi.	I see my mother's book.
+a recipient and an owner	Mi don kniga tu. Mi don ki kniga mi ku tu.	I give a book to you. I give my book to you.
+two properties	Mi vedi vet jeltara domo.	I see an old yellow house.
+a named owner	Mi vedi komnata na Vera.	I see Vera's room.
+a storage location	Pre mi sahrani nov fail diskof tu.	I saved a new file to your storage disk.

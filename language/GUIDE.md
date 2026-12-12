@@ -19,6 +19,12 @@
 - Subjective words select the kind of feeling. `amori` expresses lasting attachment, `romat` romantic attraction, and `afek` affection. The qualitative degrees in order are `leto` (mild), `moder` (moderate), `forte` (strong), and `vasto` (intense). Omitting the degree leaves the strength open. `Mi amori tu.` says I feel a lasting attachment to you. `Mi amori tu moder.` says the attachment is moderate. An explicit degree applies to the closest predicate that can take it. To give a degree to an outer predicate, close the inner one with `ki … ku` first. Numeric degrees from zero to one use a separate scale.
 - Use `eni` to make the open degree explicit. Zero is the lower endpoint of the numeric degree scale. Both `Mi ne amori tu.` and `Mi ne amori tu eni.` deny lasting attachment at every degree. `Kes tu romat mi eni?` asks whether you feel romantic attraction to me at any intensity.
 
+## Describing a noun
+
+Put properties before the noun and its owner after it. `Mi vedi vet jeltara domo.` means “I see an old yellow house.” In `Mi vedi vet kapa tu.` (“I see your old hat”), `vet` describes the hat and `tu` says whose it is. A relative property such as `vet` uses the speaker’s judgment here. Use a full predicate to specify another judge.
+
+Owners can include a relationship. `Mi vedi kniga mama mi.` means “I see my mother’s book.” An open participant slot takes priority over an owner. In `Mi don kniga tu.` (“I give a book to you”), `tu` is the recipient. Group the noun and its owner together to keep them in one slot, as in `Mi don ki kniga mi ku tu.` (“I give my book to you”).
+
 ## Who is included?
 
 | Word | People included | Example |

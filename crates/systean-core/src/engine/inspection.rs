@@ -95,7 +95,15 @@ fn map_nodes<'a>(
     if let Meaning::Binding { body, .. } = node {
         map_nodes(language, body, argument, positions);
     }
-    if let Meaning::ClassEntity { root, arguments } = node {
+    if let Meaning::ClassEntity {
+        root,
+        arguments,
+        modifiers,
+    } = node
+    {
+        for modifier in modifiers {
+            map_nodes(language, modifier, None, positions);
+        }
         for (index, arg) in arguments.iter().enumerate() {
             map_nodes(
                 language,
@@ -156,7 +164,7 @@ pub(super) fn words(
             let is_name_marker = is_name && previous != Some(*owner);
             previous = Some(*owner);
             let lexical_root = match position.node {
-                Meaning::Word { root, .. } | Meaning::ClassEntity { root, .. } if scope.is_none() => {
+                Meaning::Word { root, .. } | Meaning::Modifier {root} | Meaning::ClassEntity { root, .. } if scope.is_none() => {
                     Some(root.as_str())
                 }
                 Meaning::Name { .. } if is_name_marker => Some(language.marker(Marker::Name)),
@@ -234,6 +242,8 @@ pub(super) fn words(
             };
             let role = if scope.is_some() {
                 "Scope boundary".into()
+            } else if matches!(position.node, Meaning::Modifier {..}) {
+                "Noun modifier".into()
             } else if is_name_marker {
                 "Introduces a name".into()
             } else if let Some((parent, index, kind)) = position.argument {

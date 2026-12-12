@@ -410,6 +410,8 @@ struct PluralPronoun {
 #[serde(deny_unknown_fields)]
 pub struct Word {
     pub gloss: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modifier: Option<String>,
     pub definition: String,
     pub result: Kind,
     #[serde(default, skip_serializing)]
@@ -555,9 +557,16 @@ pub enum Meaning {
     Name {
         name: String,
     },
-    /// An independent existential argument of its enclosing predicate, or a standalone noun phrase.
+    /// A property restricted to its enclosing noun. The speaker supplies the
+    /// standard of comparison for two-place properties in this position.
+    Modifier {
+        root: String,
+    },
+    /// A noun, its ordered properties and an optional owner or relation target.
     ClassEntity {
         root: String,
+        #[serde(skip_serializing_if = "Vec::is_empty")]
+        modifiers: Vec<Meaning>,
         #[serde(skip_serializing_if = "Vec::is_empty")]
         arguments: Vec<Meaning>,
     },
@@ -625,9 +634,10 @@ impl Meaning {
             while let Some(node) = stack.pop() {
                 match node {
                     Self::QuestionValue { kind } => return Some(*kind),
-                    Self::Word { root, arguments } | Self::ClassEntity { root, arguments }
-                        if root != question =>
-                    {
+                    Self::Word { root, arguments }
+                    | Self::ClassEntity {
+                        root, arguments, ..
+                    } if root != question => {
                         stack.extend(arguments.iter().rev());
                     }
                     Self::Binding { body, .. } => stack.push(body),
@@ -827,6 +837,19 @@ impl Language {
                 return Err(Error::new(format!(
                     "Invalid measurement constraint for `{root}`."
                 )));
+            }
+            if let Some(modifier) = &word.modifier
+                && (modifier.trim().is_empty()
+                    || modifier.contains(['{', '}'])
+                    || !word.can_share_actor()
+                    || word.occurrence
+                    || word.marker.is_some()
+                    || !matches!(
+                        word.takes.as_slice(),
+                        [Kind::Entity] | [Kind::Entity, Kind::Entity]
+                    ))
+            {
+                return Err(Error::new(format!("Invalid noun modifier for `{root}`.")));
             }
             english::validate_template(root, word)?;
             if let Some(marker) = word.marker
@@ -1218,8 +1241,10 @@ impl Language {
         if let Meaning::Binding { body, .. } = meaning {
             self.fill_default_intensities(body);
         }
-        if let Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } =
-            meaning
+        if let Meaning::Word { root, arguments }
+        | Meaning::ClassEntity {
+            root, arguments, ..
+        } = meaning
         {
             for argument in arguments.iter_mut() {
                 self.fill_default_intensities(argument);
@@ -1404,7 +1429,10 @@ impl Language {
 
     fn has_unresolved_value(&self, node: &Meaning) -> bool {
         match node {
-            Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } => {
+            Meaning::Word { root, arguments }
+            | Meaning::ClassEntity {
+                root, arguments, ..
+            } => {
                 self.word(root).unresolved
                     || arguments
                         .iter()
@@ -1429,7 +1457,12 @@ impl Language {
             return entity;
         }
         match claim {
-            Meaning::ClassEntity { root, arguments } => Meaning::ClassEntity {
+            Meaning::ClassEntity {
+                root,
+                arguments,
+                modifiers,
+            } => Meaning::ClassEntity {
+                modifiers: modifiers.clone(),
                 root: root.clone(),
                 arguments: arguments
                     .iter()

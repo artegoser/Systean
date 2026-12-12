@@ -24,6 +24,7 @@ pub(super) fn parse(
         depth: 0,
         binders: Vec::new(),
         question: false,
+        pending_argument: false,
         spoken,
         numbers: Vec::new(),
         conjunctions: HashMap::new(),
@@ -126,9 +127,10 @@ fn check_time_scope(
 ) -> Result<u8, Error> {
     let allowed = viable_time_directions(allowed)?;
     let (root, arguments) = match node {
-        Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } => {
-            (root, arguments)
-        }
+        Meaning::Word { root, arguments }
+        | Meaning::ClassEntity {
+            root, arguments, ..
+        } => (root, arguments),
         Meaning::Binding { body, .. } => {
             check_time_scope(language, body, ALL_TIMES, false)?;
             return Ok(allowed);
@@ -265,7 +267,9 @@ fn check_arguments(
                 language.check_entity_role(expected, class)?;
             }
         }
-        Meaning::ClassEntity { root, arguments } => {
+        Meaning::ClassEntity {
+            root, arguments, ..
+        } => {
             if !allows_class_entity {
                 return Err(Error::new(format!(
                     "Use `{root}` directly as the subject or an argument of a predicate. Use a quantified label if you need to refer to the same entity in more than one place."
@@ -311,6 +315,7 @@ struct Parser<'a> {
     depth: usize,
     binders: Vec<(Option<String>, Kind)>,
     question: bool,
+    pending_argument: bool,
     spoken: bool,
     numbers: Vec<Range<usize>>,
     conjunctions: HashMap<*const Meaning, [Range<usize>; 2]>,
@@ -472,7 +477,13 @@ impl Parser<'_> {
         // At a clause boundary the noun itself predicates a class of the shared subject.
         if shares_subject
             && let Some(subject) = subject
-            && let Meaning::ClassEntity { root, arguments } = &mut value
+            && let Meaning::ClassEntity {
+                root,
+                arguments,
+                modifiers,
+            } = &mut value
+            && modifiers.is_empty()
+            && self.language.word(root).takes.len() == arguments.len() + 1
             && self.at_frame_boundary(Kind::Proposition)
         {
             arguments.insert(0, subject.clone());
@@ -575,8 +586,10 @@ impl Parser<'_> {
 
     fn check_role(&self, expected: Kind, value: &Meaning, start: usize) -> Result<(), Error> {
         if expected.entity_role().is_some()
-            && let Meaning::ClassEntity { root, arguments } | Meaning::Word { root, arguments } =
-                value
+            && let Meaning::ClassEntity {
+                root, arguments, ..
+            }
+            | Meaning::Word { root, arguments } = value
         {
             if self.language.word(root).currency_unit.is_some() && !arguments.is_empty() {
                 return match expected {
@@ -606,6 +619,34 @@ impl Parser<'_> {
         false
     }
 
+    fn starts_owner(&self, expected: Kind) -> bool {
+        if self.pending_argument {
+            return false;
+        }
+        match self.tokens.get(self.pos).map(|token| &token.token) {
+            Some(Token::Name(_)) => true,
+            Some(Token::Word(token)) if token == &self.language.syntax.group[0] => true,
+            Some(Token::Word(token)) => self.language.lookup(token).is_some_and(|(_, word)| {
+                // In a subject position a following relation is the predicate.
+                if expected.is_entity() && word.is_relation() {
+                    return true;
+                }
+                matches!(
+                    word.marker,
+                    Some(Marker::Speaker | Marker::Addressee | Marker::Reference)
+                ) || word.plural_pronoun.is_some()
+                    || matches!(
+                        word.relative_to,
+                        Some(
+                            super::discourse::RelativeTarget::Topic
+                                | super::discourse::RelativeTarget::Other
+                        )
+                    )
+            }),
+            _ => false,
+        }
+    }
+
     fn starts_shared_predicate(&self) -> bool {
         let word_at = |index| {
             self.tokens
@@ -617,6 +658,13 @@ impl Parser<'_> {
         match word_at(self.pos) {
             Some(word) if word.marker == Some(Marker::Negation) => {
                 word_at(self.pos + 1).is_some_and(Word::can_share_actor)
+            }
+            Some(word)
+                if word.modifier.is_some()
+                    && word_at(self.pos + 1)
+                        .is_some_and(|next| next.modifier.is_some() || next.is_entity_class()) =>
+            {
+                false
             }
             Some(word) => word.can_share_actor(),
             None => false,
@@ -645,12 +693,18 @@ impl Parser<'_> {
             } else {
                 None
             };
+            let pending = self.pending_argument;
+            self.pending_argument |= rule
+                .takes
+                .get(arguments.len() + 1)
+                .is_some_and(|k| *k != Kind::Intensity);
             let (argument, _) = self.expression_with_subject(
                 kind,
                 FRAME_POWER + u8::from(kind != Kind::Proposition),
                 false,
                 actor,
             )?;
+            self.pending_argument = pending;
             arguments.push(argument);
         }
         Ok(Meaning::word(root, arguments))
@@ -733,12 +787,14 @@ impl Parser<'_> {
         let syntax = &self.language.syntax;
         match text.as_str() {
             word if word == syntax.group[0] => {
-                let grouped_kind = if expected == Kind::Utterance {
+                let grouped_kind = if expected == Kind::Utterance || expected.is_entity() {
                     expected
                 } else {
                     Kind::Any
                 };
+                let pending = std::mem::take(&mut self.pending_argument);
                 let value = self.expression(grouped_kind, 0, false)?;
+                self.pending_argument = pending;
                 if self.word() != Some(&syntax.group[1]) {
                     let close = &syntax.group[1];
                     return Err(self
@@ -841,21 +897,50 @@ impl Parser<'_> {
             let interval = value.contains('/');
             return Ok((Meaning::Temporal { value, interval }, temporal_kind(text)));
         }
-        let Some((root, rule)) = self.language.lookup(text) else {
+        let Some((mut root, mut rule)) = self.language.lookup(text) else {
             return Err(self.error_at(self.pos - 1, "Unknown word.").with_guidance(
                 "Unknown word",
                 "Check the spelling, or look up the word you need in the dictionary.",
                 [],
             ));
         };
+        let mut modifiers = Vec::new();
+        while rule.modifier.is_some() {
+            if modifiers
+                .iter()
+                .any(|m: &Meaning| matches!(m, Meaning::Modifier { root: r } if r == root))
+            {
+                return Err(
+                    self.error_at(self.pos - 1, "This property already describes the noun.")
+                );
+            }
+            modifiers.push(Meaning::Modifier { root: root.into() });
+            let Some(next) = self
+                .word()
+                .and_then(|token| self.language.lookup(token))
+                .filter(|(_, word)| word.modifier.is_some() || word.is_entity_class())
+            else {
+                return Err(self.error_at(
+                    self.pos - 1,
+                    "A description in this position needs a noun after it.",
+                ));
+            };
+            (root, rule) = next;
+            self.pos += 1;
+        }
         if rule.is_entity_class() {
             let mut arguments = Vec::new();
             for &kind in &rule.takes[1..] {
                 arguments.push(self.expression(kind, FRAME_POWER + 1, false)?.0);
             }
+            // Reserve later slots, even optional ones, for the enclosing verb.
+            if arguments.is_empty() && self.starts_owner(expected) {
+                arguments.push(self.expression(Kind::Entity, FRAME_POWER + 1, false)?.0);
+            }
             return Ok((
                 Meaning::ClassEntity {
                     root: root.into(),
+                    modifiers,
                     arguments,
                 },
                 Kind::Entity,

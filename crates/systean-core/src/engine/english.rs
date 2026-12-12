@@ -330,9 +330,18 @@ impl Translator<'_> {
     fn render(&self, meaning: &Meaning, mode: Mode) -> Phrase {
         let rendered = match meaning {
             Meaning::Name { name } => format_name(name, " ").into(),
-            Meaning::ClassEntity { root, arguments } => {
-                self.class_noun(self.language.word(root), arguments, None, false)
-            }
+            Meaning::Modifier { root } => self
+                .language
+                .word(root)
+                .modifier
+                .as_deref()
+                .expect("modifier")
+                .into(),
+            Meaning::ClassEntity {
+                root,
+                arguments,
+                modifiers,
+            } => self.class_noun(self.language.word(root), arguments, modifiers, None, false),
             Meaning::Text { text } if !text.contains(['“', '”']) => format!("“{text}”").into(),
             Meaning::Text { text } if !text.contains(['‘', '’']) => format!("‘{text}’").into(),
             Meaning::Text { text } => super::spelling::quote(text).into(),
@@ -1043,9 +1052,21 @@ impl Translator<'_> {
             && self.query_label.is_none()
         {
             Phrase::from("who").tag(&args[0])
-        } else if negative_subject && let Meaning::ClassEntity { root, arguments } = &args[0] {
-            self.class_noun(self.language.word(root), arguments, Some("no"), false)
-                .tag(&args[0])
+        } else if negative_subject
+            && let Meaning::ClassEntity {
+                root,
+                arguments,
+                modifiers,
+            } = &args[0]
+        {
+            self.class_noun(
+                self.language.word(root),
+                arguments,
+                modifiers,
+                Some("no"),
+                false,
+            )
+            .tag(&args[0])
         } else if let Meaning::Word { root, .. } = &args[0]
             && let result = self.language.word(root).result
             && result != Kind::Any
@@ -1250,7 +1271,10 @@ impl Translator<'_> {
         {
             Phrase::default()
         } else if word.is_relation() && question_slot != Some(1) {
-            phrase!(" ", self.class_noun(word, &args[1..], None, plural_subject))
+            phrase!(
+                " ",
+                self.class_noun(word, &args[1..], &[], None, plural_subject)
+            )
         } else {
             expand(
                 body,
@@ -1281,7 +1305,11 @@ impl Translator<'_> {
                             },
                             |argument| {
                                 if matches!(mode, Mode::Negative)
-                                    && let Meaning::ClassEntity { root, arguments } = argument
+                                    && let Meaning::ClassEntity {
+                                        root,
+                                        arguments,
+                                        modifiers,
+                                    } = argument
                                     && arguments.is_empty()
                                     && (negative_subject
                                         || self.language.word(root).english_bare.is_some())
@@ -1289,6 +1317,7 @@ impl Translator<'_> {
                                     self.class_noun(
                                         self.language.word(root),
                                         arguments,
+                                        modifiers,
                                         Some("any"),
                                         false,
                                     )
@@ -1452,7 +1481,7 @@ impl Translator<'_> {
             }
             if word.is_relation() && matches!(args[index], Meaning::QuestionValue { .. }) {
                 return phrase!(
-                    self.class_noun(word, &args[1..], None, plural_subject),
+                    self.class_noun(word, &args[1..], &[], None, plural_subject),
                     " ",
                     clause.trim_end()
                 );
@@ -1556,6 +1585,7 @@ impl Translator<'_> {
         &self,
         word: &Word,
         args: &[Meaning],
+        modifiers: &[Meaning],
         determiner: Option<&str>,
         plural: bool,
     ) -> Phrase {
@@ -1565,15 +1595,28 @@ impl Translator<'_> {
         } else {
             singular
         };
+        let mut description = Phrase::default();
+        for modifier in modifiers {
+            description.push(self.render(modifier, Mode::Statement));
+            description.push(" ");
+        }
+        let article = if description.text.is_empty() {
+            article
+        } else if description.text.starts_with(['a', 'e', 'i', 'o', 'u']) {
+            "an"
+        } else {
+            "a"
+        };
         let Some(owner) = args.first() else {
             if let Some(bare) = &word.english_bare {
                 return match determiner {
-                    Some(det) => phrase!(det, " ", bare),
-                    None => bare.into(),
+                    Some(det) => phrase!(det, " ", description, bare),
+                    None => phrase!(description, bare),
                 };
             }
-            return phrase!(determiner.unwrap_or(article), " ", noun);
+            return phrase!(determiner.unwrap_or(article), " ", description, noun);
         };
+        let noun = phrase!(description, noun);
         let possessive = if let Some(pronoun) = self.possessive(owner) {
             pronoun
         } else if matches!(owner, Meaning::QuestionValue { .. }) && self.query_label.is_none() {

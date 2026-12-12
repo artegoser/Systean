@@ -158,9 +158,10 @@ fn root_examples_use_their_word_in_both_forms() {
 
 fn contains_root(meaning: &Meaning, expected: &str) -> bool {
     match meaning {
-        Meaning::Word { root, arguments } | Meaning::ClassEntity { root, arguments } => {
-            root == expected || arguments.iter().any(|term| contains_root(term, expected))
-        }
+        Meaning::Word { root, arguments }
+        | Meaning::ClassEntity {
+            root, arguments, ..
+        } => root == expected || arguments.iter().any(|term| contains_root(term, expected)),
         Meaning::Name { .. } => expected == "na",
         Meaning::BoundEntity
         | Meaning::BoundReference { .. }
@@ -382,6 +383,48 @@ fn relationships_name_a_participant_without_changing_the_predicate() {
     ] {
         assert!(language.inspect_text(source, false).is_err(), "{source}");
     }
+}
+
+#[test]
+fn noun_descriptions_preserve_owners_roles_and_scope() {
+    let language = Language::standard().unwrap();
+    for (source, english) in [
+        ("Mi nuz nov kniga.", "I need a new book."),
+        ("Kniga ki mama mi ku gryaz.", "My mother's book is dirty."),
+        (
+            "Mi don ki kniga mama mi ku tu.",
+            "I give my mother's book to you.",
+        ),
+        ("Mi sahrani ki nov fail mi ku.", "I save my new file."),
+        ("Mi ne vedi vet kapa tu.", "I do not see your old hat."),
+        ("Mi vedi moloden mujin.", "I see a young man."),
+        ("Kapa mi pognut.", "My hat is bent out of shape."),
+        (
+            "Na Vera rabot. Mi vedi vet kapa ela.",
+            "I see Vera's old hat.",
+        ),
+    ] {
+        let (parts, _) = document_round_trip(&language, source);
+        assert_eq!(parts.last().unwrap().analysis.english, english, "{source}");
+    }
+    let (parts, _) = document_round_trip(&language, "Mi vedi vet kapa tu.");
+    let modifier = &parts[0].words[2];
+    assert_eq!(modifier.root.as_deref(), Some("vet"));
+    assert!(!modifier.english.is_empty());
+    assert_ne!(
+        round_trip(&language, "Mi vedi vet kapa."),
+        round_trip(&language, "Mi vedi nov kapa.")
+    );
+    assert!(
+        language
+            .analyze("Mi vedi vet kapa va mi ne vedi nov kapa.")
+            .is_ok()
+    );
+    assert!(
+        language
+            .analyze("Mi vedi vet kapa va mi ne vedi vet kapa.")
+            .is_err()
+    );
 }
 
 #[test]
