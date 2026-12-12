@@ -136,6 +136,14 @@ fn root_examples_use_their_word_in_both_forms() {
         assert!(language.words().contains_key(root), "missing root {root}");
         assert!(roots.insert(root), "duplicate fixture for {root}");
         let (inspections, _) = document_round_trip(&language, example);
+        let mut natural = language
+            .discourse()
+            .with_english_style(EnglishStyle::Natural);
+        for part in &inspections {
+            let analysis = natural.analyze(&part.analysis.written).unwrap();
+            assert_eq!(analysis.meaning, part.analysis.meaning, "{root}");
+            assert!(!analysis.english.trim().is_empty(), "{root}");
+        }
         assert!(
             inspections.iter().any(|part| {
                 contains_root(&part.analysis.meaning, root)
@@ -637,6 +645,17 @@ fn english_style_preserves_the_analysis_and_respects_explicit_subjects() {
         .discourse()
         .with_english_style(EnglishStyle::Natural);
     for (source, expected) in [
+        ("Mi nuz palto.", "I need a coat."),
+        (
+            "Mu ki ref ringola va nov mi va kosta 1.5 euro va juvelir prodav ref ku.",
+            "A ring is new, costs 1.5 euros, and a jeweler sells that ring.",
+        ),
+        ("Pre mi timor tu.", "I feared you."),
+        ("Ne mu per vedi mi.", "No person sees me."),
+        (
+            "Mi boltai kare mi ne postupa.",
+            "I chatter, for I do not act deliberately.",
+        ),
         ("Nau iulio.", "It is July."),
         ("Nau vespera.", "It is evening."),
         ("Na Vera jensina va moloden mi.", "Vera is a young woman."),
@@ -649,6 +668,7 @@ fn english_style_preserves_the_analysis_and_respects_explicit_subjects() {
             "Vera fears her landlady.",
         ),
         ("Ela vergon forte.", "She is very ashamed."),
+        ("Na Vera vedi na Vera.", "Vera sees herself."),
         ("Na Niko moloden tu.", "Niko is young according to you."),
         ("Ela anks.", "Niko is anxious."),
         ("Na Niko ne mujin.", "Niko is not a man."),
@@ -688,6 +708,10 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
+        LEXICON.replace(
+            r#"english.natural = { verb = "fear", template = "{0} {verb} {1}" }"#,
+            r#"english.natural = { verb = "fear", template = "{0} {verb}" }"#,
+        ),
         LEXICON.replace(
             "[words.vedi]",
             "[words.vedi]\nenglish.phase_verb = \"stop\"",

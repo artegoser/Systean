@@ -547,11 +547,19 @@ impl Word {
         self.class && self.takes == [Kind::Entity, Kind::Entity]
     }
 
-    fn class_noun(&self) -> Option<(&str, &str)> {
-        if self.english.exact.verb.as_deref() != Some("be") {
+    fn english_frame(&self, natural: bool) -> &EnglishFrame {
+        match &self.english.natural {
+            Some(frame) if natural => frame,
+            _ => &self.english.exact,
+        }
+    }
+
+    fn class_noun(&self, natural: bool) -> Option<(&str, &str)> {
+        let frame = self.english_frame(natural);
+        if frame.verb.as_deref() != Some("be") {
             return None;
         }
-        let body = self.english.exact.template.strip_prefix("{0} {verb} ")?;
+        let body = frame.template.strip_prefix("{0} {verb} ")?;
         let body = if self.is_relation() {
             body.strip_suffix(" of {1}")?
         } else {

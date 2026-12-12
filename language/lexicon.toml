@@ -2688,6 +2688,7 @@ definition = "A member of the domesticated species Felis catus."
 result = "Proposition"
 takes = ["Entity"]
 english.exact = { verb = "be", template = "{0} {verb} a domestic cat" }
+english.natural = { verb = "be", template = "{0} {verb} a cat" }
 english.plural = "domestic cats"
 
 [words.ptitsa]
@@ -3430,6 +3431,7 @@ definition = "A sleeved garment designed to be worn over other clothing, coverin
 result = "Proposition"
 takes = ["Entity"]
 english.exact = { verb = "be", template = "{0} {verb} a coat that reaches below the hips" }
+english.natural = { verb = "be", template = "{0} {verb} a coat" }
 english.plural = "coats that reach below the hips"
 
 [words.rubaha]
@@ -4766,6 +4768,7 @@ definition = "A sleeved garment designed to be worn over other clothing, coverin
 result = "Proposition"
 takes = ["Entity"]
 english.exact = { verb = "be", template = "{0} {verb} a jacket that ends at or above the hips" }
+english.natural = { verb = "be", template = "{0} {verb} a jacket" }
 english.plural = "jackets that end at or above the hips"
 
 [words.kloka]
@@ -6153,6 +6156,7 @@ definition = "A bird of the domesticated lineage descended from red junglefowl, 
 result = "Proposition"
 takes = ["Entity"]
 english.exact = { verb = "be", template = "{0} {verb} a domestic chicken" }
+english.natural = { verb = "be", template = "{0} {verb} a chicken" }
 english.plural = "domestic chickens"
 
 [words.bovina]
@@ -14012,6 +14016,7 @@ definition = "A person holding a public post that confers authority to make or i
 result = "Proposition"
 takes = ["Entity"]
 english.exact = { verb = "be", template = "{0} {verb} a public official" }
+english.natural = { verb = "be", template = "{0} {verb} an official" }
 english.plural = "public officials"
 
 [words.neuspeh]
@@ -14653,6 +14658,7 @@ definition = "The moving subject ceases to change position relative to the surfa
 result = "Proposition"
 takes = ["Entity"]
 english.exact = { verb = "come", template = "{0} {verb} to a stop", past = "came" }
+english.natural = { verb = "stop", template = "{0} {verb}", past = "stopped" }
 
 [words.vnesti]
 occurrence = true
@@ -17643,6 +17649,7 @@ definition = "An amount paid for the right to occupy property or use an item bel
 result = "Proposition"
 takes = ["Entity"]
 english.exact = { verb = "be", template = "{0} {verb} a rent payment" }
+english.bare = "rent"
 english.plural = "rent payments"
 
 [words.sberej]
@@ -35607,7 +35614,7 @@ gloss = "back stairs"
 definition = "A secondary staircase intended for service access to a building away from the principal entrance."
 result = "Entity"
 form = "value"
-english.exact = { template = "the back stairs" }
+english.exact = { template = "the back staircase" }
 
 [words.fasada]
 gloss = "face onto (building)"
