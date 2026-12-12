@@ -15,7 +15,7 @@ export interface DictionaryEntry {
 	result: string;
 	takes: string[];
 	optional_last?: boolean;
-	action_link?: string;
+	action_link?: boolean;
 }
 
 export interface Analysis {

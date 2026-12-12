@@ -406,12 +406,35 @@ struct PluralPronoun {
     addressed: bool,
 }
 
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct English {
+    template: String,
+    verb: Option<String>,
+    past: Option<String>,
+    phase_verb: Option<String>,
+    plural: Option<String>,
+    count_noun: Option<[String; 2]>,
+    currency_unit: Option<[String; 2]>,
+    modifier: Option<String>,
+    subject_possessive: Option<String>,
+    strength: Option<String>,
+    extent: Option<String>,
+    adverb: Option<String>,
+    bare: Option<String>,
+    #[serde(default)]
+    bare_plural: bool,
+    locative: Option<String>,
+    plural_pronoun: Option<PluralPronoun>,
+    action_link: Option<String>,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Word {
     pub gloss: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub modifier: Option<String>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    descriptive: bool,
     pub definition: String,
     pub result: Kind,
     #[serde(default, skip_serializing)]
@@ -435,41 +458,13 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     time_position: Option<TimePosition>,
     #[serde(skip_serializing)]
-    english: String,
-    #[serde(default, skip_serializing)]
-    plural_pronoun: Option<PluralPronoun>,
-    #[serde(default, skip_serializing)]
-    subject_possessive: Option<String>,
-    #[serde(default, skip_serializing)]
-    locative: Option<String>,
+    english: English,
     #[serde(default, skip_serializing)]
     place_slot: Option<usize>,
     #[serde(default, skip_serializing)]
-    count_noun: Option<[String; 2]>,
-    #[serde(default, skip_serializing)]
-    currency_unit: Option<[String; 2]>,
-    #[serde(default, skip_serializing)]
-    verb: Option<String>,
-    #[serde(default, skip_serializing)]
-    phase_verb: Option<String>,
-    #[serde(default, skip_serializing)]
     infinitive: Option<Infinitive>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    action_link: Option<String>,
-    #[serde(default, skip_serializing)]
-    past: Option<String>,
-    #[serde(default, skip_serializing)]
-    strength: Option<String>,
-    #[serde(default, skip_serializing)]
-    adverb: Option<String>,
-    #[serde(default, skip_serializing)]
-    extent: Option<String>,
-    #[serde(default, skip_serializing)]
-    plural: Option<String>,
-    #[serde(default, skip_serializing)]
-    english_bare: Option<String>,
-    #[serde(default, skip_serializing)]
-    bare_plural: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    action_link: bool,
     #[serde(default, skip_serializing)]
     symbol: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -483,10 +478,14 @@ pub struct Word {
 }
 
 impl Word {
+    fn is_currency_unit(&self) -> bool {
+        self.form == Form::Value && self.roles.contains(&Kind::Currency)
+    }
+
     // A currency on its own names the unit. With a preceding number it
     // denotes a sum, whose only child is that number.
     fn argument_kinds(&self, supplied: usize) -> &[Kind] {
-        if self.currency_unit.is_some() && supplied == 1 {
+        if self.is_currency_unit() && supplied == 1 {
             &[Kind::Number]
         } else {
             &self.takes
@@ -499,11 +498,11 @@ impl Word {
 
     fn infinitive_control(&self) -> Option<Infinitive> {
         self.infinitive
-            .or_else(|| self.action_link.as_ref().map(|_| Infinitive::Subject))
+            .or(self.action_link.then_some(Infinitive::Subject))
     }
 
     fn currency_slot(&self) -> Option<usize> {
-        self.count_noun.as_ref()?;
+        self.english.count_noun.as_ref()?;
         self.takes.iter().position(|&kind| kind == Kind::Currency)
     }
 
@@ -532,10 +531,10 @@ impl Word {
     }
 
     fn class_noun(&self) -> Option<(&str, &str)> {
-        if self.verb.as_deref() != Some("be") {
+        if self.english.verb.as_deref() != Some("be") {
             return None;
         }
-        let body = self.english.strip_prefix("{0} {verb} ")?;
+        let body = self.english.template.strip_prefix("{0} {verb} ")?;
         let body = if self.is_relation() {
             body.strip_suffix(" of {1}")?
         } else {
@@ -755,7 +754,10 @@ impl Language {
                 }
                 Form::Quantifier => matches!(count, 1 | 2),
             };
-            if !valid || word.english.trim().is_empty() || word.definition.trim().is_empty() {
+            if !valid
+                || word.english.template.trim().is_empty()
+                || word.definition.trim().is_empty()
+            {
                 return Err(Error::new(format!(
                     "Incomplete grammar or translation for `{root}`."
                 )));
@@ -792,8 +794,9 @@ impl Language {
                 )));
             }
             if word.result == Kind::Intensity
-                && (word.form != Form::Value || word.strength.as_deref().is_none_or(str::is_empty))
-                || [word.adverb.as_ref(), word.extent.as_ref()]
+                && (word.form != Form::Value
+                    || word.english.strength.as_deref().is_none_or(str::is_empty))
+                || [word.english.adverb.as_ref(), word.english.extent.as_ref()]
                     .into_iter()
                     .flatten()
                     .any(|text| word.result != Kind::Intensity || text.trim().is_empty())
@@ -820,7 +823,7 @@ impl Language {
                 && (word.form != Form::Frame
                     || word.takes != [Kind::Number]
                     || word.dimension.is_none()
-                    || word.plural.as_deref().is_none_or(str::is_empty))
+                    || word.english.plural.as_deref().is_none_or(str::is_empty))
             {
                 return Err(Error::new(format!(
                     "A measurement unit needs a number, a dimension and a plural: `{root}`."
@@ -838,7 +841,15 @@ impl Language {
                     "Invalid measurement constraint for `{root}`."
                 )));
             }
-            if let Some(modifier) = &word.modifier
+            if word.descriptive != word.english.modifier.is_some()
+                || word.action_link != word.english.action_link.is_some()
+                || word.is_currency_unit() != word.english.currency_unit.is_some()
+            {
+                return Err(Error::new(format!(
+                    "English forms do not match the grammar for `{root}`."
+                )));
+            }
+            if let Some(modifier) = &word.english.modifier
                 && (modifier.trim().is_empty()
                     || modifier.contains(['{', '}'])
                     || !word.can_share_actor()
@@ -1718,7 +1729,7 @@ impl Language {
         let Meaning::Word { root, .. } = meaning else {
             return None;
         };
-        self.word(root).plural_pronoun.as_ref()
+        self.word(root).english.plural_pronoun.as_ref()
     }
 
     fn coordinated_subject<'a>(&self, meaning: &'a Meaning) -> Option<&'a Meaning> {
@@ -1753,7 +1764,7 @@ impl Language {
             Infinitive::Explicit => return None,
         };
         let subject = arguments.get(index)?;
-        if word.action_link.is_some()
+        if word.action_link
             && matches!(
                 subject,
                 Meaning::ClassEntity { .. } | Meaning::QuestionValue { .. }

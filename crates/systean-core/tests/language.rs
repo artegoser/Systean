@@ -646,26 +646,38 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
     let edits = [
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nphase_verb = \"stop\""),
+        LEXICON.replace(
+            "[words.vedi]",
+            "[words.vedi]\nenglish.phase_verb = \"stop\"",
+        ),
         LEXICON.replace("phase_verb = \"stop\"", "phase_verb = \"finish up\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\noptional_last = true"),
         LEXICON.replace("[words.sinistra]", "[words.sinistra]\noptional_last = true"),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nsubject_possessive = \"his\""),
-        LEXICON.replace("[words.per]", "[words.per]\nsubject_possessive = \"she\""),
-        LEXICON.replace("[words.per]", "[words.per]\nbare_plural = true"),
+        LEXICON.replace(
+            "[words.vedi]",
+            "[words.vedi]\nenglish.subject_possessive = \"his\"",
+        ),
+        LEXICON.replace(
+            "[words.per]",
+            "[words.per]\nenglish.subject_possessive = \"she\"",
+        ),
+        LEXICON.replace("[words.per]", "[words.per]\nenglish.bare_plural = true"),
         LEXICON.replace("action_link = \"ready to\"", "action_link = \"ready\""),
-        LEXICON.replace("[words.mama]", "[words.mama]\naction_link = \"to\""),
+        LEXICON.replace(
+            "[words.mama]",
+            "[words.mama]\naction_link = true\nenglish.action_link = \"to\"",
+        ),
         LEXICON.replace("[words.odi]", "[words.odi]\ntime_position = \"open\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\ntime_position = \"past\""),
         LEXICON.replace("locative = \"here\"", "locative = \" \""),
-        LEXICON.replace("[words.tumi]", "[words.tumi]\nlocative = \"here\""),
+        LEXICON.replace("[words.tumi]", "[words.tumi]\nenglish.locative = \"here\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nplace_slot = 1"),
         LEXICON.replace("place_slot = 2", "place_slot = 0"),
         LEXICON.replace("reflexive = \"yourselves\"", "reflexive = \" \""),
         LEXICON.replace("[words.tumi]", "[words.tumi]\nroles = [\"Food\"]"),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nplural = \"faces\""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nenglish_bare = \"vision\""),
-        LEXICON.replace("[words.mama]", "[words.mama]\nenglish_bare = \"mother\""),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nenglish.plural = \"faces\""),
+        LEXICON.replace("[words.vedi]", "[words.vedi]\nenglish.bare = \"vision\""),
+        LEXICON.replace("[words.mama]", "[words.mama]\nenglish.bare = \"mother\""),
         LEXICON.replace("[words.vedi]", "[words.vedi]\nclass = true"),
         LEXICON.replace("[words.per]\nclass = true", "[words.per]"),
         LEXICON.replace("plural = \"people\"", "plural = \" \""),
@@ -675,11 +687,11 @@ fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
         LEXICON.replace("[words.per]", "[words.per]\nroles = [\"UnknownRole\"]"),
         LEXICON.replace(
             "[words.vedi]",
-            "[words.vedi]\ncount_noun = [\"part\", \"parts\"]",
+            "[words.vedi]\nenglish.count_noun = [\"part\", \"parts\"]",
         ),
         LEXICON.replace(
             "[words.vedi]",
-            "[words.vedi]\ncurrency_unit = [\"coin\", \"coins\"]",
+            "[words.vedi]\nenglish.currency_unit = [\"coin\", \"coins\"]",
         ),
         LEXICON.replacen("dimension = \"length\"\n", "", 1),
         LEXICON.replace("[words.vedi]", "[words.vedi]\ndimension = \"mass\""),
@@ -709,23 +721,23 @@ gloss = "welcome"
 definition = "Greet an arriving guest and receive them as a guest."
 result = "Proposition"
 takes = ["Entity", "Entity"]
-verb = "welcome"
-english = "{0} {verb} {1}"
+english.verb = "welcome"
+english.template = "{0} {verb} {1}"
 
 [words.testsestra]
 gloss = "sister of"
 definition = "Denotes the contextually designated sister of the stated person."
 result = "Entity"
 takes = ["Entity"]
-english = "the sister of {0}"
+english.template = "the sister of {0}"
 
 [words.testtransa]
 gloss = "transfer"
 definition = "The coordinator transfers an item from its old holder to its new holder at the stated instant."
 result = "Proposition"
 takes = ["Entity", "Entity", "Entity", "Entity", "Instant"]
-verb = "transfer"
-english = "{0} {verb} {1} from {2} to {3} at {4}"
+english.verb = "transfer"
+english.template = "{0} {verb} {1} from {2} to {3} at {4}"
 "#
     );
     let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
@@ -1535,8 +1547,8 @@ gloss = "multiply"
 definition = "Multiply the first stated number by the second."
 result = "Proposition"
 takes = ["Entity", "Number", "Number"]
-verb = "multiply"
-english = "{0} {verb} {1} by {2}"
+english.verb = "multiply"
+english.template = "{0} {verb} {1} by {2}"
 "#
     );
     let language = Language::from_sources(ALPHABET, &lexicon).unwrap();
@@ -1557,16 +1569,16 @@ gloss = "schedule"
 definition = "Schedules the stated count at the stated temporal value."
 result = "Proposition"
 takes = ["Entity", "Temporal", "Count"]
-verb = "schedule"
-english = "{0} {verb} {2} for {1}"
+english.verb = "schedule"
+english.template = "{0} {verb} {2} for {1}"
 
 [words.period]
 gloss = "record"
 definition = "Records two temporal values in the stated order."
 result = "Proposition"
 takes = ["Entity", "Temporal", "Temporal"]
-verb = "record"
-english = "{0} {verb} {1} and {2}"
+english.verb = "record"
+english.template = "{0} {verb} {1} and {2}"
 "#
     );
     let language = Language::from_sources(ALPHABET, &lexicon).unwrap();

@@ -466,7 +466,7 @@ impl Parser<'_> {
         if kind == Kind::Number
             && (expected.is_entity() || matches!(expected, Kind::Any | Kind::Proposition))
             && let Some((root, unit)) = self.word().and_then(|token| self.language.lookup(token))
-            && unit.currency_unit.is_some()
+            && unit.is_currency_unit()
         {
             self.pos += 1;
             value = Meaning::word(root, vec![value]);
@@ -591,7 +591,7 @@ impl Parser<'_> {
             }
             | Meaning::Word { root, arguments } = value
         {
-            if self.language.word(root).currency_unit.is_some() && !arguments.is_empty() {
+            if self.language.word(root).is_currency_unit() && !arguments.is_empty() {
                 return match expected {
                     Kind::Money | Kind::Possession => Ok(()),
                     _ => Err(self.error_at(start, "A sum of money does not fit this role.")),
@@ -634,7 +634,7 @@ impl Parser<'_> {
                 matches!(
                     word.marker,
                     Some(Marker::Speaker | Marker::Addressee | Marker::Reference)
-                ) || word.plural_pronoun.is_some()
+                ) || word.english.plural_pronoun.is_some()
                     || matches!(
                         word.relative_to,
                         Some(
@@ -660,9 +660,9 @@ impl Parser<'_> {
                 word_at(self.pos + 1).is_some_and(Word::can_share_actor)
             }
             Some(word)
-                if word.modifier.is_some()
+                if word.descriptive
                     && word_at(self.pos + 1)
-                        .is_some_and(|next| next.modifier.is_some() || next.is_entity_class()) =>
+                        .is_some_and(|next| next.descriptive || next.is_entity_class()) =>
             {
                 false
             }
@@ -684,7 +684,7 @@ impl Parser<'_> {
             {
                 break;
             }
-            if rule.action_link.is_some() {
+            if rule.action_link {
                 arguments.push(self.action_argument(root, rule, &arguments)?);
                 continue;
             }
@@ -905,7 +905,7 @@ impl Parser<'_> {
             ));
         };
         let mut modifiers = Vec::new();
-        while rule.modifier.is_some() {
+        while rule.descriptive {
             if modifiers
                 .iter()
                 .any(|m: &Meaning| matches!(m, Meaning::Modifier { root: r } if r == root))
@@ -918,7 +918,7 @@ impl Parser<'_> {
             let Some(next) = self
                 .word()
                 .and_then(|token| self.language.lookup(token))
-                .filter(|(_, word)| word.modifier.is_some() || word.is_entity_class())
+                .filter(|(_, word)| word.descriptive || word.is_entity_class())
             else {
                 return Err(self.error_at(
                     self.pos - 1,
@@ -1002,7 +1002,7 @@ impl Parser<'_> {
                 self.direct_question_slots(&arguments[0])
                     + usize::from(matches!(arguments[1], Meaning::QuestionValue { .. }))
             }
-            _ if word.verb.is_some() => arguments
+            _ if word.english.verb.is_some() => arguments
                 .iter()
                 .filter(|value| matches!(value, Meaning::QuestionValue { .. }))
                 .count(),

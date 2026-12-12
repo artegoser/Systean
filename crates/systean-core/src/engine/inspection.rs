@@ -82,13 +82,11 @@ fn map_nodes<'a>(
             .zip(word.argument_kinds(arguments.len()))
             .enumerate()
         {
-            let kind =
-                if index == 1 && word.action_link.is_some() && language.action_frame(arg).is_some()
-                {
-                    Kind::Proposition
-                } else {
-                    kind
-                };
+            let kind = if index == 1 && word.action_link && language.action_frame(arg).is_some() {
+                Kind::Proposition
+            } else {
+                kind
+            };
             map_nodes(language, arg, Some((root, index, kind)), positions);
         }
     }

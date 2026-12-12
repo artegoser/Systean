@@ -4,8 +4,8 @@ definition = "The monetary unit of the Russian Empire in which one ruble compris
 result = "Entity"
 form = "value"
 roles = ["Currency"]
-currency_unit = ["imperial ruble", "imperial rubles"]
-english = "the imperial ruble"
+english.template = "the imperial ruble"
+english.currency_unit = ["imperial ruble", "imperial rubles"]
 
 [words.kopeyka]
 gloss = "kopeck (Russian Empire)"
@@ -13,8 +13,8 @@ definition = "A unit of money equal to one hundredth of a ruble in the monetary 
 result = "Entity"
 form = "value"
 roles = ["Currency"]
-currency_unit = ["imperial kopeck", "imperial kopecks"]
-english = "the imperial kopeck"
+english.template = "the imperial kopeck"
+english.currency_unit = ["imperial kopeck", "imperial kopecks"]
 
 [words.meshanin]
 gloss = "townsman (urban estate)"
@@ -22,9 +22,9 @@ definition = "A male member of the urban commoner estate in the Russian Empire."
 result = "Proposition"
 class = true
 takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a townsman"
-plural = "townsmen"
+english.template = "{0} {verb} a townsman"
+english.verb = "be"
+english.plural = "townsmen"
 
 [words.verstora]
 gloss = "verst (historical Russian length)"
@@ -32,9 +32,9 @@ definition = "A traditional Russian unit of distance equal to 1,066.8 meters."
 result = "Proposition"
 class = true
 takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a verst"
-plural = "versts"
+english.template = "{0} {verb} a verst"
+english.verb = "be"
+english.plural = "versts"
 
 [words.tsarom]
 gloss = "tsar (sovereign)"
@@ -42,9 +42,9 @@ definition = "A male sovereign bearing the title of tsar."
 result = "Proposition"
 class = true
 takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a tsar"
-plural = "tsars"
+english.template = "{0} {verb} a tsar"
+english.verb = "be"
+english.plural = "tsars"
 
 [words.sibirnik]
 gloss = "long skirted coat"
@@ -52,6 +52,6 @@ definition = "A fitted coat whose lower panels hang from a waist seam well below
 result = "Proposition"
 class = true
 takes = ["Entity"]
-verb = "be"
-english = "{0} {verb} a long, skirted coat"
-plural = "long, skirted coats"
+english.template = "{0} {verb} a long, skirted coat"
+english.verb = "be"
+english.plural = "long, skirted coats"

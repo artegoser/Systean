@@ -924,7 +924,7 @@ fn frame_predicate(
                 let implicit_actor = || language.action_frame(operand)
                     .is_some_and(|(_, args)| matches!(args[0], Meaning::ActionSubject));
                 let trailing_clause = index + 1 == takes.len()
-                    && (takes[index] == Kind::Proposition || rule.action_link.is_some())
+                    && (takes[index] == Kind::Proposition || rule.action_link)
                     && (style.compact || implicit_actor())
                     && matches!(operand, Meaning::Word { root, .. } if matches!(language.word(root).form, Form::Frame | Form::Prefix | Form::Quantifier));
                 if trailing_clause && let Some(actor) = language.infinitive_actor(rule, arguments) {
@@ -1133,7 +1133,7 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                 argument(language, &arguments[index], style, needs_group)
             };
             return match rule.form {
-                Form::Value if rule.currency_unit.is_some() && !arguments.is_empty() => {
+                Form::Value if rule.is_currency_unit() && !arguments.is_empty() => {
                     phrase!(argument(0, false), " ", word)
                 }
                 Form::Value => word,
