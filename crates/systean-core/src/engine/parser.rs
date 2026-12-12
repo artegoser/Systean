@@ -98,10 +98,10 @@ const LATER: u8 = 4;
 const ALL_TIMES: u8 = EARLIER | NOW | LATER;
 
 fn accepts_left(rule: &Word, kind: Kind) -> bool {
-    if rule.marker == Some(Marker::Reason) {
+    if rule.grammar.marker == Some(Marker::Reason) {
         kind == Kind::Utterance || kind.is_proposition()
     } else {
-        rule.takes[0].accepts(kind)
+        rule.grammar.takes[0].accepts(kind)
     }
 }
 
@@ -145,7 +145,7 @@ fn check_time_scope(
         }
         _ => return Ok(allowed),
     };
-    match language.word(root).marker {
+    match language.word(root).grammar.marker {
         Some(Marker::TimeAnchor) => {
             if anchored {
                 return Err(Error::new("Give this clause a single time anchor.".into())
@@ -208,15 +208,15 @@ fn check_arguments(
     match meaning {
         Meaning::Word { root, arguments } => {
             let word = language.word(root);
-            if word.marker == Some(Marker::AnyIntensity) && expected != Kind::Intensity {
+            if word.grammar.marker == Some(Marker::AnyIntensity) && expected != Kind::Intensity {
                 return Err(Error::new(format!("`{root}` needs an intensity slot.")));
             }
-            if word.result == Kind::Any && expected == Kind::Any {
+            if word.grammar.result == Kind::Any && expected == Kind::Any {
                 return Err(Error::new(format!(
                     "`{root}` needs a position that determines its type."
                 )));
             }
-            if word.form == Form::Quantifier {
+            if word.grammar.form == Form::Quantifier {
                 let body = arguments.last().expect("quantified body");
                 let scope = match body {
                     Meaning::Binding {
@@ -225,19 +225,19 @@ fn check_arguments(
                     _ => (
                         None,
                         language
-                            .restricted_body(word.marker, body)
+                            .restricted_body(word.grammar.marker, body)
                             .filter(|(root, _, _)| language.word(root).is_entity_class())
                             .map(|(root, _, _)| root.to_owned()),
                     ),
                 };
                 scopes.push(scope);
             }
-            let mut dimension = word.dimension;
+            let mut dimension = word.grammar.dimension;
             let kinds = word.argument_kinds(arguments.len());
             for (argument, &kind) in arguments.iter_mut().zip(kinds) {
                 if kind == Kind::Measure
                     && let Meaning::Word { root: unit, .. } = argument
-                    && let Some(actual) = language.word(unit).dimension
+                    && let Some(actual) = language.word(unit).grammar.dimension
                 {
                     if let Some(expected) = dimension
                         && actual != expected
@@ -246,15 +246,16 @@ fn check_arguments(
                             "Wrong unit for `{root}`. Expected a measurement of {expected}, but `{unit}` gives a measurement of {actual}."
                         )));
                     }
-                    if word.same_dimension {
+                    if word.grammar.same_dimension {
                         dimension = Some(actual);
                     }
                 }
-                let direct_entity =
-                    kind.is_entity() && word.form == Form::Frame && word.result.is_proposition();
+                let direct_entity = kind.is_entity()
+                    && word.grammar.form == Form::Frame
+                    && word.grammar.result.is_proposition();
                 check_arguments(language, argument, kind, direct_entity, numbers, scopes)?;
             }
-            if word.form == Form::Quantifier {
+            if word.grammar.form == Form::Quantifier {
                 scopes.pop();
             }
         }
@@ -370,7 +371,8 @@ impl Parser<'_> {
                     .and_then(|index| self.tokens[index].word())
                     .and_then(|word| self.language.lookup(word))
                     .filter(|(_, rule)| {
-                        rule.form == Form::Infix && rule.takes == [Kind::Proposition; 2]
+                        rule.grammar.form == Form::Infix
+                            && rule.grammar.takes == [Kind::Proposition; 2]
                     });
                 let instruction = if actual == Some(Kind::Entity) {
                     "You have a subject here. Add a predicate to make it a complete clause."
@@ -382,9 +384,9 @@ impl Parser<'_> {
                     |(root, _)| format!("{} joins two clauses. {instruction}", root),
                 );
                 let predicate = |word: &Word| {
-                    word.form == Form::Frame
-                        && word.takes == [Kind::Entity]
-                        && Kind::Proposition.accepts(word.result)
+                    word.grammar.form == Form::Frame
+                        && word.grammar.takes == [Kind::Entity]
+                        && Kind::Proposition.accepts(word.grammar.result)
                 };
                 let example = self
                     .language
@@ -461,7 +463,7 @@ impl Parser<'_> {
         let mut parts = Vec::new();
         let component = |token: Option<&str>, kind| {
             let (root, word) = self.language.lookup(token?)?;
-            (word.time_part == Some(kind)).then(|| Meaning::TimePart { root: root.into() })
+            (word.grammar.time_part == Some(kind)).then(|| Meaning::TimePart { root: root.into() })
         };
         if let Some(section) = component(self.word(), super::TimePart::MonthSection) {
             parts.push(section);
@@ -522,7 +524,7 @@ impl Parser<'_> {
                 modifiers,
             } = &mut value
             && modifiers.is_empty()
-            && self.language.word(root).takes.len() == arguments.len() + 1
+            && self.language.word(root).grammar.takes.len() == arguments.len() + 1
             && self.at_frame_boundary(Kind::Proposition)
         {
             arguments.insert(0, subject.clone());
@@ -531,12 +533,12 @@ impl Parser<'_> {
             frame_used = true;
         }
         while let Some((root, rule)) = self.word().and_then(|token| self.language.lookup(token)) {
-            if rule.form == Form::Frame
+            if rule.grammar.form == Form::Frame
                 && !frame_used
                 && min <= FRAME_POWER
-                && rule.takes[0].accepts(kind)
+                && rule.grammar.takes[0].accepts(kind)
             {
-                if self.spoken && rule.symbol.as_deref() == self.word() {
+                if self.spoken && rule.grammar.symbol.as_deref() == self.word() {
                     return Err(self.error(format!(
                         "Pronounce the full word for `{}`.",
                         self.word().expect("measurement symbol")
@@ -544,18 +546,18 @@ impl Parser<'_> {
                 }
                 self.pos += 1;
                 value = self.frame(root, rule, value)?;
-                kind = rule.result;
+                kind = rule.grammar.result;
                 frame_used = true;
                 shares_subject = true;
                 continue;
             }
-            if rule.marker == Some(Marker::Negation) && !frame_used && min <= FRAME_POWER {
+            if rule.grammar.marker == Some(Marker::Negation) && !frame_used && min <= FRAME_POWER {
                 let negation = root;
                 let next = self.tokens.get(self.pos + 1).and_then(LocatedToken::word);
                 if let Some((root, rule)) = next.and_then(|word| self.language.lookup(word))
-                    && rule.form == Form::Frame
-                    && rule.takes[0].accepts(kind)
-                    && Kind::Proposition.accepts(rule.result)
+                    && rule.grammar.form == Form::Frame
+                    && rule.grammar.takes[0].accepts(kind)
+                    && Kind::Proposition.accepts(rule.grammar.result)
                 {
                     self.pos += 2;
                     value = Meaning::word(negation, vec![self.frame(root, rule, value)?]);
@@ -565,9 +567,9 @@ impl Parser<'_> {
                     continue;
                 }
             }
-            if !matches!(rule.form, Form::Infix | Form::UtteranceInfix)
-                || rule.precedence < min
-                || (rule.form == Form::UtteranceInfix && !outer)
+            if !matches!(rule.grammar.form, Form::Infix | Form::UtteranceInfix)
+                || rule.grammar.precedence < min
+                || (rule.grammar.form == Form::UtteranceInfix && !outer)
             {
                 break;
             }
@@ -576,22 +578,27 @@ impl Parser<'_> {
             }
             let connector = self.pos;
             self.pos += 1;
-            let conjunction = rule.marker == Some(Marker::Conjunction);
+            let conjunction = rule.grammar.marker == Some(Marker::Conjunction);
             let carried = if conjunction && shares_subject {
                 self.language.coordinated_subject(&value)
             } else {
                 None
             };
             let right_in_group = self.word() == Some(&self.language.syntax.group[0]);
-            let right = if rule.marker == Some(Marker::TimeAnchor)
+            let right = if rule.grammar.marker == Some(Marker::TimeAnchor)
                 && let Some(description) = self.time_description()?
             {
                 description
             } else {
-                self.expression_with_subject(rule.takes[1], rule.precedence + 1, false, carried)?
-                    .0
+                self.expression_with_subject(
+                    rule.grammar.takes[1],
+                    rule.grammar.precedence + 1,
+                    false,
+                    carried,
+                )?
+                .0
             };
-            if rule.marker == Some(Marker::EventAfter)
+            if rule.grammar.marker == Some(Marker::EventAfter)
                 && !(self.is_occurrence(&value) && self.is_occurrence(&right))
             {
                 return Err(self.error_at(connector, format!("`{root}` needs two affirmative clauses that each describe one occurrence."))
@@ -610,10 +617,10 @@ impl Parser<'_> {
                 );
             }
             value = Meaning::word(root, arguments);
-            kind = rule.result;
+            kind = rule.grammar.result;
             frame_used = true;
             shares_subject = conjunction && !right_in_group
-                || rule.marker == Some(Marker::TimeAnchor) && shares_subject;
+                || rule.grammar.marker == Some(Marker::TimeAnchor) && shares_subject;
         }
         if !expected.accepts(kind) {
             let error = self.error_at(start, format!("Expected {expected:?}; found {kind:?}."));
@@ -647,12 +654,12 @@ impl Parser<'_> {
         while let Meaning::Word { root, arguments } = node {
             let word = self.language.word(root);
             if matches!(
-                word.marker,
+                word.grammar.marker,
                 Some(Marker::TimeAnchor | Marker::Past | Marker::Future)
             ) {
                 node = &arguments[0];
             } else {
-                return word.occurrence || word.result == Kind::SubjectiveEvent;
+                return word.grammar.occurrence || word.grammar.result == Kind::SubjectiveEvent;
             }
         }
         false
@@ -671,11 +678,11 @@ impl Parser<'_> {
                     return true;
                 }
                 matches!(
-                    word.marker,
+                    word.grammar.marker,
                     Some(Marker::Speaker | Marker::Addressee | Marker::Reference)
-                ) || word.english.plural_pronoun.is_some()
+                ) || word.english.general.plural_pronoun.is_some()
                     || matches!(
-                        word.relative_to,
+                        word.grammar.relative_to,
                         Some(
                             super::discourse::RelativeTarget::Topic
                                 | super::discourse::RelativeTarget::Other
@@ -695,13 +702,13 @@ impl Parser<'_> {
                 .map(|(_, word)| word)
         };
         match word_at(self.pos) {
-            Some(word) if word.marker == Some(Marker::Negation) => {
+            Some(word) if word.grammar.marker == Some(Marker::Negation) => {
                 word_at(self.pos + 1).is_some_and(Word::can_share_actor)
             }
             Some(word)
-                if word.descriptive
+                if word.grammar.descriptive
                     && word_at(self.pos + 1)
-                        .is_some_and(|next| next.descriptive || next.is_entity_class()) =>
+                        .is_some_and(|next| next.grammar.descriptive || next.is_entity_class()) =>
             {
                 false
             }
@@ -711,19 +718,19 @@ impl Parser<'_> {
     }
 
     fn frame(&mut self, root: &str, rule: &Word, first: Meaning) -> Result<Meaning, Error> {
-        self.check_role(rule.takes[0], &first, self.pos - 1)?;
+        self.check_role(rule.grammar.takes[0], &first, self.pos - 1)?;
         let mut arguments = vec![first];
-        for &kind in &rule.takes[1..] {
+        for &kind in &rule.grammar.takes[1..] {
             if (rule.omits_last(arguments.len())
                 || self
                     .language
                     .omitted_intensity(rule, arguments.len())
                     .is_some())
-                && self.at_frame_boundary(rule.result)
+                && self.at_frame_boundary(rule.grammar.result)
             {
                 break;
             }
-            if rule.action_link {
+            if rule.grammar.action_link {
                 arguments.push(self.action_argument(root, rule, &arguments)?);
                 continue;
             }
@@ -734,6 +741,7 @@ impl Parser<'_> {
             };
             let pending = self.pending_argument;
             self.pending_argument |= rule
+                .grammar
                 .takes
                 .get(arguments.len() + 1)
                 .is_some_and(|k| *k != Kind::Intensity);
@@ -781,7 +789,7 @@ impl Parser<'_> {
             while let Some((verb, args)) = next
                 && matches!(args[0], Meaning::ActionSubject)
             {
-                self.check_role(verb.takes[0], &arguments[0], start)?;
+                self.check_role(verb.grammar.takes[0], &arguments[0], start)?;
                 next = args
                     .last()
                     .and_then(|tail| self.language.action_frame(tail));
@@ -796,7 +804,7 @@ impl Parser<'_> {
             Some(Token::Word(word)) => {
                 word == &self.language.syntax.group[1]
                     || self.language.lookup(word).is_some_and(|(_, next)| {
-                        matches!(next.form, Form::Infix | Form::UtteranceInfix)
+                        matches!(next.grammar.form, Form::Infix | Form::UtteranceInfix)
                             && accepts_left(next, result)
                     })
             }
@@ -850,7 +858,7 @@ impl Parser<'_> {
             word if self
                 .language
                 .lookup(word)
-                .is_some_and(|(_, word)| word.marker == Some(Marker::Name)) =>
+                .is_some_and(|(_, word)| word.grammar.marker == Some(Marker::Name)) =>
             {
                 return Err(self
                     .error("Use a Systean name made of words with vowels after the name marker."));
@@ -866,7 +874,7 @@ impl Parser<'_> {
             word if self
                 .language
                 .lookup(word)
-                .is_some_and(|(_, word)| word.marker == Some(Marker::Reference)) =>
+                .is_some_and(|(_, word)| word.grammar.marker == Some(Marker::Reference)) =>
             {
                 if let Some(Token::Name(name)) = self.tokens.get(self.pos).map(|entry| &entry.token)
                 {
@@ -944,7 +952,7 @@ impl Parser<'_> {
             ));
         };
         let mut modifiers = Vec::new();
-        while rule.descriptive {
+        while rule.grammar.descriptive {
             if modifiers
                 .iter()
                 .any(|m: &Meaning| matches!(m, Meaning::Modifier { root: r } if r == root))
@@ -957,7 +965,7 @@ impl Parser<'_> {
             let Some(next) = self
                 .word()
                 .and_then(|token| self.language.lookup(token))
-                .filter(|(_, word)| word.descriptive || word.is_entity_class())
+                .filter(|(_, word)| word.grammar.descriptive || word.is_entity_class())
             else {
                 return Err(self.error_at(
                     self.pos - 1,
@@ -969,7 +977,7 @@ impl Parser<'_> {
         }
         if rule.is_entity_class() {
             let mut arguments = Vec::new();
-            for &kind in &rule.takes[1..] {
+            for &kind in &rule.grammar.takes[1..] {
                 arguments.push(self.expression(kind, FRAME_POWER + 1, false)?.0);
             }
             // Reserve later slots, even optional ones, for the enclosing verb.
@@ -985,31 +993,32 @@ impl Parser<'_> {
                 Kind::Entity,
             ));
         }
-        let kind = if rule.result == Kind::Any {
+        let kind = if rule.grammar.result == Kind::Any {
             expected
         } else {
-            rule.result
+            rule.grammar.result
         };
-        let arguments = match rule.form {
+        let arguments = match rule.grammar.form {
             Form::Value => Vec::new(),
             Form::Prefix | Form::Utterance
-                if rule.form != Form::Utterance
+                if rule.grammar.form != Form::Utterance
                     || outer
-                    || expected == Kind::Utterance && rule.marker == Some(Marker::Question) =>
+                    || expected == Kind::Utterance
+                        && rule.grammar.marker == Some(Marker::Question) =>
             {
                 let previous_question = self.question;
-                self.question |= rule.marker == Some(Marker::Question);
-                let precedence = if rule.form == Form::Utterance {
+                self.question |= rule.grammar.marker == Some(Marker::Question);
+                let precedence = if rule.grammar.form == Form::Utterance {
                     0
                 } else {
-                    FRAME_POWER + u8::from(rule.takes[0] != Kind::Proposition)
+                    FRAME_POWER + u8::from(rule.grammar.takes[0] != Kind::Proposition)
                 };
                 let mut arguments = Vec::new();
-                for expected in &rule.takes {
+                for expected in &rule.grammar.takes {
                     arguments.push(self.expression(*expected, precedence, false)?.0);
                 }
                 self.question = previous_question;
-                if rule.marker == Some(Marker::Question) {
+                if rule.grammar.marker == Some(Marker::Question) {
                     let body = &arguments[0];
                     let queries = body.question_values(root).count();
                     if queries > 1 && self.direct_question_slots(body) != queries {
@@ -1035,7 +1044,7 @@ impl Parser<'_> {
             return 0;
         };
         let word = self.language.word(root);
-        match word.marker {
+        match word.grammar.marker {
             Some(Marker::Past | Marker::Future) => self.direct_question_slots(&arguments[0]),
             Some(Marker::TimeAnchor) => {
                 self.direct_question_slots(&arguments[0])
@@ -1051,7 +1060,7 @@ impl Parser<'_> {
 
     fn quantifier(&mut self, rule: &Word) -> Result<Vec<Meaning>, Error> {
         let mut arguments = Vec::new();
-        if rule.takes.len() == 2 {
+        if rule.grammar.takes.len() == 2 {
             arguments.push(self.expression(Kind::Count, FRAME_POWER + 1, false)?.0);
         }
         let label =
@@ -1079,10 +1088,10 @@ impl Parser<'_> {
                     self.error("A named quantifier needs a class predicate or a grouped body.")
                 );
             };
-            let [kind] = word.takes.as_slice() else {
+            let [kind] = word.grammar.takes.as_slice() else {
                 return Err(self.error("A quantifier class must describe one value."));
             };
-            if !word.class {
+            if !word.grammar.class {
                 return Err(self.error("Use a class predicate such as `per`, `temp`, or `grad`."));
             }
             self.pos += 1;
@@ -1114,9 +1123,9 @@ impl Parser<'_> {
                     "A quantifier needs a restriction such as `per` or an explicit `ki … ku` body.",
                 ));
             };
-            if restriction.form != Form::Frame
-                || restriction.takes.as_slice() != [Kind::Entity]
-                || restriction.result != Kind::Proposition
+            if restriction.grammar.form != Form::Frame
+                || restriction.grammar.takes.as_slice() != [Kind::Entity]
+                || restriction.grammar.result != Kind::Proposition
             {
                 return Err(self.error("This restriction must describe one entity."));
             }
@@ -1124,7 +1133,7 @@ impl Parser<'_> {
             let body = self.expression_from_bound_entity()?;
             arguments.push(Meaning::word(
                 self.language
-                    .marker(if rule.marker == Some(Marker::Universal) {
+                    .marker(if rule.grammar.marker == Some(Marker::Universal) {
                         Marker::Implication
                     } else {
                         Marker::Conjunction
@@ -1324,7 +1333,7 @@ impl Parser<'_> {
             || self
                 .language
                 .lookup(word)
-                .is_some_and(|(_, entry)| entry.day_offset.is_some())
+                .is_some_and(|(_, entry)| entry.grammar.day_offset.is_some())
             || self.calendar_digits(word).is_some()
                 && following.is_some_and(|month| calendar.months.iter().any(|name| name == month))
     }
@@ -1435,7 +1444,7 @@ impl Parser<'_> {
         } else {
             self.language
                 .lookup(first)
-                .and_then(|(_, word)| word.day_offset)
+                .and_then(|(_, word)| word.grammar.day_offset)
         };
         if let Some(days) = relative {
             if self.word() == Some(&calendar.clock) {

@@ -342,7 +342,7 @@ pub(super) fn tokenize(
             decode_word(word)
                 .ok()
                 .and_then(|word| language.lookup(&word))
-                .is_some_and(|(_, entry)| entry.marker == Some(Marker::Name))
+                .is_some_and(|(_, entry)| entry.grammar.marker == Some(Marker::Name))
         })
         .ignore_then(raw_word.padded())
         .then(
@@ -917,19 +917,19 @@ fn frame_predicate(
     style: RenderStyle,
 ) -> Phrase {
     let rule = language.word(root);
-    let takes = &rule.takes;
+    let takes = &rule.grammar.takes;
     Phrase::join(
         std::iter::once(Phrase::from(root).tag(node)).chain(
             arguments.iter().enumerate().skip(1).map(|(index, operand)| {
                 let implicit_actor = || language.action_frame(operand)
                     .is_some_and(|(_, args)| matches!(args[0], Meaning::ActionSubject));
                 let trailing_clause = index + 1 == takes.len()
-                    && (takes[index] == Kind::Proposition || rule.action_link)
+                    && (takes[index] == Kind::Proposition || rule.grammar.action_link)
                     && (style.compact || implicit_actor())
-                    && matches!(operand, Meaning::Word { root, .. } if matches!(language.word(root).form, Form::Frame | Form::Prefix | Form::Quantifier));
+                    && matches!(operand, Meaning::Word { root, .. } if matches!(language.word(root).grammar.form, Form::Frame | Form::Prefix | Form::Quantifier));
                 if trailing_clause && let Some(actor) = language.infinitive_actor(rule, arguments) {
                     let (predicate, negative) = match operand {
-                        Meaning::Word { root, arguments } if language.word(root).marker == Some(Marker::Negation) =>
+                        Meaning::Word { root, arguments } if language.word(root).grammar.marker == Some(Marker::Negation) =>
                             (&arguments[0], Some(Phrase::from(root).tag(operand))),
                         _ => (operand, None),
                     };
@@ -1137,50 +1137,50 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
             let argument = |index: usize, needs_group: bool| {
                 argument(language, &arguments[index], style, needs_group)
             };
-            return match rule.form {
+            return match rule.grammar.form {
                 Form::Value if rule.is_currency_unit() && !arguments.is_empty() => {
                     phrase!(argument(0, false), " ", word)
                 }
                 Form::Value => word,
                 Form::Frame => frame(language, meaning, style, None),
                 Form::Prefix | Form::Utterance => {
-                    if rule.marker == Some(Marker::Negation)
+                    if rule.grammar.marker == Some(Marker::Negation)
                         && let child @ Meaning::Word {
                             root,
                             arguments: child_args,
                         } = &arguments[0]
-                        && language.word(root).form == Form::Frame
+                        && language.word(root).grammar.form == Form::Frame
                         && !matches!(&child_args[0], Meaning::Word { arguments, .. } if !arguments.is_empty())
                     {
                         return frame(language, child, style, Some(word));
                     }
                     let mut parts = vec![word];
-                    parts.extend((0..arguments.len()).map(|index| argument(index, rule.form == Form::Prefix && matches!(&arguments[index], Meaning::Word { root, .. } if language.word(root).precedence > 0))));
+                    parts.extend((0..arguments.len()).map(|index| argument(index, rule.grammar.form == Form::Prefix && matches!(&arguments[index], Meaning::Word { root, .. } if language.word(root).grammar.precedence > 0))));
                     Phrase::join(parts, " ")
                 }
                 Form::Infix | Form::UtteranceInfix => {
-                    let clause_boundary =
-                        matches!(rule.marker, Some(Marker::Conjunction | Marker::Disjunction))
-                            && language.embeds_clause(&arguments[0]);
+                    let clause_boundary = matches!(
+                        rule.grammar.marker,
+                        Some(Marker::Conjunction | Marker::Disjunction)
+                    ) && language.embeds_clause(&arguments[0]);
                     let left_group = match &arguments[0] {
                         Meaning::Word { root, .. } => {
                             let left = language.word(root);
-                            (1..rule.precedence).contains(&left.precedence)
-                                && !(rule.form == Form::UtteranceInfix
-                                    && rule.takes[0] == Kind::Utterance
-                                    && left.result == Kind::Utterance)
+                            (1..rule.grammar.precedence).contains(&left.grammar.precedence)
+                                && !(rule.grammar.form == Form::UtteranceInfix
+                                    && rule.grammar.takes[0] == Kind::Utterance
+                                    && left.grammar.result == Kind::Utterance)
                         }
                         _ => false,
                     };
                     let right_group = match &arguments[1] {
-                        Meaning::Word { root, .. } => {
-                            (1..=rule.precedence).contains(&language.word(root).precedence)
-                        }
+                        Meaning::Word { root, .. } => (1..=rule.grammar.precedence)
+                            .contains(&language.word(root).grammar.precedence),
                         _ => false,
                     };
                     let right = if style.compact
                         && !clause_boundary
-                        && rule.marker == Some(Marker::Conjunction)
+                        && rule.grammar.marker == Some(Marker::Conjunction)
                         && let Meaning::Word {
                             root,
                             arguments: right_args,
@@ -1212,7 +1212,7 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
                     }
                     if style.compact
                         && let Some(short) =
-                            quantifier_shorthand(language, rule.marker, body, style)
+                            quantifier_shorthand(language, rule.grammar.marker, body, style)
                     {
                         parts.push(short);
                     } else {

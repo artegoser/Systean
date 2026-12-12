@@ -122,43 +122,56 @@ The key in `[words]` is the word's spelling. The alphabet supplies one sound for
 
 Prioritize concepts used in ordinary conversation. Use English and Russian frequency lists to identify candidates, then compare how other languages divide their senses. For example, English *letter* can mean a written message (`pismo`) or a member of an alphabet (`bukva`). Give each sense its own root, definition, and English rendering. [Oxford 3000](https://www.oxfordlearnersdictionaries.com/about/oxford3000) · [Russian corpus frequencies](https://ssharoff.github.io/frqc/) · [Intercontinental Dictionary Series](https://concepticon.clld.org/contributions/Key-2016-1310)
 
-Each word has an `english` table. Dotted keys keep the translation together under the word’s heading. For example, `english.exact = { verb = "be", template = "{0} {verb} in tatters" }` supplies the predicate and its verb. The shared field `english.modifier = "tattered"` gives the form before a noun. Set `descriptive = true` on the word to allow that position in Systean.
+Each word starts with a short `gloss` and a full `definition`. Its `grammar` table specifies how the word works in Systean. The English wording is grouped by use.
+
+| Table | Contents |
+| --- | --- |
+| `english.general` | Forms shared by both styles, such as a plural or the form before a noun |
+| `english.exact` | The required translation, including the verb and irregular past where needed |
+| `english.natural` | An optional alternative for reading |
+
+For example, `lohman` means “in tatters” as a predicate and “tattered” before a noun. The grammar allows the second position, and the shared English form supplies its wording.
+
+```toml
+[words.lohman]
+gloss = "tattered (fabric)"
+definition = "The fabric of the item is torn in many places, leaving loose strips along the tears."
+grammar = { result = "Proposition", takes = ["Entity"], descriptive = true }
+english.general = { modifier = "tattered" }
+english.exact = { verb = "be", template = "{0} {verb} in tatters" }
+```
 
 A predicate can supply a shorter reading with `english.natural = { verb = "fear", template = "{0} {verb} {1}" }`. When `english.natural` is absent, both styles use `english.exact`. Both English templates must cover the same required participants. The natural style can also leave the speaker’s judgment implicit, use “a” for an existential subject and use a personal pronoun after an explicit class statement.
 
-A regular verb uses `takes` for the argument types in sentence order. For example, `takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
+A regular verb uses `grammar.takes` for the argument types in sentence order. For example, `grammar.takes = ["Entity", "Intensity"]` asks for an entity before the predicate. The degree follows the predicate and uses the lexicon’s `default_intensity` when omitted. The definition explains what each participant does. In an English template, `{0}` is the first argument, `{1}` is the second, and `{verb}` is the inflected English verb.
 
-For verbs followed by an action, `infinitive = "subject"` lets the action inherit the subject (“I tried to leave”). With `object`, it inherits the first object (“I asked you to leave”). Use `independent` for verbs like “want” that allow both “I want to leave” and “I want you to leave.” With `explicit`, the action always names its own subject (“The rule requires you to leave”). Supply the full clause in `english.exact.template` for cases where the shorter form would lose information.
+For verbs followed by an action, `grammar.infinitive = "subject"` lets the action inherit the subject (“I tried to leave”). With `object`, it inherits the first object (“I asked you to leave”). Use `independent` for verbs like “want” that allow both “I want to leave” and “I want you to leave.” With `explicit`, the action always names its own subject (“The rule requires you to leave”). Supply the full clause in `english.exact.template` for cases where the shorter form would lose information.
 
-Use `optional_last = true` on a three-part action when the final participant can be left unstated. The English template must end with the preposition and `{2}`, as in `{0} {verb} {1} from {2}`. For an action with only a subject and an optional place, mark `place_slot = 1` and end the template with `at {1}`. The short form can end before a clause connector or closing group, or at the end of the sentence.
+Use `grammar.optional_last = true` on a three-part action when the final participant can be left unstated. The English template must end with the preposition and `{2}`, as in `{0} {verb} {1} from {2}`. For an action with only a subject and an optional place, mark `grammar.place_slot = 1` and end the template with `at {1}`. The short form can end before a clause connector or closing group, or at the end of the sentence.
 
-For a verb that takes either a noun or its own subject’s action, keep both `Entity` slots and set `action_link = true`. The English template covers the noun. The link supplies the words between the inflected verb and the action, as in `english.action_link = "ready to"` for “I am ready to go home.”
+For a verb that takes either a noun or its own subject’s action, keep both `Entity` slots and set `grammar.action_link = true`. The English template covers the noun. The link supplies the words between the inflected verb and the action, as in `english.general.action_link = "ready to"` for “I am ready to go home.”
 
-For a noun like `mama` (“mother”), `english.subject_possessive = "her"` gives “My mother shook her head” for `Pre mama mi hedvey.` Use `"his"` or `"her"` only when the noun itself conveys that information. Names and other singular nouns default to “their” in this construction.
+For a noun like `mama` (“mother”), `english.general.subject_possessive = "her"` gives “My mother shook her head” for `Pre mama mi hedvey.` Use `"his"` or `"her"` only when the noun itself conveys that information. Names and other singular nouns default to “their” in this construction.
 
-Mark a class predicate with `class = true`. A class with one slot can restrict a quantifier. A class that takes one `Entity` can also stand alone as a common noun. For a relationship, give two `Entity` slots and a template such as `{0} {verb} a sister of {1}`. When used as a noun, the word takes the second participant explicitly. Give the English singular in the template and its plural in `english.plural`. If English normally drops the article for an uncounted use, supply `english.bare`, as in “I ate soup” and “two servings of soup.” When the uncounted English form takes a plural verb, add `english.bare_plural = true`. Compare “French fries are freshly prepared” with “One serving of French fries is freshly prepared.”
+Mark a class predicate with `grammar.class = true`. A class with one slot can restrict a quantifier. A class that takes one `Entity` can also stand alone as a common noun. For a relationship, give two `Entity` slots and a template such as `{0} {verb} a sister of {1}`. When used as a noun, the word takes the second participant explicitly. Give the English singular in the template and its plural in `english.general.plural`. If English normally drops the article for an uncounted use, supply `english.general.bare`, as in “I ate soup” and “two servings of soup.” When the uncounted English form takes a plural verb, add `english.general.bare_plural = true`. Compare “French fries are freshly prepared” with “One serving of French fries is freshly prepared.”
 
 English “have” covers several relationships. `Mi hab velo.` means “I have a bicycle.” `Mi imetra velo.` says “I own a bicycle.” Both take a `Possession`, which accepts ordinary nouns and excludes health conditions. Use `Mi boleyu prostuda.` for “I have a cold.” The distinction stays in force when a reference stands for the noun.
 
-For a location in an English template such as `{0} {verb} to {1}`, set `place_slot = 1`. The number identifies the destination or site after “to” or “at”. A place word can supply a `english.locative` such as “here” for that slot. Its ordinary English wording still applies elsewhere, as in `Mi smotri zdes.` (“I look at this place”).
+For a location in an English template such as `{0} {verb} to {1}`, set `grammar.place_slot = 1`. The number identifies the destination or site after “to” or “at”. A place word can supply a `english.general.locative` such as “here” for that slot. Its ordinary English wording still applies elsewhere, as in `Mi smotri zdes.` (“I look at this place”).
 
-Use `roles` on a noun to say which specialized slots it can fill. For example, `fail` can name digital content or serve as storage, `diskof` names storage, and `dengi` names money. A verb can select `Food` or `Liquid` according to its meaning. Soup can fill either slot. The same check applies to a subject, as in `Voda tekuva.` (“Water is flowing”). A `WrittenWork` can be read or proofread. The second argument of `boleyu` takes a `HealthCondition`. Use `lekami` with a `Medication` as in `Pre mi lekami pilula.` (“I took a pill”). The other roles are `DigitalContent`, `Storage`, `Money`, `FinancialAccount`, and `Currency`. A predicate lists the required roles in `takes`. The same nouns can still fill ordinary `Entity` slots. A label introduced with a noun keeps that noun’s roles. A proper name alone leaves them open.
+Use `grammar.roles` on a noun to say which specialized slots it can fill. For example, `fail` can name digital content or serve as storage, `diskof` names storage, and `dengi` names money. A verb can select `Food` or `Liquid` according to its meaning. Soup can fill either slot. The same check applies to a subject, as in `Voda tekuva.` (“Water is flowing”). A `WrittenWork` can be read or proofread. The second argument of `boleyu` takes a `HealthCondition`. Use `lekami` with a `Medication` as in `Pre mi lekami pilula.` (“I took a pill”). The other roles are `DigitalContent`, `Storage`, `Money`, `FinancialAccount`, and `Currency`. A predicate lists the required roles in `grammar.takes`. The same nouns can still fill ordinary `Entity` slots. A label introduced with a noun keeps that noun’s roles. A proper name alone leaves them open.
 
-For a unit with `result = "Measure"`, give its `dimension`, such as `"duration"` or `"length"`. Give a predicate the same `dimension` to require that kind of measurement in its measure slots. Use `same_dimension = true` when the measurements must be compatible with one another and the predicate accepts more than one dimension.
+For a unit with `grammar.result = "Measure"`, give its `grammar.dimension`, such as `"duration"` or `"length"`. Give a predicate the same `grammar.dimension` to require that kind of measurement in its measure slots. Use `grammar.same_dimension = true` when the measurements must be compatible with one another and the predicate accepts more than one dimension.
 
-If a number or count takes a noun in English, give its singular and plural forms in `english.count_noun`, as in `["seat", "seats"]`. The numeric placeholder then includes the noun. For a price, the `Currency` argument supplies the unit for the amount. A currency word provides the two forms in `english.currency_unit`, as in `["euro", "euros"]`.
+If a number or count takes a noun in English, give its singular and plural forms in `english.general.count_noun`, as in `["seat", "seats"]`. The numeric placeholder then includes the noun. For a price, the `Currency` argument supplies the unit for the amount. A currency word provides the two forms in `english.general.currency_unit`, as in `["euro", "euros"]`.
 
-Set `occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
+Set `grammar.occurrence = true` on a proposition predicate that describes one occurrence with a start and an end. This lets its clause fill an operand of `dopo`.
 
 ```toml
 [words.mit]
-occurrence = true
-optional_last = true
-place_slot = 2
 gloss = "meet"
-definition = "The first person and the second person come together in person."
-result = "Proposition"
-takes = ["Entity", "Entity", "Entity"]
+definition = "Two people come together in person. If a location follows the second person, it specifies where they meet."
+grammar = { result = "Proposition", takes = ["Entity", "Entity", "Entity"], optional_last = true, place_slot = 2, occurrence = true }
 english.exact = { verb = "meet", template = "{0} {verb} {1} at {2}" }
 ```
 

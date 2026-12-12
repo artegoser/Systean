@@ -82,11 +82,12 @@ fn map_nodes<'a>(
             .zip(word.argument_kinds(arguments.len()))
             .enumerate()
         {
-            let kind = if index == 1 && word.action_link && language.action_frame(arg).is_some() {
-                Kind::Proposition
-            } else {
-                kind
-            };
+            let kind =
+                if index == 1 && word.grammar.action_link && language.action_frame(arg).is_some() {
+                    Kind::Proposition
+                } else {
+                    kind
+                };
             map_nodes(language, arg, Some((root, index, kind)), positions);
         }
     }
@@ -194,7 +195,7 @@ pub(super) fn words(
                     let result = match position.node {
                         Meaning::BoundReference { kind, .. } | Meaning::BoundValue { kind } => *kind,
                         Meaning::BoundEntity | Meaning::DiscourseReference { .. } | Meaning::ClassEntity { .. } => Kind::Entity,
-                        _ => word.result,
+                        _ => word.grammar.result,
                     };
                     (
                         word.gloss.clone(),

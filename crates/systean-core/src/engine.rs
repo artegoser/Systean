@@ -426,6 +426,13 @@ struct EnglishFrame {
 struct English {
     exact: EnglishFrame,
     natural: Option<EnglishFrame>,
+    #[serde(default)]
+    general: GeneralEnglish,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct GeneralEnglish {
     phase_verb: Option<String>,
     plural: Option<String>,
     count_noun: Option<[String; 2]>,
@@ -444,13 +451,40 @@ struct English {
     action_link: Option<String>,
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Word {
     pub gloss: String,
+    pub definition: String,
+    pub grammar: Grammar,
+    english: English,
+}
+
+// The dictionary exposes grammar alongside the two definitions. Translation
+// templates are private to the engine.
+impl Serialize for Word {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        #[derive(Serialize)]
+        struct Entry<'a> {
+            gloss: &'a str,
+            definition: &'a str,
+            #[serde(flatten)]
+            grammar: &'a Grammar,
+        }
+        Entry {
+            gloss: &self.gloss,
+            definition: &self.definition,
+            grammar: &self.grammar,
+        }
+        .serialize(serializer)
+    }
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Grammar {
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     descriptive: bool,
-    pub definition: String,
     pub result: Kind,
     #[serde(default, skip_serializing)]
     form: Form,
@@ -474,8 +508,6 @@ pub struct Word {
     time_position: Option<TimePosition>,
     #[serde(default, skip_serializing)]
     time_part: Option<TimePart>,
-    #[serde(skip_serializing)]
-    english: English,
     #[serde(default, skip_serializing)]
     place_slot: Option<usize>,
     #[serde(default, skip_serializing)]
@@ -496,7 +528,7 @@ pub struct Word {
 
 impl Word {
     fn is_currency_unit(&self) -> bool {
-        self.form == Form::Value && self.roles.contains(&Kind::Currency)
+        self.grammar.form == Form::Value && self.grammar.roles.contains(&Kind::Currency)
     }
 
     // A currency on its own names the unit. With a preceding number it
@@ -505,46 +537,54 @@ impl Word {
         if self.is_currency_unit() && supplied == 1 {
             &[Kind::Number]
         } else {
-            &self.takes
+            &self.grammar.takes
         }
     }
 
     fn omits_last(&self, supplied: usize) -> bool {
-        self.optional_last && self.takes.len() == supplied + 1
+        self.grammar.optional_last && self.grammar.takes.len() == supplied + 1
     }
 
     fn infinitive_control(&self) -> Option<Infinitive> {
-        self.infinitive
-            .or(self.action_link.then_some(Infinitive::Subject))
+        self.grammar
+            .infinitive
+            .or(self.grammar.action_link.then_some(Infinitive::Subject))
     }
 
     fn currency_slot(&self) -> Option<usize> {
-        self.english.count_noun.as_ref()?;
-        self.takes.iter().position(|&kind| kind == Kind::Currency)
+        self.english.general.count_noun.as_ref()?;
+        self.grammar
+            .takes
+            .iter()
+            .position(|&kind| kind == Kind::Currency)
     }
 
     pub fn takes_degree(&self) -> bool {
-        self.form == Form::Frame
-            && self.takes.len() > 1
-            && self.takes.last() == Some(&Kind::Intensity)
+        self.grammar.form == Form::Frame
+            && self.grammar.takes.len() > 1
+            && self.grammar.takes.last() == Some(&Kind::Intensity)
     }
 
     fn is_entity_class(&self) -> bool {
-        self.class && self.takes.first() == Some(&Kind::Entity)
+        self.grammar.class && self.grammar.takes.first() == Some(&Kind::Entity)
     }
 
     fn has_entity_subject(&self) -> bool {
-        self.form == Form::Frame
-            && self.takes.first().is_some_and(|kind| kind.is_entity())
-            && self.result.is_proposition()
+        self.grammar.form == Form::Frame
+            && self
+                .grammar
+                .takes
+                .first()
+                .is_some_and(|kind| kind.is_entity())
+            && self.grammar.result.is_proposition()
     }
 
     fn can_share_actor(&self) -> bool {
-        !self.class && self.has_entity_subject()
+        !self.grammar.class && self.has_entity_subject()
     }
 
     fn is_relation(&self) -> bool {
-        self.class && self.takes == [Kind::Entity, Kind::Entity]
+        self.grammar.class && self.grammar.takes == [Kind::Entity, Kind::Entity]
     }
 
     fn english_frame(&self, natural: bool) -> &EnglishFrame {
@@ -770,19 +810,19 @@ impl Language {
                 .named_calendar
                 .as_ref()
                 .is_some_and(|calendar| calendar.months.contains(root))
-                && word.form == Form::Frame
-                && word.takes == [Kind::Temporal]
-                && word.result == Kind::Proposition
-                && word.marker.is_none();
+                && word.grammar.form == Form::Frame
+                && word.grammar.takes == [Kind::Temporal]
+                && word.grammar.result == Kind::Proposition
+                && word.grammar.marker.is_none();
             if !alphabet.valid_word(root) || reserved.contains(root.as_str()) && !month_predicate {
                 return Err(Error::new(format!("Invalid or reserved word `{root}`.")));
             }
-            let count = word.takes.len();
-            let valid = match word.form {
+            let count = word.grammar.takes.len();
+            let valid = match word.grammar.form {
                 Form::Value => count == 0,
                 Form::Prefix | Form::Utterance | Form::Frame => count > 0,
                 Form::Infix | Form::UtteranceInfix => {
-                    count == 2 && (1..FRAME_POWER).contains(&word.precedence)
+                    count == 2 && (1..FRAME_POWER).contains(&word.grammar.precedence)
                 }
                 Form::Quantifier => matches!(count, 1 | 2),
             };
@@ -794,30 +834,35 @@ impl Language {
                     "Incomplete grammar or translation for `{root}`."
                 )));
             }
-            if word.result.entity_role().is_some()
+            if word.grammar.result.entity_role().is_some()
                 || word
+                    .grammar
                     .roles
                     .iter()
                     .any(|kind| kind.entity_role().is_none() || *kind == Kind::Possession)
-                || !word.roles.is_empty()
+                || !word.grammar.roles.is_empty()
                     && !(word.is_entity_class()
-                        || word.result == Kind::Entity && word.form == Form::Value)
-                || word.takes.iter().any(|kind| kind.entity_role().is_some())
-                    && (!word.has_entity_subject() || word.class)
+                        || word.grammar.result == Kind::Entity && word.grammar.form == Form::Value)
+                || word
+                    .grammar
+                    .takes
+                    .iter()
+                    .any(|kind| kind.entity_role().is_some())
+                    && (!word.has_entity_subject() || word.grammar.class)
             {
                 return Err(Error::new(format!("Invalid entity roles for `{root}`.")));
             }
-            if word.time_position.is_some()
-                && (word.form != Form::Value
-                    || word.result != Kind::Interval
-                    || word.marker.is_some())
+            if word.grammar.time_position.is_some()
+                && (word.grammar.form != Form::Value
+                    || word.grammar.result != Kind::Interval
+                    || word.grammar.marker.is_some())
             {
                 return Err(Error::new(format!("Invalid relative period `{root}`.")));
             }
-            if let Some(days) = word.day_offset
+            if let Some(days) = word.grammar.day_offset
                 && (syntax.named_calendar.is_none()
-                    || word.form != Form::Value
-                    || word.result != Kind::Temporal
+                    || word.grammar.form != Form::Value
+                    || word.grammar.result != Kind::Temporal
                     || days.unsigned_abs() > 9999
                     || !day_offsets.insert(days))
             {
@@ -825,99 +870,120 @@ impl Language {
                     "Invalid or duplicate relative day `{root}`."
                 )));
             }
-            if word.result == Kind::Intensity
-                && (word.form != Form::Value
-                    || word.english.strength.as_deref().is_none_or(str::is_empty))
-                || [word.english.adverb.as_ref(), word.english.extent.as_ref()]
-                    .into_iter()
-                    .flatten()
-                    .any(|text| word.result != Kind::Intensity || text.trim().is_empty())
-                || word.occurrence
-                    && (!matches!(word.form, Form::Frame | Form::Prefix)
-                        || word.result != Kind::Proposition)
-                || word.unresolved
-                    && (!matches!(word.form, Form::Value | Form::Prefix)
-                        || word.result != Kind::Any)
-                || word.class
-                    && (word.form != Form::Frame
+            if word.grammar.result == Kind::Intensity
+                && (word.grammar.form != Form::Value
+                    || word
+                        .english
+                        .general
+                        .strength
+                        .as_deref()
+                        .is_none_or(str::is_empty))
+                || [
+                    word.english.general.adverb.as_ref(),
+                    word.english.general.extent.as_ref(),
+                ]
+                .into_iter()
+                .flatten()
+                .any(|text| word.grammar.result != Kind::Intensity || text.trim().is_empty())
+                || word.grammar.occurrence
+                    && (!matches!(word.grammar.form, Form::Frame | Form::Prefix)
+                        || word.grammar.result != Kind::Proposition)
+                || word.grammar.unresolved
+                    && (!matches!(word.grammar.form, Form::Value | Form::Prefix)
+                        || word.grammar.result != Kind::Any)
+                || word.grammar.class
+                    && (word.grammar.form != Form::Frame
                         || !(word.is_relation()
-                            || matches!(word.takes.as_slice(), [kind] if !matches!(kind, Any | Utterance)))
-                        || word.result != Kind::Proposition)
-                || word.form == Form::Quantifier
-                    && !(word.takes == [Kind::Proposition]
-                        || word.takes == [Kind::Count, Kind::Proposition])
+                            || matches!(word.grammar.takes.as_slice(), [kind] if !matches!(kind, Any | Utterance)))
+                        || word.grammar.result != Kind::Proposition)
+                || word.grammar.form == Form::Quantifier
+                    && !(word.grammar.takes == [Kind::Proposition]
+                        || word.grammar.takes == [Kind::Count, Kind::Proposition])
             {
                 return Err(Error::new(format!(
                     "Invalid grammatical class for `{root}`."
                 )));
             }
-            if word.result == Kind::Measure
-                && (word.form != Form::Frame
-                    || word.takes != [Kind::Number]
-                    || word.dimension.is_none()
-                    || word.english.plural.as_deref().is_none_or(str::is_empty))
+            if word.grammar.result == Kind::Measure
+                && (word.grammar.form != Form::Frame
+                    || word.grammar.takes != [Kind::Number]
+                    || word.grammar.dimension.is_none()
+                    || word
+                        .english
+                        .general
+                        .plural
+                        .as_deref()
+                        .is_none_or(str::is_empty))
             {
                 return Err(Error::new(format!(
                     "A measurement unit needs a number, a dimension and a plural: `{root}`."
                 )));
             }
             let measures = word
+                .grammar
                 .takes
                 .iter()
                 .filter(|&&kind| kind == Kind::Measure)
                 .count();
-            if word.dimension.is_some() && word.result != Kind::Measure && measures == 0
-                || word.same_dimension && (word.dimension.is_some() || measures < 2)
+            if word.grammar.dimension.is_some()
+                && word.grammar.result != Kind::Measure
+                && measures == 0
+                || word.grammar.same_dimension && (word.grammar.dimension.is_some() || measures < 2)
             {
                 return Err(Error::new(format!(
                     "Invalid measurement constraint for `{root}`."
                 )));
             }
-            if word.time_part.is_some() != word.english.time_phrase.is_some()
-                || word.english.time_phrase.as_ref().is_some_and(|phrase| {
-                    phrase.trim().is_empty()
-                        || phrase.contains(['{', '}'])
-                        || month_predicate
-                        || word.form != Form::Frame
-                        || word.takes != [Kind::Temporal]
-                        || word.result != Kind::Proposition
-                })
+            if word.grammar.time_part.is_some() != word.english.general.time_phrase.is_some()
+                || word
+                    .english
+                    .general
+                    .time_phrase
+                    .as_ref()
+                    .is_some_and(|phrase| {
+                        phrase.trim().is_empty()
+                            || phrase.contains(['{', '}'])
+                            || month_predicate
+                            || word.grammar.form != Form::Frame
+                            || word.grammar.takes != [Kind::Temporal]
+                            || word.grammar.result != Kind::Proposition
+                    })
             {
                 return Err(Error::new(format!(
                     "Invalid calendar description for `{root}`."
                 )));
             }
-            if word.descriptive != word.english.modifier.is_some()
-                || word.action_link != word.english.action_link.is_some()
-                || word.is_currency_unit() != word.english.currency_unit.is_some()
+            if word.grammar.descriptive != word.english.general.modifier.is_some()
+                || word.grammar.action_link != word.english.general.action_link.is_some()
+                || word.is_currency_unit() != word.english.general.currency_unit.is_some()
             {
                 return Err(Error::new(format!(
                     "English forms do not match the grammar for `{root}`."
                 )));
             }
-            if let Some(modifier) = &word.english.modifier
+            if let Some(modifier) = &word.english.general.modifier
                 && (modifier.trim().is_empty()
                     || modifier.contains(['{', '}'])
                     || !word.can_share_actor()
-                    || word.occurrence
-                    || word.marker.is_some()
+                    || word.grammar.occurrence
+                    || word.grammar.marker.is_some()
                     || !matches!(
-                        word.takes.as_slice(),
+                        word.grammar.takes.as_slice(),
                         [Kind::Entity] | [Kind::Entity, Kind::Entity]
                     ))
             {
                 return Err(Error::new(format!("Invalid noun modifier for `{root}`.")));
             }
             english::validate_template(root, word)?;
-            if let Some(marker) = word.marker
+            if let Some(marker) = word.grammar.marker
                 && markers.insert(marker, root.clone()).is_some()
             {
                 return Err(Error::new(format!(
                     "More than one root claims the {marker:?} marker."
                 )));
             }
-            if let Some(symbol) = &word.symbol
-                && (word.result != Kind::Measure
+            if let Some(symbol) = &word.grammar.symbol
+                && (word.grammar.result != Kind::Measure
                     || symbol.is_empty()
                     || !symbol.bytes().all(|symbol| symbol.is_ascii_lowercase())
                     || reserved.contains(symbol.as_str())
@@ -937,7 +1003,7 @@ impl Language {
                 || syntax.unpack_digits(alias).is_some()
                 || !words
                     .get(root)
-                    .is_some_and(|word| word.marker != Some(Marker::Name))
+                    .is_some_and(|word| word.grammar.marker != Some(Marker::Name))
             {
                 return Err(Error::new(format!(
                     "Invalid written alias `{alias}` for `{root}`."
@@ -1014,7 +1080,9 @@ impl Language {
         ] {
             if !markers.get(&marker).is_some_and(|root| {
                 let word = &words[root];
-                word.form == form && word.takes == takes && word.result == result
+                word.grammar.form == form
+                    && word.grammar.takes == takes
+                    && word.grammar.result == result
             }) {
                 return Err(Error::new(format!("Missing or invalid {marker:?} marker.")));
             }
@@ -1056,7 +1124,10 @@ impl Language {
         ] {
             if let Some(root) = markers.get(&marker) {
                 let word = &words[root];
-                if word.form != form || word.takes != takes || word.result != result {
+                if word.grammar.form != form
+                    || word.grammar.takes != takes
+                    || word.grammar.result != result
+                {
                     return Err(Error::new(format!("Invalid grammatical marker `{root}`.")));
                 }
             }
@@ -1064,9 +1135,9 @@ impl Language {
         for marker in [Marker::Past, Marker::Future] {
             if let Some(root) = markers.get(&marker) {
                 let word = &words[root];
-                if word.form != Form::Prefix
-                    || word.takes != [Proposition]
-                    || word.result != Proposition
+                if word.grammar.form != Form::Prefix
+                    || word.grammar.takes != [Proposition]
+                    || word.grammar.result != Proposition
                 {
                     return Err(Error::new(format!("Invalid tense marker `{root}`.")));
                 }
@@ -1082,16 +1153,19 @@ impl Language {
         ] {
             if let Some(root) = markers.get(&marker) {
                 let word = &words[root];
-                if word.form != form || word.takes != takes || word.result != Proposition {
+                if word.grammar.form != form
+                    || word.grammar.takes != takes
+                    || word.grammar.result != Proposition
+                {
                     return Err(Error::new(format!("Invalid grammatical marker `{root}`.")));
                 }
             }
         }
         if let Some(root) = markers.get(&Marker::Counterfactual) {
             let word = &words[root];
-            if word.form != Form::Infix
-                || word.takes != [Proposition, Proposition]
-                || word.result != Proposition
+            if word.grammar.form != Form::Infix
+                || word.grammar.takes != [Proposition, Proposition]
+                || word.grammar.result != Proposition
             {
                 return Err(Error::new(format!(
                     "Invalid counterfactual marker `{root}`."
@@ -1100,22 +1174,23 @@ impl Language {
         }
         for (root, word) in &words {
             use discourse::RelativeTarget;
-            let valid = match word.relative_to {
+            let valid = match word.grammar.relative_to {
                 Some(RelativeTarget::Topic | RelativeTarget::Other) => {
-                    word.form == Form::Value && word.result == Entity
+                    word.grammar.form == Form::Value && word.grammar.result == Entity
                 }
                 Some(RelativeTarget::Statement) => {
-                    word.result == Utterance
-                        && (word.form == Form::Value
-                            || word.form == Form::Utterance && word.takes == [Proposition])
+                    word.grammar.result == Utterance
+                        && (word.grammar.form == Form::Value
+                            || word.grammar.form == Form::Utterance
+                                && word.grammar.takes == [Proposition])
                 }
                 Some(RelativeTarget::Retraction | RelativeTarget::PolarQuestion) => {
-                    word.result == Utterance && word.form == Form::Value
+                    word.grammar.result == Utterance && word.grammar.form == Form::Value
                 }
                 Some(RelativeTarget::Replacement) => {
-                    word.result == Utterance
-                        && word.form == Form::Utterance
-                        && word.takes == [Proposition]
+                    word.grammar.result == Utterance
+                        && word.grammar.form == Form::Utterance
+                        && word.grammar.takes == [Proposition]
                 }
                 None => true,
             };
@@ -1127,7 +1202,7 @@ impl Language {
             .map(|root| {
                 if words
                     .get(&root)
-                    .is_some_and(|word| word.result == Intensity)
+                    .is_some_and(|word| word.grammar.result == Intensity)
                 {
                     Ok(Meaning::word(root, vec![]))
                 } else {
@@ -1290,7 +1365,7 @@ impl Language {
     fn omitted_intensity(&self, word: &Word, supplied: usize) -> Option<&Meaning> {
         self.default_intensity
             .as_ref()
-            .filter(|_| word.takes_degree() && word.takes.len() == supplied + 1)
+            .filter(|_| word.takes_degree() && word.grammar.takes.len() == supplied + 1)
     }
 
     fn fill_default_intensities(&self, meaning: &mut Meaning) {
@@ -1321,7 +1396,7 @@ impl Language {
         };
         while let Meaning::Word { root, arguments } = assertion {
             if !matches!(
-                self.word(root).marker,
+                self.word(root).grammar.marker,
                 Some(Marker::TimeAnchor | Marker::Past | Marker::Future | Marker::Truth)
             ) {
                 break;
@@ -1339,7 +1414,7 @@ impl Language {
             let (fact, mut positive) = self.claim_polarity(clause);
             if positive
                 && let Meaning::Word { root, arguments } = fact
-                && self.word(root).marker == Some(Marker::Conjunction)
+                && self.word(root).grammar.marker == Some(Marker::Conjunction)
             {
                 let ranges = parsed.conjunctions.get(&arguments.as_ptr());
                 pending.extend(
@@ -1355,7 +1430,7 @@ impl Language {
                 continue;
             }
             let mut key = if let Meaning::Word { root, arguments } = fact
-                && self.word(root).marker == Some(Marker::TimeAnchor)
+                && self.word(root).grammar.marker == Some(Marker::TimeAnchor)
                 && self.is_instant(&arguments[1])
             {
                 let (anchored, anchored_positive) = self.claim_polarity(&arguments[0]);
@@ -1373,7 +1448,7 @@ impl Language {
             self.fill_default_intensities(&mut key);
             if positive
                 && let Meaning::Word { root, arguments } = &key
-                && self.word(root).marker == Some(Marker::Probability)
+                && self.word(root).grammar.marker == Some(Marker::Probability)
                 && let [proposition, Meaning::Number { exact }] = arguments.as_slice()
                 && let Some((previous, earlier)) =
                     probabilities.insert(proposition.clone(), (exact.clone(), location))
@@ -1421,7 +1496,7 @@ impl Language {
             return None;
         };
         let word = self.word(root);
-        if word.marker == Some(Marker::TimeAnchor) {
+        if word.grammar.marker == Some(Marker::TimeAnchor) {
             let claim = self.without_specific_degree(&arguments[0])?;
             return Some(Meaning::word(root, vec![claim, arguments[1].clone()]));
         }
@@ -1438,7 +1513,7 @@ impl Language {
     fn claim_polarity<'m>(&self, mut claim: &'m Meaning) -> (&'m Meaning, bool) {
         let mut positive = true;
         while let Meaning::Word { root, arguments } = claim {
-            match self.word(root).marker {
+            match self.word(root).grammar.marker {
                 Some(Marker::Truth) => {}
                 Some(Marker::Negation | Marker::Falsity) => positive = !positive,
                 _ => break,
@@ -1460,9 +1535,11 @@ impl Language {
                     TimePosition::Open
                 }
             }
-            Meaning::Word { root, .. } => {
-                self.word(root).time_position.unwrap_or(TimePosition::Open)
-            }
+            Meaning::Word { root, .. } => self
+                .word(root)
+                .grammar
+                .time_position
+                .unwrap_or(TimePosition::Open),
             _ => TimePosition::Open,
         }
     }
@@ -1478,7 +1555,7 @@ impl Language {
             Meaning::BoundValue { kind } | Meaning::BoundReference { kind, .. } => {
                 *kind == Kind::Instant
             }
-            Meaning::Word { root, .. } => self.word(root).result == Kind::Instant,
+            Meaning::Word { root, .. } => self.word(root).grammar.result == Kind::Instant,
             _ => false,
         }
     }
@@ -1489,7 +1566,7 @@ impl Language {
             | Meaning::ClassEntity {
                 root, arguments, ..
             } => {
-                self.word(root).unresolved
+                self.word(root).grammar.unresolved
                     || arguments
                         .iter()
                         .any(|child| self.has_unresolved_value(child))
@@ -1526,7 +1603,7 @@ impl Language {
                     .collect(),
             },
             Meaning::Word { root, arguments } => {
-                let quantifier = self.word(root).form == Form::Quantifier;
+                let quantifier = self.word(root).grammar.form == Form::Quantifier;
                 let (arguments, anonymous_body) = match arguments.split_last() {
                     Some((body, arguments))
                         if quantifier && !matches!(body, Meaning::Binding { .. }) =>
@@ -1549,12 +1626,13 @@ impl Language {
                             restriction: Some(class),
                             body,
                             ..
-                        } if self.word(&class).takes == [Kind::Entity] => {
-                            let combiner = if self.word(root).marker == Some(Marker::Universal) {
-                                Marker::Implication
-                            } else {
-                                Marker::Conjunction
-                            };
+                        } if self.word(&class).grammar.takes == [Kind::Entity] => {
+                            let combiner =
+                                if self.word(root).grammar.marker == Some(Marker::Universal) {
+                                    Marker::Implication
+                                } else {
+                                    Marker::Conjunction
+                                };
                             let subject = Meaning::BoundReference {
                                 name: "0".into(),
                                 kind: Kind::Entity,
@@ -1568,7 +1646,7 @@ impl Language {
                     };
                     arguments.push(body);
                 }
-                if self.word(root).marker == Some(Marker::Set) {
+                if self.word(root).grammar.marker == Some(Marker::Set) {
                     arguments.sort_unstable();
                     arguments.dedup();
                 }
@@ -1651,9 +1729,9 @@ impl Language {
         let rule = self.word(class);
         (root == self.marker(combiner)
             && arguments == &[Meaning::BoundEntity]
-            && rule.form == Form::Frame
-            && rule.takes == [Kind::Entity]
-            && rule.result == Kind::Proposition)
+            && rule.grammar.form == Form::Frame
+            && rule.grammar.takes == [Kind::Entity]
+            && rule.grammar.result == Kind::Proposition)
             .then_some((class.as_str(), restriction, predicate))
     }
 
@@ -1662,13 +1740,13 @@ impl Language {
         // Possession is open to ordinary nouns. A condition describes its bearer
         // and cannot be held or owned as an item.
         let compatible = match expected {
-            Kind::Possession => !word.roles.contains(&Kind::HealthCondition),
-            _ => word.roles.contains(&expected),
+            Kind::Possession => !word.grammar.roles.contains(&Kind::HealthCondition),
+            _ => word.grammar.roles.contains(&expected),
         };
         if let Some(role) = expected.entity_role()
             && !compatible
-            && !word.unresolved
-            && word.relative_to.is_none()
+            && !word.grammar.unresolved
+            && word.grammar.relative_to.is_none()
         {
             return Err(Error::new(format!(
                 "Expected {role} here. `{root}` means {}.",
@@ -1689,7 +1767,7 @@ impl Language {
     fn relative_day(&self, days: i16) -> Option<(&str, &Word)> {
         self.words
             .iter()
-            .find(|(_, word)| word.day_offset == Some(days))
+            .find(|(_, word)| word.grammar.day_offset == Some(days))
             .map(|(root, word)| (root.as_str(), word))
     }
 
@@ -1698,11 +1776,12 @@ impl Language {
             return None;
         };
         let word = self.word(root);
-        match word.marker {
+        match word.grammar.marker {
             Some(Marker::Question) => Some('?'),
             Some(Marker::Command) => Some('!'),
-            _ if word.result == Kind::Utterance
-                || Kind::Proposition.accepts(word.result) && word.result != Kind::Any =>
+            _ if word.grammar.result == Kind::Utterance
+                || Kind::Proposition.accepts(word.grammar.result)
+                    && word.grammar.result != Kind::Any =>
             {
                 Some('.')
             }
@@ -1713,7 +1792,8 @@ impl Language {
     fn utterance_head<'a>(&self, mut meaning: &'a Meaning) -> &'a Meaning {
         while let Meaning::Word { root, arguments } = meaning {
             let word = self.word(root);
-            if word.form != Form::UtteranceInfix || word.takes[0] != Kind::Utterance {
+            if word.grammar.form != Form::UtteranceInfix || word.grammar.takes[0] != Kind::Utterance
+            {
                 break;
             }
             meaning = &arguments[0];
@@ -1729,17 +1809,18 @@ impl Language {
         let mut node = self.utterance_head(meaning);
         while let Meaning::Word { root, arguments } = node {
             let word = self.word(root);
-            node = match word.form {
-                Form::UtteranceInfix if word.takes[1].is_proposition() => &arguments[1],
+            node = match word.grammar.form {
+                Form::UtteranceInfix if word.grammar.takes[1].is_proposition() => &arguments[1],
                 Form::Utterance
                     if word
+                        .grammar
                         .relative_to
                         .is_some_and(discourse::RelativeTarget::refers_to_statement) =>
                 {
                     &arguments[0]
                 }
-                _ if word.marker == Some(Marker::Truth) => &arguments[0],
-                _ => return word.result.is_proposition().then_some(node),
+                _ if word.grammar.marker == Some(Marker::Truth) => &arguments[0],
+                _ => return word.grammar.result.is_proposition().then_some(node),
             };
         }
         None
@@ -1749,13 +1830,14 @@ impl Language {
         while let Meaning::Word { root, arguments } = meaning {
             let word = self.word(root);
             if matches!(
-                word.marker,
+                word.grammar.marker,
                 Some(Marker::Negation | Marker::Past | Marker::Future)
             ) {
                 meaning = &arguments[0];
             } else {
-                return word.form == Form::Frame
+                return word.grammar.form == Form::Frame
                     && word
+                        .grammar
                         .takes
                         .iter()
                         .any(|kind| matches!(kind, Kind::Proposition | Kind::Utterance));
@@ -1774,7 +1856,7 @@ impl Language {
         let Meaning::Word { root, .. } = meaning else {
             return None;
         };
-        self.word(root).english.plural_pronoun.as_ref()
+        self.word(root).english.general.plural_pronoun.as_ref()
     }
 
     fn coordinated_subject<'a>(&self, meaning: &'a Meaning) -> Option<&'a Meaning> {
@@ -1782,7 +1864,7 @@ impl Language {
             return None;
         };
         let word = self.word(root);
-        match word.marker {
+        match word.grammar.marker {
             Some(Marker::Conjunction) => return self.coordinated_subject(&arguments[1]),
             Some(
                 Marker::Negation
@@ -1809,7 +1891,7 @@ impl Language {
             Infinitive::Explicit => return None,
         };
         let subject = arguments.get(index)?;
-        if word.action_link
+        if word.grammar.action_link
             && matches!(
                 subject,
                 Meaning::ClassEntity { .. } | Meaning::QuestionValue { .. }
@@ -1822,7 +1904,7 @@ impl Language {
 
     fn action_frame<'a>(&self, mut action: &'a Meaning) -> Option<(&Word, &'a [Meaning])> {
         if let Meaning::Word { root, arguments } = action
-            && self.word(root).marker == Some(Marker::Negation)
+            && self.word(root).grammar.marker == Some(Marker::Negation)
         {
             action = &arguments[0];
         }
@@ -1843,7 +1925,7 @@ impl Language {
                 kind: Kind::Entity, ..
             } => Some(subject),
             Meaning::Word { root, arguments }
-                if arguments.is_empty() && self.word(root).result == Kind::Entity =>
+                if arguments.is_empty() && self.word(root).grammar.result == Kind::Entity =>
             {
                 Some(subject)
             }

@@ -147,7 +147,7 @@ fn root_examples_use_their_word_in_both_forms() {
         assert!(
             inspections.iter().any(|part| {
                 contains_root(&part.analysis.meaning, root)
-                    || language.words()[root].day_offset.is_some()
+                    || language.words()[root].grammar.day_offset.is_some()
                         && part
                             .words
                             .iter()
@@ -707,64 +707,68 @@ fn lexicon_is_the_source_of_spelling_and_translations() {
 
 #[test]
 fn colliding_markers_word_forms_and_sound_mappings_fail_at_load_time() {
+    let with_field = |root: &str, table: &str, field: &str| {
+        let start = LEXICON.find(&format!("[words.{root}]")).unwrap();
+        let entry = LEXICON[start..].split("\n\n").next().unwrap();
+        let prefix = format!("{table} = {{ ");
+        let updated = if entry.contains(&prefix) {
+            entry.replacen(&prefix, &format!("{prefix}{field}, "), 1)
+        } else {
+            format!("{entry}\n{prefix}{field} }}")
+        };
+        LEXICON.replacen(entry, &updated, 1)
+    };
     let edits = [
         LEXICON.replace(
             r#"english.natural = { verb = "fear", template = "{0} {verb} {1}" }"#,
             r#"english.natural = { verb = "fear", template = "{0} {verb}" }"#,
         ),
-        LEXICON.replace(
-            "[words.vedi]",
-            "[words.vedi]\nenglish.phase_verb = \"stop\"",
-        ),
+        with_field("vedi", "english.general", "phase_verb = \"stop\""),
         LEXICON.replace("phase_verb = \"stop\"", "phase_verb = \"finish up\""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\noptional_last = true"),
-        LEXICON.replace("[words.sinistra]", "[words.sinistra]\noptional_last = true"),
-        LEXICON.replace(
-            "[words.vedi]",
-            "[words.vedi]\nenglish.subject_possessive = \"his\"",
-        ),
-        LEXICON.replace(
-            "[words.per]",
-            "[words.per]\nenglish.subject_possessive = \"she\"",
-        ),
-        LEXICON.replace("[words.per]", "[words.per]\nenglish.bare_plural = true"),
+        with_field("vedi", "grammar", "optional_last = true"),
+        with_field("sinistra", "grammar", "optional_last = true"),
+        with_field("vedi", "english.general", "subject_possessive = \"his\""),
+        with_field("per", "english.general", "subject_possessive = \"she\""),
+        with_field("per", "english.general", "bare_plural = true"),
         LEXICON.replace("action_link = \"ready to\"", "action_link = \"ready\""),
-        LEXICON.replace(
-            "[words.mama]",
-            "[words.mama]\naction_link = true\nenglish.action_link = \"to\"",
-        ),
-        LEXICON.replace("[words.odi]", "[words.odi]\ntime_position = \"open\""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\ntime_position = \"past\""),
+        with_field("mama", "grammar", "action_link = true"),
+        with_field("odi", "grammar", "time_position = \"open\""),
+        with_field("vedi", "grammar", "time_position = \"past\""),
         LEXICON.replace("locative = \"here\"", "locative = \" \""),
-        LEXICON.replace("[words.tumi]", "[words.tumi]\nenglish.locative = \"here\""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nplace_slot = 1"),
+        with_field("tumi", "english.general", "locative = \"here\""),
+        with_field("vedi", "grammar", "place_slot = 1"),
         LEXICON.replace("place_slot = 2", "place_slot = 0"),
         LEXICON.replace("reflexive = \"yourselves\"", "reflexive = \" \""),
-        LEXICON.replace("[words.tumi]", "[words.tumi]\nroles = [\"Food\"]"),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nenglish.plural = \"faces\""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nenglish.bare = \"vision\""),
-        LEXICON.replace("[words.mama]", "[words.mama]\nenglish.bare = \"mother\""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nclass = true"),
-        LEXICON.replace("[words.per]\nclass = true", "[words.per]"),
+        with_field("tumi", "grammar", "roles = [\"Food\"]"),
+        with_field("vedi", "english.general", "plural = \"faces\""),
+        with_field("vedi", "english.general", "bare = \"vision\""),
+        with_field("mama", "english.general", "bare = \"mother\""),
+        with_field("vedi", "grammar", "class = true"),
+        LEXICON.replace(
+            ", class = true }\nenglish.general = { plural = \"people\"",
+            " }\nenglish.general = { plural = \"people\"",
+        ),
         LEXICON.replace("plural = \"people\"", "plural = \" \""),
-        LEXICON.replace("plural = \"people\"", ""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nroles = [\"Storage\"]"),
-        LEXICON.replace("[words.per]", "[words.per]\nroles = [\"Count\"]"),
-        LEXICON.replace("[words.per]", "[words.per]\nroles = [\"UnknownRole\"]"),
-        LEXICON.replace(
-            "[words.vedi]",
-            "[words.vedi]\nenglish.count_noun = [\"part\", \"parts\"]",
+        LEXICON.replace("english.general = { plural = \"people\" }", ""),
+        with_field("vedi", "grammar", "roles = [\"Storage\"]"),
+        with_field("per", "grammar", "roles = [\"Count\"]"),
+        with_field("per", "grammar", "roles = [\"UnknownRole\"]"),
+        with_field(
+            "vedi",
+            "english.general",
+            "count_noun = [\"part\", \"parts\"]",
         ),
-        LEXICON.replace(
-            "[words.vedi]",
-            "[words.vedi]\nenglish.currency_unit = [\"coin\", \"coins\"]",
+        with_field(
+            "vedi",
+            "english.general",
+            "currency_unit = [\"coin\", \"coins\"]",
         ),
-        LEXICON.replacen("dimension = \"length\"\n", "", 1),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\ndimension = \"mass\""),
-        LEXICON.replace("[words.vedi]", "[words.vedi]\nsame_dimension = true"),
+        LEXICON.replacen(", dimension = \"length\"", "", 1),
+        with_field("vedi", "grammar", "dimension = \"mass\""),
+        with_field("vedi", "grammar", "same_dimension = true"),
         LEXICON.replace("question_value = \"kesi\"", "question_value = \"ku\""),
         LEXICON.replace("[words.audi]", "[words.vedi]"),
-        LEXICON.replace("[words.afek]", "[words.afek]\nmarker = \"name\""),
+        with_field("afek", "grammar", "marker = \"name\""),
         LEXICON.replace("ke = \"kes\"", "ku = \"kes\""),
         LEXICON.replace("ke = \"kes\"", "me = \"kes\""),
         LEXICON.replace("ke = \"kes\"", "ke = \"dudo\""),
@@ -785,22 +789,19 @@ fn new_words_compose_without_engine_changes() {
 [words.testbeki]
 gloss = "welcome"
 definition = "Greet an arriving guest and receive them as a guest."
-result = "Proposition"
-takes = ["Entity", "Entity"]
+grammar = { result = "Proposition", takes = ["Entity", "Entity"] }
 english.exact = { verb = "welcome", template = "{0} {verb} {1}" }
 
 [words.testsestra]
 gloss = "sister of"
 definition = "Denotes the contextually designated sister of the stated person."
-result = "Entity"
-takes = ["Entity"]
+grammar = { result = "Entity", takes = ["Entity"] }
 english.exact = { template = "the sister of {0}" }
 
 [words.testtransa]
 gloss = "transfer"
 definition = "The coordinator transfers an item from its old holder to its new holder at the stated instant."
-result = "Proposition"
-takes = ["Entity", "Entity", "Entity", "Entity", "Instant"]
+grammar = { result = "Proposition", takes = ["Entity", "Entity", "Entity", "Entity", "Instant"] }
 english.exact = { verb = "transfer", template = "{0} {verb} {1} from {2} to {3} at {4}" }
 "#
     );
@@ -1609,8 +1610,7 @@ fn adjacent_numbers_keep_the_boundary_when_the_short_forms_would_merge() {
 [words.fer]
 gloss = "multiply"
 definition = "Multiply the first stated number by the second."
-result = "Proposition"
-takes = ["Entity", "Number", "Number"]
+grammar = { result = "Proposition", takes = ["Entity", "Number", "Number"] }
 english.exact = { verb = "multiply", template = "{0} {verb} {1} by {2}" }
 "#
     );
@@ -1630,15 +1630,13 @@ fn spoken_frames_keep_local_clocks_separate_from_following_values() {
 [words.progr]
 gloss = "schedule"
 definition = "Schedules the stated count at the stated temporal value."
-result = "Proposition"
-takes = ["Entity", "Temporal", "Count"]
+grammar = { result = "Proposition", takes = ["Entity", "Temporal", "Count"] }
 english.exact = { verb = "schedule", template = "{0} {verb} {2} for {1}" }
 
 [words.period]
 gloss = "record"
 definition = "Records two temporal values in the stated order."
-result = "Proposition"
-takes = ["Entity", "Temporal", "Temporal"]
+grammar = { result = "Proposition", takes = ["Entity", "Temporal", "Temporal"] }
 english.exact = { verb = "record", template = "{0} {verb} {1} and {2}" }
 "#
     );
@@ -2676,7 +2674,7 @@ fn inspection_preserves_ranges_and_letter_details_across_corpus() {
 fn relative_days_round_trip_as_offsets() {
     let language = Language::standard().unwrap();
     for (root, entry) in language.words() {
-        if let Some(days) = entry.day_offset {
+        if let Some(days) = entry.grammar.day_offset {
             assert_eq!(
                 round_trip(&language, root),
                 Meaning::RelativeTime {

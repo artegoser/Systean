@@ -149,7 +149,7 @@ impl<'a> Discourse<'a> {
         let withdrawn = match head {
             Meaning::Word { root, .. }
                 if matches!(
-                    self.language.word(root).relative_to,
+                    self.language.word(root).grammar.relative_to,
                     Some(RelativeTarget::Retraction | RelativeTarget::Replacement)
                 ) =>
             {
@@ -174,7 +174,7 @@ impl<'a> Discourse<'a> {
             ) = arguments.last()
             && restriction
                 .as_ref()
-                .is_none_or(|class| self.language.word(class).takes[0] == Kind::Entity)
+                .is_none_or(|class| self.language.word(class).grammar.takes[0] == Kind::Entity)
         {
             if self.labels.contains_key(name) {
                 return Err(Error::new(format!("The discourse label `{name}` already identifies a participant."))
@@ -202,8 +202,8 @@ impl<'a> Discourse<'a> {
         }
         let participants = if matches!(head, Meaning::Word { root, arguments }
             if arguments.is_empty()
-            && self.language.word(root).result == Kind::Utterance
-            && matches!(self.language.word(root).relative_to, None | Some(RelativeTarget::PolarQuestion)))
+            && self.language.word(root).grammar.result == Kind::Utterance
+            && matches!(self.language.word(root).grammar.relative_to, None | Some(RelativeTarget::PolarQuestion)))
         {
             self.previous
                 .as_ref()
@@ -213,7 +213,7 @@ impl<'a> Discourse<'a> {
             self.participants(head, &references, written)
         };
         let polar_question = matches!(head, Meaning::Word { root, arguments }
-            if self.language.word(root).marker == Some(Marker::Question)
+            if self.language.word(root).grammar.marker == Some(Marker::Question)
                 && arguments[0].question_values(root).next().is_none());
         let sentence = || TextReference {
             name: None,
@@ -248,11 +248,11 @@ impl<'a> Discourse<'a> {
             return;
         };
         let word = self.language.word(root);
-        if word.marker == Some(Marker::Conjunction) {
+        if word.grammar.marker == Some(Marker::Conjunction) {
             for clause in arguments {
                 self.remember_pronouns(clause);
             }
-        } else if let Some(possessive) = word.english.subject_possessive.as_deref()
+        } else if let Some(possessive) = word.english.general.subject_possessive.as_deref()
             && let Some(Meaning::Name { name }) = arguments.first()
         {
             self.pronouns
@@ -309,11 +309,14 @@ impl<'a> Discourse<'a> {
         let Meaning::Word { root, arguments } = node else {
             return Ok(());
         };
-        if let Some(target) = self.language.word(root).relative_to {
+        if let Some(target) = self.language.word(root).grammar.relative_to {
             let reference = self.resolve_relative(root, target)?;
             references.insert(node.into(), reference);
         }
-        for (argument, expected) in arguments.iter().zip(&self.language.word(root).takes) {
+        for (argument, expected) in arguments
+            .iter()
+            .zip(&self.language.word(root).grammar.takes)
+        {
             self.visit(argument, withdrawn, references)?;
             if expected.entity_role().is_some()
                 && let Some(NamedEntity::Label(name)) = entity_identity(argument, references)
@@ -377,7 +380,7 @@ impl<'a> Discourse<'a> {
     ) -> Result<(), Error> {
         if let Meaning::Word { root, arguments } = node
             && matches!(
-                self.language.word(root).marker,
+                self.language.word(root).grammar.marker,
                 Some(Marker::Topic | Marker::Focus)
             )
             && (self.language.has_unresolved_value(&arguments[0])
@@ -435,7 +438,7 @@ impl<'a> Discourse<'a> {
                         .iter()
                         .zip(right)
                         .all(|(left, right)| self.same_value(left, right, references))
-                        || self.language.word(left_root).marker == Some(Marker::Set)
+                        || self.language.word(left_root).grammar.marker == Some(Marker::Set)
                             && self.same_value(&left[0], &right[1], references)
                             && self.same_value(&left[1], &right[0], references))
             }
@@ -453,16 +456,16 @@ impl<'a> Discourse<'a> {
             return Participants::default();
         };
         let word = self.language.word(root);
-        if word.marker == Some(Marker::Topic) {
+        if word.grammar.marker == Some(Marker::Topic) {
             return Participants {
                 topic: named_entity(&arguments[0], references, written, self.sentence),
                 other: None,
             };
         }
-        if word.marker == Some(Marker::Focus) {
+        if word.grammar.marker == Some(Marker::Focus) {
             return self.participants(&arguments[1], references, written);
         }
-        if word.marker == Some(Marker::Conjunction) {
+        if word.grammar.marker == Some(Marker::Conjunction) {
             return Participants {
                 topic: self
                     .shared_subject(node, references)
@@ -471,7 +474,7 @@ impl<'a> Discourse<'a> {
             };
         }
         if matches!(
-            word.marker,
+            word.grammar.marker,
             Some(
                 Marker::Negation
                     | Marker::Truth
@@ -480,18 +483,19 @@ impl<'a> Discourse<'a> {
                     | Marker::Past
                     | Marker::Future
             )
-        ) || word.form == Form::Utterance && Kind::Proposition.accepts(word.takes[0])
+        ) || word.grammar.form == Form::Utterance
+            && Kind::Proposition.accepts(word.grammar.takes[0])
         {
             return self.participants(&arguments[0], references, written);
         }
-        if word.form != Form::Frame || !Kind::Proposition.accepts(word.result) {
+        if word.grammar.form != Form::Frame || !Kind::Proposition.accepts(word.grammar.result) {
             return Participants::default();
         }
 
         let topic = named_entity(&arguments[0], references, written, self.sentence);
         let mut counterparts = arguments[1..]
             .iter()
-            .zip(&word.takes[1..])
+            .zip(&word.grammar.takes[1..])
             .filter_map(|(argument, kind)| kind.is_entity().then_some(argument));
         let other = counterparts
             .next()
@@ -510,7 +514,7 @@ impl<'a> Discourse<'a> {
             return None;
         };
         let word = self.language.word(root);
-        match word.marker {
+        match word.grammar.marker {
             Some(Marker::Conjunction) => {
                 let first = self.shared_subject(&arguments[0], references)?;
                 let second = self.shared_subject(&arguments[1], references)?;
@@ -524,7 +528,9 @@ impl<'a> Discourse<'a> {
                 | Marker::Past
                 | Marker::Future,
             ) => self.shared_subject(&arguments[0], references),
-            _ if word.form == Form::Frame && Kind::Proposition.accepts(word.result) => {
+            _ if word.grammar.form == Form::Frame
+                && Kind::Proposition.accepts(word.grammar.result) =>
+            {
                 entity_identity(&arguments[0], references)?;
                 Some(&arguments[0])
             }
