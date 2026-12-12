@@ -34186,3 +34186,529 @@ verb = "be"
 english = "{0} {verb} a cracker"
 plural = "crackers"
 roles = ["Food"]
+
+# Devices, screen controls, file storage and communication
+
+[words.hompaj]
+gloss = "home page (main site entry)"
+definition = "The main entry page of a website, from which a visitor can reach its principal sections."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a home page"
+plural = "home pages"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.opersis]
+gloss = "operating system"
+definition = "The software that manages a device's resources and provides the services that applications use to run."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an operating system"
+plural = "operating systems"
+roles = ["DigitalContent"]
+
+[words.rezpaj]
+gloss = "result (page of search results)"
+definition = "A page that presents links and descriptions for items matched by a search engine in response to one query."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a search results page"
+plural = "search results pages"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.zakladka]
+gloss = "bookmark (saved web address)"
+definition = "A browser entry containing a saved web address that a user can select to reopen the corresponding page."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a browser bookmark"
+plural = "browser bookmarks"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.mausor]
+gloss = "pointer (screen position)"
+definition = "A visible mark that moves across a display in response to a pointing device and indicates where a click will act."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mouse pointer"
+plural = "mouse pointers"
+
+[words.failnem]
+gloss = "name (file name)"
+definition = "The sequence of characters assigned to identify one file within its directory."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a file name"
+plural = "file names"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.deskta]
+gloss = "desktop (computer workspace)"
+definition = "The main on-screen workspace in a graphical operating system on which windows and icons appear."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a desktop"
+plural = "desktops"
+
+[words.vidkol]
+gloss = "video call"
+definition = "A live conversation in which participants at different locations exchange both sound and moving images."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a video call"
+plural = "video calls"
+
+[words.vindov]
+gloss = "window (application view)"
+definition = "A bounded area of a graphical interface that displays one view of a running program."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an application window"
+plural = "application windows"
+
+[words.vebadres]
+gloss = "address (web resource)"
+definition = "A string that identifies the location of a resource on the web and the method for accessing it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a web address"
+plural = "web addresses"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.klyats]
+gloss = "key (keyboard input)"
+definition = "A physical or on-screen control on a keyboard that produces an input signal when pressed."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a keyboard key"
+plural = "keyboard keys"
+
+[words.memkard]
+gloss = "memory card"
+definition = "A removable card containing flash memory for storing files in a device equipped with a matching slot."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a memory card"
+plural = "memory cards"
+roles = ["Storage"]
+
+[words.tsarjer]
+gloss = "charger (battery)"
+definition = "A device that supplies electrical energy to restore the charge of a rechargeable battery."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a battery charger"
+plural = "battery chargers"
+
+[words.drayvok]
+gloss = "drive (storage device)"
+definition = "A device that stores digital data on a physical medium and retrieves it on request."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a storage drive"
+plural = "storage drives"
+roles = ["Storage"]
+
+[words.fleska]
+gloss = "flash drive (USB storage)"
+definition = "A portable storage device that holds data in flash memory and plugs directly into a USB port."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a USB flash drive"
+plural = "USB flash drives"
+roles = ["Storage"]
+
+[words.faynbok]
+gloss = "search box"
+definition = "An input field in which a user enters terms to find matching items."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a search box"
+plural = "search boxes"
+
+[words.poiskov]
+gloss = "search engine"
+definition = "A service that accepts a query and returns a ranked list of matching resources from its index."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a search engine"
+plural = "search engines"
+
+[words.minipik]
+gloss = "thumbnail (image preview)"
+definition = "A reduced image displayed so that a user can identify a larger image or video before opening it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a thumbnail"
+plural = "thumbnails"
+roles = ["DigitalContent"]
+
+[words.tatspad]
+gloss = "touchpad (pointer control)"
+definition = "A touch-sensitive surface that moves a pointer on a separate display as a finger moves across it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a touchpad"
+plural = "touchpads"
+
+[words.voysmes]
+gloss = "voice message (recorded speech)"
+definition = "A recording of speech sent to another person for playback at a time of their choosing."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a voice message"
+plural = "voice messages"
+roles = ["DigitalContent"]
+
+[words.klikput]
+gloss = "shortcut (link to an item)"
+definition = "A saved link that opens a particular file, folder or application from another location."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shortcut"
+plural = "shortcuts"
+roles = ["DigitalContent"]
+
+[words.karetka]
+gloss = "cursor (text insertion point)"
+definition = "A visible mark in editable text showing where the next typed character will appear."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a text cursor"
+plural = "text cursors"
+
+[words.tekstik]
+gloss = "text (mobile message)"
+definition = "A written message sent to a mobile telephone number through a cellular text messaging service."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a text message"
+plural = "text messages"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.skrolbar]
+gloss = "scrollbar"
+definition = "A control that shows which part of a longer page is visible and lets the user move the view."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scrollbar"
+plural = "scrollbars"
+
+[words.obyena]
+gloss = "background (desktop picture)"
+definition = "The image displayed behind windows and icons on a computer desktop."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a desktop background"
+plural = "desktop backgrounds"
+roles = ["DigitalContent"]
+
+[words.skrinim]
+gloss = "screenshot"
+definition = "A still image recorded directly from all or part of a display at one moment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a screenshot"
+plural = "screenshots"
+roles = ["DigitalContent"]
+
+[words.tatsena]
+gloss = "touchscreen"
+definition = "A display that detects contact on its viewing surface so that a user can act on the items shown there."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a touchscreen"
+plural = "touchscreens"
+
+[words.atafil]
+gloss = "attachment (message file)"
+definition = "A file included in an electronic message for delivery with the message body."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a file attachment"
+plural = "file attachments"
+roles = ["DigitalContent"]
+
+[words.tulbar]
+gloss = "toolbar"
+definition = "A strip of controls that gives direct access to commands in a program."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a toolbar"
+plural = "toolbars"
+
+[words.klipbor]
+gloss = "clipboard (data transfer)"
+definition = "A temporary storage area from which a user can paste material previously copied or cut."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a clipboard"
+plural = "clipboards"
+
+[words.vebkama]
+gloss = "webcam"
+definition = "A video camera designed to supply live images to a computer for transmission over a network."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a webcam"
+plural = "webcams"
+
+[words.korenik]
+gloss = "directory (root of a file system)"
+definition = "The highest directory in a file system, from which all other directories in that system descend."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a root directory"
+plural = "root directories"
+roles = ["Storage", "DigitalContent"]
+
+[words.sufail]
+gloss = "extension (file name suffix)"
+definition = "The part of a file name following its final separating dot that conventionally indicates the file format."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a file extension"
+plural = "file extensions"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.dataport]
+gloss = "port (physical data connector)"
+definition = "A socket on a device for connecting a cable or accessory that transfers data."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a data port"
+plural = "data ports"
+
+[words.klaudisk]
+gloss = "cloud storage (online service)"
+definition = "A service that keeps a user's files on remotely managed servers so that the user can retrieve them over a network."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cloud storage service"
+plural = "cloud storage services"
+roles = ["Storage"]
+
+[words.inboks]
+gloss = "inbox (incoming messages)"
+definition = "The folder in a messaging service where newly received messages normally appear."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an inbox"
+plural = "inboxes"
+roles = ["Storage"]
+
+[words.meylbok]
+gloss = "mailbox (email account storage)"
+definition = "The collection of folders and messages that an email service maintains for one recipient address."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an email mailbox"
+plural = "email mailboxes"
+roles = ["Storage"]
+
+[words.irbad]
+gloss = "earbud (single earpiece)"
+definition = "A small sound-producing device that fits directly into one ear without a headband."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an earbud"
+plural = "earbuds"
+
+[words.domeyn]
+gloss = "domain (Internet name)"
+definition = "A name made of labels separated by dots that identifies a node in the Internet's naming hierarchy."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a domain name"
+plural = "domain names"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.optikab]
+gloss = "cable (optical fiber)"
+definition = "A protected bundle of one or more optical fibers that carries signals as pulses of light."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fiber-optic cable"
+plural = "fiber-optic cables"
+
+[words.menyuta]
+gloss = "menu (list of commands)"
+definition = "A displayed list of actions from which a user can choose a command."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a command menu"
+plural = "command menus"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.mikrotsip]
+gloss = "chip (integrated circuit)"
+definition = "A piece of semiconductor material with an electronic circuit formed on it as a single unit."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a computer chip"
+plural = "computer chips"
+
+[words.protsor]
+gloss = "processor (computer CPU)"
+definition = "The part of a computer that executes the general instructions of programs and coordinates their operations."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a central processor"
+plural = "central processors"
+
+[words.delbin]
+gloss = "trash (deleted items folder)"
+definition = "A folder that holds items marked for deletion until they are restored or permanently removed."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a trash folder"
+plural = "trash folders"
+roles = ["Storage", "DigitalContent"]
+
+[words.printer]
+gloss = "printer (computer output)"
+definition = "A device that produces a physical copy of digital text or images by marking paper or another sheet material."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a printer"
+plural = "printers"
+
+[words.vkladka]
+gloss = "tab (view selector)"
+definition = "A labeled control that brings one of several views sharing a display area to the front."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tab"
+plural = "tabs"
+
+[words.skaner]
+gloss = "scanner (document capture)"
+definition = "A device that converts the visible surface of a page into a digital image."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a document scanner"
+plural = "document scanners"
+
+[words.hedfona]
+gloss = "headphones"
+definition = "Two sound-producing units worn over or directly against the ears and held together by a band."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pair of headphones"
+plural = "pairs of headphones"
+
+[words.garnitur]
+gloss = "headset (with microphone)"
+definition = "A device worn on the head that combines an earpiece or headphones with a microphone for two-way communication."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a headset"
+plural = "headsets"
+
+[words.adapter]
+gloss = "adapter (physical connector)"
+definition = "A fitting that allows two devices with different physical connectors to be joined."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an adapter"
+plural = "adapters"
