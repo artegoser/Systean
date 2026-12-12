@@ -1,6 +1,6 @@
 use std::fmt;
-use std::io::{self, BufRead, IsTerminal};
-use std::path::PathBuf;
+use std::io::{self, BufRead, IsTerminal, Read, Write};
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use ariadne::{Config, IndexType, Label, Report, ReportKind};
@@ -29,6 +29,13 @@ enum Command {
     AnalyzeText(Source),
     /// Translate a written expression into English.
     English(Source),
+    /// Translate a UTF-8 Systean document into English. Use - for standard input.
+    Translate {
+        file: PathBuf,
+        /// Write to a new file instead of standard output.
+        #[arg(short, long)]
+        output: Option<PathBuf>,
+    },
     /// Render a written expression as Systean phonemes.
     Speak(Source),
     /// Analyze an expression from Systean phonemes.
@@ -167,6 +174,7 @@ fn run(cli: Cli) -> Result<()> {
             "{}",
             source.evaluate(|text| language.analyze(text))?.english
         ),
+        Command::Translate { file, output } => translate_file(&language, &file, output.as_deref())?,
         Command::Speak(source) => println!(
             "{}",
             source
@@ -200,6 +208,51 @@ fn run(cli: Cli) -> Result<()> {
             );
         }
         Command::Discourse => analyze_lines(&language)?,
+    }
+    Ok(())
+}
+
+fn translate_file(language: &Language, path: &Path, output: Option<&Path>) -> Result<()> {
+    let mut source = String::new();
+    if path == Path::new("-") {
+        io::stdin().read_to_string(&mut source)?;
+    } else {
+        source = std::fs::read_to_string(path)
+            .map_err(|error| format!("{}: {error}", path.display()))?;
+    }
+    let mut discourse = language.discourse();
+    let mut translated = String::new();
+    for (index, line) in source
+        .trim_start_matches('\u{feff}')
+        .split_inclusive('\n')
+        .enumerate()
+    {
+        let text = line.trim();
+        if text.is_empty() || text.starts_with(['#', '>']) || text == "---" {
+            translated.push_str(line);
+            continue;
+        }
+        let body = text.strip_prefix("— ").unwrap_or(text);
+        let body = body
+            .strip_prefix('*')
+            .and_then(|s| s.strip_suffix('*'))
+            .unwrap_or(body);
+        let start = line.find(body).expect("body is a slice of this line");
+        let english = discourse.translate_line(body).map_err(|error| {
+            let offset = start + error.span().map_or(0, |span| span.start);
+            let column = line[..offset].chars().count() + 1;
+            format!("{}:{}:{column}: {error}\n{text}", path.display(), index + 1)
+        })?;
+        translated.push_str(&line[..start]);
+        translated.push_str(&english);
+        translated.push_str(&line[start + body.len()..]);
+    }
+    if let Some(output) = output {
+        std::fs::File::create_new(output)
+            .and_then(|mut file| file.write_all(translated.as_bytes()))
+            .map_err(|error| format!("{}: {error}", output.display()))?;
+    } else {
+        io::stdout().lock().write_all(translated.as_bytes())?;
     }
     Ok(())
 }

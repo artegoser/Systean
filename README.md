@@ -44,6 +44,17 @@ Run the analyzer from the repository root with Rust installed.
 cargo run --bin systean -- analyze 'Kes tu vedi mi?'
 ```
 
+### Translate a file into English
+
+```sh
+cargo run --bin systean -- translate story.txt
+cargo run --bin systean -- translate story.txt -o story.en.txt
+```
+
+Use UTF-8 text with one or more complete sentences per line. References carry across lines. Use `-` as the input path to read from a pipe. The command checks the whole document before writing and leaves existing output files untouched.
+
+Blank lines, dialogue dashes (`— `), and italics around a whole line (`*…*`) stay in place. Lines starting with `#` or `>` and lines containing only `---` pass through unchanged, so you can include headings and notes.
+
 For the browser lessons, dictionary, and Workbench, see the [site setup](site/README.md).
 
 ## Explore the language

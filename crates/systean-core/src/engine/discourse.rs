@@ -92,6 +92,35 @@ impl<'a> Discourse<'a> {
             .analysis)
     }
 
+    /// Translate a line of prose, retaining references between sentences and lines.
+    pub fn translate_line(&mut self, source: &str) -> Result<String, Error> {
+        let tokens = spelling::tokenize(self.language, source, false)?;
+        let mut output = String::new();
+        for sentence in
+            tokens.split_inclusive(|token| matches!(token.token, spelling::Token::End(_)))
+        {
+            let analysis = self
+                .language
+                .project(sentence, false, false, Some(self))?
+                .analysis;
+            if !output.is_empty() {
+                output.push(' ');
+            }
+            // Standalone nouns and quantities normally have no terminal punctuation.
+            if matches!(
+                sentence.last().map(|t| &t.token),
+                Some(spelling::Token::End('.'))
+            ) && !analysis.english.ends_with(['.', '?', '!'])
+            {
+                output.push_str(&spelling::capitalize(&analysis.english));
+                output.push('.');
+            } else {
+                output.push_str(&analysis.english);
+            }
+        }
+        Ok(output)
+    }
+
     pub(super) fn resolve(
         &mut self,
         parsed: &super::parser::Parsed,

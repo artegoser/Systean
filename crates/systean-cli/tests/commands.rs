@@ -112,3 +112,69 @@ fn ariadne_marks_the_input_and_explains_the_error() {
         assert!(diagnostics.contains(message), "{diagnostics}");
     }
 }
+
+fn translate_stdin(text: &str) -> Output {
+    use std::io::Write;
+    use std::process::Stdio;
+
+    let mut child = Command::new(env!("CARGO_BIN_EXE_systean"))
+        .args(["translate", "-"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(text.as_bytes())
+        .unwrap();
+    child.wait_with_output().unwrap()
+}
+
+#[test]
+fn translate_keeps_layout_and_resolves_across_lines() {
+    let output = translate_stdin(
+        "\u{feff}# Sample\r\n> Note\r\n---\r\nNa Vera vedi na Niko.\r\n\r\n*Tara gov “Sal!”.*\r\n— Kes tu vedi mi?\r\n— Yesa. Kniga. Mi vosa 1.5 euro tu.",
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(
+        String::from_utf8(output.stdout).unwrap(),
+        "# Sample\r\n> Note\r\n---\r\nVera sees Niko.\r\n\r\n*Niko says “Sal!”.*\r\n— Do you see me?\r\n— Yes. A book. I owe you 1.5 euros."
+    );
+}
+
+#[test]
+fn translate_reports_source_position_without_partial_output() {
+    let output = translate_stdin("Mi vedi tu.\n\n— *Mi gov “Да”. Mi vedi zorf.*");
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stdout.is_empty());
+    let error = String::from_utf8(output.stderr).unwrap();
+    assert!(error.contains("-:3:25:"), "{error}");
+    assert!(error.contains("zorf"));
+}
+
+#[test]
+fn translate_writes_a_new_file_and_preserves_existing_files() {
+    let dir = std::env::temp_dir().join(format!("systean-translate-{}", std::process::id()));
+    std::fs::create_dir(&dir).unwrap();
+    let source = dir.join("text.sy");
+    let target = dir.join("text.en");
+    std::fs::write(&source, "Mi vedi tu.").unwrap();
+    let input = source.to_str().unwrap();
+    let output = systean(&["translate", input, "-o", target.to_str().unwrap()]);
+    assert!(output.status.success());
+    assert!(output.stdout.is_empty());
+    assert_eq!(std::fs::read_to_string(&target).unwrap(), "I see you.");
+    let output = systean(&["translate", input, "--output", input]);
+    assert!(!output.status.success());
+    assert_eq!(std::fs::read_to_string(&source).unwrap(), "Mi vedi tu.");
+    std::fs::remove_file(source).unwrap();
+    std::fs::remove_file(target).unwrap();
+    std::fs::remove_dir(dir).unwrap();
+}
