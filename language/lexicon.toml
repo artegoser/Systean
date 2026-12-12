@@ -31357,3 +31357,478 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "ignore"
 english = "{0} {verb} {1}"
+
+# Daily routines, clothing and household tasks
+
+[words.odensa]
+occurrence = true
+gloss = "get dressed (put on clothes for the day)"
+definition = "The person puts on a set of clothes for the activities they are about to begin."
+result = "Proposition"
+takes = ["Entity"]
+verb = "get"
+past = "got"
+english = "{0} {verb} dressed"
+
+[words.vstayo]
+occurrence = true
+gloss = "get up (leave bed)"
+definition = "The person leaves the bed in which they have been resting or sleeping."
+result = "Proposition"
+takes = ["Entity"]
+verb = "get"
+past = "got"
+english = "{0} {verb} out of bed"
+
+[words.goshop]
+occurrence = true
+gloss = "go shopping (visit shops)"
+definition = "The person visits shops to look for goods they may buy."
+result = "Proposition"
+takes = ["Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} shopping"
+
+[words.musorvi]
+occurrence = true
+gloss = "take out the trash"
+definition = "The person carries household refuse out of the dwelling to its collection point."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} out the trash"
+
+[words.sliptu]
+occurrence = true
+gloss = "go to bed (for sleep)"
+definition = "The person settles into bed intending to sleep, whether or not sleep follows."
+result = "Proposition"
+takes = ["Entity"]
+verb = "go"
+past = "went"
+english = "{0} {verb} to bed"
+
+[words.uberka]
+occurrence = true
+gloss = "put away (return to storage)"
+definition = "The first returns the second to its usual storage place after use."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "put"
+past = "put"
+english = "{0} {verb} {1} away"
+
+[words.ukladi]
+occurrence = true
+gloss = "put to bed (help someone settle for sleep)"
+definition = "The first helps the second settle into bed for sleep."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "put"
+past = "put"
+english = "{0} {verb} {1} to bed"
+
+[words.alarma]
+occurrence = true
+gloss = "set (program an alarm)"
+definition = "The first programs an alarm to sound at the instant in the second slot."
+result = "Proposition"
+takes = ["Entity", "Instant"]
+verb = "set"
+past = "set"
+english = "{0} {verb} an alarm for {1}"
+
+[words.nakroy]
+occurrence = true
+gloss = "set the table (prepare places to eat)"
+definition = "The person arranges the dishes and utensils at each place where someone will eat."
+result = "Proposition"
+takes = ["Entity"]
+verb = "set"
+past = "set"
+english = "{0} {verb} the table"
+
+[words.smende]
+occurrence = true
+gloss = "change (put on different clothes)"
+definition = "The person takes off one outfit and puts on another."
+result = "Proposition"
+takes = ["Entity"]
+verb = "change"
+english = "{0} {verb} clothes"
+
+[words.laynva]
+occurrence = true
+gloss = "wait in line"
+definition = "The person waits behind others to be served in order of arrival."
+result = "Proposition"
+takes = ["Entity"]
+verb = "wait"
+english = "{0} {verb} in line"
+
+[words.raszip]
+occurrence = true
+gloss = "unzip (open a zipper)"
+definition = "The first opens the zipper on the second by moving its slider to separate the two rows of teeth."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "unzip"
+past = "unzipped"
+english = "{0} {verb} {1}"
+
+[words.ravnost]
+occurrence = true
+gloss = "balance (keep from falling)"
+definition = "The person controls their posture to remain upright when something threatens to make them fall."
+result = "Proposition"
+takes = ["Entity"]
+verb = "keep"
+past = "kept"
+english = "{0} {verb} {possessive} balance"
+
+[words.stolubi]
+occurrence = true
+gloss = "clear the table (after eating)"
+definition = "The person removes the dishes, utensils and remaining food from the table after a meal."
+result = "Proposition"
+takes = ["Entity"]
+verb = "clear"
+english = "{0} {verb} the table"
+
+[words.polivay]
+occurrence = true
+gloss = "water (supply a plant with water)"
+definition = "The first supplies water to the roots of the plant in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "water"
+english = "{0} {verb} {1}"
+
+[words.erandi]
+occurrence = true
+gloss = "run errands"
+definition = "The person makes a trip to carry out several short practical tasks away from home."
+result = "Proposition"
+takes = ["Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} errands"
+
+[words.zahlop]
+occurrence = true
+gloss = "slam shut (close forcefully)"
+definition = "The first swings the second closed with enough force for it to strike the frame with a loud impact."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "slam"
+past = "slammed"
+english = "{0} {verb} {1} shut"
+
+[words.gromay]
+occurrence = true
+gloss = "turn up (raise playback volume)"
+definition = "The first adjusts the sound control of the second so that it plays audio more loudly."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "turn"
+english = "{0} {verb} up the volume on {1}"
+
+[words.pavron]
+occurrence = true
+gloss = "switch on (supply power)"
+definition = "The first operates a power control so that the electrical device in the second slot receives power."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "switch"
+english = "{0} {verb} on {1}"
+
+[words.pereverni]
+occurrence = true
+gloss = "turn over (show the underside)"
+definition = "The first turns the second so that the side that faced down now faces up."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "turn"
+english = "{0} {verb} {1} over"
+
+[words.svitof]
+occurrence = true
+gloss = "switch off (cut power)"
+definition = "The first operates a power control to stop the electrical device in the second slot from receiving power."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "switch"
+english = "{0} {verb} off {1}"
+
+[words.tihay]
+occurrence = true
+gloss = "turn down (lower playback volume)"
+definition = "The first adjusts the sound control of the second so that it plays audio more quietly."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "turn"
+english = "{0} {verb} down the volume on {1}"
+
+[words.vondom]
+occurrence = true
+gloss = "leave home (set out from one's residence)"
+definition = "The person sets out from the place where they live to go elsewhere."
+result = "Proposition"
+takes = ["Entity"]
+verb = "leave"
+past = "left"
+english = "{0} {verb} home"
+
+[words.leytbod]
+occurrence = true
+gloss = "stay up late"
+definition = "The person remains awake past their usual bedtime."
+result = "Proposition"
+takes = ["Entity"]
+verb = "stay"
+english = "{0} {verb} up late"
+
+[words.zakupa]
+occurrence = true
+gloss = "buy groceries"
+definition = "The person buys a supply of food for use at home."
+result = "Proposition"
+takes = ["Entity"]
+verb = "buy"
+past = "bought"
+english = "{0} {verb} groceries"
+
+[words.muteya]
+occurrence = true
+gloss = "mute (silence audio output)"
+definition = "The first activates the mute control of the device in the second slot to suppress its sound without resetting the volume."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "mute"
+english = "{0} {verb} {1}"
+
+[words.vigul]
+occurrence = true
+gloss = "walk (take a dog out)"
+definition = "The first accompanies the dog in the second slot on a walk so that the dog gets exercise."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "walk"
+english = "{0} {verb} {1}"
+
+[words.petsira]
+occurrence = true
+gloss = "pet (stroke an animal)"
+definition = "The first gently strokes the animal in the second slot with a hand as a sign of affection."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pet"
+past = "petted"
+english = "{0} {verb} {1}"
+
+[words.tepov]
+occurrence = true
+gloss = "warm up (prepare for exercise)"
+definition = "The person performs light movements to prepare their body for more demanding exercise."
+result = "Proposition"
+takes = ["Entity"]
+verb = "warm"
+english = "{0} {verb} up for exercise"
+
+[words.pikfrut]
+occurrence = true
+gloss = "pick (detach fruit)"
+definition = "The first detaches the fruit in the second slot from the plant on which it grew."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pick"
+english = "{0} {verb} {1}"
+
+[words.mopera]
+occurrence = true
+gloss = "mop (wash with a mop)"
+definition = "The first washes the surface in the second slot by moving a wet mop across it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "mop"
+past = "mopped"
+english = "{0} {verb} {1}"
+
+[words.vaklin]
+occurrence = true
+gloss = "vacuum (clean by suction)"
+definition = "The first uses a vacuum cleaner to remove loose dirt from the surface of the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "vacuum"
+english = "{0} {verb} {1}"
+
+[words.zipova]
+occurrence = true
+gloss = "zip up (close a zipper)"
+definition = "The first closes the opening of the second by drawing the slider along its zipper."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "zip"
+past = "zipped"
+english = "{0} {verb} up {1}"
+
+[words.zaspat]
+occurrence = true
+gloss = "oversleep (wake later than planned)"
+definition = "The person remains asleep past the time at which they intended to wake up."
+result = "Proposition"
+takes = ["Entity"]
+verb = "oversleep"
+past = "overslept"
+english = "{0} {verb}"
+
+[words.posadi]
+occurrence = true
+gloss = "plant (put a plant in soil)"
+definition = "The first puts the roots of the plant in the second slot into soil so that it can grow there."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "plant"
+english = "{0} {verb} {1}"
+
+[words.odevay]
+occurrence = true
+gloss = "dress (put clothes on someone)"
+definition = "The first puts a set of clothes on the second person."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "dress"
+english = "{0} {verb} {1}"
+
+[words.presir]
+occurrence = true
+gloss = "iron (smooth cloth)"
+definition = "The first runs a heated iron over the fabric in the second slot to smooth out creases."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "iron"
+english = "{0} {verb} {1}"
+
+[words.pilesa]
+occurrence = true
+gloss = "dust (remove surface dust)"
+definition = "The first removes loose dust from the surface of the second with a cloth or duster."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "dust"
+english = "{0} {verb} {1}"
+
+[words.kupara]
+occurrence = true
+gloss = "bathe (wash another person)"
+definition = "The first washes the second person's body in a bath."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "bathe"
+english = "{0} {verb} {1}"
+
+[words.dismoy]
+occurrence = true
+gloss = "wash up (clean used dishes)"
+definition = "The person washes the dishes and eating utensils used for a meal."
+result = "Proposition"
+takes = ["Entity"]
+verb = "wash"
+english = "{0} {verb} the dishes"
+
+[words.hendvas]
+occurrence = true
+gloss = "wash (own hands)"
+definition = "The person uses water to clean their own hands."
+result = "Proposition"
+takes = ["Entity"]
+verb = "wash"
+english = "{0} {verb} {possessive} hands"
+
+[words.landri]
+occurrence = true
+gloss = "do the laundry (wash a load of clothes)"
+definition = "The person washes a batch of used clothing or household linens."
+result = "Proposition"
+takes = ["Entity"]
+verb = "do"
+past = "did"
+english = "{0} {verb} the laundry"
+
+[words.volomoy]
+occurrence = true
+gloss = "wash (own hair)"
+definition = "The person cleans the hair on their own head with water."
+result = "Proposition"
+takes = ["Entity"]
+verb = "wash"
+english = "{0} {verb} {possessive} hair"
+
+[words.postuk]
+occurrence = true
+gloss = "knock on (announce one's presence)"
+definition = "The first taps the surface in the second slot with their knuckles to announce their presence to someone on the other side."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "knock"
+english = "{0} {verb} on {1}"
+
+[words.vitresi]
+occurrence = true
+gloss = "shake out (dislodge debris)"
+definition = "The first shakes the flexible object in the second slot to dislodge loose matter caught in its folds or on its surface."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "shake"
+past = "shook"
+english = "{0} {verb} out {1}"
+
+[words.raspak]
+occurrence = true
+gloss = "unpack (empty luggage)"
+definition = "The first takes the packed belongings out of the travel container in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "unpack"
+english = "{0} {verb} {1}"
+
+[words.knopit]
+occurrence = true
+gloss = "button (fasten a garment)"
+definition = "The first closes the garment in the second slot by passing its buttons through their matching holes."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "button"
+english = "{0} {verb} up {1}"
+
+[words.dentiva]
+occurrence = true
+gloss = "brush (own teeth)"
+definition = "The person rubs the surfaces of their own teeth with a toothbrush to clean them."
+result = "Proposition"
+takes = ["Entity"]
+verb = "brush"
+english = "{0} {verb} {possessive} teeth"
+
+[words.rubira]
+occurrence = true
+gloss = "rub (move a hand back and forth)"
+definition = "The first presses a hand against the second and moves it back and forth along the surface."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "rub"
+past = "rubbed"
+english = "{0} {verb} {1}"
+
+[words.razdensa]
+occurrence = true
+gloss = "undress (take off outer clothes)"
+definition = "The person removes every layer of clothing except any underwear they have on."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} off {possessive} outer clothes"
