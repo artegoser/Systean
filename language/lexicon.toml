@@ -30877,3 +30877,475 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} a foal"
 plural = "foals"
+
+# Seeing, hearing, reading, and speaking to others
+
+[words.dokviz]
+occurrence = true
+gloss = "see a doctor (consultation)"
+definition = "The person has a consultation with a physician about a health concern of their own."
+result = "Proposition"
+takes = ["Entity"]
+verb = "see"
+past = "saw"
+english = "{0} {verb} a doctor"
+
+[words.layvsi]
+occurrence = true
+gloss = "see (attend a performance)"
+definition = "The first attends a live performance of the work in the second slot at the place where it is being performed."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "see"
+past = "saw"
+english = "{0} {verb} {1} live"
+
+[words.predvid]
+occurrence = true
+gloss = "see coming (anticipate)"
+definition = "The first correctly anticipates the situation in the second slot before it arises, on the basis of indications available at the time."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "foresee"
+past = "foresaw"
+english = "{0} {verb} {1}"
+
+[words.randevu]
+gloss = "see (date someone)"
+definition = "The first and second are going on dates with each other over a period of time with a shared interest in a possible romantic relationship."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} dating {1}"
+
+[words.siyof]
+occurrence = true
+gloss = "see off (at departure)"
+definition = "The first goes with the second to the point of departure and stays to say goodbye as the second leaves."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "see"
+past = "saw"
+english = "{0} {verb} {1} off"
+
+[words.hirava]
+occurrence = true
+gloss = "hear from (receive communication)"
+definition = "The first receives a communication that the second intentionally directed to them, whether spoken or written."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hear"
+past = "heard"
+english = "{0} {verb} from {1}"
+
+[words.mispon]
+occurrence = true
+gloss = "misunderstand (intended message)"
+definition = "The first interprets the second person's message in a way that differs from what that person intended to convey."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "misunderstand"
+past = "misunderstood"
+english = "{0} {verb} {1}"
+
+[words.glansit]
+occurrence = true
+gloss = "glance at (brief look)"
+definition = "The first briefly directs their eyes toward the second before turning their gaze away again."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "glance"
+english = "{0} {verb} at {1}"
+
+[words.lukup]
+occurrence = true
+gloss = "look up (consult a reference work)"
+definition = "The first searches the reference work in the third slot for the entry corresponding to the second."
+result = "Proposition"
+takes = ["Entity", "Entity", "WrittenWork"]
+verb = "look"
+english = "{0} {verb} up {1} in {2}"
+
+[words.ogradis]
+occurrence = true
+gloss = "look around (survey surroundings)"
+definition = "The person directs their gaze in several directions to see what is nearby."
+result = "Proposition"
+takes = ["Entity"]
+verb = "look"
+english = "{0} {verb} around"
+
+[words.otveda]
+occurrence = true
+gloss = "look away from"
+definition = "The first shifts their gaze so that it is no longer directed at the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "look"
+english = "{0} {verb} away from {1}"
+
+[words.podgled]
+occurrence = true
+gloss = "peek at (concealed look)"
+definition = "The first takes a brief look at the second while trying to keep others from noticing the act of looking."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a peek at {1}"
+
+[words.pogledi]
+occurrence = true
+gloss = "look back at (turn the head)"
+definition = "The first turns their head to direct their gaze toward the second, which is behind them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "look"
+english = "{0} {verb} back at {1}"
+
+[words.razgled]
+occurrence = true
+gloss = "look closely at (inspect visually)"
+definition = "The first deliberately examines the second by sight to distinguish small details of its appearance."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "look"
+english = "{0} {verb} closely at {1}"
+
+[words.sterit]
+occurrence = true
+gloss = "stare at (fixed gaze)"
+definition = "The first keeps their gaze fixed on the second for a prolonged time with little movement of the eyes."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "stare"
+english = "{0} {verb} at {1}"
+
+[words.prosil]
+occurrence = true
+gloss = "ask about (seek information)"
+definition = "The first asks the second for information about the subject in the third slot, leaving the particular question unspecified."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "ask"
+english = "{0} {verb} {1} about {2}"
+
+[words.misteyk]
+occurrence = true
+gloss = "mistake for (misidentify)"
+definition = "The first perceives the second and incorrectly concludes that it is the third."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "mistake"
+past = "mistook"
+english = "{0} {verb} {1} for {2}"
+
+[words.peretsit]
+occurrence = true
+gloss = "read again"
+definition = "The first reads the written work in the second slot after having already read the same work in full on a previous occasion."
+result = "Proposition"
+takes = ["Entity", "WrittenWork"]
+verb = "reread"
+past = "reread"
+english = "{0} {verb} {1}"
+
+[words.protsit]
+occurrence = true
+gloss = "read through (from beginning to end)"
+definition = "The first reads the complete written work in the second slot in its original order, without skipping any of its text."
+result = "Proposition"
+takes = ["Entity", "WrittenWork"]
+verb = "read"
+past = "read"
+english = "{0} {verb} {1} from beginning to end"
+
+[words.vodig]
+occurrence = true
+gloss = "show around (guide a visitor)"
+definition = "The first guides the second through the place in the third slot, pointing out features of interest as they go."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "show"
+past = "showed"
+english = "{0} {verb} {1} around {2}"
+
+[words.otlitse]
+gloss = "tell apart (perceive a difference)"
+definition = "The first can distinguish the second from the third by perceiving a difference between them."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} able to tell {1} and {2} apart"
+
+[words.zovi]
+occurrence = true
+gloss = "call (use a name for)"
+definition = "The first uses the expression in the third slot to address the second on a particular occasion."
+result = "Proposition"
+takes = ["Entity", "Entity", "Text"]
+verb = "call"
+english = "{0} {verb} {1} {2}"
+
+[words.pritihi]
+occurrence = true
+gloss = "keep quiet about"
+definition = "The first deliberately refrains from mentioning the second during an exchange in which it would be relevant."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "keep"
+past = "kept"
+english = "{0} {verb} quiet about {1}"
+
+[words.zautsi]
+occurrence = true
+gloss = "learn by heart (memorize wording)"
+definition = "The first commits the wording of the written work in the second slot to memory closely enough to reproduce the words in order."
+result = "Proposition"
+takes = ["Entity", "WrittenWork"]
+verb = "learn"
+past = "learned"
+english = "{0} {verb} {1} by heart"
+
+[words.oklika]
+occurrence = true
+gloss = "call out to (attract attention)"
+definition = "The first raises their voice and directs a short utterance toward the second to attract that person's attention."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "call"
+english = "{0} {verb} out to {1}"
+
+[words.sammon]
+occurrence = true
+gloss = "call (summon someone)"
+definition = "The first sends or speaks an instruction requiring the second to come to the first person's location."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "summon"
+english = "{0} {verb} {1}"
+
+[words.turviz]
+occurrence = true
+gloss = "visit (go to a place)"
+definition = "The first travels to the place in the second slot to see its sights during a temporary stay."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "visit"
+english = "{0} {verb} {1} as a tourist"
+
+[words.perepros]
+occurrence = true
+gloss = "ask again (seek the same answer)"
+definition = "The first puts the same question to the second that they already put to that person on an earlier occasion."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "ask"
+english = "{0} {verb} {1} again"
+
+[words.dorans]
+occurrence = true
+gloss = "answer the door"
+definition = "The person goes to the entrance and responds to a visitor who has signaled from outside."
+result = "Proposition"
+takes = ["Entity"]
+verb = "answer"
+english = "{0} {verb} the door"
+
+[words.obmani]
+occurrence = true
+gloss = "mislead (give a false impression)"
+definition = "By words or conduct the first causes the second to accept the false proposition in the third slot as true."
+result = "Proposition"
+takes = ["Entity", "Entity", "Proposition"]
+verb = "mislead"
+past = "misled"
+english = "{0} {verb} {1} into believing that {2}"
+
+[words.golosni]
+occurrence = true
+gloss = "recognize by voice"
+definition = "The first identifies the second by the familiar sound of that person's voice alone, without relying on what was said or seeing the speaker."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "recognize"
+english = "{0} {verb} {1} by voice alone"
+
+[words.nagovor]
+occurrence = true
+gloss = "talk someone into (persuade to accept)"
+definition = "The first persuades the second through conversation to accept the specific proposal or offer in the third slot."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "talk"
+english = "{0} {verb} {1} into accepting {2}"
+
+[words.otgovor]
+occurrence = true
+gloss = "talk someone out of"
+definition = "The first persuades the second through conversation to abandon the course of action in the third slot that the second had intended to take."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "talk"
+english = "{0} {verb} {1} out of {2}"
+
+[words.peregov]
+occurrence = true
+gloss = "talk over (speak at the same time)"
+definition = "The first continues speaking while the second is also speaking, making the second harder for others to hear."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "talk"
+english = "{0} {verb} over {1}"
+
+[words.provesti]
+occurrence = true
+gloss = "talk through (explain step by step)"
+definition = "The first explains each successive step of the task in the third slot to the second so that the second can perform it."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "talk"
+english = "{0} {verb} {1} through {2}"
+
+[words.smoltok]
+occurrence = true
+gloss = "make small talk with"
+definition = "The first exchanges a few remarks with the second about uncontroversial everyday matters to maintain friendly contact."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} small talk with {1}"
+
+[words.prislu]
+occurrence = true
+gloss = "listen for (try to detect a sound)"
+definition = "The first directs their hearing toward the possible occurrence of the sound in the second slot to detect it if it occurs."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "listen"
+english = "{0} {verb} for {1}"
+
+[words.vnezap]
+occurrence = true
+gloss = "run into (chance encounter)"
+definition = "The first unexpectedly encounters the second in person without having arranged the meeting."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "run"
+past = "ran"
+english = "{0} {verb} into {1} by chance"
+
+[words.dosluh]
+occurrence = true
+gloss = "hear out (listen until the end)"
+definition = "The first listens to the second person's full account without interrupting or leaving before the second has finished."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hear"
+past = "heard"
+english = "{0} {verb} {1} out"
+
+[words.overhir]
+occurrence = true
+gloss = "overhear (unintentionally)"
+definition = "The first happens to hear speech in the second slot that was addressed to someone else, without having tried to listen in."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "overhear"
+past = "overheard"
+english = "{0} {verb} {1}"
+
+[words.raspoz]
+occurrence = true
+gloss = "make out (distinguish a sound)"
+definition = "The first manages to distinguish the sound in the second slot from other sounds that partly mask it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} out {1} through the noise"
+
+[words.storoji]
+occurrence = true
+gloss = "guard (keep watch over a place)"
+definition = "The first keeps watch at the place in the second slot to prevent unauthorized entry or protect the site from harm."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "stand"
+past = "stood"
+english = "{0} {verb} guard at {1}"
+
+[words.izvida]
+occurrence = true
+gloss = "lose sight of (visual contact)"
+definition = "The first stops being able to see the second while trying to keep it in view because it moves out of sight or becomes obscured."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lose"
+past = "lost"
+english = "{0} {verb} sight of {1}"
+
+[words.dozvoni]
+occurrence = true
+gloss = "get through to (reach by phone)"
+definition = "The first successfully establishes a live telephone connection with the second after trying to call them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reach"
+english = "{0} {verb} {1} by phone"
+
+[words.spikup]
+occurrence = true
+gloss = "speak up for (defend someone)"
+definition = "The first openly argues in support of the second when that person's interests or conduct are being challenged."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "speak"
+past = "spoke"
+english = "{0} {verb} up for {1}"
+
+[words.otzvon]
+occurrence = true
+gloss = "miss a call from"
+definition = "The first receives an incoming call from the second but fails to answer before the connection attempt ends."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "miss"
+english = "{0} {verb} a call from {1}"
+
+[words.promah]
+occurrence = true
+gloss = "miss (fail to notice)"
+definition = "The first fails to notice the second while inspecting something in which it was visible and relevant to the inspection."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "overlook"
+english = "{0} {verb} {1}"
+
+[words.izbega]
+occurrence = true
+gloss = "avoid (social contact)"
+definition = "The first deliberately arranges their conduct to keep from meeting or communicating with the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "avoid"
+english = "{0} {verb} contact with {1}"
+
+[words.podsluh]
+occurrence = true
+gloss = "listen in (deliberately)"
+definition = "The first deliberately listens to the conversation in the second slot while trying to keep the participants unaware of the listening."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "listen"
+english = "{0} {verb} in on {1}"
+
+[words.ignor]
+occurrence = true
+gloss = "ignore (deliberately withhold attention)"
+definition = "The first is aware that the second is seeking their attention and deliberately refrains from responding."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "ignore"
+english = "{0} {verb} {1}"
