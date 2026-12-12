@@ -97,6 +97,14 @@ const NOW: u8 = 2;
 const LATER: u8 = 4;
 const ALL_TIMES: u8 = EARLIER | NOW | LATER;
 
+fn accepts_left(rule: &Word, kind: Kind) -> bool {
+    if rule.marker == Some(Marker::Reason) {
+        kind == Kind::Utterance || kind.is_proposition()
+    } else {
+        rule.takes[0].accepts(kind)
+    }
+}
+
 fn time_directions(language: &Language, time: &Meaning) -> u8 {
     match language.time_position(time) {
         TimePosition::Past => EARLIER,
@@ -563,12 +571,7 @@ impl Parser<'_> {
             {
                 break;
             }
-            let accepts_left = if rule.marker == Some(Marker::Reason) {
-                kind == Kind::Utterance || kind.is_proposition()
-            } else {
-                rule.takes[0].accepts(kind)
-            };
-            if !accepts_left {
+            if !accepts_left(rule, kind) {
                 break;
             }
             let connector = self.pos;
@@ -794,7 +797,7 @@ impl Parser<'_> {
                 word == &self.language.syntax.group[1]
                     || self.language.lookup(word).is_some_and(|(_, next)| {
                         matches!(next.form, Form::Infix | Form::UtteranceInfix)
-                            && next.takes[0].accepts(result)
+                            && accepts_left(next, result)
                     })
             }
             _ => false,
