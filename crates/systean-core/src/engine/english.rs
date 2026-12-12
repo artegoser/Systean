@@ -1640,6 +1640,59 @@ impl Translator<'_> {
         }
     }
 
+    // In a chain such as "ref mujin va sidet va bibe pivno", the class
+    // restricts one participant shared by every subsequent predicate.
+    fn shared_restriction(&self, body: &Meaning, quantity: Phrase) -> Option<Phrase> {
+        let mut clauses = Vec::new();
+        let mut head = body;
+        while let Meaning::Word { root, arguments } = head
+            && self.language.word(root).marker == Some(Marker::Conjunction)
+        {
+            clauses.push((head, &arguments[1]));
+            head = &arguments[0];
+        }
+        let Meaning::Word { root, arguments } = head else {
+            return None;
+        };
+        let class = self.language.word(root);
+        if clauses.len() < 2 || !class.is_entity_class() || arguments != &[Meaning::BoundEntity] {
+            return None;
+        }
+        let noun = class.class_noun()?.1;
+        let context = Translator {
+            bound: Bound::Singular(noun, class.subject_possessive.as_deref()),
+            ..*self
+        };
+        let subject = context.bound.subject().text;
+        let mut result = phrase!(quantity, " ", Phrase::from(noun).tag(head));
+        for (index, (join, clause)) in clauses.iter().rev().enumerate() {
+            let predicate = if self.language.has_marker(clause, Marker::Negation)
+                && let Meaning::Word { arguments, .. } = clause
+            {
+                &arguments[0]
+            } else {
+                clause
+            };
+            if !matches!(predicate, Meaning::Word { root, arguments }
+                if self.language.word(root).form == Form::Frame
+                    && arguments.first() == Some(&Meaning::BoundEntity))
+            {
+                return None;
+            }
+            let rendered = context.render(clause, Mode::Statement);
+            rendered.text.strip_prefix(&subject)?.strip_prefix(' ')?;
+            let separator = match (index, clauses.len()) {
+                (0, _) => " ",
+                (_, 2) => " and ",
+                (i, n) if i + 1 == n => ", and ",
+                _ => ", ",
+            };
+            result.push(Phrase::from(separator).tag(*join));
+            result.push(rendered.suffix(subject.len() + 1));
+        }
+        Some(result)
+    }
+
     fn quantifier(&self, node: &Meaning, word: &Word, args: &[Meaning], mode: Mode) -> Phrase {
         let body = args.last().expect("validated quantifier");
         let universal = word.marker == Some(Marker::Universal);
@@ -1714,6 +1767,12 @@ impl Translator<'_> {
                 ),
                 mode,
             );
+        }
+        if word.marker == Some(Marker::Existential)
+            && matches!(mode, Mode::Statement)
+            && let Some(text) = self.shared_restriction(body, quantifier.clone().tag(node))
+        {
+            return text;
         }
         let plural = counted && !matches!(&args[0], Meaning::Number { exact } if exact == "1");
         let context = |noun, possessive| Translator {
