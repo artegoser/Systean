@@ -1940,6 +1940,17 @@ fn relative_references_require_a_clear_previous_target() {
         assert!(error.to_string().contains(message), "{input}: {error}");
     }
 
+    let error = language
+        .inspect_text("Pre mi poluts jaloba na Vera. Pre mi zvonit tara.", false)
+        .unwrap_err();
+    assert!(
+        error
+            .guidance()
+            .unwrap()
+            .help
+            .contains("An unnamed object also counts")
+    );
+
     let mut discourse = language.discourse();
     discourse.analyze("Na Vera viv.").unwrap();
     assert!(discourse.analyze("Tara rabot.").is_err());

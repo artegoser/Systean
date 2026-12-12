@@ -290,7 +290,7 @@ impl<'a> Discourse<'a> {
                 Error::new(format!("`{root}` needs a single named counterpart. Use a name here."))
                     .with_guidance(
                         "No single counterpart to refer to",
-                        format!("The preceding clause must have one named participant besides its subject for {root} to work. Use the person's name here if you mean a particular participant."),
+                        format!("Use {root} only when the preceding clause has exactly one entity after the subject and that entity has a name or label. An unnamed object also counts. Otherwise, repeat the name or use a label."),
                         [],
                     )
             })?,
