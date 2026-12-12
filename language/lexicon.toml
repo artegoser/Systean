@@ -31832,3 +31832,408 @@ takes = ["Entity"]
 verb = "take"
 past = "took"
 english = "{0} {verb} off {possessive} outer clothes"
+
+# Public life, fields of work and forms of communication
+
+[words.mejgrad]
+gloss = "intercity (linking cities)"
+definition = "The service provides transport between at least two distinct cities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "connect"
+english = "{0} {verb} different cities"
+
+[words.sotsial]
+gloss = "social (interaction among people)"
+definition = "The activity consists of people interacting with one another for companionship."
+result = "Proposition"
+takes = ["Entity"]
+verb = "bring"
+past = "brought"
+english = "{0} {verb} people together for companionship"
+
+[words.bezvok]
+gloss = "instrumental (music without voices)"
+definition = "The music is performed entirely on instruments, with no voice parts."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} purely instrumental"
+
+[words.vokalni]
+gloss = "vocal (music for the voice)"
+definition = "The musical work includes at least one part for a singing voice."
+result = "Proposition"
+takes = ["Entity"]
+verb = "feature"
+english = "{0} {verb} singing"
+
+[words.finansel]
+gloss = "financial (dealing with money)"
+definition = "The matter concerns the acquisition, management or expenditure of money."
+result = "Proposition"
+takes = ["Entity"]
+verb = "concern"
+english = "{0} {verb} money"
+
+[words.poligov]
+gloss = "political (power to govern)"
+definition = "The issue concerns who can exercise power over a community or how that power is used."
+result = "Proposition"
+takes = ["Entity"]
+verb = "concern"
+english = "{0} {verb} political power"
+
+[words.medikal]
+gloss = "medical (patient care)"
+definition = "The activity is part of preventing, diagnosing or treating illness or injury in a patient."
+result = "Proposition"
+takes = ["Entity"]
+verb = "involve"
+english = "{0} {verb} medical care"
+
+[words.armey]
+gloss = "military (operated by armed forces)"
+definition = "A country's armed forces direct the operations of the institution or facility."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} run by the armed forces"
+
+[words.ekonel]
+gloss = "economic (production and distribution)"
+definition = "The matter concerns how a society produces, distributes or consumes goods and services."
+result = "Proposition"
+takes = ["Entity"]
+verb = "concern"
+english = "{0} {verb} the economy"
+
+[words.federal]
+gloss = "federal (level of government)"
+definition = "The body belongs to the central government of a federation and exercises authority on its behalf."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} part of the federal government"
+
+[words.vnutren]
+gloss = "domestic (within one country)"
+definition = "The journey takes place entirely within the borders of one country."
+result = "Proposition"
+takes = ["Entity"]
+verb = "stay"
+english = "{0} {verb} within one country"
+
+[words.jurilen]
+gloss = "legal (subject matter of law)"
+definition = "The question asks which legal rule applies or how a legal rule should be interpreted."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a question of law"
+
+[words.naturin]
+gloss = "natural (formed without human intervention)"
+definition = "The object or feature formed through processes that people did not initiate or direct."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} of natural origin"
+
+[words.akadem]
+gloss = "academic (scholarly publication)"
+definition = "The work presents research or analysis for readers who study the subject professionally."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a scholarly publication"
+
+[words.nauken]
+gloss = "scientific (empirical investigation)"
+definition = "The investigation tests an explanation by comparing its predictions with observations or measurements that others can check."
+result = "Proposition"
+takes = ["Entity"]
+verb = "use"
+english = "{0} {verb} empirical methods"
+
+[words.rezpis]
+gloss = "written (recorded in writing)"
+definition = "The message is recorded in written characters so that a reader can recover its wording without hearing it spoken."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in writing"
+
+[words.teknik]
+gloss = "technical (specialist content)"
+definition = "Understanding the material requires knowledge of the methods and vocabulary of a particular field of work."
+result = "Proposition"
+takes = ["Entity"]
+verb = "require"
+english = "{0} {verb} specialist knowledge"
+
+[words.urbani]
+gloss = "urban (in a town or city)"
+definition = "The place lies within the continuous built-up area of a town or city."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in an urban area"
+
+[words.dijital]
+gloss = "digital (encoded as discrete values)"
+definition = "The information is represented by a sequence of values drawn from a finite set of symbols."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in digital form"
+
+[words.sivilni]
+gloss = "civil (noncriminal court case)"
+definition = "The court proceeding seeks a remedy for a dispute over rights or duties between parties without asking the court to convict anyone of a crime."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a civil matter"
+
+[words.istorik]
+gloss = "historical (study of the past)"
+definition = "The work examines past events in human societies using surviving evidence."
+result = "Proposition"
+takes = ["Entity"]
+verb = "deal"
+english = "{0} {verb} with history"
+
+[words.istorven]
+gloss = "historic (lasting effect on history)"
+definition = "The first is an event after which the course of events for the second changed in a lasting way."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "be"
+english = "{0} {verb} a turning point in the history of {1}"
+
+[words.komers]
+gloss = "commercial (for sale at a profit)"
+definition = "The product is made to be sold with the aim of earning a profit."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} intended for commercial sale"
+
+[words.industral]
+gloss = "industrial (manufacturing use)"
+definition = "The equipment or site is used to manufacture goods on a production line or in bulk."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} used in industrial production"
+
+[words.sredov]
+gloss = "environmental (effect on natural surroundings)"
+definition = "The issue concerns a change to the air, soil, water or living organisms in an area."
+result = "Proposition"
+takes = ["Entity"]
+verb = "concern"
+english = "{0} {verb} the natural environment"
+
+[words.mental]
+gloss = "mental (process in the mind)"
+definition = "The process occurs in a mind as it perceives information, forms ideas, recalls experiences or responds emotionally."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} place in the mind"
+
+[words.regionel]
+gloss = "regional (scope of service)"
+definition = "The service is organized to cover one administrative region of a country."
+result = "Proposition"
+takes = ["Entity"]
+verb = "serve"
+english = "{0} {verb} one region"
+
+[words.mobilen]
+gloss = "mobile (designed for use on the move)"
+definition = "People can carry the device and use its main features while travelling without setting it up at a fixed site."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} designed for mobile use"
+
+[words.teoret]
+gloss = "theoretical (study of explanatory models)"
+definition = "The work examines the ideas and models used to explain how a set of phenomena arises."
+result = "Proposition"
+takes = ["Entity"]
+verb = "focus"
+english = "{0} {verb} on theory"
+
+[words.hendson]
+gloss = "practical (learning by doing)"
+definition = "The learning activity requires participants to perform the skill they are being taught."
+result = "Proposition"
+takes = ["Entity"]
+verb = "involve"
+english = "{0} {verb} hands-on practice"
+
+[words.edukativ]
+gloss = "educational (designed for teaching)"
+definition = "The material or activity was created to help learners acquire specific knowledge or skills."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} designed for teaching"
+
+[words.religioz]
+gloss = "religious (act of worship)"
+definition = "Participants perform the act to express reverence for a power they regard as divine."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an act of worship"
+
+[words.klinikol]
+gloss = "clinical (direct observation of patients)"
+definition = "The finding comes from examining patients or following the course of their illness."
+result = "Proposition"
+takes = ["Entity"]
+verb = "come"
+past = "came"
+english = "{0} {verb} from clinical observation"
+
+[words.fiksen]
+gloss = "fictional (invented narrative)"
+definition = "The author presents an invented account whose events the reader is invited to imagine."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a work of fiction"
+
+[words.kriminal]
+gloss = "criminal (prosecution in court)"
+definition = "The proceeding asks a court to decide whether an accused party committed a crime."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a criminal matter"
+
+[words.domest]
+gloss = "domesticated (animal lineage)"
+definition = "The animal belongs to a population in which selection over generations by people has produced inherited traits suited to life under human care."
+result = "Proposition"
+takes = ["Entity"]
+verb = "belong"
+english = "{0} {verb} to a domesticated population"
+
+[words.selski]
+gloss = "rural (in the countryside)"
+definition = "The place lies in the countryside outside the built-up areas of towns and cities."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in a rural area"
+
+[words.dikaya]
+gloss = "wild (animal living independently)"
+definition = "The animal lives outside human confinement and obtains its own food and shelter independently of human care."
+result = "Proposition"
+takes = ["Entity"]
+verb = "live"
+english = "{0} {verb} in the wild"
+
+[words.elektron]
+gloss = "electronic (uses electronic circuits)"
+definition = "The device relies on circuits that control electrical signals to carry out its main function."
+result = "Proposition"
+takes = ["Entity"]
+verb = "use"
+english = "{0} {verb} electronic circuits"
+
+[words.vizual]
+gloss = "visual (communicated through sight)"
+definition = "The message reaches its audience through shapes, colors or movements that the audience sees."
+result = "Proposition"
+takes = ["Entity"]
+verb = "convey"
+english = "{0} {verb} information visually"
+
+[words.analogo]
+gloss = "analog (continuous representation)"
+definition = "The signal carries information through a physical quantity that varies continuously with the quantity represented."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in analog form"
+
+[words.elektrik]
+gloss = "electric (powered by electricity)"
+definition = "The device uses electricity as the source of energy for its main function."
+result = "Proposition"
+takes = ["Entity"]
+verb = "run"
+english = "{0} {verb} on electricity"
+
+[words.neselit]
+gloss = "residential (housing use)"
+definition = "The building serves as a place for people to live in on an ongoing basis."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} used for housing"
+
+[words.iskusni]
+gloss = "artificial (made by people)"
+definition = "People deliberately created the physical object or feature."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} made by people"
+
+[words.munsip]
+gloss = "municipal (city or town government)"
+definition = "The government of a particular city or town directs the operation of the institution or service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} run by the municipal government"
+
+[words.ustni]
+gloss = "oral (spoken delivery)"
+definition = "A person communicates the message by speaking it aloud to listeners."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} delivered orally"
+
+[words.avtoma]
+gloss = "automatic (no further manual control)"
+definition = "Once started, the device carries out its operating cycle without further intervention from a person."
+result = "Proposition"
+takes = ["Entity"]
+verb = "operate"
+english = "{0} {verb} automatically"
+
+[words.manuali]
+gloss = "manual (powered by hand)"
+definition = "The device gets the mechanical energy for its main operation from a person's hands."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} powered by hand"
+
+[words.sintetik]
+gloss = "synthetic (manufactured substance)"
+definition = "People produced the substance by chemically combining or transforming simpler starting materials."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} synthetically produced"
+
+[words.portabel]
+gloss = "portable (made for one person to carry)"
+definition = "The equipment is designed for one person to carry between places of use without taking it apart."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} portable"
