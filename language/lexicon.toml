@@ -34731,3 +34731,461 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} an adapter"
 plural = "adapters"
+
+# Work schedules, employment, school and exams
+
+[words.domzad]
+occurrence = true
+gloss = "do homework"
+definition = "The learner works on assignments given for completion outside class."
+result = "Proposition"
+takes = ["Entity"]
+verb = "do"
+past = "did"
+english = "{0} {verb} {possessive} homework"
+
+[words.klokaut]
+occurrence = true
+gloss = "clock out (record end of duty)"
+definition = "The person registers the time at which they finish a period of work in an attendance system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "clock"
+english = "{0} {verb} out"
+
+[words.klokin]
+occurrence = true
+gloss = "clock in (record start of duty)"
+definition = "The person registers the time at which they start a period of work in an attendance system."
+result = "Proposition"
+takes = ["Entity"]
+verb = "clock"
+english = "{0} {verb} in"
+
+[words.notvork]
+gloss = "be off duty (outside scheduled hours)"
+definition = "The person holds a job with scheduled periods of duty and is currently outside those periods."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} off duty"
+
+[words.overtaym]
+occurrence = true
+gloss = "work overtime"
+definition = "The person works beyond the hours of their regular work schedule."
+result = "Proposition"
+takes = ["Entity"]
+verb = "work"
+english = "{0} {verb} overtime"
+
+[words.domtrud]
+occurrence = true
+gloss = "work from home"
+definition = "The person carries out their job duties from their own residence."
+result = "Proposition"
+takes = ["Entity"]
+verb = "work"
+english = "{0} {verb} from home"
+
+[words.fultaym]
+gloss = "work full time"
+definition = "The person's agreed working hours meet the full-time schedule for their position at their workplace."
+result = "Proposition"
+takes = ["Entity"]
+verb = "work"
+english = "{0} {verb} full time"
+
+[words.partaym]
+gloss = "work part time"
+definition = "The person has a work schedule with fewer hours than the full-time schedule for that job at the same workplace."
+result = "Proposition"
+takes = ["Entity"]
+verb = "work"
+english = "{0} {verb} part time"
+
+[words.rimot]
+occurrence = true
+gloss = "work remotely"
+definition = "The person performs their job away from the employer's premises and communicates with the workplace by electronic means."
+result = "Proposition"
+takes = ["Entity"]
+verb = "work"
+english = "{0} {verb} remotely"
+
+[words.peydin]
+occurrence = true
+gloss = "get paid (receive earnings)"
+definition = "The person receives payment for work that they have performed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "get"
+past = "got"
+english = "{0} {verb} paid"
+
+[words.perenim]
+occurrence = true
+gloss = "take over (assume management)"
+definition = "The first assumes control of the operations of the second in place of its previous management."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} over the management of {1}"
+
+[words.riteyk]
+occurrence = true
+gloss = "retake (sit an exam again)"
+definition = "The first makes another attempt at the examination in the second slot after a previous attempt."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "retake"
+past = "retook"
+english = "{0} {verb} {1}"
+
+[words.progul]
+occurrence = true
+gloss = "skip school (deliberate absence)"
+definition = "The pupil deliberately stays away from school on a day when attendance is required and has not been excused."
+result = "Proposition"
+takes = ["Entity"]
+verb = "skip"
+past = "skipped"
+english = "{0} {verb} school"
+
+[words.skulat]
+gloss = "go to school (attend as a pupil)"
+definition = "The person regularly attends lessons as a pupil at a school."
+result = "Proposition"
+takes = ["Entity"]
+verb = "attend"
+english = "{0} {verb} school"
+
+[words.iskar]
+occurrence = true
+gloss = "look for work"
+definition = "The person actively seeks a paid job by checking openings or contacting potential employers."
+result = "Proposition"
+takes = ["Entity"]
+verb = "look"
+english = "{0} {verb} for work"
+
+[words.novpost]
+occurrence = true
+gloss = "start work (take up a position)"
+definition = "The first begins performing the duties of a new paid position with the employer in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "start"
+english = "{0} {verb} working for {1}"
+
+[words.zadat]
+occurrence = true
+gloss = "set (assign homework)"
+definition = "The teacher gives learners a task to complete outside class."
+result = "Proposition"
+takes = ["Entity"]
+verb = "assign"
+english = "{0} {verb} homework"
+
+[words.delagir]
+occurrence = true
+gloss = "delegate (assign a task)"
+definition = "The first entrusts the task in the second slot to the third, granting authority to perform it while retaining overall responsibility."
+result = "Proposition"
+takes = ["Entity", "Entity", "Entity"]
+verb = "delegate"
+english = "{0} {verb} {1} to {2}"
+
+[words.leksora]
+occurrence = true
+gloss = "lecture (give a lesson to a group)"
+definition = "The person presents an organized explanation of a subject orally to a group of learners."
+result = "Proposition"
+takes = ["Entity"]
+verb = "give"
+past = "gave"
+english = "{0} {verb} a lecture"
+
+[words.testpis]
+occurrence = true
+gloss = "write (sit a written test)"
+definition = "The first supplies written answers to the questions on the examination in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} {1} in writing"
+
+[words.sdayot]
+occurrence = true
+gloss = "hand in (submit work for assessment)"
+definition = "The first submits the work in the second slot to the person or system responsible for assessing it."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hand"
+english = "{0} {verb} in {1}"
+
+[words.resked]
+occurrence = true
+gloss = "reschedule (change a planned time)"
+definition = "The first changes the scheduled time of the second while keeping the event itself on the calendar."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "reschedule"
+english = "{0} {verb} {1}"
+
+[words.smenpost]
+occurrence = true
+gloss = "change jobs"
+definition = "The person leaves one paid position and takes up a different paid position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "change"
+english = "{0} {verb} jobs"
+
+[words.eksarep]
+occurrence = true
+gloss = "study for (prepare for an exam)"
+definition = "The first reviews or practices the material to be assessed in the exam in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "study"
+english = "{0} {verb} for {1}"
+
+[words.studat]
+place_slot = 1
+gloss = "study at (enrolled at an institution)"
+definition = "The first is enrolled as a learner with the educational institution in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "study"
+english = "{0} {verb} at {1}"
+
+[words.skulday]
+occurrence = true
+gloss = "start school (first enrollment)"
+definition = "The person attends their first day of formal schooling as a pupil."
+result = "Proposition"
+takes = ["Entity"]
+verb = "start"
+english = "{0} {verb} school"
+
+[words.vozglav]
+occurrence = true
+gloss = "chair (run a meeting)"
+definition = "The first directs the proceedings of the meeting in the second slot and decides who may speak next."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "chair"
+english = "{0} {verb} {1}"
+
+[words.podtsin]
+gloss = "report to (workplace authority)"
+definition = "The first is directly accountable to the second for carrying out their assigned duties at work."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "report"
+english = "{0} {verb} to {1} at work"
+
+[words.postnay]
+occurrence = true
+gloss = "turn down a job offer"
+definition = "The person tells a potential employer that they will not take the position offered."
+result = "Proposition"
+takes = ["Entity"]
+verb = "turn"
+english = "{0} {verb} down a job offer"
+
+[words.postofer]
+occurrence = true
+gloss = "offer (propose employment)"
+definition = "The first invites the second to accept a specific paid position on stated terms."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "offer"
+english = "{0} {verb} {1} a job"
+
+[words.sluhles]
+occurrence = true
+gloss = "pay attention to (listen during instruction)"
+definition = "The first deliberately follows what the second person is saying during a lesson."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pay"
+past = "paid"
+english = "{0} {verb} attention to {1} in class"
+
+[words.dropaut]
+occurrence = true
+gloss = "drop out of (leave without finishing)"
+definition = "The first withdraws from the course or institution in the second slot before completing the program of study."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "drop"
+past = "dropped"
+english = "{0} {verb} out of {1}"
+
+[words.layof]
+occurrence = true
+gloss = "lay off (eliminate a position)"
+definition = "The employer ends the second person's employment because the work or funding for the position has been withdrawn."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lay"
+past = "laid"
+english = "{0} {verb} off {1}"
+
+[words.leytrun]
+gloss = "run late (behind schedule)"
+definition = "The person's progress is behind their planned schedule and they now expect to arrive after the agreed time."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} running late"
+
+[words.tsekov]
+occurrence = true
+gloss = "check (review for mistakes)"
+definition = "The first examines the completed work in the second slot to see whether it contains errors."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "check"
+english = "{0} {verb} {1} for mistakes"
+
+[words.hendap]
+plural = "hands"
+occurrence = true
+gloss = "raise (one's hand to speak)"
+definition = "The person lifts one hand to signal a wish to be called on to speak."
+result = "Proposition"
+takes = ["Entity"]
+verb = "raise"
+english = "{0} {verb} {possessive} hand"
+
+[words.spisiva]
+occurrence = true
+gloss = "cheat on (exam misconduct)"
+definition = "The first deliberately uses help or material forbidden by the rules of the examination in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cheat"
+english = "{0} {verb} on {1}"
+
+[words.smenik]
+occurrence = true
+gloss = "cover for (substitute at work)"
+definition = "The first temporarily carries out the duties of the second during the second person's absence from work."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cover"
+english = "{0} {verb} for {1} at work"
+
+[words.propusk]
+occurrence = true
+gloss = "miss (be absent from a lesson)"
+definition = "The first was expected to attend the class or event in the second slot but is absent from start to finish."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "miss"
+english = "{0} {verb} the whole of {1}"
+
+[words.enrola]
+occurrence = true
+gloss = "enroll in (join a course)"
+definition = "The first obtains a place as a registered learner on the course in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "enroll"
+past = "enrolled"
+english = "{0} {verb} in {1}"
+
+[words.sobesed]
+occurrence = true
+gloss = "interview (evaluate a job applicant)"
+definition = "The first questions the second to assess their suitability for a paid position."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "interview"
+english = "{0} {verb} {1} for a job"
+
+[words.graduir]
+occurrence = true
+gloss = "graduate from (complete a program)"
+definition = "The first completes the requirements of a program at the second institution and receives the corresponding qualification."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "graduate"
+english = "{0} {verb} from {1}"
+
+[words.vakay]
+gloss = "be on vacation (time off work)"
+definition = "The person is taking an agreed period away from work for rest or recreation."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} on vacation"
+
+[words.denend]
+occurrence = true
+gloss = "finish work (end a shift)"
+definition = "The person stops work after completing their final scheduled duties for that working day."
+result = "Proposition"
+takes = ["Entity"]
+verb = "finish"
+english = "{0} {verb} work for the day"
+
+[words.skulend]
+occurrence = true
+gloss = "finish school (complete secondary education)"
+definition = "The person completes the final year of secondary education and satisfies the requirements for leaving school with a qualification."
+result = "Proposition"
+takes = ["Entity"]
+verb = "finish"
+english = "{0} {verb} secondary school"
+
+[words.tutorit]
+occurrence = true
+gloss = "tutor (teach individually)"
+definition = "The first gives the second individual instruction tailored to that learner's difficulties or goals."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "tutor"
+english = "{0} {verb} {1} individually"
+
+[words.nadzir]
+occurrence = true
+gloss = "manage (supervise staff)"
+definition = "The first oversees how the second carries out assigned work and has authority to correct the way it is done."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "supervise"
+english = "{0} {verb} {1} at work"
+
+[words.markir]
+occurrence = true
+gloss = "grade (assess submitted work)"
+definition = "The first assigns the submitted work in the second slot a grade according to the criteria for the task."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "grade"
+english = "{0} {verb} {1}"
+
+[words.kursved]
+occurrence = true
+gloss = "teach (give a course in a subject)"
+definition = "The first provides a course of instruction in the subject named in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "teach"
+past = "taught"
+english = "{0} {verb} a course in {1}"
+
+[words.retayr]
+occurrence = true
+gloss = "retire (leave paid work)"
+definition = "The person ends their working career with the intention of remaining outside paid employment."
+result = "Proposition"
+takes = ["Entity"]
+verb = "retire"
+english = "{0} {verb} from paid work"
