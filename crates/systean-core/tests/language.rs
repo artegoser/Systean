@@ -637,6 +637,8 @@ fn english_style_preserves_the_analysis_and_respects_explicit_subjects() {
         .discourse()
         .with_english_style(EnglishStyle::Natural);
     for (source, expected) in [
+        ("Nau iulio.", "It is July."),
+        ("Nau vespera.", "It is evening."),
         ("Na Vera jensina va moloden mi.", "Vera is a young woman."),
         (
             "Ela ne mit landledi ela.",

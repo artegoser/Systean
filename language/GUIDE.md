@@ -47,6 +47,8 @@ Keep the same word after a verb or a relationship word. `Na Vera vedi tumi.` mea
 | `Pre mi mit tu.` | I met you. |
 | `Pos mi mit tu.` | I will meet you. |
 | `Pre ki mi parti na Severnaya-Stasion dopo tu ven na Severnaya-Stasion ku.` | I left Severnaya Stasion after you arrived at Severnaya Stasion. |
+| `Mi rabot aro iuno.` | In June, I work. |
+| `Pre mi mit tu aro meserna iulio vespera.` | One evening in early July, I met you. |
 | `Mi mit tu aro nau.` | I meet you now. |
 | `Mi rabot aro previk.` | I worked last week. |
 | `Kes tu mit mi aro domutro?` | Will you meet me tomorrow morning? |
@@ -57,6 +59,8 @@ Keep the same word after a verb or a relationship word. `Na Vera vedi tumi.` mea
 | `Na Vera mit na Niko aro 29 fevral 2028 at 8:30 utu.` | Vera meets Niko at 08:30 UTC on February 29, 2028. |
 
 Use `pre` or `pos` when the only time you want to give is past or future. `aro` says the clause holds at some instant within the stated time. The tense and stated time must agree. `A dopo B` says the start of A is strictly later than the end of B. Give one affirmative occurrence on each side. A start or finish clause can name a boundary explicitly. A tense or time anchor on the whole comparison applies to A. B must finish before A starts. An unmarked clause leaves its time open.
+
+After `aro`, give a month, a time of day, or both in that order. Put `meserna` before a month to select its first third. A time of day can be `matina` (morning), `tardesa` (afternoon), `vespera` (evening) or `noktara` (night). The day and year remain open.
 
 The same month names work in dates and after a time. `Nau iuno.` means “It is June now” and `Nau iulio.` means “It is July now.” In `Mi rabot aro 2 iulio 2019.`, the day and year identify a particular July date.
 

@@ -8992,39 +8992,47 @@ takes = ["Entity", "Proposition", "Entity"]
 english.exact = { verb = "take", template = "{0} {verb} precautions against {2} while carrying out this action ({1})", past = "took" }
 
 [words.matina]
+time_part = "day_period"
 class = true
 gloss = "morning (civil time period)"
 definition = "The portion of a local calendar day from 06:00 inclusive until 12:00 exclusive."
 result = "Proposition"
 takes = ["Temporal"]
 english.exact = { verb = "be", template = "{0} {verb} a morning period" }
+english.time_phrase = "morning"
 english.plural = "morning periods"
 
 [words.tardesa]
+time_part = "day_period"
 class = true
 gloss = "afternoon (civil time period)"
 definition = "The portion of a local calendar day from 12:00 inclusive until 18:00 exclusive."
 result = "Proposition"
 takes = ["Temporal"]
 english.exact = { verb = "be", template = "{0} {verb} an afternoon period" }
+english.time_phrase = "afternoon"
 english.plural = "afternoon periods"
 
 [words.vespera]
+time_part = "day_period"
 class = true
 gloss = "evening (civil time period)"
 definition = "The portion of a local calendar day from 18:00 inclusive until 22:00 exclusive."
 result = "Proposition"
 takes = ["Temporal"]
 english.exact = { verb = "be", template = "{0} {verb} an evening period" }
+english.time_phrase = "evening"
 english.plural = "evening periods"
 
 [words.noktara]
+time_part = "day_period"
 class = true
 gloss = "night (civil time period)"
 definition = "The period from 22:00 inclusive on one local calendar day until 06:00 exclusive on the next local calendar day."
 result = "Proposition"
 takes = ["Temporal"]
 english.exact = { verb = "be", template = "{0} {verb} a night period" }
+english.time_phrase = "night"
 english.plural = "night periods"
 
 [words.albara]
@@ -35151,11 +35159,13 @@ takes = ["Entity", "Money", "Entity"]
 english.exact = { verb = "pay", template = "{0} {verb} {1} to {2} in advance", past = "paid" }
 
 [words.meserna]
+time_part = "month_section"
 gloss = "early in the month"
 definition = "The time falls in the first third of its local calendar month, measured from midnight on the first day."
 result = "Proposition"
 takes = ["Temporal"]
 english.exact = { verb = "be", template = "{0} {verb} early in the month" }
+english.time_phrase = "early"
 
 [words.budniden]
 gloss = "working day (customary)"

@@ -390,6 +390,13 @@ enum Infinitive {
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
 #[serde(rename_all = "snake_case")]
+enum TimePart {
+    MonthSection,
+    DayPeriod,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
+#[serde(rename_all = "snake_case")]
 enum TimePosition {
     Past,
     Future,
@@ -424,6 +431,7 @@ struct English {
     count_noun: Option<[String; 2]>,
     currency_unit: Option<[String; 2]>,
     modifier: Option<String>,
+    time_phrase: Option<String>,
     subject_possessive: Option<String>,
     strength: Option<String>,
     extent: Option<String>,
@@ -464,6 +472,8 @@ pub struct Word {
     pub day_offset: Option<i16>,
     #[serde(default, skip_serializing)]
     time_position: Option<TimePosition>,
+    #[serde(default, skip_serializing)]
+    time_part: Option<TimePart>,
     #[serde(skip_serializing)]
     english: English,
     #[serde(default, skip_serializing)]
@@ -581,6 +591,13 @@ pub enum Meaning {
     },
     Number {
         exact: String,
+    },
+    /// A time window specified by recurring calendar properties after aro.
+    TimeDescription {
+        parts: Vec<Meaning>,
+    },
+    TimePart {
+        root: String,
     },
     Temporal {
         // A date-time without Z is in the speaker's local calendar.
@@ -846,6 +863,20 @@ impl Language {
             {
                 return Err(Error::new(format!(
                     "Invalid measurement constraint for `{root}`."
+                )));
+            }
+            if word.time_part.is_some() != word.english.time_phrase.is_some()
+                || word.english.time_phrase.as_ref().is_some_and(|phrase| {
+                    phrase.trim().is_empty()
+                        || phrase.contains(['{', '}'])
+                        || month_predicate
+                        || word.form != Form::Frame
+                        || word.takes != [Kind::Temporal]
+                        || word.result != Kind::Proposition
+                })
+            {
+                return Err(Error::new(format!(
+                    "Invalid calendar description for `{root}`."
                 )));
             }
             if word.descriptive != word.english.modifier.is_some()

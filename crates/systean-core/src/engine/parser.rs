@@ -448,6 +448,37 @@ impl Parser<'_> {
         result
     }
 
+    // A month section requires a month. A time of day may also stand alone.
+    fn time_description(&mut self) -> Result<Option<Meaning>, Error> {
+        let mut parts = Vec::new();
+        let component = |token: Option<&str>, kind| {
+            let (root, word) = self.language.lookup(token?)?;
+            (word.time_part == Some(kind)).then(|| Meaning::TimePart { root: root.into() })
+        };
+        if let Some(section) = component(self.word(), super::TimePart::MonthSection) {
+            parts.push(section);
+            self.pos += 1;
+        }
+        if let Some((root, _)) = self.word().and_then(|text| self.language.lookup(text))
+            && self
+                .language
+                .syntax
+                .named_calendar
+                .as_ref()
+                .is_some_and(|cal| cal.months.iter().any(|name| name == root))
+        {
+            parts.push(Meaning::TimePart { root: root.into() });
+            self.pos += 1;
+        } else if !parts.is_empty() {
+            return Err(self.error("Follow the month section with a month name."));
+        }
+        if let Some(period) = component(self.word(), super::TimePart::DayPeriod) {
+            parts.push(period);
+            self.pos += 1;
+        }
+        Ok((!parts.is_empty()).then_some(Meaning::TimeDescription { parts }))
+    }
+
     fn expression_inner(
         &mut self,
         expected: Kind,
@@ -549,9 +580,14 @@ impl Parser<'_> {
                 None
             };
             let right_in_group = self.word() == Some(&self.language.syntax.group[0]);
-            let right = self
-                .expression_with_subject(rule.takes[1], rule.precedence + 1, false, carried)?
-                .0;
+            let right = if rule.marker == Some(Marker::TimeAnchor)
+                && let Some(description) = self.time_description()?
+            {
+                description
+            } else {
+                self.expression_with_subject(rule.takes[1], rule.precedence + 1, false, carried)?
+                    .0
+            };
             if rule.marker == Some(Marker::EventAfter)
                 && !(self.is_occurrence(&value) && self.is_occurrence(&right))
             {

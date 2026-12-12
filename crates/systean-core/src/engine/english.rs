@@ -393,8 +393,46 @@ impl Translator<'_> {
     }
 
     fn render(&self, meaning: &Meaning, mode: Mode) -> Phrase {
+        // Flat chains can be hundreds of clauses long. Keep their recursive
+        // path out of the larger stack frame for individual expressions.
+        if let Meaning::Word { root, arguments } = meaning
+            && let word = self.language.word(root)
+            && matches!(word.marker, Some(Marker::Conjunction | Marker::Disjunction))
+        {
+            return self.coordination(word, arguments, mode).tag(meaning);
+        }
+        self.expression(meaning, mode)
+    }
+
+    fn expression(&self, meaning: &Meaning, mode: Mode) -> Phrase {
         let rendered = match meaning {
             Meaning::Name { name } => format_name(name, " ").into(),
+            Meaning::TimePart { root } => {
+                let word = self.language.word(root);
+                Phrase::from(word.english.time_phrase.as_deref().unwrap_or(&word.gloss))
+            }
+            Meaning::TimeDescription { parts } => {
+                let mut phrase = Phrase::default();
+                let mut month = parts.as_slice();
+                if let Some((period @ Meaning::TimePart { root }, rest)) = parts.split_last()
+                    && self.language.word(root).time_part == Some(super::TimePart::DayPeriod)
+                {
+                    phrase.push("one ");
+                    phrase.push(self.object(period));
+                    month = rest;
+                }
+                if !month.is_empty() {
+                    if !phrase.text.is_empty() {
+                        phrase.push(" ");
+                    }
+                    phrase.push("in ");
+                    phrase.push(Phrase::join(
+                        month.iter().map(|part| self.object(part)),
+                        " ",
+                    ));
+                }
+                phrase
+            }
             Meaning::Modifier { root } => self
                 .language
                 .word(root)
@@ -460,6 +498,29 @@ impl Translator<'_> {
                 .into(),
             Meaning::Word { root, arguments } => {
                 let word = self.language.word(root);
+                if self.natural
+                    && matches!(mode, Mode::Statement)
+                    && matches!(self.tense, Tense::Present)
+                    && let [time] = arguments.as_slice()
+                    && self.language.has_marker(time, Marker::Now)
+                {
+                    if self
+                        .language
+                        .syntax
+                        .named_calendar
+                        .as_ref()
+                        .is_some_and(|calendar| calendar.months.contains(root))
+                    {
+                        return phrase!("it ", Phrase::from("is").tag(time), " ", &word.gloss)
+                            .tag(meaning);
+                    }
+                    if word.time_part == Some(super::TimePart::DayPeriod)
+                        && let Some(period) = &word.english.time_phrase
+                    {
+                        return phrase!("it ", Phrase::from("is").tag(time), " ", period)
+                            .tag(meaning);
+                    }
+                }
                 if let Some(forms) = &word.english.currency_unit
                     && let [number] = arguments.as_slice()
                 {
@@ -564,9 +625,6 @@ impl Translator<'_> {
                     }
                     Some(Marker::Command | Marker::Request) => {
                         self.directive(word, &arguments[0], mode)
-                    }
-                    Some(Marker::Conjunction | Marker::Disjunction) => {
-                        self.coordination(word, arguments, mode)
                     }
                     _ if word.form == Form::Quantifier => {
                         self.quantifier(meaning, word, arguments, mode)
@@ -958,6 +1016,9 @@ impl Translator<'_> {
                     }
                 )
             );
+        }
+        if matches!(time, Meaning::TimeDescription { .. }) {
+            return phrase!(self.object(time), ", ", self.render(statement, mode));
         }
         let position = self.language.time_position(time);
         let infer_tense = match self.tense {

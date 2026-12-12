@@ -90,6 +90,11 @@ fn map_nodes<'a>(
             map_nodes(language, arg, Some((root, index, kind)), positions);
         }
     }
+    if let Meaning::TimeDescription { parts } = node {
+        for part in parts {
+            map_nodes(language, part, argument, positions);
+        }
+    }
     if let Meaning::Binding { body, .. } = node {
         map_nodes(language, body, argument, positions);
     }
@@ -162,7 +167,7 @@ pub(super) fn words(
             let is_name_marker = is_name && previous != Some(*owner);
             previous = Some(*owner);
             let lexical_root = match position.node {
-                Meaning::Word { root, .. } | Meaning::Modifier {root} | Meaning::ClassEntity { root, .. } if scope.is_none() => {
+                Meaning::Word { root, .. } | Meaning::TimePart {root} | Meaning::Modifier {root} | Meaning::ClassEntity { root, .. } if scope.is_none() => {
                     Some(root.as_str())
                 }
                 Meaning::Name { .. } if is_name_marker => Some(language.marker(Marker::Name)),
@@ -240,6 +245,8 @@ pub(super) fn words(
             };
             let role = if scope.is_some() {
                 "Scope boundary".into()
+            } else if matches!(position.node, Meaning::TimePart {..}) {
+                "Time description".into()
             } else if matches!(position.node, Meaning::Modifier {..}) {
                 "Noun modifier".into()
             } else if is_name_marker {

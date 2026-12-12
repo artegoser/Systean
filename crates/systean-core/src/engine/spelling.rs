@@ -1063,7 +1063,12 @@ fn render(language: &Language, meaning: &Meaning, style: RenderStyle) -> Phrase 
     let spoken = style.spoken;
     let literal = match meaning {
         Meaning::Name { name } => return name_phrase(language, meaning, name, spoken),
-        Meaning::Modifier { root } => return Phrase::from(root).tag(meaning),
+        Meaning::TimeDescription { parts } => {
+            return Phrase::join(parts.iter().map(|part| render(language, part, style)), " ");
+        }
+        Meaning::TimePart { root } | Meaning::Modifier { root } => {
+            return Phrase::from(root).tag(meaning);
+        }
         Meaning::ClassEntity {
             root,
             arguments,
