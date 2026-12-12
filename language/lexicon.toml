@@ -36172,3 +36172,510 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "check"
 english = "{0} {verb} out of {1}"
+
+# Film, television, music and photography
+
+[words.premiera]
+gloss = "premiere (first public showing)"
+definition = "The first public presentation of a completed film or stage production."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a premiere"
+plural = "premieres"
+
+[words.selfoto]
+occurrence = true
+gloss = "take a selfie"
+definition = "The person uses a camera to take a photograph in which they deliberately appear as a subject."
+result = "Proposition"
+takes = ["Entity"]
+verb = "take"
+past = "took"
+english = "{0} {verb} a selfie"
+
+[words.teykum]
+gloss = "take (recording attempt)"
+definition = "One continuous recording of an attempt to perform a scene or part of a scene for a camera."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a film take"
+plural = "film takes"
+roles = ["DigitalContent"]
+
+[words.televat]
+occurrence = true
+gloss = "watch television"
+definition = "The person spends time watching programs distributed by a television service."
+result = "Proposition"
+takes = ["Entity"]
+verb = "watch"
+english = "{0} {verb} television"
+
+[words.smenkan]
+occurrence = true
+gloss = "change channels (television)"
+definition = "The viewer switches from one television channel to another."
+result = "Proposition"
+takes = ["Entity"]
+verb = "change"
+english = "{0} {verb} TV channels"
+
+[words.muzvid]
+gloss = "music video"
+definition = "A recorded sequence of moving images made to accompany a particular song or piece of music."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a music video"
+plural = "music videos"
+roles = ["DigitalContent"]
+
+[words.telesho]
+gloss = "TV show (program for television)"
+definition = "A program produced for viewing on television, whether presented once or in a series."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a TV show"
+plural = "TV shows"
+roles = ["DigitalContent"]
+
+[words.layvkas]
+gloss = "live broadcast"
+definition = "A transmission that reaches its audience as the event takes place, apart from the time needed to process and send the signal."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a live broadcast"
+plural = "live broadcasts"
+roles = ["DigitalContent"]
+
+[words.rolved]
+gloss = "lead (main acting role)"
+definition = "A part in a production played by an actor portraying one of the central characters."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a leading role"
+plural = "leading roles"
+
+[words.atgrup]
+gloss = "cast (performers)"
+definition = "The group of actors assigned to play the characters in a particular production."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a cast"
+plural = "casts"
+
+[words.dubver]
+gloss = "dubbed version (film)"
+definition = "A version of a film in which a new recording of the dialogue in another language replaces the original speech."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a dubbed film"
+plural = "dubbed films"
+roles = ["DigitalContent"]
+
+[words.kinoseans]
+gloss = "screening (film presentation)"
+definition = "An event at which a film is shown to an audience at a particular time and place."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a film screening"
+plural = "film screenings"
+
+[words.treyler]
+gloss = "trailer (film preview)"
+definition = "A promotional video assembled to give viewers a preview of a film."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a film trailer"
+plural = "film trailers"
+roles = ["DigitalContent"]
+
+[words.songray]
+gloss = "songwriter"
+definition = "A person who creates songs by writing their words, composing their music or doing both."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a songwriter"
+plural = "songwriters"
+
+[words.pleyra]
+gloss = "play (work for the stage)"
+definition = "A dramatic work written for actors to perform before an audience in a theater."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stage play"
+plural = "stage plays"
+roles = ["WrittenWork"]
+
+[words.repley]
+occurrence = true
+gloss = "replay (recording)"
+definition = "The first starts playing a recording from the beginning after it has already been played."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "replay"
+english = "{0} {verb} {1}"
+
+[words.roline]
+gloss = "line (scripted speech)"
+definition = "A passage of speech assigned to one character for one turn in a script."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a line of dialogue"
+plural = "lines of dialogue"
+roles = ["WrittenWork"]
+
+[words.aktum]
+gloss = "act (division of a play)"
+definition = "One of the main divisions designated by the playwright in the structure of a stage play."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an act of a play"
+plural = "acts of a play"
+roles = ["WrittenWork"]
+
+[words.telesez]
+gloss = "season (television series)"
+definition = "A group of episodes released together or during one production cycle as a numbered or named division of a television series."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a season of a TV series"
+plural = "seasons of a TV series"
+roles = ["DigitalContent"]
+
+[words.pleylist]
+gloss = "playlist (recordings)"
+definition = "An ordered list of recordings selected for playback in that order."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a playlist"
+plural = "playlists"
+roles = ["DigitalContent"]
+
+[words.piankey]
+gloss = "key (musical instrument)"
+definition = "A lever on a piano keyboard that the player presses to sound a particular note."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a piano key"
+plural = "piano keys"
+
+[words.lidvokal]
+gloss = "lead singer"
+definition = "The singer who performs the principal vocal part in a musical group."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lead singer"
+plural = "lead singers"
+
+[words.radioslu]
+occurrence = true
+gloss = "listen to the radio"
+definition = "The person directs their attention to sound from a radio broadcast."
+result = "Proposition"
+takes = ["Entity"]
+verb = "listen"
+english = "{0} {verb} to the radio"
+
+[words.videoklip]
+gloss = "video clip"
+definition = "An excerpt from a longer video recording selected for viewing on its own."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a video clip"
+plural = "video clips"
+roles = ["DigitalContent"]
+
+[words.fotobuk]
+gloss = "photo album"
+definition = "A collection of photographs arranged as a single volume for viewing."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a photo album"
+plural = "photo albums"
+
+[words.saundor]
+gloss = "soundtrack (film music)"
+definition = "The collection of music used to accompany the scenes of a film."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a film soundtrack"
+plural = "film soundtracks"
+roles = ["DigitalContent"]
+
+[words.karaoke]
+gloss = "karaoke (activity)"
+definition = "The activity of singing the vocal part of a song to recorded accompaniment while following the displayed words."
+result = "Entity"
+form = "value"
+english = "karaoke"
+
+[words.podpev]
+occurrence = true
+gloss = "sing along to"
+definition = "The first sings the words in time with a performance or recording of the song in the second slot."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sing"
+past = "sang"
+english = "{0} {verb} along to {1}"
+
+[words.pesline]
+gloss = "lyric (line of a song)"
+definition = "A single line of words written to be sung as part of a song."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a line of a song"
+plural = "lines of a song"
+roles = ["WrittenWork"]
+
+[words.pripev]
+gloss = "chorus (repeated song section)"
+definition = "A recurring section of a song that repeats its main words and melody between other sections."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a chorus of a song"
+plural = "choruses of songs"
+
+[words.prokruta]
+occurrence = true
+gloss = "fast-forward (playback)"
+definition = "The first advances through the recording in the second slot faster than its normal playback speed."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "fast-forward"
+english = "{0} {verb} through {1}"
+
+[words.selfi]
+gloss = "selfie"
+definition = "A photograph a person takes of themselves, alone or with other people, using a camera they control."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a selfie"
+plural = "selfies"
+roles = ["DigitalContent"]
+
+[words.kinokadr]
+gloss = "frame (single film image)"
+definition = "One still image in the ordered sequence of images that make up a film."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a film frame"
+plural = "film frames"
+roles = ["DigitalContent"]
+
+[words.bitmus]
+gloss = "beat (rhythmic unit)"
+definition = "One pulse in the recurring pattern a listener follows to count time in a piece of music."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a musical beat"
+plural = "musical beats"
+
+[words.zvuklev]
+gloss = "volume (playback setting)"
+definition = "The setting that controls the level of sound a device produces when playing a recording."
+result = "Entity"
+form = "value"
+english = "playback volume"
+
+[words.portret]
+gloss = "portrait (image of a person)"
+definition = "An image made to show a particular person's appearance with attention to the face."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a portrait"
+plural = "portraits"
+
+[words.ploten]
+gloss = "plot (narrative structure)"
+definition = "The arrangement of events in a story, including the causes and consequences that connect them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a plot of a story"
+plural = "plots of stories"
+
+[words.basgit]
+gloss = "bass guitar"
+definition = "A guitar designed to play the low notes that form the bass part of a piece of music."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bass guitar"
+plural = "bass guitars"
+
+[words.skiprek]
+occurrence = true
+gloss = "skip (playback item)"
+definition = "The first moves past the item in the second slot to the next item in a playback queue without playing the skipped item through."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "skip"
+past = "skipped"
+english = "{0} {verb} {1}"
+
+[words.soloart]
+gloss = "solo (musical passage)"
+definition = "A passage in which a single singer or instrumentalist performs the featured part."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a musical solo"
+plural = "musical solos"
+
+[words.struna]
+gloss = "string (musical instrument)"
+definition = "A length of material stretched under tension on a musical instrument so that it produces a note when it vibrates."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an instrument string"
+plural = "instrument strings"
+
+[words.hormuz]
+gloss = "choir"
+definition = "An organized group of singers who perform vocal music together."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a choir"
+plural = "choirs"
+
+[words.repetum]
+gloss = "rehearsal (practice session)"
+definition = "A session in which performers practice the work they plan to present to an audience."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rehearsal"
+plural = "rehearsals"
+
+[words.kuplet]
+gloss = "verse (song section)"
+definition = "One of a sequence of sections in a song sung to the same basic melody with different words."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a verse of a song"
+plural = "verses of songs"
+
+[words.fotoblik]
+gloss = "flash (camera unit)"
+definition = "A device that emits a brief burst of light to illuminate a scene as a photograph is taken."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a camera flash"
+plural = "camera flashes"
+
+[words.zoomlin]
+gloss = "lens (camera)"
+definition = "The optical assembly that focuses light onto the part of a camera that records the image."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a camera lens"
+plural = "camera lenses"
+
+[words.violino]
+gloss = "violin"
+definition = "The smallest and highest-pitched standard member of the orchestral violin family, held at the shoulder and played with a bow or by plucking the strings."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a violin"
+plural = "violins"
+
+[words.fotopoz]
+occurrence = true
+gloss = "pose for (photograph)"
+definition = "The first deliberately holds a position while the second photographs them."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pose"
+english = "{0} {verb} for {1} to take a photo"
+
+[words.akord]
+gloss = "chord (music)"
+definition = "A group of notes that function together as one unit of harmony, whether sounded together or in succession."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a musical chord"
+plural = "musical chords"
+
+[words.titrol]
+gloss = "subtitle (translated dialogue)"
+definition = "A line of text shown with a moving image that translates the speech heard at that point."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a subtitle"
+plural = "subtitles"
+roles = ["WrittenWork", "DigitalContent"]
