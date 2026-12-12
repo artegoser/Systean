@@ -30554,3 +30554,326 @@ takes = ["Entity"]
 verb = "be"
 english = "{0} {verb} an emotional attachment"
 plural = "emotional attachments"
+
+# Animals, farming, and animal features
+
+[words.kropik]
+gloss = "crop (cultivated plants)"
+definition = "The plants of one kind grown together for harvest in a particular place during one growing season."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a crop"
+plural = "crops"
+
+[words.agrok]
+gloss = "agriculture"
+definition = "The practice of cultivating crops and raising animals to produce food, fiber and other materials."
+result = "Entity"
+form = "value"
+english = "agriculture"
+
+[words.vebka]
+gloss = "web (spider silk)"
+definition = "A network of silk threads spun by a spider to catch prey."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a spider web"
+plural = "spider webs"
+
+[words.hvost]
+gloss = "tail (vertebrate body part)"
+definition = "The part of a vertebrate's body that extends beyond the rear opening of the digestive tract and contains the continuation of the backbone."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tail"
+plural = "tails"
+
+[words.steybul]
+gloss = "stable (horse building)"
+definition = "A building divided into spaces where horses can be sheltered, fed and cared for."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a stable"
+plural = "stables"
+
+[words.lisara]
+gloss = "fox (red fox)"
+definition = "A wild canid of the species Vulpes vulpes. Its long bushy tail usually has a white tip, even in individuals with dark fur."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a red fox"
+plural = "red foxes"
+
+[words.feter]
+gloss = "feather (bird)"
+definition = "One of the lightweight structures growing from a bird's skin, made of keratin and composed of a shaft with fine branching filaments."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a feather"
+plural = "feathers"
+
+[words.lapen]
+gloss = "paw"
+definition = "The foot of a mammal such as a dog or cat, with soft pads on the underside and claws on the toes."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a paw"
+plural = "paws"
+
+[words.urojay]
+gloss = "harvest (gathered crop)"
+definition = "The crop gathered from a particular area of cultivated land in one growing season."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a harvest"
+plural = "harvests"
+
+[words.betlin]
+gloss = "bat (flying mammal)"
+definition = "A mammal of the order Chiroptera, whose forelimbs form wings with a membrane stretched between elongated fingers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a bat"
+plural = "bats"
+
+[words.rakova]
+gloss = "shell (mollusk)"
+definition = "A hard outer covering produced by a mollusk that shields its soft body and may remain intact after the animal dies."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a mollusk shell"
+plural = "mollusk shells"
+
+[words.volfen]
+gloss = "wolf (gray wolf)"
+definition = "A wild canid of the species Canis lupus, the wolf species from which domestic dogs descend. This term excludes the domestic dog lineage."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gray wolf"
+plural = "gray wolves"
+
+[words.farmal]
+gloss = "livestock (individual farm animal)"
+definition = "A domesticated animal kept on a farm to produce food or fiber or to perform work."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a farm animal"
+plural = "farm animals"
+
+[words.lambik]
+gloss = "lamb (young sheep)"
+definition = "A domestic sheep from birth until it reaches one year of age."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a lamb"
+plural = "lambs"
+
+[words.gnezdo]
+gloss = "nest (bird)"
+definition = "A structure a bird builds or arranges to hold and protect its eggs or young."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a nest"
+plural = "nests"
+
+[words.stado]
+gloss = "herd (grazing mammals)"
+definition = "A group of grazing mammals of the same kind that stay together as they feed or move from place to place."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a herd"
+plural = "herds"
+
+[words.henka]
+gloss = "hen (chicken)"
+definition = "A female domestic chicken that has reached reproductive maturity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a hen"
+plural = "hens"
+
+[words.seno]
+gloss = "hay"
+definition = "Grass or other leafy forage cut and dried for storage as animal feed."
+result = "Entity"
+form = "value"
+english = "hay"
+
+[words.mehora]
+gloss = "fur (animal coat)"
+definition = "The dense covering of hair growing from the skin of a mammal, including both the soft inner hairs and any longer outer hairs."
+result = "Entity"
+form = "value"
+english = "fur"
+
+[words.ratka]
+gloss = "rat (brown rat)"
+definition = "A rodent of the species Rattus norvegicus, the same species as the domesticated rats kept as pets."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a brown rat"
+plural = "brown rats"
+
+[words.petoha]
+gloss = "rooster"
+definition = "A male domestic chicken that has reached reproductive maturity."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a rooster"
+plural = "roosters"
+
+[words.kozra]
+gloss = "goat (domestic)"
+definition = "An animal of the domestic goat lineage, Capra hircus, raised for milk, meat or fiber and also kept as a companion."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a goat"
+plural = "goats"
+
+[words.olenik]
+gloss = "deer"
+definition = "A hoofed mammal of the family Cervidae, which includes reindeer, moose and the other deer. In most species the males grow and shed antlers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a deer"
+plural = "deer"
+
+[words.pupen]
+gloss = "puppy (dog under one year)"
+definition = "A domestic dog from birth up to its first birthday."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a puppy"
+plural = "puppies"
+
+[words.frogik]
+gloss = "frog (including toads)"
+definition = "An amphibian of the order Anura. In the adult form it lacks a tail and has hind limbs adapted for propulsion on land or in water."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a frog"
+plural = "frogs"
+
+[words.kitenok]
+gloss = "kitten (cat under one year)"
+definition = "A domestic cat from birth up to its first birthday."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a kitten"
+plural = "kittens"
+
+[words.telen]
+gloss = "calf (young bovine)"
+definition = "A young animal of the domestic cattle lineage from birth until it reaches one year of age, regardless of sex."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a calf"
+plural = "calves"
+
+[words.muravey]
+gloss = "ant"
+definition = "A social insect of the family Formicidae. An adult has a narrow waist with one or two distinct nodes between the middle and rear parts of its body."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an ant"
+plural = "ants"
+
+[words.sovuna]
+gloss = "owl"
+definition = "A bird of the order Strigiformes, with forward-facing eyes, a hooked bill and feathers arranged in a disc around the face."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an owl"
+plural = "owls"
+
+[words.pastven]
+gloss = "pasture (grazing land)"
+definition = "A tract of land with low vegetation on which livestock are allowed to graze."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pasture"
+plural = "pastures"
+
+[words.kluvik]
+gloss = "beak (bird)"
+definition = "The projecting upper and lower parts of a bird's jaws together with the hard outer covering used to grasp and manipulate food."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a beak"
+plural = "beaks"
+
+[words.plavik]
+gloss = "fin (fish)"
+definition = "A flattened projection of a fish's body that helps it propel itself, change direction or balance in water."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fish fin"
+plural = "fish fins"
+
+[words.foyal]
+gloss = "foal"
+definition = "A domestic horse from birth until it reaches one year of age, regardless of sex."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a foal"
+plural = "foals"
