@@ -2068,6 +2068,7 @@ english = "{0} {verb} an adult aged 18 or older"
 plural = "adults aged 18 or older"
 
 [words.mujin]
+subject_possessive = "his"
 class = true
 gloss = "man"
 definition = "A person of male gender who is at least 18 years old."
@@ -2078,6 +2079,7 @@ english = "{0} {verb} a man"
 plural = "men"
 
 [words.jensina]
+subject_possessive = "her"
 class = true
 gloss = "woman"
 definition = "A person of female gender who is at least 18 years old."
@@ -2108,6 +2110,7 @@ english = "{0} {verb} a parent of {1}"
 plural = "parents"
 
 [words.mama]
+subject_possessive = "her"
 class = true
 gloss = "mother of"
 definition = "The first is a woman who has a biological or legally recognized parental relationship to the second."
@@ -2118,6 +2121,7 @@ english = "{0} {verb} a mother of {1}"
 plural = "mothers"
 
 [words.otets]
+subject_possessive = "his"
 class = true
 gloss = "father of"
 definition = "The first is a man who has a biological or legally recognized parental relationship to the second."
@@ -2128,6 +2132,7 @@ english = "{0} {verb} a father of {1}"
 plural = "fathers"
 
 [words.filio]
+subject_possessive = "his"
 class = true
 gloss = "son of"
 definition = "The first is male and the second is a biological or legally recognized parent of the first."
@@ -2138,6 +2143,7 @@ english = "{0} {verb} a son of {1}"
 plural = "sons"
 
 [words.dotsa]
+subject_possessive = "her"
 class = true
 gloss = "daughter of"
 definition = "The first is female and the second is a biological or legally recognized parent of the first."
@@ -2148,6 +2154,7 @@ english = "{0} {verb} a daughter of {1}"
 plural = "daughters"
 
 [words.brato]
+subject_possessive = "his"
 class = true
 gloss = "brother of"
 definition = "The first is male, is a different individual from the second, and shares at least one biological or legally recognized parent with the second."
@@ -2158,6 +2165,7 @@ english = "{0} {verb} a brother of {1}"
 plural = "brothers"
 
 [words.sestra]
+subject_possessive = "her"
 class = true
 gloss = "sister of"
 definition = "The first is female, is a different individual from the second, and shares at least one biological or legally recognized parent with the second."
@@ -4724,6 +4732,7 @@ english = "{0} {verb} lying down"
 # Family, school, and community
 
 [words.granpat]
+subject_possessive = "his"
 class = true
 gloss = "grandfather of"
 definition = "The first is male and is a parent of one of the second person's parents."
@@ -4734,6 +4743,7 @@ english = "{0} {verb} a grandfather of {1}"
 plural = "grandfathers"
 
 [words.granmam]
+subject_possessive = "her"
 class = true
 gloss = "grandmother of"
 definition = "The first is female and is a parent of one of the second person's parents."
@@ -4744,6 +4754,7 @@ english = "{0} {verb} a grandmother of {1}"
 plural = "grandmothers"
 
 [words.onklo]
+subject_possessive = "his"
 class = true
 gloss = "uncle of (parent's brother)"
 definition = "The first is male and is a sibling of a parent of the second."
@@ -4754,6 +4765,7 @@ english = "{0} {verb} an uncle of {1}"
 plural = "uncles"
 
 [words.tanta]
+subject_possessive = "her"
 class = true
 gloss = "aunt of (parent's sister)"
 definition = "The first is female and is a sibling of a parent of the second."
@@ -4774,6 +4786,7 @@ english = "{0} {verb} a first cousin of {1}"
 plural = "first cousins"
 
 [words.espoza]
+subject_possessive = "her"
 class = true
 gloss = "wife of"
 definition = "The first is a woman married to the second."
@@ -4784,6 +4797,7 @@ english = "{0} {verb} a wife of {1}"
 plural = "wives"
 
 [words.hazbend]
+subject_possessive = "his"
 class = true
 gloss = "husband of"
 definition = "The first is a man married to the second."
@@ -10738,6 +10752,7 @@ english = "{0} {verb} {1} from prior familiarity"
 # People, clothing, and personal belongings
 
 [words.garson]
+subject_possessive = "his"
 class = true
 gloss = "boy (male child)"
 definition = "A male human being from live birth up to but excluding the eighteenth anniversary of their birth."
@@ -10748,6 +10763,7 @@ english = "{0} {verb} a boy under 18"
 plural = "boys under 18"
 
 [words.devitsa]
+subject_possessive = "her"
 class = true
 gloss = "girl (female child)"
 definition = "A female human being from live birth up to but excluding the eighteenth anniversary of their birth."
@@ -15342,6 +15358,7 @@ english = "{0} {verb} an allocated share"
 plural = "allocated shares"
 
 [words.korela]
+subject_possessive = "his"
 class = true
 gloss = "king (male monarch)"
 definition = "A male sovereign who reigns over a kingdom in his own right."
@@ -15443,6 +15460,7 @@ english = "{0} {verb} an inner base"
 plural = "inner bases"
 
 [words.kvinara]
+subject_possessive = "her"
 class = true
 gloss = "queen (reigning monarch)"
 definition = "A female sovereign who reigns over a kingdom in her own right."
@@ -20826,6 +20844,7 @@ english = "{0} {verb} an ally"
 plural = "allies"
 
 [words.nevesta]
+subject_possessive = "her"
 gloss = "bride"
 definition = "A woman considered in her role as one of the people entering a marriage at a particular wedding."
 class = true
@@ -20836,6 +20855,7 @@ english = "{0} {verb} a bride"
 plural = "brides"
 
 [words.vdova]
+subject_possessive = "her"
 gloss = "widow"
 definition = "A woman whose most recent marriage ended when her spouse died and who has not married again."
 class = true
@@ -20866,6 +20886,7 @@ english = "{0} {verb} a stranger"
 plural = "strangers"
 
 [words.jenih]
+subject_possessive = "his"
 gloss = "groom (marriage)"
 definition = "A man considered in his role as one of the people entering a marriage at a particular wedding."
 class = true
@@ -20896,6 +20917,7 @@ english = "{0} {verb} a migrant"
 plural = "migrants"
 
 [words.vdovets]
+subject_possessive = "his"
 gloss = "widower"
 definition = "A man whose most recent marriage ended when his spouse died and who has not married again."
 class = true
@@ -21145,6 +21167,7 @@ english = "{0} {verb} a grandchild of {1}"
 plural = "grandchildren"
 
 [words.granson]
+subject_possessive = "his"
 class = true
 gloss = "grandson of"
 definition = "The first person is male and one of his biological or legally recognized parents is a child of the second person."
@@ -21222,6 +21245,7 @@ english = "{0} {verb} a descendant of {1}"
 plural = "descendants"
 
 [words.grandota]
+subject_possessive = "her"
 class = true
 gloss = "granddaughter of"
 definition = "The first person is female and one of her biological or legally recognized parents is a child of the second person."
@@ -21241,6 +21265,7 @@ verb = "congratulate"
 english = "{0} {verb} {1}"
 
 [words.nefu]
+subject_possessive = "his"
 class = true
 gloss = "nephew of (sibling’s son)"
 definition = "The first is a son of a sibling of the second, counting both biological and legally recognized parenthood."
@@ -21261,6 +21286,7 @@ past = "made"
 english = "{0} {verb} up with {1}"
 
 [words.nisa]
+subject_possessive = "her"
 class = true
 gloss = "niece of (sibling’s daughter)"
 definition = "The first is a daughter of a sibling of the second, counting both biological and legally recognized parenthood."
@@ -26259,6 +26285,7 @@ english = "{0} {verb} a senate"
 plural = "senates"
 
 [words.prinsen]
+subject_possessive = "his"
 gloss = "prince (title)"
 definition = "A male member of a royal family who holds the title of prince by birth or formal grant."
 class = true

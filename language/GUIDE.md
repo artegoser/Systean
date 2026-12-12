@@ -116,6 +116,8 @@ Use `optional_last = true` on a three-part action when the final participant can
 
 For a verb that takes either a noun or its own subject’s action, keep both `Entity` slots and add `action_link`. The English template covers the noun. The link supplies the words between the inflected verb and the action, as in `action_link = "ready to"` for “I am ready to go home.”
 
+For a noun like `mama` (“mother”), `subject_possessive = "her"` gives “My mother shook her head” for `Pre mama mi hedvey.` Use `"his"` or `"her"` only when the noun itself conveys that information. Names and other singular nouns default to “their” in this construction.
+
 Mark a class predicate with `class = true`. A class with one slot can restrict a quantifier. A class that takes one `Entity` can also stand alone as a common noun. For a relationship, give two `Entity` slots and a template such as `{0} {verb} a sister of {1}`. When used as a noun, the word takes the second participant explicitly. Give the English singular in the template and its plural in `plural`. If English normally drops the article for an uncounted use, supply `english_bare`, as in “I ate soup” and “two servings of soup.” When the uncounted English form takes a plural verb, add `bare_plural = true`. Compare “French fries are freshly prepared” with “One serving of French fries is freshly prepared.”
 
 English “have” covers several relationships. `Mi hab velo.` means “I have a bicycle.” `Mi imetra velo.` says “I own a bicycle.” Both take a `Possession`, which accepts ordinary nouns and excludes health conditions. Use `Mi boleyu prostuda.` for “I have a cold.” The distinction stays in force when a reference stands for the noun.

@@ -69,6 +69,13 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
     {
         return Err(Error::new(format!("Invalid place slot for `{root}`.")));
     }
+    if let Some(pronoun) = &word.subject_possessive
+        && (!word.is_entity_class() || !matches!(pronoun.as_str(), "his" | "her"))
+    {
+        return Err(Error::new(format!(
+            "Invalid subject possessive for `{root}`."
+        )));
+    }
     if let Some(forms) = &word.plural_pronoun
         && (!plain_entity
             || [&forms.object, &forms.possessive, &forms.reflexive]
@@ -251,7 +258,8 @@ pub(super) fn translate(
     let result = Translator {
         language,
         references,
-        bound: Bound::Singular("entity"),
+        bound: Bound::Singular("entity", None),
+        action_possessive: None,
         query_label: None,
         fronted_object: None,
         operator: None,
@@ -274,7 +282,7 @@ pub(super) fn translate(
 
 #[derive(Clone, Copy)]
 enum Bound<'a> {
-    Singular(&'a str),
+    Singular(&'a str, Option<&'a str>),
     Plural,
     Named(&'a str),
 }
@@ -282,7 +290,7 @@ enum Bound<'a> {
 impl Bound<'_> {
     fn subject(self) -> Phrase {
         match self {
-            Self::Singular(noun) => phrase!("that ", noun),
+            Self::Singular(noun, _) => phrase!("that ", noun),
             Self::Plural => "they".into(),
             Self::Named(label) => label.into(),
         }
@@ -299,6 +307,7 @@ struct Translator<'a> {
     language: &'a Language,
     references: &'a HashMap<Owner, ResolvedReference>,
     bound: Bound<'a>,
+    action_possessive: Option<&'a str>,
     query_label: Option<&'a str>,
     fronted_object: Option<Owner>,
     operator: Option<Owner>,
@@ -950,6 +959,10 @@ impl Translator<'_> {
         let context = Translator {
             tense: Tense::Present,
             tense_owner: None,
+            action_possessive: word
+                .action_link
+                .as_ref()
+                .map(|_| self.subject_possessive(&args[0])),
             ..*self
         };
         phrase.push(context.render(clause, Mode::Command));
@@ -1038,10 +1051,10 @@ impl Translator<'_> {
             && body.contains("{possessive}")
             && let Some(noun) = &word.plural
         {
-            adjusted = format!(" {} {noun}", self.possessive(&args[0]).unwrap_or("their"));
+            adjusted = format!(" {} {noun}", self.subject_possessive(&args[0]));
             adjusted.as_str()
         } else if body.contains("{possessive}") {
-            adjusted = body.replace("{possessive}", self.possessive(&args[0]).unwrap_or("their"));
+            adjusted = body.replace("{possessive}", self.subject_possessive(&args[0]));
             adjusted.as_str()
         } else {
             body
@@ -1374,6 +1387,20 @@ impl Translator<'_> {
         }
     }
 
+    // Only the subject's own body or belongings use this pronoun.
+    // In a nested noun phrase the owner must still be rendered in full.
+    fn subject_possessive(&self, subject: &Meaning) -> &str {
+        match (subject, self.bound) {
+            (Meaning::ClassEntity { root, .. }, _) => {
+                self.language.word(root).subject_possessive.as_deref()
+            }
+            (Meaning::BoundEntity, Bound::Singular(_, pronoun)) => pronoun,
+            (Meaning::ActionSubject, _) => self.action_possessive,
+            _ => self.possessive(subject),
+        }
+        .unwrap_or("their")
+    }
+
     fn possessive(&self, owner: &Meaning) -> Option<&str> {
         if self.language.has_marker(owner, Marker::Speaker) {
             Some("my")
@@ -1587,11 +1614,11 @@ impl Translator<'_> {
             );
         }
         let plural = counted && !matches!(&args[0], Meaning::Number { exact } if exact == "1");
-        let context = |noun| Translator {
+        let context = |noun, possessive| Translator {
             bound: if plural {
                 Bound::Plural
             } else {
-                Bound::Singular(noun)
+                Bound::Singular(noun, possessive)
             },
             ..*self
         };
@@ -1601,7 +1628,7 @@ impl Translator<'_> {
             && let Some(plural_noun) = class.plural.as_deref()
         {
             let singular = class.class_noun().expect("validated class noun").1;
-            let context = context(singular);
+            let context = context(singular, class.subject_possessive.as_deref());
             let noun = if plural { plural_noun } else { singular };
             let noun = Phrase::from(noun).tag(restriction);
             // A restricted subject can use the verb's ordinary agreement and
@@ -1644,7 +1671,7 @@ impl Translator<'_> {
         } else if universal {
             phrase!(
                 "for every entity, ",
-                context("entity").grouped_clause(body, Mode::Statement)
+                context("entity", None).grouped_clause(body, Mode::Statement)
             )
         } else {
             let (verb, noun) = if plural {
@@ -1656,7 +1683,7 @@ impl Translator<'_> {
                 format!("there {verb} "),
                 quantifier,
                 format!(" {noun} for which "),
-                context("entity").grouped_clause(body, Mode::Statement)
+                context("entity", None).grouped_clause(body, Mode::Statement)
             )
         };
         self.qualify(text, mode)

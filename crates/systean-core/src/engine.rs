@@ -437,6 +437,8 @@ pub struct Word {
     #[serde(default, skip_serializing)]
     plural_pronoun: Option<PluralPronoun>,
     #[serde(default, skip_serializing)]
+    subject_possessive: Option<String>,
+    #[serde(default, skip_serializing)]
     locative: Option<String>,
     #[serde(default, skip_serializing)]
     place_slot: Option<usize>,
