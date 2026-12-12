@@ -1649,12 +1649,14 @@ strength = "a"
 
 [words.mit]
 occurrence = true
+optional_last = true
+place_slot = 2
 gloss = "meet"
 definition = "The first person and the second person come together in person."
 result = "Proposition"
-takes = ["Entity", "Entity"]
+takes = ["Entity", "Entity", "Entity"]
 verb = "meet"
-english = "{0} {verb} {1}"
+english = "{0} {verb} {1} at {2}"
 
 [words.aro]
 marker = "time_anchor"
@@ -1987,12 +1989,14 @@ english = "lol"
 
 [words.rabot]
 occurrence = true
+optional_last = true
+place_slot = 1
 gloss = "work"
 definition = "Carry out one’s job or professional duties."
 result = "Proposition"
-takes = ["Entity"]
+takes = ["Entity", "Entity"]
 verb = "work"
-english = "{0} {verb}"
+english = "{0} {verb} at {1}"
 
 [words.jdi]
 occurrence = true
@@ -3603,12 +3607,14 @@ english = "{0} {verb} music on {1}"
 
 [words.tansa]
 occurrence = true
+optional_last = true
+place_slot = 1
 gloss = "dance"
 definition = "The first deliberately moves their body in a rhythmic pattern for expression or performance."
 result = "Proposition"
-takes = ["Entity"]
+takes = ["Entity", "Entity"]
 verb = "dance"
-english = "{0} {verb}"
+english = "{0} {verb} at {1}"
 
 [words.hotet]
 gloss = "want (to possess)"
@@ -22499,12 +22505,14 @@ english = "{0} {verb} in good health"
 
 [words.trenir]
 occurrence = true
+optional_last = true
+place_slot = 1
 gloss = "exercise (train the body)"
 definition = "The person performs planned physical activity for the purpose of improving or maintaining fitness."
 result = "Proposition"
-takes = ["Entity"]
+takes = ["Entity", "Entity"]
 verb = "exercise"
-english = "{0} {verb}"
+english = "{0} {verb} at {1}"
 
 [words.unvel]
 gloss = "ill (currently unwell)"
@@ -25221,13 +25229,15 @@ english = "{0} {verb} {1}"
 
 [words.gulyat]
 occurrence = true
+optional_last = true
+place_slot = 1
 gloss = "go for a walk"
 definition = "The person takes a walk for pleasure or relaxation without needing to reach a particular destination."
 result = "Proposition"
-takes = ["Entity"]
+takes = ["Entity", "Entity"]
 verb = "go"
 past = "went"
-english = "{0} {verb} for a walk"
+english = "{0} {verb} for a walk at {1}"
 
 [words.pozdni]
 occurrence = true

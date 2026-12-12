@@ -860,6 +860,21 @@ fn omitted_actors_match_explicit_clauses_in_both_forms() {
 fn omitting_a_final_participant_preserves_every_explicit_role() {
     let language = Language::standard().unwrap();
     for (source, expected) in [
+        ("Mi rabot.", "I work."),
+        ("Mi rabot zdes.", "I work here."),
+        ("Mama mi rabot bolnitsa.", "My mother works at a hospital."),
+        ("Mi mit tu.", "I meet you."),
+        ("Mi mit tu tamu.", "I meet you there."),
+        ("Mi prigota mit tu zdes.", "I am ready to meet you here."),
+        ("Kes tu nuz rabot kesi?", "Where do you need to work?"),
+        (
+            "Kes tu rabot kesi aro kesi?",
+            "Where do you work, and when?",
+        ),
+        (
+            "Kes tu mit mi kesi aro domutro?",
+            "Where will you meet me tomorrow morning?",
+        ),
         ("Pre mi sahrani fail.", "I saved a file."),
         (
             "Pre mi sahrani fail diskof.",

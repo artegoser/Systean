@@ -5,9 +5,16 @@ use super::phrase::{Owner, Phrase, phrase};
 use super::spelling::{clock_label, format_name, zone_label};
 use super::{Error, Form, Infinitive, Kind, Language, Marker, Meaning, TimePosition, Word};
 
-fn without_last_participant(template: &str) -> Option<&str> {
+fn without_last_participant(word: &Word) -> Option<&str> {
+    let template = word.english.as_str();
+    if word.takes.len() == 2 && word.place_slot == Some(1) {
+        return template
+            .strip_suffix(" at {1}")
+            .filter(|main| !main.contains("{1}"));
+    }
     let (main, prep) = template.strip_suffix(" {2}")?.rsplit_once(' ')?;
-    (matches!(prep, "to" | "from" | "on" | "at" | "in" | "into")
+    (word.takes.len() == 3
+        && matches!(prep, "to" | "from" | "on" | "at" | "in" | "into")
         && main.contains("{1}")
         && !main.contains("{2}"))
     .then_some(main)
@@ -18,9 +25,9 @@ pub(super) fn validate_template(root: &str, word: &Word) -> Result<(), Error> {
         && (!word.occurrence
             || !word.has_entity_subject()
             || word.verb.is_none()
-            || word.takes.len() != 3
+            || word.action_link.is_some()
             || !word.takes.iter().all(|kind| kind.is_entity())
-            || without_last_participant(&word.english).is_none())
+            || without_last_participant(word).is_none())
     {
         return Err(Error::new(format!(
             "Invalid optional participant for `{root}`."
@@ -1012,7 +1019,7 @@ impl Translator<'_> {
             *template
         } else {
             let template = if word.omits_last(args.len()) {
-                without_last_participant(&word.english).expect("validated optional participant")
+                without_last_participant(word).expect("validated optional participant")
             } else {
                 &word.english
             };
