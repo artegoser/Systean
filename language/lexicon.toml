@@ -36679,3 +36679,481 @@ verb = "be"
 english = "{0} {verb} a subtitle"
 plural = "subtitles"
 roles = ["WrittenWork", "DigitalContent"]
+
+# Facial expressions, gestures and movement
+
+[words.armfold]
+occurrence = true
+gloss = "fold one's arms"
+definition = "The person crosses their forearms against the front of their chest."
+result = "Proposition"
+takes = ["Entity"]
+verb = "fold"
+english = "{0} {verb} {possessive} arms"
+
+[words.fistum]
+occurrence = true
+gloss = "clench one's fists"
+definition = "The person curls the fingers of both hands tightly into the palms."
+result = "Proposition"
+takes = ["Entity"]
+verb = "clench"
+english = "{0} {verb} {possessive} fists"
+
+[words.tiphod]
+occurrence = true
+gloss = "walk on tiptoe"
+definition = "The person walks with their heels raised, putting weight on the front of each foot in turn."
+result = "Proposition"
+takes = ["Entity"]
+verb = "walk"
+english = "{0} {verb} on tiptoe"
+
+[words.tipstoy]
+occurrence = true
+gloss = "stand on tiptoe"
+definition = "The person raises their heels and supports their weight on the front parts of both feet."
+result = "Proposition"
+takes = ["Entity"]
+verb = "stand"
+past = "stood"
+english = "{0} {verb} on tiptoe"
+
+[words.prisura]
+occurrence = true
+gloss = "squint (narrow eyes)"
+definition = "The person narrows the opening between their eyelids while keeping their eyes partly open."
+result = "Proposition"
+takes = ["Entity"]
+verb = "squint"
+english = "{0} {verb}"
+
+[words.hedvey]
+occurrence = true
+gloss = "shake one's head"
+definition = "The person turns their head from side to side in a short repeated movement. The gesture alone leaves its intended message open."
+result = "Proposition"
+takes = ["Entity"]
+verb = "shake"
+past = "shook"
+english = "{0} {verb} {possessive} head"
+plural = "heads"
+
+[words.maniho]
+occurrence = true
+gloss = "beckon to"
+definition = "The first uses a hand gesture to invite the second to come closer."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "beckon"
+english = "{0} {verb} to {1}"
+
+[words.glaniz]
+occurrence = true
+gloss = "look down (lower gaze)"
+definition = "The person shifts their gaze toward a point below their previous line of sight."
+result = "Proposition"
+takes = ["Entity"]
+verb = "look"
+english = "{0} {verb} down"
+
+[words.glanver]
+occurrence = true
+gloss = "look up (raise gaze)"
+definition = "The person shifts their gaze toward a point above their previous line of sight."
+result = "Proposition"
+takes = ["Entity"]
+verb = "look"
+english = "{0} {verb} up"
+
+[words.legkros]
+occurrence = true
+gloss = "cross one's legs"
+definition = "The seated person places one leg across the other at the knee."
+result = "Proposition"
+takes = ["Entity"]
+verb = "cross"
+english = "{0} {verb} {possessive} legs"
+
+[words.glazot]
+occurrence = true
+gloss = "open one's eyes"
+definition = "The person raises their eyelids to uncover their eyes."
+result = "Proposition"
+takes = ["Entity"]
+verb = "open"
+english = "{0} {verb} {possessive} eyes"
+
+[words.rotot]
+occurrence = true
+gloss = "open one's mouth"
+definition = "The person separates their lips and lowers their jaw to make an opening into the mouth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "open"
+english = "{0} {verb} {possessive} mouth"
+plural = "mouths"
+
+[words.glazmit]
+occurrence = true
+gloss = "make eye contact with"
+definition = "The first and second look directly into each other's eyes at the same time."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "make"
+past = "made"
+english = "{0} {verb} eye contact with {1}"
+
+[words.prokasi]
+occurrence = true
+gloss = "clear one's throat"
+definition = "The person makes a brief rasping sound by forcing air through the throat to clear the voice."
+result = "Proposition"
+takes = ["Entity"]
+verb = "clear"
+english = "{0} {verb} {possessive} throat"
+plural = "throats"
+
+[words.begfit]
+occurrence = true
+gloss = "jog (run for exercise)"
+definition = "The person runs at a steady pace chosen for sustained physical exercise."
+result = "Proposition"
+takes = ["Entity"]
+verb = "jog"
+past = "jogged"
+english = "{0} {verb} for exercise"
+
+[words.sprinti]
+occurrence = true
+gloss = "sprint"
+definition = "The person runs at the highest speed they can sustain over a short distance."
+result = "Proposition"
+takes = ["Entity"]
+verb = "sprint"
+english = "{0} {verb}"
+
+[words.peysera]
+occurrence = true
+gloss = "pace back and forth"
+definition = "The person repeatedly walks along the same stretch of ground, reversing direction at each end."
+result = "Proposition"
+takes = ["Entity"]
+verb = "pace"
+english = "{0} {verb} back and forth"
+
+[words.glazosom]
+occurrence = true
+gloss = "close one's eyes"
+definition = "The person brings their eyelids together to cover their eyes."
+result = "Proposition"
+takes = ["Entity"]
+verb = "close"
+english = "{0} {verb} {possessive} eyes"
+
+[words.rotsom]
+occurrence = true
+gloss = "close one's mouth"
+definition = "The person brings their lips together so that the opening into the mouth is closed."
+result = "Proposition"
+takes = ["Entity"]
+verb = "close"
+english = "{0} {verb} {possessive} mouth"
+plural = "mouths"
+
+[words.plejup]
+occurrence = true
+gloss = "shrug (raise shoulders)"
+definition = "The person briefly raises and lowers both shoulders as a gesture."
+result = "Proposition"
+takes = ["Entity"]
+verb = "shrug"
+past = "shrugged"
+english = "{0} {verb} {possessive} shoulders"
+
+[words.stepbok]
+occurrence = true
+gloss = "step aside"
+definition = "The person moves sideways by a step to clear the way for someone or something passing by."
+result = "Proposition"
+takes = ["Entity"]
+verb = "step"
+past = "stepped"
+english = "{0} {verb} aside"
+
+[words.stepfor]
+occurrence = true
+gloss = "step forward"
+definition = "The person puts one foot ahead of the other and transfers their weight onto it, moving forward by one step."
+result = "Proposition"
+takes = ["Entity"]
+verb = "step"
+past = "stepped"
+english = "{0} {verb} forward"
+
+[words.snapi]
+occurrence = true
+gloss = "snap one's fingers"
+definition = "The person presses a finger against the thumb and releases it so that it strikes the palm with a sharp click."
+result = "Proposition"
+takes = ["Entity"]
+verb = "snap"
+past = "snapped"
+english = "{0} {verb} {possessive} fingers"
+
+[words.handmit]
+gloss = "hold hands with"
+definition = "The first and second keep their hands joined, each holding one hand of the other."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hold"
+past = "held"
+english = "{0} {verb} hands with {1}"
+
+[words.gripon]
+occurrence = true
+gloss = "hold on to (steady oneself)"
+definition = "The first keeps a grasp on the second to steady their own body."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hold"
+past = "held"
+english = "{0} {verb} on to {1} for support"
+
+[words.protyani]
+occurrence = true
+gloss = "hold out a hand to"
+definition = "The first extends an open hand toward the second as an invitation to make contact."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hold"
+past = "held"
+english = "{0} {verb} out a hand to {1}"
+
+[words.brovup]
+occurrence = true
+gloss = "raise one's eyebrows"
+definition = "The person moves both eyebrows upward from their resting position."
+result = "Proposition"
+takes = ["Entity"]
+verb = "raise"
+english = "{0} {verb} {possessive} eyebrows"
+
+[words.skrimay]
+occurrence = true
+gloss = "scream (high cry)"
+definition = "The person produces a loud, high-pitched cry without forming words."
+result = "Proposition"
+takes = ["Entity"]
+verb = "scream"
+english = "{0} {verb}"
+
+[words.marseva]
+occurrence = true
+gloss = "march in step"
+definition = "The person walks with a group, placing each foot on the ground in time with the corresponding steps of the others."
+result = "Proposition"
+takes = ["Entity"]
+verb = "march"
+english = "{0} {verb} in step"
+
+[words.nosduy]
+occurrence = true
+gloss = "blow one's nose"
+definition = "The person forces air out through the nose to clear the nasal passages."
+result = "Proposition"
+takes = ["Entity"]
+verb = "blow"
+past = "blew"
+english = "{0} {verb} {possessive} nose"
+plural = "noses"
+
+[words.snifni]
+occurrence = true
+gloss = "sniff (inhale through nose)"
+definition = "The person draws air in through the nose in a short audible breath."
+result = "Proposition"
+takes = ["Entity"]
+verb = "sniff"
+english = "{0} {verb}"
+
+[words.lipkus]
+occurrence = true
+gloss = "bite one's lip"
+definition = "The person presses one of their own lips between the upper and lower teeth."
+result = "Proposition"
+takes = ["Entity"]
+verb = "bite"
+past = "bit"
+english = "{0} {verb} {possessive} lip"
+plural = "lips"
+
+[words.prisest]
+occurrence = true
+gloss = "squat (body posture)"
+definition = "The person lowers their hips toward their heels by bending both knees while keeping their weight on their feet."
+result = "Proposition"
+takes = ["Entity"]
+verb = "squat"
+past = "squatted"
+english = "{0} {verb} down"
+
+[words.gigla]
+occurrence = true
+gloss = "giggle"
+definition = "The person laughs in a series of short, light, high-pitched bursts."
+result = "Proposition"
+takes = ["Entity"]
+verb = "giggle"
+english = "{0} {verb}"
+
+[words.hihnu]
+occurrence = true
+gloss = "chuckle"
+definition = "The person laughs quietly in short low sounds made in the throat."
+result = "Proposition"
+takes = ["Entity"]
+verb = "chuckle"
+english = "{0} {verb}"
+
+[words.smehraz]
+occurrence = true
+gloss = "burst out laughing"
+definition = "The person suddenly begins laughing aloud."
+result = "Proposition"
+takes = ["Entity"]
+verb = "burst"
+past = "burst"
+english = "{0} {verb} out laughing"
+
+[words.smaylto]
+occurrence = true
+gloss = "smile at"
+definition = "The first turns up the corners of the mouth in a smile visibly directed at the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "smile"
+english = "{0} {verb} at {1}"
+
+[words.plaksob]
+occurrence = true
+gloss = "sob (cry with broken breaths)"
+definition = "The person cries with a series of short, broken intakes of breath."
+result = "Proposition"
+takes = ["Entity"]
+verb = "sob"
+past = "sobbed"
+english = "{0} {verb}"
+
+[words.glazrol]
+occurrence = true
+gloss = "roll one's eyes"
+definition = "The person turns their gaze upward and away in a deliberate expressive movement."
+result = "Proposition"
+takes = ["Entity"]
+verb = "roll"
+english = "{0} {verb} {possessive} eyes"
+
+[words.hayfayv]
+occurrence = true
+gloss = "high-five (greeting or celebration)"
+definition = "The first and second strike their raised open palms together once as a greeting or celebration."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "give"
+past = "gave"
+english = "{0} {verb} {1} a high five"
+
+[words.hopsi]
+occurrence = true
+gloss = "hop (one foot)"
+definition = "The person pushes off with one foot and lands on the same foot while keeping the other foot off the ground."
+result = "Proposition"
+takes = ["Entity"]
+verb = "hop"
+past = "hopped"
+english = "{0} {verb} on one foot"
+
+[words.patska]
+occurrence = true
+gloss = "pat (touch with an open hand)"
+definition = "The first touches the second briefly and lightly with the flat of the hand and then lifts the hand away."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pat"
+past = "patted"
+english = "{0} {verb} {1}"
+
+[words.poklon]
+occurrence = true
+gloss = "bow (gesture)"
+definition = "The person bends forward at the waist and straightens again as a gesture directed at someone."
+result = "Proposition"
+takes = ["Entity"]
+verb = "bow"
+english = "{0} {verb}"
+
+[words.polzin]
+occurrence = true
+gloss = "crawl under"
+definition = "The first moves on hands and knees through the space beneath the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "crawl"
+english = "{0} {verb} under {1}"
+
+[words.nagnis]
+occurrence = true
+gloss = "bend down"
+definition = "The person bends forward at the waist to bring their upper body closer to the ground."
+result = "Proposition"
+takes = ["Entity"]
+verb = "bend"
+past = "bent"
+english = "{0} {verb} down"
+
+[words.svistni]
+occurrence = true
+gloss = "whistle (with the mouth)"
+definition = "The person directs a stream of air through the mouth to produce a sustained high musical sound."
+result = "Proposition"
+takes = ["Entity"]
+verb = "whistle"
+english = "{0} {verb}"
+
+[words.podmig]
+occurrence = true
+gloss = "wink at"
+definition = "The first briefly closes and reopens one eye as a deliberate signal to the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "wink"
+english = "{0} {verb} at {1}"
+
+[words.hmurit]
+occurrence = true
+gloss = "frown (draw brows together)"
+definition = "The person draws the eyebrows down and toward one another, forming creases above the nose."
+result = "Proposition"
+takes = ["Entity"]
+verb = "frown"
+english = "{0} {verb}"
+
+[words.humela]
+occurrence = true
+gloss = "hum (a tune)"
+definition = "The first produces the melody in the second slot with the voice while keeping the lips closed."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "hum"
+past = "hummed"
+english = "{0} {verb} {1}"
+
+[words.obliji]
+occurrence = true
+gloss = "lick (touch with tongue)"
+definition = "The first draws the surface of their tongue across the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "lick"
+english = "{0} {verb} {1}"
