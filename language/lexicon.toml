@@ -37184,3 +37184,462 @@ result = "Proposition"
 takes = ["Entity", "Entity"]
 verb = "lick"
 english = "{0} {verb} {1}"
+
+# Public life, services and economic conditions
+
+[words.mestoel]
+gloss = "seat (elected office)"
+definition = "One position in a legislature that an elected representative can occupy for a term."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a legislative seat"
+plural = "legislative seats"
+
+[words.intsident]
+gloss = "incident (event under review)"
+definition = "An event singled out for recording or investigation because it departs from an expected course of events."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an incident"
+plural = "incidents"
+
+[words.votrayt]
+gloss = "right to vote"
+definition = "A person's recognized entitlement to cast a vote in a specified election."
+result = "Entity"
+form = "value"
+english = "the right to vote"
+
+[words.rezolut]
+gloss = "resolution (formal decision)"
+definition = "A statement adopted by a vote of an assembly as the recorded position or decision of that body."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a formal resolution"
+plural = "formal resolutions"
+roles = ["WrittenWork"]
+
+[words.dogpunkt]
+gloss = "provision (clause of an agreement)"
+definition = "A distinct part of a contract that sets out a right, duty or condition agreed to by the parties."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a contract provision"
+plural = "contract provisions"
+roles = ["WrittenWork"]
+
+[words.regblank]
+gloss = "registration form"
+definition = "A document with labeled spaces for the details needed to enter a person or thing in a register."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a registration form"
+plural = "registration forms"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.finhelp]
+gloss = "financial aid"
+definition = "Money awarded on the basis of need to help a recipient cover a particular expense."
+result = "Entity"
+form = "value"
+english = "financial aid"
+
+[words.termof]
+gloss = "term (period in office)"
+definition = "The period for which someone is appointed or elected to hold a particular office."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a term of office"
+plural = "terms of office"
+
+[words.tolkov]
+gloss = "interpretation (reading of a text)"
+definition = "An account of what a particular text means, based on its wording and context."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an interpretation"
+plural = "interpretations"
+
+[words.mediakov]
+gloss = "coverage (news reporting)"
+definition = "The reports that news organizations publish or broadcast about a particular event or subject."
+result = "Entity"
+form = "value"
+english = "news coverage"
+
+[words.realest]
+gloss = "property (land and buildings)"
+definition = "Land and the buildings permanently attached to it, considered as assets that can be owned or transferred."
+result = "Entity"
+form = "value"
+english = "real estate"
+
+[words.ekorost]
+gloss = "growth (economic output)"
+definition = "An increase in the value of goods and services produced in an economy between two periods after adjusting for price changes."
+result = "Entity"
+form = "value"
+english = "economic growth"
+
+[words.fasilit]
+gloss = "facility (place equipped for a purpose)"
+definition = "A place equipped and arranged for a specified activity or service."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a facility"
+plural = "facilities"
+
+[words.udarok]
+gloss = "impact (physical collision)"
+definition = "The moment two objects meet with force because at least one of them is moving toward the other."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a physical impact"
+plural = "physical impacts"
+
+[words.nalink]
+gloss = "income tax"
+definition = "A tax calculated on income a person or organization receives during a specified period."
+result = "Entity"
+form = "value"
+english = "income tax"
+
+[words.profnet]
+gloss = "network (professional contacts)"
+definition = "The set of people with whom someone has established work-related connections that allow them to exchange information or assistance."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a professional network"
+plural = "professional networks"
+
+[words.persent]
+gloss = "percentage (share per hundred)"
+definition = "A ratio expressed as a number per hundred, calculated by dividing the quantity of interest by a nonzero reference quantity and multiplying by 100."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a percentage"
+plural = "percentages"
+
+[words.presrel]
+gloss = "press release"
+definition = "A written announcement supplied to news organizations by the person or organization issuing it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a press release"
+plural = "press releases"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.tsariti]
+gloss = "charity (organization)"
+definition = "An organization whose resources are devoted to helping people in need or serving another public benefit, with no profits distributed to owners."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a charity"
+plural = "charities"
+
+[words.insurisk]
+gloss = "insurance claim"
+definition = "A written request to an insurer to cover a particular loss under an insurance policy."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an insurance claim"
+plural = "insurance claims"
+roles = ["WrittenWork"]
+
+[words.voturn]
+gloss = "turnout (number of voters)"
+definition = "The number of people who cast ballots in a particular election, including those whose ballots are later ruled invalid."
+result = "Entity"
+form = "value"
+english = "voter turnout"
+
+[words.plusbud]
+gloss = "surplus (budget)"
+definition = "The amount by which income exceeds spending in a budget for a specified period."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a budget surplus"
+plural = "budget surpluses"
+
+[words.defbud]
+gloss = "deficit (budget)"
+definition = "The amount by which spending exceeds income in a budget for a specified period."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a budget deficit"
+plural = "budget deficits"
+
+[words.revoluts]
+gloss = "revolution (change of government)"
+definition = "An uprising that replaces the existing system of government with a different one."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a political revolution"
+plural = "political revolutions"
+
+[words.jileno]
+gloss = "housing (places to live)"
+definition = "Dwellings considered together as places available for people to live in."
+result = "Entity"
+form = "value"
+english = "housing"
+
+[words.vladenie]
+gloss = "ownership (rights over property)"
+definition = "The recognized right to possess and control an asset and decide whether to transfer it to someone else."
+result = "Entity"
+form = "value"
+english = "ownership"
+
+[words.urondam]
+gloss = "damage (physical impairment)"
+definition = "A change in the structure of an object that reduces its ability to serve its intended purpose."
+result = "Entity"
+form = "value"
+english = "physical damage"
+
+[words.razvlek]
+gloss = "entertainment (activities)"
+definition = "Performances, games and other activities provided for the enjoyment of an audience or participants."
+result = "Entity"
+form = "value"
+english = "entertainment"
+
+[words.protsed]
+gloss = "procedure (prescribed steps)"
+definition = "An established sequence of actions that specifies how a particular task is to be carried out."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a procedure"
+plural = "procedures"
+
+[words.initsia]
+gloss = "initiative (organized effort)"
+definition = "A coordinated effort launched to address a particular problem or bring about a specified change."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an initiative"
+plural = "initiatives"
+
+[words.priznani]
+gloss = "recognition (acknowledgment of merit)"
+definition = "Public acknowledgment that a person or group deserves credit for a particular achievement."
+result = "Entity"
+form = "value"
+english = "recognition for an achievement"
+
+[words.iznos]
+gloss = "wear (from use)"
+definition = "Gradual physical deterioration caused by repeated ordinary use of an object."
+result = "Entity"
+form = "value"
+english = "wear and tear"
+
+[words.provid]
+gloss = "provider (of a service)"
+definition = "A person or organization that supplies a specified service to users."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a service provider"
+plural = "service providers"
+
+[words.vornik]
+gloss = "warning (message about danger)"
+definition = "A message that alerts a recipient to a possible harmful event in time for them to respond."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a warning"
+plural = "warnings"
+
+[words.zabasta]
+gloss = "strike (work stoppage)"
+definition = "A coordinated refusal by workers to perform their usual work to press demands on their employer."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a strike"
+plural = "strikes"
+
+[words.regentri]
+gloss = "registration (entry in an official list)"
+definition = "An entry recording a person or thing in an official list for a specified purpose."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a registration"
+plural = "registrations"
+
+[words.publiv]
+gloss = "publication (published work)"
+definition = "A written work issued to the public in a particular form, whether in print or through an electronic medium."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a publication"
+plural = "publications"
+roles = ["WrittenWork"]
+
+[words.kompens]
+gloss = "compensation (payment for loss)"
+definition = "Money paid to someone to make up for a loss they have suffered."
+result = "Entity"
+form = "value"
+english = "compensation for a loss"
+
+[words.prevensa]
+gloss = "prevention (keeping an event from happening)"
+definition = "Action that keeps a particular unwanted event from occurring by removing or blocking one of its necessary causes."
+result = "Entity"
+form = "value"
+english = "prevention"
+
+[words.retsesia]
+gloss = "recession (economy)"
+definition = "A period during which economic activity declines across a broad range of industries in an economy."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a recession"
+plural = "recessions"
+
+[words.pensout]
+gloss = "retirement (leaving paid work)"
+definition = "The event of leaving regular paid work with the intention of ending one's working career."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a retirement from paid work"
+plural = "retirements from paid work"
+
+[words.inflats]
+gloss = "inflation (general prices)"
+definition = "A sustained increase in the general level of prices for goods and services in an economy over time."
+result = "Entity"
+form = "value"
+english = "inflation"
+
+[words.amendik]
+gloss = "amendment (change to a document)"
+definition = "A formally adopted change to the wording of a document that adds, removes or replaces text."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an amendment"
+plural = "amendments"
+roles = ["WrittenWork"]
+
+[words.aventur]
+gloss = "adventure (experience)"
+definition = "An experience in which someone sets out to explore an unfamiliar situation with an uncertain outcome."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an adventure"
+plural = "adventures"
+
+[words.lodjin]
+gloss = "accommodation (temporary lodging)"
+definition = "A place made available to someone for a limited stay away from their usual home."
+result = "Entity"
+form = "value"
+english = "temporary accommodation"
+
+[words.gaydlayn]
+gloss = "guideline (recommended practice)"
+definition = "A written recommendation that tells people how to handle a particular kind of situation while leaving room for judgment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a guideline"
+plural = "guidelines"
+roles = ["WrittenWork"]
+
+[words.katastro]
+gloss = "disaster (destructive event)"
+definition = "An event that causes enough harm to disrupt a community's functioning beyond what it can manage with its own resources."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a disaster"
+plural = "disasters"
+
+[words.flagna]
+gloss = "flag (national emblem)"
+definition = "A flag bearing the officially adopted design that represents a particular country."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a national flag"
+plural = "national flags"
+
+[words.sponsor]
+gloss = "sponsor (financial backer)"
+definition = "A person or organization that provides money for an event or activity in return for public acknowledgment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sponsor"
+plural = "sponsors"
+
+[words.naloger]
+gloss = "taxpayer"
+definition = "A person or organization required to pay a tax."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a taxpayer"
+plural = "taxpayers"
