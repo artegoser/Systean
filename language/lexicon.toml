@@ -35199,3 +35199,499 @@ result = "Proposition"
 takes = ["Entity"]
 verb = "retire"
 english = "{0} {verb} from paid work"
+
+# Shopping, orders and methods of payment
+
+[words.sdaytsi]
+occurrence = true
+gloss = "give change (return excess payment)"
+definition = "The first returns to the second the amount by which a cash payment exceeded the price."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "give"
+past = "gave"
+english = "{0} {verb} change to {1}"
+
+[words.slednom]
+gloss = "tracking number (shipment)"
+definition = "An identifier assigned to a shipment so that the carrier's record of its progress can be retrieved."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a tracking number"
+plural = "tracking numbers"
+
+[words.subplan]
+gloss = "subscription (service arrangement)"
+definition = "An arrangement that gives a customer continuing access to a service in exchange for recurring payments."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a subscription"
+plural = "subscriptions"
+
+[words.obmenit]
+occurrence = true
+gloss = "exchange (replace a purchase)"
+definition = "The buyer returns the purchased item in the second slot and receives another item in its place."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "exchange"
+english = "{0} {verb} {1} for a replacement"
+
+[words.razmen]
+occurrence = true
+gloss = "change (break a banknote)"
+definition = "The first exchanges the banknote in the second slot for smaller notes or coins of the same total value in the same currency."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "change"
+english = "{0} {verb} {1} into smaller denominations"
+
+[words.otzak]
+occurrence = true
+gloss = "cancel (withdraw an order)"
+definition = "The first withdraws a request to buy the product or service in the second slot before the order is fulfilled."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cancel"
+past = "canceled"
+english = "{0} {verb} an order for {1}"
+
+[words.podtver]
+gloss = "order confirmation"
+definition = "A message from a seller acknowledging an order and recording the items, quantities and terms accepted."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an order confirmation"
+plural = "order confirmations"
+roles = ["WrittenWork", "DigitalContent"]
+
+[words.marketnet]
+gloss = "marketplace (online platform)"
+definition = "An online service that lets multiple independent sellers offer goods or services to buyers in one shared catalog."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an online marketplace"
+plural = "online marketplaces"
+
+[words.peydeyt]
+gloss = "payment deadline"
+definition = "The latest time by which a particular payment must be received to count as on time."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a payment deadline"
+plural = "payment deadlines"
+
+[words.fitrum]
+gloss = "fitting room"
+definition = "An enclosed space in a shop where customers can try on clothing in private."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a fitting room"
+plural = "fitting rooms"
+
+[words.depobon]
+gloss = "interest (amount earned on savings)"
+definition = "Money credited to a saver in return for keeping funds on deposit over a period of time."
+result = "Entity"
+form = "value"
+english = "interest on savings"
+roles = ["Money"]
+
+[words.avansir]
+occurrence = true
+gloss = "pay in advance"
+definition = "The first pays the agreed price of the second before receiving the goods or service."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pay"
+past = "paid"
+english = "{0} {verb} in advance for {1}"
+
+[words.kardpey]
+occurrence = true
+gloss = "pay by card"
+definition = "The person uses a payment card to settle the price of a purchase."
+result = "Proposition"
+takes = ["Entity"]
+verb = "pay"
+past = "paid"
+english = "{0} {verb} by card"
+
+[words.kespey]
+occurrence = true
+gloss = "pay in cash"
+definition = "The person settles a purchase by handing over banknotes or coins."
+result = "Proposition"
+takes = ["Entity"]
+verb = "pay"
+past = "paid"
+english = "{0} {verb} in cash"
+
+[words.partpey]
+gloss = "installment (part of a debt)"
+definition = "One of a series of scheduled payments that together settle an amount owed."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an installment"
+plural = "installments"
+roles = ["Money"]
+
+[words.perekost]
+gloss = "overpayment"
+definition = "The amount by which a payment exceeds the amount owed at the time of payment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an overpayment"
+plural = "overpayments"
+roles = ["Money"]
+
+[words.peyfor]
+occurrence = true
+gloss = "cover (pay another person's share)"
+definition = "The first pays the entire bill that the second person would otherwise have to settle."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pick"
+english = "{0} {verb} up the bill for {1}"
+
+[words.peyslip]
+gloss = "pay slip (record of earnings)"
+definition = "A statement listing gross earnings, deductions and net pay for one worker over a particular pay period."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a pay slip"
+plural = "pay slips"
+roles = ["WrittenWork"]
+
+[words.tipday]
+occurrence = true
+gloss = "leave a tip"
+definition = "The person voluntarily leaves money for the person who provided a service in addition to the agreed charge."
+result = "Proposition"
+takes = ["Entity"]
+verb = "leave"
+past = "left"
+english = "{0} {verb} a tip"
+
+[words.leytfi]
+gloss = "late fee"
+definition = "An extra charge imposed because a required payment was received after its due date."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a late fee"
+plural = "late fees"
+roles = ["Money"]
+
+[words.prayslist]
+gloss = "price list"
+definition = "A list pairing each offered product or service with the amount charged for it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a price list"
+plural = "price lists"
+roles = ["WrittenWork"]
+
+[words.splitsum]
+occurrence = true
+gloss = "split (share the cost)"
+definition = "The first and second divide the cost of a shared purchase so that each pays a part."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "split"
+past = "split"
+english = "{0} {verb} the bill with {1}"
+
+[words.praysir]
+occurrence = true
+gloss = "price (set a selling price)"
+definition = "The first decides the amount they will ask a buyer to pay for the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "set"
+past = "set"
+english = "{0} {verb} a price for {1}"
+
+[words.katalog]
+gloss = "catalog (listed products)"
+definition = "An organized listing of the products a supplier offers, with information that lets buyers identify and compare them."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a product catalog"
+plural = "product catalogs"
+roles = ["WrittenWork"]
+
+[words.poklista]
+gloss = "shopping list"
+definition = "A written list of items a person intends to buy on a shopping trip."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shopping list"
+plural = "shopping lists"
+roles = ["WrittenWork"]
+
+[words.starbal]
+gloss = "star rating (product evaluation)"
+definition = "A customer’s evaluation of a product or service expressed by choosing a number of stars on a fixed scale."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a star rating"
+plural = "star ratings"
+
+[words.markdaun]
+occurrence = true
+gloss = "cut (reduce a price)"
+definition = "The seller lowers the price charged for the second without changing the amount sold or other terms."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "cut"
+past = "cut"
+english = "{0} {verb} the price of {1}"
+
+[words.torgisa]
+occurrence = true
+gloss = "bargain (negotiate a price)"
+definition = "The first negotiates with a seller to obtain a lower price for the second."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "bargain"
+english = "{0} {verb} over the price of {1}"
+
+[words.retorna]
+occurrence = true
+gloss = "return (take a purchase back)"
+definition = "The buyer gives the purchased item back to the seller under a return arrangement."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "return"
+english = "{0} {verb} {1} to the seller"
+
+[words.itogsum]
+gloss = "total (amount due)"
+definition = "The amount still owed on a bill after charges, adjustments and previous payments have been taken into account."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a total amount due"
+plural = "total amounts due"
+roles = ["Money"]
+
+[words.selin]
+gloss = "be in stock"
+definition = "The seller has at least one unit of the product on hand and ready for sale."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} in stock"
+
+[words.sverits]
+occurrence = true
+gloss = "check (inspect a bill)"
+definition = "The first reviews the individual charges on the bill in the second slot to see whether they are correct."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "check"
+english = "{0} {verb} the charges on {1}"
+
+[words.tsekaut]
+gloss = "checkout (online purchase step)"
+definition = "The stage of an online purchase where the customer confirms the order and supplies the information needed for payment and delivery."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an online checkout"
+plural = "online checkouts"
+
+[words.kredlim]
+gloss = "credit limit"
+definition = "The greatest outstanding balance a lender permits on a particular credit account."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a credit limit"
+plural = "credit limits"
+roles = ["Money"]
+
+[words.dostbor]
+gloss = "shipping (delivery charge)"
+definition = "An amount billed for transporting the purchased items to the recipient."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a delivery charge"
+plural = "delivery charges"
+roles = ["Money"]
+
+[words.netstor]
+gloss = "online store"
+definition = "A website or app through which a seller presents products and accepts orders from customers."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an online store"
+plural = "online stores"
+
+[words.vitrina]
+gloss = "window (shop display)"
+definition = "A glazed display facing a public walkway through which a shop shows goods to passersby."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shop window"
+plural = "shop windows"
+
+[words.komiss]
+gloss = "commission (sales compensation)"
+definition = "Pay earned for completing a sale and calculated using the value or number of sales made."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sales commission"
+plural = "sales commissions"
+roles = ["Money"]
+
+[words.stoknet]
+gloss = "be out of stock"
+definition = "The seller carries this product but has no units on hand that can be sold now."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} out of stock"
+
+[words.aylis]
+gloss = "aisle (in a store)"
+definition = "A passage between shelves or display units through which customers move to reach goods."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a store aisle"
+plural = "store aisles"
+
+[words.selaut]
+occurrence = true
+gloss = "sell out of (exhaust inventory)"
+definition = "The first sells the last available unit of the product in the second slot and has none left to offer."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "sell"
+past = "sold"
+english = "{0} {verb} out of {1}"
+
+[words.forsel]
+gloss = "be for sale"
+definition = "The owner or an authorized seller is currently inviting buyers to purchase the item."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} for sale"
+
+[words.skidzen]
+gloss = "be on sale (reduced price)"
+definition = "The seller is temporarily offering the item below its regular selling price."
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} on sale at a reduced price"
+
+[words.zabera]
+occurrence = true
+gloss = "pick up (collect a purchase)"
+definition = "The first goes to the seller and takes possession of the second after ordering it in advance."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "pick"
+english = "{0} {verb} up {1} from the seller"
+
+[words.darpas]
+gloss = "gift card (prepaid store credit)"
+definition = "A card issued with a prepaid balance that the holder can spend with the merchants that accept it."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a gift card"
+plural = "gift cards"
+
+[words.markap]
+occurrence = true
+gloss = "raise (increase a price)"
+definition = "The seller replaces the price of the second with a higher one for the same quantity and terms."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "raise"
+english = "{0} {verb} the price of {1}"
+
+[words.paketok]
+gloss = "bag (shopping carrier)"
+definition = "A bag with handles supplied or brought to a store for carrying purchases away."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a shopping bag"
+plural = "shopping bags"
+
+[words.domdel]
+occurrence = true
+gloss = "deliver (to a home)"
+definition = "The first transports the second to the recipient's residence and leaves it there as arranged."
+result = "Proposition"
+takes = ["Entity", "Entity"]
+verb = "deliver"
+english = "{0} {verb} {1} to a home address"
+
+[words.prilavok]
+gloss = "counter (sales surface)"
+definition = "A raised surface across which shop staff pass goods to customers and accept payment."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} a sales counter"
+plural = "sales counters"
+
+[words.korzina]
+gloss = "cart (online selection)"
+definition = "A temporary list of products and quantities a customer has selected for a possible order in an online store."
+class = true
+result = "Proposition"
+takes = ["Entity"]
+verb = "be"
+english = "{0} {verb} an online shopping cart"
+plural = "online shopping carts"
+roles = ["DigitalContent"]
